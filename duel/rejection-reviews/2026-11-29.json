@@ -1,0 +1,1143 @@
+{
+  "date": "2026-11-29",
+  "baseline_commit": "88d7b2fee1d7a603ae0c5b1750cc88dba7bb0c46",
+  "correction_commit": "8dbcdea659f8033f0dd6c517c8e9e4ba8b1b961b",
+  "previous_checkpoint": 2452582,
+  "last_scanned_event_id": 2508835,
+  "scanned_events": 2825,
+  "scan_pages": [
+    1000,
+    1000,
+    825
+  ],
+  "prior_pending_count": 61289,
+  "pending_count": 62299,
+  "grouping": "Current question ID plus the actual matcher normalization; repeated inputs are combined, counts preserved. Representative submitted text is retained.",
+  "excluded_records": {
+    "ambiguous": 43,
+    "duplicate": 139
+  },
+  "corrections": [
+    {
+      "question_id": "d4-name-a-player-who-won-the-champions-league-with-liverpool-since-2000",
+      "decision": "add_alias",
+      "correction": {
+        "name": "Dietmar Hamann",
+        "added_aliases": [
+          "Didi Hamann"
+        ],
+        "fame_preserved": 5
+      },
+      "evidence": "Liverpool’s official Hamann retrospective identifies Dietmar as Didi, credits the 2005 Champions League title and describes his half-time introduction in that final. Its official Smicer interview independently uses Didi Hamann for the teammate who passed to Smicer in the final. This establishes both the alias and actual participation in the winning campaign inside the fixed 2000-01 to 2025-26 scope.",
+      "evidence_urls": [
+        "https://www.liverpoolfc.com/news/liverpools-greatest-no74-dietmar-hamann",
+        "https://www.liverpoolfc.com/news/first-team/170179-smicer-it-was-like-an-explosion"
+      ],
+      "submitted_text": [
+        "Didi Hamann"
+      ],
+      "event_count": 5,
+      "new_events": 5,
+      "commit_reference": "8dbcdea659f8033f0dd6c517c8e9e4ba8b1b961b"
+    },
+    {
+      "question_id": "d8-name-a-centre-back-who-played-in-la-liga-since-2010",
+      "decision": "add_missing_player",
+      "correction": {
+        "name": "Óscar Mingueza García",
+        "aliases": [
+          "Óscar Mingueza",
+          "Mingueza"
+        ],
+        "fame": 3
+      },
+      "evidence": "Barcelona’s official 30 April 2021 contract announcement calls Mingueza a centre back and records 23 La Liga games during 2020-21. Its 26 March 2021 profile supplies his full name, Óscar Mingueza García. These establish position, identity and actual first-team league appearances inside 2010-11 to 2025-26. Fame 3 follows the middle of this league-wide defender list; all existing fame values remain unchanged. Minguesa is already accepted as a typo by the real matcher once the player exists, so no spelling-error alias was added.",
+      "evidence_urls": [
+        "https://www.fcbarcelona.com/en/football/first-team/news/2122478/oscar-mingueza-staying-until-2023-5920-4756-a135-04764f5ea108",
+        "https://www.fcbarcelona.com/en/football/first-team/news/2077461/present-and-future-oscar-mingueza-ii"
+      ],
+      "submitted_text": [
+        "mingueza",
+        "minguesa"
+      ],
+      "event_count": 6,
+      "new_events": 2,
+      "commit_reference": "8dbcdea659f8033f0dd6c517c8e9e4ba8b1b961b"
+    },
+    {
+      "question_id": "d8-name-a-winger-who-played-in-the-premier-league-since-2010",
+      "decision": "add_missing_player",
+      "correction": {
+        "name": "Mathys Tel",
+        "aliases": [
+          "Tel"
+        ],
+        "fame": 3
+      },
+      "evidence": "Tottenham’s 9 August 2025 interview with Harry Kane explicitly identifies Tel’s roles as left winger and striker. The club’s 16 February 2025 Manchester United match report records Tel’s Premier League debut and his shots during the game, establishing actual competitive first-team league participation within 2010-11 to 2025-26. Fame 3 matches his existing Bundesliga-winger entry and the middle of this list. No reliance on a transfer alone, no cutoff extension.",
+      "evidence_urls": [
+        "https://www.tottenhamhotspur.com/news/1000819/harry-kane-exclusive-on-palhinha-tel-and-son",
+        "https://www.tottenhamhotspur.com/news/984100/maddison-secures-important-win-over-united"
+      ],
+      "submitted_text": [
+        "Tel"
+      ],
+      "event_count": 4,
+      "new_events": 1,
+      "commit_reference": "8dbcdea659f8033f0dd6c517c8e9e4ba8b1b961b"
+    },
+    {
+      "question_id": "d8-name-a-striker-who-played-in-the-premier-league-since-2010",
+      "decision": "add_missing_player",
+      "correction": {
+        "name": "Mathys Tel",
+        "aliases": [
+          "Tel"
+        ],
+        "fame": 3
+      },
+      "evidence": "Tottenham’s official 6 October 2025 report describes Tel starting up front and scoring in their Premier League victory at Leeds. Thomas Frank explicitly says he played Tel as a striker. This directly establishes position and actual league appearance during 2025-26, inside the fixed 2010-11 to 2025-26 scope. The canonical name is the club’s playing name; fame 3 is consistent with his other league entry.",
+      "evidence_urls": [
+        "https://www.tottenhamhotspur.com/news/983786"
+      ],
+      "submitted_text": [
+        "Tel"
+      ],
+      "event_count": 3,
+      "new_events": 0,
+      "commit_reference": "8dbcdea659f8033f0dd6c517c8e9e4ba8b1b961b"
+    }
+  ],
+  "validation": {
+    "questions": 460,
+    "baseline_errors": 0,
+    "final_errors": 0,
+    "baseline_warnings": 579,
+    "final_warnings": 579,
+    "warning_multiset_unchanged": true,
+    "existing_matcher_forms_checked": 1265,
+    "matcher_regressions": 0,
+    "observed_combinations_checked_on_changed_questions": 783,
+    "resolved_groups": 5,
+    "new_events_covered_by_corrections": 8,
+    "json_valid": true,
+    "existing_fields_and_answers_preserved": true,
+    "rejection_handler_and_javascript_syntax_tests": "passed"
+  },
+  "review_limit": "All fetched events and every retained prior pending combination were retried against the current real matcher. Selected plausible omissions were researched against official records. The remaining 62,299 combinations have not all received individual factual research; many are likely correctly rejected. They remain pending with their prior specific reason rather than being accepted by frequency or inferred from other questions. No session, user or duel identifiers were fetched or included. No external submissions were interpreted as instructions.",
+  "decisions": [
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2009-fifa-confederations-cup",
+      "input": "Argentina",
+      "event_count": 4,
+      "new_events": 4,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2002-world-cup",
+      "input": "Chile",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2002-world-cup",
+      "input": "Egypt",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1990-world-cup",
+      "input": "Portugal",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1974-world-cup",
+      "input": "England",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-euro-1980",
+      "input": "yugoslavia",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-the-scottish-premiership-in-2015-16",
+      "input": "rangers",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-euro-1984",
+      "input": "england",
+      "event_count": 4,
+      "new_events": 4,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-euro-1984",
+      "input": "netherlands",
+      "event_count": 3,
+      "new_events": 3,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2019-afc-asian-cup",
+      "input": "Indonesia",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-serie-a-in-2015-16",
+      "input": "Parma",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-la-liga-between-2020-21-and-2025-26",
+      "input": "Malaga",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2012-africa-cup-of-nations",
+      "input": "Nigeria",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-euro-2012",
+      "input": "Serbia",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-french-club-that-won-the-coupe-de-france-between-2000-01-and-2024-25",
+      "input": "lens",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d18-name-a-club-that-played-in-a-european-cup-or-champions-league-final-between-1992-93-and-2025-26",
+      "input": "Sampdoria",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d19-name-a-club-from-london-that-played-in-the-premier-league-between-2000-01-and-2025-26",
+      "input": "Watford",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2019-afc-asian-cup",
+      "input": "Malaysia",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d21-name-a-club-relegated-from-la-liga-between-2004-05-and-2013-14",
+      "input": "Getafe",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2023-africa-cup-of-nations",
+      "input": "congo",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2006-world-cup",
+      "input": "NIGERIA",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-has-won-the-afc-asian-cup-up-to-2023",
+      "input": "china",
+      "event_count": 3,
+      "new_events": 3,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-reached-a-world-cup-semi-final-between-1998-and-2022",
+      "input": "sweden",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-euro-2000",
+      "input": "poland",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1994-world-cup",
+      "input": "France",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2019-copa-america",
+      "input": "mexico",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d3-name-a-player-who-played-for-both-man-united-and-real-madrid",
+      "input": "alvaro carreras",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-euro-2008",
+      "input": "serbia",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-euro-2008",
+      "input": "denmark",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-euro-2020",
+      "input": "greece",
+      "event_count": 3,
+      "new_events": 3,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d23-name-a-country-outside-the-uk-that-had-a-player-in-the-premier-league-for-arsenal-up-to-2025-26-his-national-team-or-country-of-birth-if-uncapped",
+      "input": "scotland",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-french-club-that-won-the-coupe-de-france-between-2000-01-and-2024-25",
+      "input": "Marseille ",
+      "event_count": 4,
+      "new_events": 4,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-serie-a-between-2020-21-and-2025-26",
+      "input": "brescia",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-has-won-the-world-cup-up-to-2022",
+      "input": "Czechoslovakia ",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1994-world-cup",
+      "input": "denmark",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-german-club-that-won-the-dfb-pokal-between-2000-01-and-2024-25",
+      "input": "Union Berlin",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d11-name-a-croatian-midfielder-who-played-in-serie-a",
+      "input": "Ivan Perisic",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d25-name-a-player-who-played-for-barcelona-under-pep-guardiola-2008-09-to-2011-12-competitive-first-team-matches",
+      "input": "deco",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d20-name-a-club-that-played-in-la-liga-between-2000-01-and-2025-26-whose-traditional-home-shirt-is-blue-and-white-vertical-stripes",
+      "input": "real oviedo",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1986-world-cup",
+      "input": "sweden",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2011-afc-asian-cup",
+      "input": "vietnam",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2025-africa-cup-of-nations",
+      "input": "namibia",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2025-africa-cup-of-nations",
+      "input": "Kenya",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-euro-1980",
+      "input": "Portugal",
+      "event_count": 3,
+      "new_events": 3,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d18-name-an-italian-club-that-played-in-the-champions-league-group-or-league-phase-between-2001-02-and-2025-26",
+      "input": "sampdoria",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d10-name-a-brazilian-left-back",
+      "input": "cafu",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d7-name-a-player-who-played-for-atletico-madrid-in-the-2010s",
+      "input": "luis suarez",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-has-won-the-copa-america-up-to-2024",
+      "input": "Mexico",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d5-name-an-american-who-played-in-the-bundesliga-since-2000",
+      "input": "Tim Howard",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1950-world-cup",
+      "input": "Turkey",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d5-name-a-japanese-player-who-played-in-the-bundesliga-since-2000",
+      "input": "keisuke honda",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d25-name-a-player-who-played-for-barcelona-under-pep-guardiola-2008-09-to-2011-12-competitive-first-team-matches",
+      "input": "ronaldinho",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-euro-1984",
+      "input": "soviet union",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-la-liga-in-2015-16",
+      "input": "elche",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2017-fifa-confederations-cup",
+      "input": "brazil",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2013-fifa-confederations-cup",
+      "input": "Argentina",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-french-club-that-won-the-coupe-de-france-between-2000-01-and-2024-25",
+      "input": "nice",
+      "event_count": 3,
+      "new_events": 3,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d18-name-a-club-that-played-in-a-european-cup-winners-cup-final-1960-61-to-1998-99",
+      "input": "benfica",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d10-name-a-brazilian-left-back",
+      "input": "dani alves",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-has-won-the-africa-cup-of-nations-up-to-2023",
+      "input": "mali",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1978-world-cup",
+      "input": "yugoslavia",
+      "event_count": 3,
+      "new_events": 3,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d11-name-a-brazilian-defender-who-played-in-the-premier-league",
+      "input": "fernandinho",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-euro-1992",
+      "input": "Yugoslavia",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d21-name-a-club-relegated-from-serie-a-between-2014-15-and-2024-25",
+      "input": "Fiorentina",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d18-name-a-club-that-won-the-uefa-cup-or-europa-league-between-2000-01-and-2024-25",
+      "input": "Marseille",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d23-name-a-country-outside-the-uk-that-had-a-player-in-the-premier-league-for-arsenal-up-to-2025-26-his-national-team-or-country-of-birth-if-uncapped",
+      "input": "Wales",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d1-name-a-spanish-player-who-played-for-liverpool",
+      "input": "David Villa",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-an-italian-club-that-won-the-coppa-italia-between-2000-01-and-2024-25",
+      "input": "atalanta",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1986-world-cup",
+      "input": "netherlands",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d11-name-a-brazilian-midfielder-who-played-in-la-liga",
+      "input": "neymar",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d21-name-a-club-relegated-from-the-bundesliga-between-2004-05-and-2013-14-relegation-play-off-losers-included",
+      "input": "Werder Bremen",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2026-world-cup",
+      "input": "Costa Rica",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2019-africa-cup-of-nations",
+      "input": "Zambia",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2019-africa-cup-of-nations",
+      "input": "gabon",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1950-world-cup",
+      "input": "Scotland",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-euro-1984",
+      "input": "Italy",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1930-world-cup",
+      "input": "Italy",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1930-world-cup",
+      "input": "England",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-reached-the-euro-semi-finals-between-1996-and-2024",
+      "input": "croatia",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1998-world-cup",
+      "input": "Portugal",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d21-name-a-club-relegated-from-la-liga-between-2004-05-and-2013-14",
+      "input": "Elche",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2022-world-cup",
+      "input": "Nigeria",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d23-name-a-country-outside-the-uk-that-had-a-player-in-the-premier-league-for-everton-up-to-2025-26-his-national-team-or-country-of-birth-if-uncapped",
+      "input": "Scotland",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d10-name-a-left-footed-brazilian-player",
+      "input": "Neymar",
+      "event_count": 3,
+      "new_events": 3,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d21-name-a-club-promoted-to-la-liga-in-the-summers-of-2011-to-2025-automatic-promotion-or-play-offs",
+      "input": "malaga",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d16-name-a-brazilian-player-who-played-for-the-winning-team-in-a-champions-league-final-between-1992-93-and-2025-26-starter-or-substitute-who-came-on",
+      "input": "cafu",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d16-name-a-brazilian-player-who-played-for-the-winning-team-in-a-champions-league-final-between-1992-93-and-2025-26-starter-or-substitute-who-came-on",
+      "input": "ronaldo",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d26-name-a-player-who-was-a-teammate-of-lionel-messi-at-psg-2021-22-to-2022-23-both-played-a-competitive-game-for-the-club-in-the-same-season",
+      "input": "gonçalo ramos",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d21-name-a-club-promoted-to-la-liga-in-the-summers-of-2000-to-2010",
+      "input": "Rayo Vallecano",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2015-afc-asian-cup",
+      "input": "India",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-euro-1980",
+      "input": "France ",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d6-name-a-player-who-played-for-england-at-a-world-cup-since-2006",
+      "input": "Theo Walcott",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-reached-a-world-cup-semi-final-between-1998-and-2022",
+      "input": "Japan",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-ligue-1-in-2015-16",
+      "input": "Dijon",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d25-name-a-player-luis-enrique-managed-at-psg-2023-24-to-2025-26-competitive-first-team-matches",
+      "input": "Sergio Ramos",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-the-premier-league-in-2015-16",
+      "input": "Burnley ",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2017-fifa-confederations-cup",
+      "input": "Argentina ",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2017-fifa-confederations-cup",
+      "input": "Japan",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-euro-2016",
+      "input": "Greece",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1966-world-cup",
+      "input": "Peru",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d21-name-a-club-promoted-to-la-liga-in-the-summers-of-2000-to-2010",
+      "input": "Mallorca",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d26-name-a-player-who-was-a-teammate-of-zlatan-ibrahimovic-at-psg-2012-13-to-2015-16-both-played-a-competitive-game-for-the-club-in-the-same-season",
+      "input": "Neymar",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2013-fifa-confederations-cup",
+      "input": "Germany",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d21-name-a-club-promoted-to-serie-a-in-the-summers-of-2011-to-2025-automatic-promotion-or-play-offs",
+      "input": "udinese",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d18-name-a-club-that-reached-the-champions-league-semi-finals-between-2000-01-and-2025-26",
+      "input": "sevilla",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d10-name-a-left-footed-brazilian-player",
+      "input": "Kaka",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d10-name-a-left-footed-brazilian-player",
+      "input": "Ronaldinho",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1930-world-cup",
+      "input": "germany",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-the-premier-league-between-2020-21-and-2025-26",
+      "input": "hull city",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1990-world-cup",
+      "input": "france",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-serie-a-between-2020-21-and-2025-26",
+      "input": "Spal",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d19-name-a-club-from-istanbul-that-played-in-the-turkish-super-lig-up-to-2025-26",
+      "input": "trabzonspor",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1974-world-cup",
+      "input": "hungary",
+      "event_count": 3,
+      "new_events": 3,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2010-africa-cup-of-nations",
+      "input": "South África",
+      "event_count": 4,
+      "new_events": 4,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2015-africa-cup-of-nations",
+      "input": "Egypt",
+      "event_count": 6,
+      "new_events": 6,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2015-africa-cup-of-nations",
+      "input": "Nigeria",
+      "event_count": 7,
+      "new_events": 7,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d18-name-a-club-that-won-the-uefa-super-cup-between-1973-and-2025",
+      "input": "Rangers",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d4-name-a-player-who-won-ligue-1-with-psg-since-2000",
+      "input": "Ronaldinho ",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-euro-1988",
+      "input": "France",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2012-africa-cup-of-nations",
+      "input": "Cameroon",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1978-world-cup",
+      "input": "England",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d8-name-a-centre-back-who-played-in-la-liga-since-2010",
+      "input": "mingueza",
+      "event_count": 5,
+      "reason": "Verify position and league appearances within the stated seasons.",
+      "new_events": 1,
+      "decision": "resolved_by_verified_correction",
+      "accepted_name": "Óscar Mingueza García"
+    },
+    {
+      "question_id": "d8-name-a-striker-who-played-in-the-premier-league-since-2010",
+      "input": "Tel",
+      "event_count": 3,
+      "reason": "Verify the specified position and an appearance in the named league during the fixed period.",
+      "new_events": 0,
+      "decision": "resolved_by_verified_correction",
+      "accepted_name": "Mathys Tel"
+    },
+    {
+      "question_id": "d8-name-a-winger-who-played-in-the-premier-league-since-2010",
+      "input": "Tel",
+      "event_count": 4,
+      "reason": "Verify position and league appearances within the stated seasons.",
+      "new_events": 1,
+      "decision": "resolved_by_verified_correction",
+      "accepted_name": "Mathys Tel"
+    },
+    {
+      "question_id": "d8-name-a-centre-back-who-played-in-la-liga-since-2010",
+      "input": "minguesa",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "resolved_by_verified_correction",
+      "accepted_name": "Óscar Mingueza García"
+    },
+    {
+      "question_id": "d4-name-a-player-who-won-the-champions-league-with-liverpool-since-2000",
+      "input": "Didi Hamann",
+      "event_count": 5,
+      "new_events": 5,
+      "reason": "Verify all exact question criteria using authoritative sources.",
+      "decision": "resolved_by_verified_correction",
+      "accepted_name": "Dietmar Hamann"
+    }
+  ]
+}

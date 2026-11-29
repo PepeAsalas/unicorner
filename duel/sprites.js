@@ -19,7 +19,28 @@ const kSantaHat=f=>{const r='#d62828',d='#a51d1d',w='#ffffff';return[[20,5,7,1,w
 const kAntler=f=>{const d='#a87a4a',b='#c99a5e',l='#e6c690',t='#fff0cc';return[[19,3,2,1,d],[18,2,1,1,d],[17,1,1,1,d],[16,0,1,1,d],[19,1,1,1,d],[19,0,1,1,d],[22,3,2,1,b],[21,2,2,1,b],[20,1,1,1,b],[18,0,2,1,l],[22,1,1,1,l],[22,0,1,1,t],[24,2,1,1,l],[25,1,1,1,t],[20,0,1,1,t]]};
 const kSnowman=f=>{const k='#1a1030',s='#c8473b';return[[21,2,5,3,k],[20,5,7,1,k],[21,4,5,1,s],[20,11,5,2,s],[18,12,3,4,s]]};
 const kXStar=f=>{const g='#fff27a';return[[33,0,1,3,g],[32,1,3,1,g],[31,5,1,1,'#ffffff'],[5,4,1,1,g],[4,5,3,1,g],[5,6,1,1,g]]};
+// Frost: the advent calendar's secret kit, 4 pieces (crown, scarf, jumper, boots). frostKit(n) is the kit with n pieces on.
+const kFrostCrown=[[19,4,7,1,'#7cc7f0'],[19,3,7,1,'#e8f8ff'],[19,1,1,2,'#bfe6ff'],[21,2,1,1,'#ffffff'],[22,0,1,3,'#bfe6ff'],[24,2,1,1,'#ffffff'],[25,1,1,2,'#bfe6ff']];
+const kFrostScarf=[[20,11,5,2,'#2f7fc4'],[18,12,3,4,'#2f7fc4'],[21,11,1,2,'#bfe6ff'],[19,14,1,1,'#bfe6ff']];
+const kFrostBoots=f=>{const R=[],fr=(typeof FRAMES!=='undefined'&&FRAMES[f])||[];fr.forEach((row,y)=>{if(y<20)return;[...row].forEach((c,x)=>{if(c==='g'||c==='L')R.push([x,y,1,1,c==='g'?'#0e2a4f':'#1d4f8a']);else if(c==='W'&&fr[y+1]&&fr[y+1][x]==='L'){R.push([x,y,1,1,'#ffffff']);if(fr[y-1]&&fr[y-1][x]==='W')R.push([x,y-1,1,1,'#1d4f8a'])}})});return R};
+const frostKit=n=>({id:'xm-frost',en:'Frost',es:'Escarcha',pt:'Geada',req:['advp',4],until:XM_TO,
+ pal:n>=4?{P:'#dff3ff',V:'#a9d8f5',B:'#ffffff',N:'#7cc7f0',W:'#e8f8ff',L:'#9fd6f5'}:n>=3?{P:'#dff3ff',V:'#a9d8f5',B:'#ffffff'}:{},
+ pat:n>=3?kPat((x,y)=>(x*3+y*7)%11===0?'#ffffff':(x+y)%4===0?'#bfe6ff':'#8fd0f5'):undefined,
+ addon:n>=1?(f=>[...kFrostCrown,...(n>=2?kFrostScarf:[]),...(n>=4?kFrostBoots(f):[])]):undefined});
 const kTreeStar=f=>{const g='#ffd23f',w='#fff6c0';return[[30,0,1,1,w],[29,1,3,1,g],[30,2,1,1,g],[5,5,1,1,g],[4,6,3,1,g],[5,7,1,1,g]]};
+// advent calendar kits: the door 4 vote (Elf, Gingerbread, Grinch, Nutcracker) and the door 13 community goal.
+// 'advk' kits are won in the calendar and stay hidden until you have them.
+const kElfHat=f=>{const r='#2f9a62',d='#1f6b46',w='#f2c230';return[[20,5,7,1,'#d62828'],[20,4,6,1,r],[19,3,6,1,r],[18,2,5,1,d],[17,2,2,1,r],[15,1,3,1,w],[15,2,3,1,w],[16,3,1,1,w]]};
+// Together (door 13): après-ski knit, rainbow scarf blowing behind, earmuffs and ski goggles
+const kApres=f=>{const C=['#ff4d4d','#ff8a1f','#ffd23f','#39c46a','#4f9dff','#7c4dff'],o=[];for(let i=0;i<5;i++)o.push([19+i,11,1,2,C[i%6]]);for(let i=0;i<9;i++)o.push([10+i,i<3?10:9,1,2,C[i%6]]);o.push([9,10,1,1,C[1]],[8,11,1,1,C[3]],[9,12,1,1,C[0]],[21,1,5,1,'#d2d6ec'],[20,2,1,2,'#d2d6ec'],[19,4,3,3,'#d62828'],[20,5,1,1,'#ffffff'],[24,6,4,1,'#1a1030'],[25,7,3,2,'#1a1030'],[26,7,1,1,'#ff6fb5'],[28,6,4,1,'#1a1030'],[29,7,3,2,'#1a1030'],[30,7,1,1,'#ff6fb5']);return o};
+const kBusby=f=>[[20,0,6,5,'#1a1030'],[20,5,6,1,'#f2c230'],[22,1,1,3,'#3a2a5a']];
+const ADV_KITS=[
+ {id:'xm-elf',en:'Elf',es:'Elfo',pt:'Elfo',req:['advk',1],secret:1,until:XM_TO,pal:{P:'#2f9a62',V:'#1f6b46',B:'#ffffff',N:'#ff3b30'},pat:kPat((x,y)=>y===15?((x%2)?'#d62828':'#ffffff'):y===18?(x>=14&&x<=16?'#f2c230':'#1a1030'):'#2f9a62'),addon:kElfHat},
+ {id:'xm-ginger',en:'Gingerbread',es:'Galleta de jengibre',pt:'Biscoito de gengibre',req:['advk',1],secret:1,until:XM_TO,pal:{P:'#b5712f',V:'#9a5a22',B:'#f6e7c4',N:'#7a3e12',W:'#8a4f1e',L:'#6e3c14',w:'#b5712f'},pat:kPat((x,y)=>(y===15||y===19)&&(x+y)%2?'#ffffff':x===15&&(y===16||y===18)?'#d62828':'#b5712f')},
+ {id:'xm-grinch',en:'Grinch',es:'Grinch',pt:'Grinch',req:['advk',1],secret:1,until:XM_TO,pal:{P:'#7cc242',V:'#5a9a2c',B:'#e8f5d0',N:'#3d6b1a',W:'#5a9a2c',L:'#3d6b1a',w:'#7cc242'},pat:kPat((x,y)=>(x*7+y*3)%9===0?'#5a9a2c':'#7cc242'),addon:kSantaHat},
+ {id:'xm-nutcracker',en:'Nutcracker',es:'Cascanueces',pt:'Quebra-nozes',req:['advk',1],secret:1,until:XM_TO,pal:{P:'#d62828',V:'#a51d1d',B:'#ffffff',N:'#f2c230',W:'#1a1030',L:'#1a1030'},pat:kPat((x,y)=>y===16?'#ffffff':x===15&&(y===14||y===18||y===20)?'#f2c230':'#d62828'),addon:kBusby},
+ {id:'xm-together',en:'Together',es:'Juntos',pt:'Juntos',req:['advk',1],secret:1,until:XM_TO,pal:{P:'#f6e7c4',V:'#e2c690',B:'#ffffff',N:'#ff6fb5'},pat:kPat((x,y)=>{const c=x%5===2?'#efe3c8':'#fbf6e8';return (x+(y>>1))%2?c:kDk(c,.9)}),addon:kApres},
+];
 const KITS=[
  {id:'classic',en:'Club',es:'Club',pt:'Clube',req:null,pal:{}},
  {id:'og',en:'Classic',es:'Clásico',pt:'Clássico',req:null,pal:{}},
@@ -79,13 +100,14 @@ const KITS=[
  {id:'xm-snowman',en:'Snowman',es:'Muñeco de nieve',pt:'Boneco de neve',req:['adv',10],until:XM_TO,pal:{P:'#e8f6ff',V:'#cfe6f5',B:'#ffffff',N:'#ff8a1f'},pat:kPat((x,y)=>(x===15&&(y===14||y===16||y===18))?'#1a1030':'#f4fbff'),addon:kSnowman},
  {id:'xm-santa',en:'Santa',es:'Papá Noel',pt:'Papai Noel',req:['adv',24],until:XM_TO,pal:{P:'#ffffff',V:'#f1f1f1',B:'#ffffff',N:'#ffb3a7',w:'#d62828'},pat:kPat((x,y)=>y>=19?'#ffffff':y===17?(x>=14&&x<=16?'#f2c230':'#1a1030'):'#d62828'),addon:kSantaHat},
  {id:'xm-star',en:'Golden star',es:'Estrella dorada',pt:'Estrela dourada',req:['xm25',1],until:XM_TO,pal:{W:'#ffe27a',L:'#e0b030',P:'#fff3a0',V:'#f2c230',B:'#ffffff',G:'#ffffff',g:'#f2c230',N:'#ff8a1f'},pat:kPat((x,y)=>(x*5+y*3)%13===0?'#ffffff':(x+y)%2?'#ffd84d':'#f2c230'),addon:kXStar},
- {id:'xm-tree',en:'Christmas tree',es:'Árbol de Navidad',pt:'Árvore de Natal',req:['adv',17],until:XM_TO,pal:{P:'#1f6b46',V:'#174f34',B:'#2f9a62',N:'#ffd23f',G:'#ffd23f',g:'#e0a000'},pat:kPat((x,y)=>(x*7+y*5)%11===0?'#d62828':(x*3+y*11)%13===0?'#ffd23f':(x+y*2)%9===0?'#fff6c0':(y%3===0?'#1a5a3a':'#1f6b46')),addon:kTreeStar},
+ {id:'xm-frost',...frostKit(4),req:['advp',4]},
+ ...ADV_KITS,
 ];
 // kit clear-out (Nov 2026): fewer, rarer kits. Retired kits are gone for everyone (anyone wearing one is back in Club).
 // Infinity takes Galaxy's look; Cosmic GOAT is no longer Mythic.
 const KIT_GONE=new Set(['og','mud','candy','keeper','ref','quarters','night','fire','halves','pin','dots','toxic','hat3','perfect','glitch','aurora','lava','galaxy','rainbow','tiedye','chrome']);
 {const g=KITS.find(k=>k.id==='galaxy'),s=KITS.find(k=>k.id==='shadow');if(g&&s){s.pal=g.pal;s.pat=g.pat}const goat=KITS.find(k=>k.id==='goat');if(goat)delete goat.myth;
- for(let i=KITS.length-1;i>=0;i--)if(KIT_GONE.has(KITS[i].id))KITS.splice(i,1)}
+ window.KITS_GONE=KITS.filter(k=>KIT_GONE.has(k.id));{let back='';try{back=localStorage.getItem('uc-adv-back')||''}catch{}for(let i=KITS.length-1;i>=0;i--)if(KIT_GONE.has(KITS[i].id)&&KITS[i].id!==back)KITS.splice(i,1)}}
 
 const CLUB={P:'#2b2b38',V:'#1d1a2b',v:'#14121e',B:'#2b2b38',N:'#d8cfb8'};
 const kitColor=(c,x,y,kit)=>{if(x>=27&&y>=21)return PAL[c];if(!kit||kit.id==='classic')return CLUB[c]||PAL[c];if(kit.pat&&(c==='W'||c==='L'))return kit.pat(x,y,c==='L');return kit.pal[c]||PAL[c]};
