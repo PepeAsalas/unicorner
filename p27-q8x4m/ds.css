@@ -41,9 +41,10 @@ code{font:inherit;color:var(--gold)}
 .logo{display:flex;align-items:center;gap:var(--s2);text-decoration:none;font:400 28px/1 var(--f-display);color:var(--gold);text-shadow:2px 2px 0 #000}
 .logo .uni{width:44px;height:37px}
 .hdr .sp{flex:1}
-.hbtn{font:400 20px/1 var(--f-display);color:var(--chalk);background:none;border:2px solid transparent;padding:8px 10px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.hbtn{text-decoration:none;white-space:nowrap;font:400 20px/1 var(--f-display);color:var(--chalk);background:none;border:2px solid transparent;padding:8px 10px;cursor:pointer;display:flex;align-items:center;gap:6px}
 @media (hover:hover) and (pointer:fine){.hbtn:hover{border-color:var(--sand)}}
 .hbtn .uni{width:36px;height:30px}
+@media (max-width:559px){.hdr .wrap{gap:2px}.hbtn{padding:8px 6px;font-size:19px}.logo{font-size:24px}.logo .uni{width:38px;height:32px}}
 
 /* card */
 .card{background:var(--paper);color:var(--ink);border:var(--line);box-shadow:var(--shadow)}
