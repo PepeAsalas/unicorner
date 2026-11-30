@@ -2720,6 +2720,7 @@ function start(){calmDown();if(INF){({Q,qi,score,results}=INF);INF=null;document
   };
   if(streakFlare)setTimeout(()=>window.ucFlameFlare?.(document.querySelector('.tk-streak.lit .pixel-flame')),700)})}
 // out of time: the ref shows a red card and TIME! slams down over the screen
+document.addEventListener('visibilitychange',()=>{if(document.hidden){try{window.__ucQHide?.()}catch{}}else if(window.__ucLeftMsg){window.__ucLeftMsg=0;try{showToast(L('You left the game, so that question was skipped.','Saliste del juego, así que esa pregunta se saltó.',"Você saiu do jogo, então essa pergunta foi pulada."))}catch{}}});
 function timeUp(){playSfx('whistle');const o=document.createElement('div');o.className='time-up';o.setAttribute('aria-hidden','true');o.innerHTML=`<i class="tu-card"></i><b>${L('TIME!','¡TIEMPO!',"ACABOU O TEMPO!")}</b>`;document.body.appendChild(o);setTimeout(()=>o.remove(),1900)}
 function calmDown(){document.body.classList.remove('panic-on');document.querySelectorAll('.card.panic').forEach(c=>c.classList.remove('panic'));document.getElementById('panic-n')?.remove()}
 // ── Infinity mode: the same game in a space skin, five set questions, nothing saved online; after them comes the "not yet" wall ──
@@ -2893,6 +2894,8 @@ function ask(slide){calmDown();document.body.classList.remove('results-view');do
  <div class="msg" id="msg"></div><div class="skiprow">${INF?`<button type="button" class="skipbtn inf-exit" data-inf-exit>← ${L('Home','Inicio',"Início")}</button>`:''}<button class="skipbtn" id="skip">${L('Skip this one','Saltar esta',"Pular esta")}</button></div></div>`,()=>{t0=performance.now();
  const inp=document.getElementById('in'),msg=document.getElementById('msg'),bar=document.getElementById('bar');inp.focus();
  const elapsed=()=>Math.max(0,Math.round(performance.now()-t0));
+ // fair play: leaving the game (another tab, another app, the home screen) skips the question. Only while the clock runs.
+ window.__ucQHide=()=>{if(!document.hidden||done)return;track('question_left',{question_id:q.id||slug(q.prompt),position:qi+1,elapsed_ms:elapsed(),set_id:dailySetId()});if(finish(null,'skip'))window.__ucLeftMsg=1};
  // last 5 seconds: the card trembles, a countdown beats like a heart and the screen edges glow red
  let panicN=0;const panic=el=>{const n=Math.ceil(el/1000);if(n===panicN)return;panicN=n;const card=bar.closest('.card');if(!card)return;
   if(!card.classList.contains('panic')){card.classList.add('panic');card.insertAdjacentHTML('beforeend','<div class="panic-n" id="panic-n" aria-hidden="true"></div>');document.body.classList.add('panic-on')}
