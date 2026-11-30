@@ -99,7 +99,7 @@ function resultCard(a){const k=eob(seg(a,0,.35));if(k<=0)return;g.globalAlpha=.5
  // rating change for this duel: counts up from the old number to the new one
  const E=O.elo;if(E&&a>1.5){const k2=seg(a,1.5,2.3),now=Math.round(E.b+(E.a-E.b)*k2),d=E.a-E.b;
   px(`${duelTier(now,E.g)}${E.g<5?'':' · '+now}`,W/2,688,24,'#06041a',{out:false,font:'mono'});
-  if(k2>=1)px(d===0?'±0':(d>0?'+':'')+d+(d>0?' ▲':' ▼'),W/2,712,24,d>0?'#1f9a3a':d<0?'#d12a2a':'#5a4a2a',{out:false,font:'mono'})}}
+  if(k2>=1)px(E.x?'DAILY LIMIT · NOT RATED':d===0?'±0':(d>0?'+':'')+d+(d>0?' ▲':' ▼'),W/2,712,E.x?18:24,E.x?'#5a4a2a':d>0?'#1f9a3a':d<0?'#d12a2a':'#5a4a2a',{out:false,font:'mono'})}}
 function frame(now){if(!cv.isConnected)return;let r=paused?pausedAt:(now-t0)/1000;if(RM)r=TOTAL-.1;if(r>=TOTAL-.05){r=TOTAL-.05;if(!ended){ended=true;skipBtn(false);onEnd&&onEnd()}}
  const t=warp(r);g.setTransform(1,0,0,1,0,0);const ri=Math.min(N,Math.floor(Math.max(0,t-INTRO)/RD)),lt=t-INTRO-ri*RD,inR=t>=INTRO&&ri<N,end=t-INTRO-RD*N;
  const [q,yo,op]=R[Math.min(ri,N-1)],blk=inR&&!!yo[0]&&yo[0]===op[0];
