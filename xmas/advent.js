@@ -454,6 +454,9 @@
         if (result === 'goal') {
           goals++; b.querySelector('.pk-g').textContent = '⚽ ' + goals; pk.classList.add('scored'); setTimeout(() => keep.src = GK + 'beaten.png', 200);
           msg.textContent = perfect ? T('Perfect strike! Top bins!', '¡Disparo perfecto! ¡A la escuadra!', 'Chute perfeito! No ângulo!') : goals >= 5 ? T('Unstoppable!', '¡Imparable!', 'Imparável!') : T('GOAL!', '¡GOL!', 'GOL!');
+          // the background is yours the moment you reach the target, even if you close the game before your run ends
+          const won = bgCheck(cfg, o, goals);
+          if (won) { msg.textContent += won; b.querySelector('.adv-bgp')?.insertAdjacentHTML('afterend', bgNote(cfg, o)); b.querySelector('.adv-bgp')?.remove(); track('advent_bg_won', { n, id: cfg.bg.id }) }
           setTimeout(setup, 900);
         } else {
           if (result === 'save') setTimeout(() => keep.src = GK + 'save.png', 200);
