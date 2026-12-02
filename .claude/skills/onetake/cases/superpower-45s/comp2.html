@@ -243,7 +243,7 @@ const CAMK=[
 ];
 const HITS=[[T.toDinner+.5,6,9],[T.toDate+.5,6,9],[T.toMates+.5,6,9],[T.toNight+.55,6,9],[T.scream,16,6],[T.toAfter+.5,6,9],[T.logo+.1,5,8]];
 const still=t=>(t>T.silence-.15&&t<T.toDate-.05)||(t>T.dateGone+.4&&t<T.toMates-.1)||(t>VEND+1.2);
-function cam(t){const c=OM.camera(t,CAMK,{W:LW,H:LH});const e=still(t)?0:1.1;
+function cam(t){const c=OM.camera(t,CAMK,{W:LW,H:LH});const e=0;   // no handheld sway: it kept every frame moving, and the shutter blurred the pixel art
   let x=c.x+e*(Math.sin(1.7*t)+.6*Math.sin(2.9*t+1))/c.zoom,y=c.y+e*(Math.sin(1.3*t+2)+.5*Math.sin(3.3*t))/c.zoom,rot=0;
   for(const[th,amp,dec]of HITS){const s=OM.shake(t,th,{amp:amp*.4,decay:dec,seed:Math.round(th*100)});x+=s.x/c.zoom;y+=s.y/c.zoom}
   return{x,y,zoom:c.zoom,rot:0}}
@@ -265,7 +265,7 @@ let BUB=null;
 function world(t){
   T2=[];
   const night=t>T.toNight+.25&&t<T.toAfter+.25?1:0;
-  const v=OM.view(CAM,{W:LW,H:LH});g.setTransform(v[0],v[1],v[2],v[3],v[4],v[5]);
+  const v=OM.view(CAM,{W:LW,H:LH});g.setTransform(v[0],v[1],v[2],v[3],Math.round(v[4]),Math.round(v[5]));
   g.fillStyle='#0b1026';g.fillRect(-400,-800,2200,1400);
   roomScene(t,night);dinnerScene(t);dateScene(t);matesScene(t);
   const f=Math.floor(t*3)%2,blink=(t%3.3)<.12,hp=heroPlace(t);
