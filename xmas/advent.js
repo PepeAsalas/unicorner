@@ -155,6 +155,7 @@
     if (o.isToday) { rpc('advent_open', { p_day: n, p_visitor: visitor() }).then(c => { if (n === 13 && !o.missed) { ls('uc-adv-13', '1'); if (c >= DAYS[13].target) grant('xm-together') } }).catch(() => { }); }
     checkCommunity(n);
     track('advent_door', { n, missed: o.missed });
+    if (o.isToday && !o.missed && ls('uc-adv-seen-' + n) !== '1') { ls('uc-adv-seen-' + n, '1'); if (!PREVIEW) setTimeout(() => window.ucAdventRedraw?.(), 0) }
     R[cfg.t](body, n, cfg, o);
   }
   // the day 13 goal can be reached after you opened the door: check again on later doors
@@ -401,7 +402,7 @@
     let goals = 0, phase = 'aim', aim = -1, lean = 1, genuine = true, raf = 0, pw = 0, dir = 1, lastT = 0, cols = [0, 0, 0];
     b.innerHTML = `<h3>${hard ? T('Shootout in the snow: hard mode', 'Tanda en la nieve: modo difícil', 'Disputa na neve: modo difícil') : T('Shootout in the snow', 'Tanda de penaltis en la nieve', 'Disputa de pênaltis na neve')}</h3>
       <p class="adv-note">${T('Read Horacio, pick a corner, then stop the power bar in the green. Gold is a perfect strike. One save and it\'s over.', 'Lee a Horacio, elige esquina y para la barra en el verde. El dorado es un disparo perfecto. Una parada y se acabó.', 'Leia o Horacio, escolha o canto e pare a barra no verde. O dourado é um chute perfeito. Uma defesa e acabou.')}${best != null ? ' ' + T(`Best: ${best} ❄`, `Mejor: ${best} ❄`, `Melhor: ${best} ❄`) : ''}</p>
-      <div class="pk"><div class="cg-hud"><span class="pk-g">⚽ 0</span><span class="pk-tell"></span></div><div class="pk-goal">${Z.map((z, i) => `<button type="button" class="pk-z" data-z="${i}" style="left:${z[0]}%;top:${z[1]}%" aria-label="${T('Aim here', 'Apunta aquí', 'Mire aqui')}"></button>`).join('')}
+      <div class="pk"><div class="cg-hud"><span class="pk-g">⚽ 0</span><span class="pk-tell"></span></div><div class="pk-goal">${Z.map((z, i) => `<button type="button" class="pk-z" data-z="${i}" style="left:${z[0] - 13}%;top:${z[1] - 15.5}%" aria-label="${T('Aim here', 'Apunta aquí', 'Mire aqui')}"></button>`).join('')}
         <img class="pk-keep" src="${GK}ready.png" alt="Horacio"></div><img class="pk-ball" src="/xmas/shootout/ball.png" alt=""></div>
       <div class="pm" hidden><i class="pm-ok"></i><i class="pm-top"></i><i class="pm-n"></i></div>
       ${bgNote(cfg, o)}<p class="adv-big" aria-live="polite"></p><button type="button" class="adv-btn pk-again" hidden>${T('Again', 'Otra vez', 'De novo')}</button>${missedNote(o)}`;
@@ -602,7 +603,8 @@ dialog.adv-dlg{border:4px solid #000!important;border-radius:0!important;padding
 .goal span{position:relative;display:grid;place-items:center;height:100%;font:400 18px/1 'Jersey 10',monospace}
 .pk{position:relative;aspect-ratio:800/540;background:#1d2a5a url(/xmas/shootout/bg.webp) center/100% 100%;image-rendering:pixelated;border:3px solid #000;overflow:hidden;margin-bottom:10px}
 .pk-goal{position:absolute;left:6%;width:88%;top:13%;aspect-ratio:2/1;background:url(/xmas/shootout/goal.png) center/100% 100%}
-#adv-dlg .pk-z{all:unset;box-sizing:border-box;position:absolute;width:26%;height:31%;transform:translate(-50%,-50%);border:2px dashed rgba(242,194,48,.75);cursor:crosshair;z-index:2}
+#adv-dlg .pk-z{all:unset;box-sizing:border-box;position:absolute;width:26%;height:31%;border:3px dashed #f2c230;background:rgba(242,194,48,.12);cursor:crosshair;z-index:2;touch-action:manipulation}
+#adv-dlg .pk-z:active{transform:none!important;box-shadow:none!important}
 @media (hover:hover) and (pointer:fine){#adv-dlg .pk-z:not([disabled]):hover{background:rgba(242,194,48,.35)}}
 #adv-dlg .pk-z[disabled]{cursor:default;border-color:transparent;pointer-events:none}
 .pm{position:relative;height:30px;border:3px solid #000;margin:-2px 0 10px;overflow:hidden;cursor:pointer;touch-action:manipulation;
@@ -629,7 +631,26 @@ dialog.adv-dlg{border:4px solid #000!important;border-radius:0!important;padding
 @media (prefers-reduced-motion:reduce){.adv-dlg[open],.adv-pop i,.yr div{animation:none}.pk-keep,.pk-ball{transition-duration:0s}}`;
   if (!document.getElementById('adv-css')) { const s = document.createElement('style'); s.id = 'adv-css'; s.textContent = css; document.head.appendChild(s) }
 
-  window.ucAdvent = { open, total, flakes };
+  // what is behind a door, in a few words, for the calendar card on the home page
+  function what(n) {
+    const c = DAYS[n] || {}, game = ['penalty', 'catch', 'quiz', 'emoji', 'hilo', 'year'].includes(c.t);
+    const L = {
+      welcome: ['👋', T("Horacio's welcome", 'La bienvenida de Horacio', 'As boas-vindas do Horacio')],
+      penalty: ['⚽', c.hard ? T('Penalty shootout, hard mode', 'Tanda de penaltis, modo difícil', 'Pênaltis, modo difícil') : T('Penalty shootout', 'Tanda de penaltis', 'Disputa de pênaltis')],
+      catch: ['🎁', T('Catch the presents', 'Atrapa los regalos', 'Pegue os presentes')],
+      quiz: ['❓', c.title || T('Christmas quiz', 'Quiz navideño', 'Quiz de Natal')],
+      emoji: ['🦉', T('Guess the emoji club', 'Adivina el club emoji', 'Adivinhe o clube emoji')],
+      hilo: ['↕️', T('Higher or lower', 'Más o menos', 'Mais ou menos')],
+      year: ['📅', T('Your year in Unicorner', 'Tu año en Unicorner', 'Seu ano no Unicorner')],
+      vote: ['🗳️', T('Vote', 'Votación', 'Votação')],
+      piece: ['🧩', T('A piece of the secret kit', 'Una pieza de la equipación secreta', 'Uma peça do uniforme secreto')],
+      goal: ['🤝', T('Community goal', 'Objetivo de la comunidad', 'Meta da comunidade')],
+      reveal: ['👕', T('The new kit reveal', 'Se revela la nueva equipación', 'A revelação do novo uniforme')],
+      finale: ['🎄', T('The Christmas Eve finale', 'El final de Nochebuena', 'O final da Véspera de Natal')]
+    }[c.t] || ['🎁', T('A surprise', 'Una sorpresa', 'Uma surpresa')];
+    return { icon: L[0], label: L[1], game, prize: c.bg ? c.bg.need : '', seen: ls('uc-adv-seen-' + n) === '1' };
+  }
+  window.ucAdvent = { open, total, flakes, what };
   setTimeout(syncFlakes, 1500);
   if (!PREVIEW) window.ucAdventRedraw?.();
 })();
