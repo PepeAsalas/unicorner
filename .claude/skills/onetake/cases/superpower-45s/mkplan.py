@@ -1,6 +1,6 @@
 # vo2/<voice>/{plan,words}.json -> vo_plan.js (PLAN + WORDS2 for comp2.html)
 import json,sys,os
-v=sys.argv[1];D=os.path.join(os.path.dirname(os.path.abspath(__file__)),'vo2',v)
+v=sys.argv[1];D=os.path.join(os.path.dirname(os.path.abspath(__file__)),os.environ.get('VODIR','vo2'),v)
 p=json.load(open(D+'/plan.json'));w=json.load(open(D+'/words.json'))
 out=[]
 for i,t0 in enumerate(p['VO']):

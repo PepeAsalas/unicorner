@@ -11,7 +11,8 @@ SR = P.SR
 DUR = 52.0
 N = int(SR * (DUR + 1))
 VOICE = sys.argv[1] if len(sys.argv) > 1 else 'am_fenrir'
-plan = json.load(open(os.path.join(HERE, f'vo2/{VOICE}/plan.json')))
+VD = os.environ.get('VODIR', 'vo2')
+plan = json.load(open(os.path.join(HERE, f'{VD}/{VOICE}/plan.json')))
 VO = plan['VO']
 L = lambda i: VO[i - 1]
 DUR = float(int(plan['end'] + 3.2) + 1)
@@ -28,7 +29,7 @@ def rd(path):
 # ── voice ──
 vo = np.zeros(N)
 for i, t0 in enumerate(VO):
-    x = rd(os.path.join(HERE, f'vo2/{VOICE}/t{i+1}.wav')); a = int(t0 * SR); vo[a:a + len(x)] += x[:N - a]
+    x = rd(os.path.join(HERE, f'{VD}/{VOICE}/t{i+1}.wav')); a = int(t0 * SR); vo[a:a + len(x)] += x[:N - a]
 vo = vo / (np.abs(vo).max() + 1e-9) * 0.9
 
 # ── music ──
@@ -138,6 +139,6 @@ rms = np.sqrt(np.mean(mix[mix != 0] ** 2)); mix *= 10 ** (-17 / 20) / rms
 pk = np.abs(mix).max(); ceil = 10 ** (-4 / 20)
 mix = np.tanh(mix / ceil) * ceil
 mix = mix[:int(SR * DUR)]
-with wave.open(os.path.join(HERE, f'sound4-{VOICE}.wav'), 'wb') as w:
+with wave.open(os.path.join(HERE, f'sound5-{VOICE}.wav'), 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())
 print('sound.wav', round(len(mix) / SR, 2), 's, peak', round(20 * np.log10(np.abs(mix).max()), 1), 'dBFS')
