@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>In or Out · mockup</title>
+<link rel="preload" href="/fonts/jersey10.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/p27-q8x4m/ds.css">
+<style>
+main{max-width:720px}
+[hidden]{display:none!important}
+.top{display:flex;align-items:flex-end;gap:12px;padding:22px 0 12px}
+.top h1{font:400 clamp(40px,10vw,56px)/.9 var(--f-display);margin:0;text-shadow:3px 3px 0 var(--ink);text-transform:uppercase}
+.top h1 em{font-style:normal;color:var(--gold)}
+.top p{margin:6px 0 0;color:var(--sand);font-size:19px}
+.host{align-items:center;margin:4px 0 14px}
+.host img{width:88px;height:88px}
+.host .bubble{margin-bottom:0;flex:1;min-height:52px;display:flex;align-items:center}
+.bubble::after{bottom:auto;top:18px}
+
+/* the try box */
+.try{padding:14px;display:grid;gap:10px;position:relative}
+.try-row{display:flex;gap:8px}
+.try input{flex:1;min-width:0;height:52px;border:var(--line);background:var(--chalk);font:22px var(--f-body);padding:0 12px;color:var(--ink);border-radius:0;-webkit-appearance:none}
+.try input:focus{outline:3px solid var(--gold);outline-offset:0}
+.try .btn{min-height:52px}
+.meta{display:flex;justify-content:space-between;gap:10px;font-size:18px;color:#5d566b}
+.meta b{font:400 22px/1 var(--f-display);color:var(--ink)}
+.sug{position:absolute;left:14px;right:14px;top:66px;z-index:5;background:var(--paper);border:var(--line);box-shadow:var(--shadow);max-height:240px;overflow:auto}
+.sug button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;width:100%;padding:10px 12px;font-size:20px;cursor:pointer;border-top:2px solid var(--sand)}
+.sug button:first-child{border-top:0}
+.sug button[aria-selected=true],.sug button:hover{background:var(--gold)}
+.sug small{color:#5d566b;font-size:16px}
+.err{min-height:22px;margin:0;color:var(--clay);font-size:18px}
+
+/* the two sides */
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.side{min-height:180px;display:grid;grid-template-rows:auto 1fr}
+.side h2{margin:0;font:400 26px/1 var(--f-display);padding:10px 12px 8px;color:var(--chalk);display:flex;justify-content:space-between;align-items:center;border-bottom:var(--line)}
+.side.in h2{background:var(--grass)}.side.out h2{background:var(--clay)}
+.side h2 span{font-size:20px;opacity:.85}
+.list{list-style:none;margin:0;padding:6px;display:flex;flex-direction:column;gap:6px}
+.list li{background:var(--cream);border:2px solid var(--ink);padding:6px 8px;font-size:19px;line-height:1.1;display:flex;justify-content:space-between;gap:6px}
+.list li small{color:#5d566b;font-size:15px;white-space:nowrap}
+.list li.free{border-style:dashed}
+.list li.new{animation:drop 260ms var(--ease-out) both}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}}
+.side.flash{animation:flash 420ms var(--ease-out)}
+@keyframes flash{30%{box-shadow:0 0 0 4px var(--gold),var(--shadow)}}
+
+.guessbar{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.guessbar p{margin:0;font-size:18px;color:var(--sand)}
+
+/* the guess sheet */
+dialog{border:0;padding:0;background:none;max-width:min(560px,calc(100vw - 24px));width:100%}
+dialog::backdrop{background:rgba(15,21,48,.7)}
+dialog[open]{animation:sheet var(--t-panel) var(--ease-out)}
+@keyframes sheet{from{opacity:0;transform:translateY(12px)}}
+.opts{display:grid;gap:8px;padding:14px}
+.opt{all:unset;box-sizing:border-box;padding:12px 14px;border:var(--line);background:var(--cream);font-size:21px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform var(--t-press) var(--ease-out),box-shadow var(--t-press) var(--ease-out)}
+.opt:active{transform:translate(3px,3px);box-shadow:var(--shadow-down)}
+.opt[disabled]{opacity:.45;text-decoration:line-through;cursor:default;box-shadow:none}
+.opt.right{background:var(--grass);color:var(--chalk)}
+.sheet-foot{display:flex;justify-content:space-between;align-items:center;padding:0 14px 14px;font-size:18px;color:#5d566b}
+
+/* the win card */
+.win{margin:0 0 14px;padding:18px;text-align:center;display:grid;gap:10px;justify-items:center}
+.win .big{font:400 64px/.9 var(--f-display)}
+.win .rule{font:400 28px/1.05 var(--f-display);background:var(--gold);border:var(--line);padding:8px 12px}
+.trail{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.trail i{width:22px;height:22px;border:2px solid var(--ink)}
+.trail i.y{background:var(--grass)}.trail i.n{background:var(--clay)}.trail i.x{background:var(--ink)}
+.win .row2{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+
+/* mockup-only day switcher */
+.pv{position:fixed;left:10px;bottom:10px;z-index:60;display:flex;gap:2px;padding:4px;background:var(--ink);border:2px solid var(--gold);flex-wrap:wrap;max-width:calc(100vw - 20px)}
+.pv span{font:15px var(--f-body);color:var(--sand);padding:5px 6px 0}
+.pv button{font:400 15px/1 var(--f-display);padding:6px 8px 5px;border:0;background:none;color:var(--gold);cursor:pointer}
+.pv button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+@media (max-width:420px){.side h2{font-size:22px}.list li{font-size:17px}}
+</style></head>
+<body>
+<header class="hdr"><div class="wrap">
+  <a class="logo" href="/p27-q8x4m/home.html"><span class="uni" data-kit="classic"></span>Unicorner</a><span class="sp"></span>
+  <a class="hbtn" href="#">Games ▾</a>
+</div></header>
+
+<main class="wrap">
+  <section class="top">
+    <div><h1>In <em>or</em> Out</h1><p id="sub">Horacio has a secret rule. Name players to crack it.</p></div>
+  </section>
+
+  <div class="host"><img id="hor" src="/rosco/host/wink.png" alt="Horacio"><div class="bubble" id="say">I'm on the door tonight. Only players who fit my rule get in.</div></div>
+
+  <div id="result"></div>
+  <section class="card try" id="trybox">
+    <div class="try-row"><input id="q" autocomplete="off" spellcheck="false" placeholder="Name a player…" aria-label="Name a player"><button class="btn go" id="go" type="button">Try</button></div>
+    <p class="err" id="err" role="status"></p>
+    <div class="meta"><span>Players tried: <b id="n">0</b></span><span>Wrong guesses: <b id="wg">0</b></span></div>
+    <div class="sug" id="sug" hidden role="listbox"></div>
+  </section>
+
+  <div class="sides">
+    <section class="card side in"><h2>IN <span id="cin">0</span></h2><ul class="list" id="lin"></ul></section>
+    <section class="card side out"><h2>OUT <span id="cout">0</span></h2><ul class="list" id="lout"></ul></section>
+  </div>
+
+  <div class="guessbar"><p>Think you've got it? A wrong guess costs 3 players.</p><button class="btn" id="guess" type="button">I know the rule</button></div>
+</main>
+
+<dialog id="sheet"><div class="card">
+  <div class="card-bar"><span>What's the rule?</span><button class="btn quiet" style="color:var(--gold);min-height:0" type="button" id="close">✕</button></div>
+  <div class="opts" id="opts"></div>
+  <div class="sheet-foot"><span>Wrong guess = +3</span><button class="btn quiet" type="button" id="giveup">Give up</button></div>
+</div></dialog>
+
+<div class="pv" role="group" aria-label="Mockup day"><span>Mockup day:</span></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="/duel/sprites.js"></script>
+<script>
+// ── players: name, other names, country, strong foot, position, clubs (main ones) ──
+const P=[
+['Lionel Messi','messi,leo messi','ARG','L','FW','Barcelona,PSG,Inter Miami'],
+['Cristiano Ronaldo','ronaldo,cr7','POR','R','FW','Sporting,Man United,Real Madrid,Juventus,Al-Nassr'],
+['Neymar','neymar jr,neymar junior','BRA','R','FW','Santos,Barcelona,PSG,Al-Hilal'],
+['Kylian Mbappé','mbappe','FRA','R','FW','Monaco,PSG,Real Madrid'],
+['Erling Haaland','haaland','NOR','L','FW','Salzburg,Dortmund,Man City'],
+['Mohamed Salah','salah,mo salah','EGY','L','FW','Basel,Chelsea,Fiorentina,Roma,Liverpool'],
+['Harry Kane','kane','ENG','R','FW','Tottenham,Bayern'],
+['Robert Lewandowski','lewandowski,lewa','POL','R','FW','Dortmund,Bayern,Barcelona'],
+['Luis Suárez','suarez','URU','R','FW','Ajax,Liverpool,Barcelona,Atlético,Inter Miami'],
+['Karim Benzema','benzema','FRA','R','FW','Lyon,Real Madrid,Al-Ittihad'],
+['Antoine Griezmann','griezmann','FRA','L','FW','Real Sociedad,Atlético,Barcelona'],
+['Vinícius Júnior','vinicius,vini,vinicius jr','BRA','R','FW','Flamengo,Real Madrid'],
+['Rodrygo','rodrygo goes','BRA','R','FW','Santos,Real Madrid'],
+['Jude Bellingham','bellingham','ENG','R','MF','Birmingham,Dortmund,Real Madrid'],
+['Luka Modrić','modric','CRO','R','MF','Dinamo Zagreb,Tottenham,Real Madrid,Milan'],
+['Toni Kroos','kroos','GER','R','MF','Bayern,Leverkusen,Real Madrid'],
+['Kevin De Bruyne','de bruyne,kdb','BEL','R','MF','Genk,Chelsea,Wolfsburg,Man City,Napoli'],
+['Rodri','rodrigo hernandez','ESP','R','MF','Villarreal,Atlético,Man City'],
+['Pedri','pedri gonzalez','ESP','R','MF','Las Palmas,Barcelona'],
+['Gavi','pablo gavi','ESP','R','MF','Barcelona'],
+['Lamine Yamal','yamal,lamine','ESP','L','FW','Barcelona'],
+['Raphinha','raphinha','BRA','L','FW','Vitória Guimarães,Sporting,Rennes,Leeds,Barcelona'],
+['Frenkie de Jong','de jong,frenkie','NED','R','MF','Ajax,Barcelona'],
+['Andrés Iniesta','iniesta','ESP','R','MF','Barcelona,Vissel Kobe'],
+['Xavi Hernández','xavi','ESP','R','MF','Barcelona,Al-Sadd'],
+['Sergio Busquets','busquets','ESP','R','MF','Barcelona,Inter Miami'],
+['Jordi Alba','alba','ESP','L','DF','Valencia,Barcelona,Inter Miami'],
+['Gerard Piqué','pique','ESP','R','DF','Man United,Barcelona'],
+['Carles Puyol','puyol','ESP','R','DF','Barcelona'],
+['Ronaldinho','ronaldinho gaucho','BRA','R','FW','Grêmio,PSG,Barcelona,Milan,Flamengo'],
+['Zlatan Ibrahimović','ibrahimovic,zlatan,ibra','SWE','R','FW','Malmö,Ajax,Juventus,Inter,Barcelona,Milan,PSG,Man United,LA Galaxy'],
+['Thierry Henry','henry','FRA','R','FW','Monaco,Juventus,Arsenal,Barcelona'],
+["Samuel Eto'o",'eto\'o,etoo','CMR','R','FW','Mallorca,Barcelona,Inter,Chelsea,Everton'],
+['Arjen Robben','robben','NED','L','FW','PSV,Chelsea,Real Madrid,Bayern'],
+['Ángel Di María','di maria','ARG','L','FW','Benfica,Real Madrid,Man United,PSG,Juventus'],
+['Paulo Dybala','dybala','ARG','L','FW','Palermo,Juventus,Roma'],
+['Lautaro Martínez','lautaro','ARG','R','FW','Racing Club,Inter'],
+['Julián Álvarez','julian alvarez,alvarez','ARG','R','FW','River Plate,Man City,Atlético'],
+['Enzo Fernández','enzo','ARG','R','MF','River Plate,Benfica,Chelsea'],
+['Alexis Mac Allister','mac allister','ARG','R','MF','Brighton,Liverpool'],
+['Sergio Agüero','aguero,kun','ARG','R','FW','Independiente,Atlético,Man City,Barcelona'],
+['Diego Maradona','maradona','ARG','L','FW','Boca Juniors,Barcelona,Napoli,Sevilla'],
+['Bukayo Saka','saka','ENG','L','FW','Arsenal'],
+['Martin Ødegaard','odegaard','NOR','L','MF','Real Madrid,Arsenal'],
+['Declan Rice','rice','ENG','R','MF','West Ham,Arsenal'],
+['Cole Palmer','palmer','ENG','L','MF','Man City,Chelsea'],
+['Phil Foden','foden','ENG','L','MF','Man City'],
+['Marcus Rashford','rashford','ENG','R','FW','Man United,Aston Villa,Barcelona'],
+['Wayne Rooney','rooney','ENG','R','FW','Everton,Man United,DC United'],
+['Steven Gerrard','gerrard','ENG','R','MF','Liverpool,LA Galaxy'],
+['Frank Lampard','lampard','ENG','R','MF','West Ham,Chelsea,Man City'],
+['David Beckham','beckham','ENG','R','MF','Man United,Real Madrid,LA Galaxy,Milan,PSG'],
+['Gareth Bale','bale','WAL','L','FW','Southampton,Tottenham,Real Madrid'],
+['Son Heung-min','son,heung-min son','KOR','R','FW','Hamburg,Leverkusen,Tottenham,LAFC'],
+['Virgil van Dijk','van dijk,vvd','NED','R','DF','Groningen,Celtic,Southampton,Liverpool'],
+['Trent Alexander-Arnold','trent,alexander-arnold','ENG','R','DF','Liverpool,Real Madrid'],
+['Andrew Robertson','robertson,robbo','SCO','L','DF','Hull,Liverpool'],
+['Sadio Mané','mane','SEN','R','FW','Southampton,Liverpool,Bayern,Al-Nassr'],
+['Roberto Firmino','firmino','BRA','R','FW','Hoffenheim,Liverpool,Al-Ahli'],
+['Alisson Becker','alisson','BRA','R','GK','Internacional,Roma,Liverpool'],
+['Ederson','ederson moraes','BRA','L','GK','Benfica,Man City'],
+['Manuel Neuer','neuer','GER','R','GK','Schalke,Bayern'],
+['Gianluigi Buffon','buffon','ITA','R','GK','Parma,Juventus,PSG'],
+['Andrea Pirlo','pirlo','ITA','R','MF','Brescia,Inter,Milan,Juventus'],
+['Francesco Totti','totti','ITA','R','FW','Roma'],
+['Alessandro Del Piero','del piero','ITA','R','FW','Juventus,Sydney FC'],
+['Paolo Maldini','maldini','ITA','R','DF','Milan'],
+['Kaká','kaka','BRA','R','MF','São Paulo,Milan,Real Madrid,Orlando City'],
+['Ronaldo Nazário','r9,ronaldo nazario,ronaldo fenomeno','BRA','R','FW','PSV,Barcelona,Inter,Real Madrid,Milan,Corinthians'],
+['Roberto Carlos','roberto carlos','BRA','L','DF','Inter,Real Madrid,Fenerbahçe'],
+['Marcelo','marcelo vieira','BRA','L','DF','Fluminense,Real Madrid,Olympiacos'],
+['Casemiro','casemiro','BRA','R','MF','São Paulo,Real Madrid,Porto,Man United'],
+['Thiago Silva','thiago silva','BRA','R','DF','Milan,PSG,Chelsea,Fluminense'],
+['Sergio Ramos','ramos','ESP','R','DF','Sevilla,Real Madrid,PSG'],
+['Fernando Torres','torres,el nino','ESP','R','FW','Atlético,Liverpool,Chelsea,Milan'],
+['David Villa','villa','ESP','R','FW','Zaragoza,Valencia,Barcelona,Atlético'],
+['Zinedine Zidane','zidane,zizou','FRA','R','MF','Cannes,Bordeaux,Juventus,Real Madrid'],
+["N'Golo Kanté",'kante','FRA','R','MF','Caen,Leicester,Chelsea,Al-Ittihad'],
+['Paul Pogba','pogba','FRA','R','MF','Man United,Juventus'],
+['Theo Hernández','theo,theo hernandez','FRA','L','DF','Atlético,Real Madrid,Milan,Al-Hilal'],
+['Mesut Özil','ozil','GER','L','MF','Schalke,Werder Bremen,Real Madrid,Arsenal,Fenerbahçe'],
+['Thomas Müller','muller,mueller','GER','R','FW','Bayern,Vancouver'],
+['Leroy Sané','sane','GER','L','FW','Schalke,Man City,Bayern'],
+['Jamal Musiala','musiala','GER','R','MF','Bayern'],
+['Florian Wirtz','wirtz','GER','R','MF','Leverkusen,Liverpool'],
+['Kai Havertz','havertz','GER','L','FW','Leverkusen,Chelsea,Arsenal'],
+['Joshua Kimmich','kimmich','GER','R','MF','Leipzig,Bayern'],
+['Riyad Mahrez','mahrez','ALG','L','FW','Leicester,Man City,Al-Ahli'],
+['Achraf Hakimi','hakimi','MAR','R','DF','Real Madrid,Dortmund,Inter,PSG'],
+['Khvicha Kvaratskhelia','kvaratskhelia,kvara','GEO','R','FW','Napoli,PSG'],
+['Victor Osimhen','osimhen','NGA','R','FW','Lille,Napoli,Galatasaray'],
+['Romelu Lukaku','lukaku','BEL','L','FW','Anderlecht,Chelsea,Everton,Man United,Inter,Roma,Napoli'],
+['Eden Hazard','hazard','BEL','R','FW','Lille,Chelsea,Real Madrid'],
+['Federico Valverde','valverde,fede valverde','URU','R','MF','Real Madrid'],
+['Darwin Núñez','darwin,nunez','URU','R','FW','Benfica,Liverpool,Al-Hilal'],
+['Edinson Cavani','cavani','URU','R','FW','Palermo,Napoli,PSG,Man United,Valencia,Boca Juniors'],
+['Bruno Fernandes','bruno fernandes,bruno','POR','R','MF','Udinese,Sampdoria,Sporting,Man United'],
+['Bernardo Silva','bernardo','POR','L','MF','Benfica,Monaco,Man City'],
+['Rafael Leão','leao,rafa leao','POR','R','FW','Sporting,Lille,Milan'],
+['Robin van Persie','van persie,rvp','NED','L','FW','Feyenoord,Arsenal,Man United,Fenerbahçe'],
+['Alphonso Davies','davies','CAN','L','DF','Vancouver,Bayern'],
+['Joško Gvardiol','gvardiol','CRO','L','DF','Dinamo Zagreb,Leipzig,Man City'],
+['Christian Pulisic','pulisic','USA','R','FW','Dortmund,Chelsea,Milan'],
+['Hakan Çalhanoğlu','calhanoglu','TUR','R','MF','Hamburg,Leverkusen,Milan,Inter'],
+['Dušan Vlahović','vlahovic','SRB','L','FW','Fiorentina,Juventus'],
+['Nicolò Barella','barella','ITA','R','MF','Cagliari,Inter'],
+['Federico Chiesa','chiesa','ITA','R','FW','Fiorentina,Juventus,Liverpool'],
+['Gianluigi Donnarumma','donnarumma,gigio','ITA','R','GK','Milan,PSG,Man City'],
+].map(([n,a,c,f,p,cl])=>({n,a:a.split(',').map(s=>s.trim()).filter(Boolean),c,f,p,cl:cl.split(',')}));
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ø/g,'o').replace(/ı/g,'i').replace(/ğ/g,'g').replace(/[^a-z0-9' -]/gi,'').toLowerCase().trim();
+P.forEach(p=>{p.keys=[norm(p.n),...p.a.map(norm)];const w=norm(p.n).split(' ');if(w.length>1)p.keys.push(w[w.length-1])});
+const SERIE_A=new Set(['Juventus','Inter','Milan','Napoli','Roma','Lazio','Fiorentina','Atalanta','Sampdoria','Parma','Udinese','Genoa','Torino','Bologna','Cagliari','Palermo','Brescia']);
+const SOUTH_AM=new Set(['ARG','BRA','URU','COL','CHI','PAR','PER','ECU','VEN','BOL']);
+const PREM=new Set(['Man City','Man United','Liverpool','Chelsea','Arsenal','Tottenham','Everton','West Ham','Leicester','Southampton','Aston Villa','Brighton','Leeds','Hull']);
+const dbl=n=>/(.)\1/.test(norm(n).replace(/[^a-z]/g,''));
+const R={
+ left:['Left-footed',p=>p.f==='L'],
+ barca:['Has played for Barcelona',p=>p.cl.includes('Barcelona')],
+ double:['Has a double letter in their name (like "Messi")',p=>dbl(p.n)],
+ seriea:['Has played in Serie A',p=>p.cl.some(c=>SERIE_A.has(c))],
+ southam:['Is from South America',p=>SOUTH_AM.has(p.c)],
+ prem:['Has played in the Premier League',p=>p.cl.some(c=>PREM.has(c))],
+ fw:['Is a forward',p=>p.p==='FW'],
+ real:['Has played for Real Madrid',p=>p.cl.includes('Real Madrid')],
+ bayern:['Has played for Bayern',p=>p.cl.includes('Bayern')],
+ spain:['Is Spanish',p=>p.c==='ESP'],
+ short:['Their surname has 5 letters or fewer',p=>{const w=norm(p.n).split(' ');return w[w.length-1].replace(/[^a-z]/g,'').length<=5}],
+ psg:['Has played for PSG',p=>p.cl.includes('PSG')],
+ inter:['Has played for Inter',p=>p.cl.includes('Inter')],
+};
+// a few days to try: the rule, two free clues, and the choices when you guess
+const DAYS=[
+ {rule:'left',free:['Lionel Messi','Cristiano Ronaldo'],opts:['left','southam','fw','double','barca','prem']},
+ {rule:'barca',free:['Andrés Iniesta','Kylian Mbappé'],opts:['spain','barca','real','southam','double','psg']},
+ {rule:'double',free:['Erling Haaland','Harry Kane'],opts:['short','double','left','prem','bayern','fw']},
+ {rule:'seriea',free:['Paulo Dybala','Lionel Messi'],opts:['southam','inter','seriea','left','real','psg']},
+ {rule:'southam',free:['Neymar','Kylian Mbappé'],opts:['psg','barca','southam','fw','left','double']},
+];
+const $=id=>document.getElementById(id);
+let day=0,tried=[],wrong=0,done=false,sel=-1,ruledOut=new Set();
+const find=s=>{const k=norm(s);if(!k)return null;return P.find(p=>p.keys.includes(k))||null};
+const H=(pose,t)=>{$('hor').src='/rosco/host/'+pose+'.png';$('say').textContent=t};
+
+function start(d){
+  day=d;tried=[];wrong=0;done=false;ruledOut=new Set();
+  $('lin').innerHTML='';$('lout').innerHTML='';$('result').innerHTML='';$('err').textContent='';$('q').value='';
+  $('trybox').hidden=false;$('guess').parentElement.hidden=false;
+  DAYS[d].free.forEach(n=>place(P.find(p=>p.n===n),true));
+  count();H('wink',"I'm on the door tonight. Only players who fit my rule get in. Two freebies to start.");
+  document.querySelectorAll('.pv button').forEach((b,i)=>b.setAttribute('aria-pressed',i===d));
+}
+function place(p,free){
+  const ok=R[DAYS[day].rule][1](p);
+  const li=document.createElement('li');li.className=(free?'free ':'')+'new';li.innerHTML=`<span>${p.n}</span>${free?'<small>free</small>':''}`;
+  (ok?$('lin'):$('lout')).prepend(li);
+  const side=(ok?$('lin'):$('lout')).closest('.side');side.classList.remove('flash');void side.offsetWidth;side.classList.add('flash');
+  if(!free)tried.push(ok);
+  return ok}
+function count(){$('n').textContent=tried.length;$('wg').textContent=wrong;$('cin').textContent=$('lin').children.length;$('cout').textContent=$('lout').children.length}
+const LINES_IN=["He's in. Come on through.","In you go.","On the list!","Welcome to the box."];
+const LINES_OUT=["Not tonight, mate.","Not on my list.","Sorry, he's out.","Nope. Next!"];
+function tryName(){
+  if(done)return;const v=$('q').value,p=find(v);closeSug();
+  if(!v.trim())return;
+  if(!p){$('err').textContent="Horacio doesn't know that player. Pick one from the list.";return}
+  if([...document.querySelectorAll('.list li span')].some(s=>s.textContent===p.n)){$('err').textContent=`${p.n} is already up there.`;return}
+  $('err').textContent='';const ok=place(p,false);count();$('q').value='';
+  H(ok?'happy-1':'annoyed',`${p.n}? ${(ok?LINES_IN:LINES_OUT)[tried.length%4]}`);
+}
+// suggestions as you type
+function sug(){
+  const k=norm($('q').value);const box=$('sug');if(k.length<2){closeSug();return}
+  const used=new Set([...document.querySelectorAll('.list li span')].map(s=>s.textContent));
+  const m=P.filter(p=>!used.has(p.n)&&p.keys.some(x=>x.startsWith(k)||x.includes(' '+k))).slice(0,6);
+  if(!m.length){closeSug();return}
+  sel=-1;box.innerHTML=m.map((p,i)=>`<button type="button" role="option" data-n="${p.n}">${p.n}<small>${p.c}</small></button>`).join('');box.hidden=false;
+  box.querySelectorAll('button').forEach(b=>b.onclick=()=>{$('q').value=b.dataset.n;tryName();$('q').focus()});
+}
+function closeSug(){$('sug').hidden=true;$('sug').innerHTML=''}
+$('q').addEventListener('input',sug);
+$('q').addEventListener('keydown',e=>{const bs=[...$('sug').querySelectorAll('button')];
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!bs.length)return;e.preventDefault();sel=(sel+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length;bs.forEach((b,i)=>b.setAttribute('aria-selected',i===sel))}
+  else if(e.key==='Enter'){e.preventDefault();if(sel>=0&&bs[sel])$('q').value=bs[sel].dataset.n;else if(bs.length===1)$('q').value=bs[0].dataset.n;tryName()}
+  else if(e.key==='Escape')closeSug()});
+$('go').onclick=()=>{const bs=$('sug').querySelectorAll('button');if(!find($('q').value)&&bs.length)$('q').value=bs[0].dataset.n;tryName()};
+document.addEventListener('click',e=>{if(!e.target.closest('.try'))closeSug()});
+
+// guessing
+function openSheet(){
+  const D=DAYS[day];
+  $('opts').innerHTML=D.opts.map(k=>`<button class="opt" type="button" data-k="${k}" ${ruledOut.has(k)?'disabled':''}>${R[k][0]}</button>`).join('');
+  $('opts').querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(b));
+  $('sheet').showModal()}
+function pick(b){
+  const k=b.dataset.k;
+  if(k===DAYS[day].rule){b.classList.add('right');setTimeout(()=>{$('sheet').close();win(false)},450)}
+  else{wrong++;ruledOut.add(k);b.disabled=true;count();toast('Not that one. +3');H('laugh',"Ha! Not even close. Keep trying.")}
+}
+function win(gaveUp){
+  done=true;const score=tried.length+wrong*3,D=DAYS[day];
+  $('trybox').hidden=true;$('guess').parentElement.hidden=true;$('err').textContent='';
+  H(gaveUp?'sad':'celebrate',gaveUp?"Unlucky! Come back tomorrow for a new rule.":`Cracked it! ${score<=4?'Ball knowledge off the charts.':score<=8?'Very good.':'Got there in the end.'}`);
+  const trail=tried.map(t=>`<i class="${t?'y':'n'}"></i>`).join('')+'<i class="x"></i>'.repeat(wrong);
+  $('result').innerHTML=`<section class="card win enter">
+    <span class="muted">${gaveUp?'The rule was':'Today\'s rule'}</span>
+    <span class="rule">${R[D.rule][0]}</span>
+    ${gaveUp?'':`<span class="big">${score}</span><span class="muted">${tried.length} players${wrong?` + ${wrong} wrong guess${wrong>1?'es':''} (×3)`:''} · lower is better</span>`}
+    <div class="trail">${trail}</div>
+    <div class="row2"><button class="btn" id="share" type="button">Share</button><button class="btn secondary" id="again" type="button">Try another day</button></div>
+  </section>`;
+  $('result').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+  $('share').onclick=()=>{const t=`In or Out #${day+1} · ${gaveUp?'gave up':score}\n${tried.map(x=>x?'🟢':'🔴').join('')}${'⬛'.repeat(wrong)}\nunicornergame.lol`;try{navigator.clipboard.writeText(t)}catch{}toast('✓ Copied. Paste it to your mates.')};
+  $('again').onclick=()=>start((day+1)%DAYS.length);
+}
+$('guess').onclick=()=>{if(!done)openSheet()};
+$('close').onclick=()=>$('sheet').close();
+$('giveup').onclick=()=>{$('sheet').close();win(true)};
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,1800)}
+
+// mockup day switcher
+DAYS.forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.textContent=i+1;b.onclick=()=>start(i);document.querySelector('.pv').append(b)});
+try{document.querySelectorAll('[data-kit]').forEach(e=>e.style.backgroundImage=spriteDraw('happy',0,false,null))}catch{}
+start(0);
+</script>
+</body></html>
