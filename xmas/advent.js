@@ -610,6 +610,7 @@ dialog.adv-dlg{border:4px solid #000!important;border-radius:0!important;padding
 #adv-dlg .pk-z:active{transform:none!important;box-shadow:none!important}
 @media (hover:hover) and (pointer:fine){#adv-dlg .pk-z:not([disabled]):hover{background:rgba(242,194,48,.35)}}
 #adv-dlg .pk-z[disabled]{cursor:default;border-color:transparent;pointer-events:none}
+#adv-dlg .pm[hidden]{display:block!important;visibility:hidden}.pk~.adv-big{min-height:1.3em}
 .pm{position:relative;height:30px;border:3px solid #000;margin:-2px 0 10px;overflow:hidden;cursor:pointer;touch-action:manipulation;
  background:linear-gradient(90deg,#f6d2cd 0 50%,#c9f2d8 50% 66%,#f2c230 66% 74%,#c9f2d8 74% 82%,#f6d2cd 82%)}
 .pm-n{position:absolute;left:-2px;top:0;bottom:0;width:100%;pointer-events:none}.pm-n:before{content:"";position:absolute;left:0;top:-2px;bottom:-2px;width:5px;background:#1d1a2b}
