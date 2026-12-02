@@ -535,6 +535,8 @@
         it.y += it.v * dt; it.el.style.transform = `translate(${it.x}px,${it.y}px)`;
         if (it.y > floor - 30 && it.y < floor + 10 && it.x + 30 > dx && it.x < dx + DW) {
           const pts = it.coal ? -3 : it.gold ? 5 : 1; score += pts; bonus += it.coal ? -2 : it.gold ? 2 : .5; b.querySelector('.cg-s').textContent = score; pop(pts, it.x, floor - 40);
+          // the background is yours the moment you reach the target, even if you close the game before the time runs out
+          { const won = bgCheck(cfg, o, score); if (won) { const m = b.querySelector('.adv-big'); if (m) m.textContent = won.trim(); b.querySelector('.adv-bgp')?.insertAdjacentHTML('afterend', bgNote(cfg, o)); b.querySelector('.adv-bgp')?.remove(); track('advent_bg_won', { n, id: cfg.bg.id }) } }
           deer.classList.remove('hit'); void deer.offsetWidth; deer.classList.add(it.coal ? 'hit' : 'hit');
           it.el.remove(); return false;
         }
