@@ -1,0 +1,2104 @@
+{
+  "date": "2026-12-03",
+  "run_started_at": "2026-12-03T07:44:18Z",
+  "scan_cutoff_berlin": "2026-12-03T08:44:18+01:00",
+  "baseline_commit": "7fe01138281ea0f5be12c91537cf4832ecd8ab3d",
+  "correction_commit": "0f4b7c50eb92d1a87607e89f777254d5fa5819f4",
+  "previous_checkpoint": 2736317,
+  "last_scanned_event_id": 2822357,
+  "scanned_events": 5324,
+  "scan_pages": [
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+    324
+  ],
+  "prior_pending_count": 68450,
+  "pending_count": 70740,
+  "grouping": "Exact current question ID plus browser matcher normalization. Cumulative counts group retries and are not unique people.",
+  "excluded_records": {
+    "duplicate": 246
+  },
+  "corrections": [
+    {
+      "question_id": "d4-name-a-player-who-won-the-premier-league-with-man-city-since-2000",
+      "decision": "add_answer",
+      "correction": {
+        "name": "Scott Carson",
+        "aliases": [
+          "Carson"
+        ],
+        "fame": 2
+      },
+      "evidence": "Manchester City’s official departure record confirms Carson actually played in the May 2021 Newcastle victory. Its contemporary team report explicitly names him as starting goalkeeper in a Premier League match with City already crowned champions. This is participation in the 2020-21 winning league campaign within the question cutoff; the template requires competition participation, not five appearances for an automatic medal. Fame 2 follows the existing City-under-Guardiola answer for the same player, rather than his generic goalkeeper questions. Existing answers are retained. The real matcher also handles the observed typo Scott Carlson after adding the canonical name.",
+      "evidence_urls": [
+        "https://www.mancity.com/news/mens/scott-carson-to-leave-city-63884983",
+        "https://www.mancity.com/news/mens/newcastle-united-v-manchester-city-team-news-stats-and-tactics-63756609"
+      ],
+      "submitted_text": [
+        "carson",
+        "scott carson",
+        "scott carlson"
+      ],
+      "event_count": 23,
+      "new_events": 3,
+      "commit_reference": "0f4b7c50eb92d1a87607e89f777254d5fa5819f4"
+    },
+    {
+      "question_id": "d4-name-a-player-who-won-the-eredivisie-with-ajax-since-2000",
+      "decision": "add_alias",
+      "correction": {
+        "name": "Zlatan Ibrahimović",
+        "added_aliases": [
+          "Ibra"
+        ],
+        "fame_preserved": 6
+      },
+      "evidence": "Ajax’s official retrospective states Zlatan Ibrahimovic played there from 2001 to 2004 and became league champion twice. The official 2001-02 retrospective describes him as an attacking partner in that championship team and mentions goals that season. AC Milan explicitly identifies Zlatan Ibrahimović as Ibra in its official player retrospective and records his two Eredivisie titles. Add only the conventional exact four-letter alias to the existing eligible entry; preserve fame 6. No season cutoff is extended.",
+      "evidence_urls": [
+        "https://www.ajax.nl/artikelen/top-10-goals-zlatan-ibrahimovic/",
+        "https://www.ajax.nl/artikelen/van-der-meijde-mido-en-ik-maakten-ajax-kampioen-bij-nec/",
+        "https://www.acmilan.com/en/news/articles/stats/2019-12-28/zlatan-ibrahimovic-our-focus"
+      ],
+      "submitted_text": [
+        "Ibra"
+      ],
+      "event_count": 6,
+      "new_events": 2,
+      "commit_reference": "0f4b7c50eb92d1a87607e89f777254d5fa5819f4"
+    },
+    {
+      "question_id": "d16-name-a-player-capped-by-an-african-national-team-who-played-for-the-winning-team-in-a-champions-league-final-between-1992-93-and-2025-26-starter-or-substitute-who-came-on",
+      "decision": "add_alias",
+      "correction": {
+        "name": "Samuel Eto'o",
+        "added_aliases": [
+          "Eto"
+        ],
+        "fame_preserved": 6
+      },
+      "evidence": "UEFA explicitly identifies Cameroon international Samuel Eto’o as scoring in Barcelona’s winning 2006 and 2009 finals. Its African final-winners history excludes unused substitutes and lists Cameroon and his 2005-06, 2008-09 and 2009-10 winning final appearances. All are within 1992-93 through 2025-26. Add only exact three-letter Eto, a shortened spelling of the existing Eto’o surname, to the existing Samuel Eto'o entry; preserve fame 6. The real matcher does not fuzz aliases shorter than six letters and this short form matches exactly one answer in this question.",
+      "evidence_urls": [
+        "https://www.uefa.com/uefachampionsleague/news/01e5-0e7495d6f718-b874b4cd721e-1000--team-dream-comes-first-for-eto-o/",
+        "https://www.uefa.com/uefachampionsleague/news/0253-0d80081b6664-b651b8194b20-1000--africa-s-european-cup-final-history-makers/"
+      ],
+      "submitted_text": [
+        "Eto"
+      ],
+      "event_count": 8,
+      "new_events": 4,
+      "commit_reference": "0f4b7c50eb92d1a87607e89f777254d5fa5819f4"
+    }
+  ],
+  "validation": {
+    "questions": 520,
+    "baseline_errors": 0,
+    "final_errors": 0,
+    "baseline_warnings": 591,
+    "final_warnings": 591,
+    "warning_multiset_unchanged": true,
+    "existing_matcher_forms_checked": 438,
+    "matcher_regressions": [],
+    "new_alias_collisions": [],
+    "observed_combinations_checked_on_changed_questions": 410,
+    "resolved_groups": 5,
+    "recorded_rejections_now_handled": 37,
+    "new_events_covered_by_corrections": 9,
+    "json_valid": true,
+    "existing_fields_and_answers_preserved": true,
+    "rejection_logging_tests": "passed",
+    "inline_javascript_syntax": "passed"
+  },
+  "important_pending": [
+    {
+      "question_id": "d8-name-a-right-back-who-played-in-la-liga-since-2005",
+      "input": "Hakimi",
+      "event_count": 14,
+      "reason": "Eligibility of Achraf Hakimi Mouh is verified, but adding the six-letter Hakimi alias causes the real fuzzy matcher to accept the observed different surname Halimi. Leave the alias unchanged; the full Achraf Hakimi already works. Resolving the short form safely needs a separately scoped matcher decision.",
+      "evidence_urls": [
+        "https://www.realmadrid.com/es-ES/el-club/historia/leyendas-futbol/achraf-hakimi-mouh",
+        "https://www.psg.fr/en/players/achraf-hakimi",
+        "https://datencenter.dfb.de/datencenter/la-liga/2017-2018/15-spieltag/real-madrid-fc-sevilla-2257153"
+      ]
+    },
+    {
+      "question_id": "d8-name-a-right-back-who-played-in-la-liga-since-2005",
+      "input": "Halimi",
+      "event_count": 1,
+      "reason": "Eligibility of Achraf Hakimi Mouh is verified, but adding the six-letter Hakimi alias causes the real fuzzy matcher to accept the observed different surname Halimi. Leave the alias unchanged; the full Achraf Hakimi already works. Resolving the short form safely needs a separately scoped matcher decision.",
+      "evidence_urls": [
+        "https://www.realmadrid.com/es-ES/el-club/historia/leyendas-futbol/achraf-hakimi-mouh",
+        "https://www.psg.fr/en/players/achraf-hakimi",
+        "https://datencenter.dfb.de/datencenter/la-liga/2017-2018/15-spieltag/real-madrid-fc-sevilla-2257153"
+      ]
+    }
+  ],
+  "review_limit": "Every prior pending and new nonduplicate combination was retried against the current matcher. Selected plausible omissions and aliases were researched using primary sources. The remaining backlog has not all been individually researched; many items may be incorrect answers. All unresolved items retain question-specific verification reasons rather than being silently discarded. Ambiguous current matches and explicit traps are recorded separately. No current 2025-26 cutoff was extended.",
+  "decisions": [
+    {
+      "question_id": "d17-name-a-club-that-played-in-serie-a-in-2025-26",
+      "input": "monza",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club that played in Serie A in 2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d4-name-a-player-who-won-the-primeira-liga-with-porto-since-2000",
+      "input": "pepe",
+      "event_count": 5,
+      "new_events": 5,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a player who won the Primeira Liga with Porto between 2000-01 and 2025-26",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d4-name-a-player-who-won-the-primeira-liga-with-porto-since-2000",
+      "input": "costa",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a player who won the Primeira Liga with Porto between 2000-01 and 2025-26",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d11-name-a-brazilian-midfielder-who-played-in-la-liga",
+      "input": "neymar",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a Brazilian midfielder who played in La Liga up to 2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-euro-2016",
+      "input": "Denmark",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the Euro 2016",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1934-world-cup",
+      "input": "uruguay",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 1934 World Cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1934-world-cup",
+      "input": "england",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 1934 World Cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-euro-1996",
+      "input": "Belgium",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at Euro 1996",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d10-name-a-brazilian-goalkeeper",
+      "input": "becker",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a Brazilian goalkeeper",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-the-premier-league-between-2020-21-and-2025-26",
+      "input": "hull city",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club that played in the Premier League between 2020-21 and 2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d10-name-a-left-footed-brazilian-player",
+      "input": "neymar",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a left-footed Brazilian player",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d7-name-a-player-who-played-for-real-madrid-in-the-2010s",
+      "input": "Díaz",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a player who played for Real Madrid in the 2010s",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d22-name-a-country-that-hosted-matches-at-a-european-championship-finals-tournament-1960-to-2024",
+      "input": "Turkey",
+      "event_count": 3,
+      "new_events": 3,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that hosted matches at a European Championship finals tournament (1960 to 2024)",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-euro-2020",
+      "input": "romania",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at Euro 2020",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d7-name-a-player-who-played-for-valencia-in-the-2000s",
+      "input": "sanchez",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a player who played for Valencia in the 2000s",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2019-africa-cup-of-nations",
+      "input": "zambia",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 2019 Africa Cup of Nations",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d11-name-a-dutch-midfielder-who-played-in-the-premier-league",
+      "input": "De Jong",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a Dutch midfielder who played in the Premier League up to 2025-26",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d26-name-a-player-who-was-a-teammate-of-cristiano-ronaldo-at-real-madrid-2009-10-to-2017-18-both-played-a-competitive-game-for-the-club-in-the-same-season",
+      "input": "zidane",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a player who was a teammate of Cristiano Ronaldo at Real Madrid (2009-10 to 2017-18; both played a competitive game for the club in the same season)",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d25-name-a-player-who-played-in-the-premier-league-for-man-city-under-pep-guardiola-2016-17-to-2025-26",
+      "input": "garcia",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a player who played in the Premier League for Man City under Pep Guardiola (2016-17 to 2025-26)",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-la-liga-in-2015-16",
+      "input": "almeria",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club that played in La Liga in 2015-16",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2015-copa-america",
+      "input": "costa rica",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 2015 Copa América",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1958-world-cup",
+      "input": "PORTUGAL",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 1958 World Cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1958-world-cup",
+      "input": "italy",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 1958 World Cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1974-world-cup",
+      "input": "Belgium",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 1974 World Cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d21-name-a-club-promoted-to-ligue-1-in-the-summers-of-2011-to-2025-automatic-promotion-or-play-offs",
+      "input": "lille",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club promoted to Ligue 1 in the summers of 2011 to 2025 (automatic promotion or play-offs)",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-euro-2024",
+      "input": "nORWAY",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the Euro 2024",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1970-world-cup",
+      "input": "FRANCE",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 1970 World Cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1970-world-cup",
+      "input": "SPAIN",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 1970 World Cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d6-name-a-player-who-played-for-brazil-at-a-world-cup-since-2006",
+      "input": "Silba",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a player who played for Brazil at a World Cup from 2006 to 2022",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d25-name-a-player-who-played-in-the-premier-league-for-man-city-under-pep-guardiola-2016-17-to-2025-26",
+      "input": "Silva",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a player who played in the Premier League for Man City under Pep Guardiola (2016-17 to 2025-26)",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-serie-a-in-2025-26",
+      "input": "Sampdoria",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club that played in Serie A in 2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2011-copa-america",
+      "input": "jamaica",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 2011 Copa América",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1978-world-cup",
+      "input": "Yugoslavia",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 1978 World Cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d1-name-a-brazilian-who-played-for-real-madrid",
+      "input": "Silva",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a Brazilian who played for Real Madrid up to 2025-26",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d1-name-a-brazilian-who-played-for-real-madrid",
+      "input": "Junior",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a Brazilian who played for Real Madrid up to 2025-26",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d3-name-a-player-who-played-for-both-barcelona-and-milan",
+      "input": "Kaka",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a player who played for both Barcelona and Milan up to 2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-the-scottish-premiership-in-2015-16",
+      "input": "Falkirk",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club that played in the Scottish Premiership in 2015-16",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d12-name-a-senior-ecuador-international-who-played-in-the-premier-league-up-to-2025-26",
+      "input": "Valencia",
+      "event_count": 10,
+      "new_events": 10,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a senior Ecuador international who played in the Premier League up to 2025-26",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d21-name-a-club-relegated-from-serie-a-between-2014-15-and-2024-25",
+      "input": "Udinese",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club relegated from Serie A between 2014-15 and 2024-25",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-the-premier-league-in-2005-06",
+      "input": "watford",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club that played in the Premier League in 2005-06",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2011-afc-asian-cup",
+      "input": "vietnam",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 2011 AFC Asian Cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2011-afc-asian-cup",
+      "input": "thailand",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 2011 AFC Asian Cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2010-africa-cup-of-nations",
+      "input": "senegal",
+      "event_count": 3,
+      "new_events": 3,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 2010 Africa Cup of Nations",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-an-english-club-that-won-the-fa-cup-between-1990-91-and-2024-25",
+      "input": "aston villa",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name an English club that won the FA Cup between 1990-91 and 2024-25",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d21-name-a-club-relegated-from-serie-a-between-2014-15-and-2024-25",
+      "input": "fiorentina",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club relegated from Serie A between 2014-15 and 2024-25",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d12-name-a-senior-norway-international-who-played-in-the-premier-league-up-to-2025-26",
+      "input": "haaland",
+      "event_count": 3,
+      "new_events": 3,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a senior Norway international who played in the Premier League up to 2025-26",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d3-name-a-player-who-played-for-both-liverpool-and-real-madrid",
+      "input": "victor muñoz",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a player who played for both Liverpool and Real Madrid up to 2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d12-name-a-senior-usa-international-who-played-in-the-premier-league-up-to-2025-26",
+      "input": "reyna",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a senior USA international who played in the Premier League up to 2025-26",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d6-name-a-player-who-played-for-france-at-a-world-cup-since-2006",
+      "input": "hernandesz",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a player who played for France at a World Cup from 2006 to 2022",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d6-name-a-player-who-played-for-france-at-a-world-cup-since-2006",
+      "input": "hernandez",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a player who played for France at a World Cup from 2006 to 2022",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-ligue-1-in-2015-16",
+      "input": "Metz",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club that played in Ligue 1 in 2015-16",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d18-name-a-club-that-won-the-inter-cities-fairs-cup-1955-58-to-1970-71",
+      "input": "Juventus",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club that won the Inter-Cities Fairs Cup (1955-58 to 1970-71)",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d5-name-a-mexican-who-played-in-la-liga-since-2000",
+      "input": "dos santos",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a Mexican who played in La Liga between 2000-01 and 2025-26",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2013-fifa-confederations-cup",
+      "input": "argentina",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 2013 FIFA Confederations Cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d16-name-a-brazilian-player-who-played-for-the-winning-team-in-a-champions-league-final-between-1992-93-and-2025-26-starter-or-substitute-who-came-on",
+      "input": "cafu",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a Brazilian player who played for the winning team in a Champions League final between 1992-93 and 2025-26 (starter or substitute who came on)",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d23-name-a-country-outside-the-uk-that-had-a-player-in-the-premier-league-for-liverpool-up-to-2025-26-his-national-team-or-country-of-birth-if-uncapped",
+      "input": "wales",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country outside the UK that had a player in the Premier League for Liverpool up to 2025-26 (his national team, or country of birth if uncapped)",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d23-name-a-country-outside-the-uk-that-had-a-player-in-the-premier-league-for-liverpool-up-to-2025-26-his-national-team-or-country-of-birth-if-uncapped",
+      "input": "scotland`",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country outside the UK that had a player in the Premier League for Liverpool up to 2025-26 (his national team, or country of birth if uncapped)",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2010-africa-cup-of-nations",
+      "input": "south africa",
+      "event_count": 3,
+      "new_events": 3,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 2010 Africa Cup of Nations",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2010-africa-cup-of-nations",
+      "input": "morocco",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 2010 Africa Cup of Nations",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-the-premier-league-in-2005-06",
+      "input": "reading",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club that played in the Premier League in 2005-06",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d23-name-a-country-outside-the-uk-that-had-a-player-in-the-premier-league-for-man-united-up-to-2025-26-his-national-team-or-country-of-birth-if-uncapped",
+      "input": "england",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country outside the UK that had a player in the Premier League for Man United up to 2025-26 (his national team, or country of birth if uncapped)",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d21-name-a-club-relegated-from-the-bundesliga-between-2014-15-and-2024-25",
+      "input": "union berlin",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club relegated from the Bundesliga between 2014-15 and 2024-25",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2009-fifa-confederations-cup",
+      "input": "argentina",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 2009 FIFA Confederations Cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d6-name-a-player-who-played-for-argentina-at-a-copa-america-since-2015",
+      "input": "Romero",
+      "event_count": 3,
+      "new_events": 3,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a player who played for Argentina at a Copa América between 2015-16 and 2025-26",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d27-name-a-player-who-played-for-argentina-at-a-world-cup-or-copa-america-while-lionel-scaloni-was-head-coach-2019-to-2024",
+      "input": "martinez",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a player who played for Argentina at a World Cup or Copa América while Lionel Scaloni was head coach (2019 to 2024)",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d10-name-an-italian-goalkeeper",
+      "input": "donnaruma",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name an Italian goalkeeper",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d7-name-a-player-who-played-for-valencia-in-the-2000s",
+      "input": "Fermandez",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a player who played for Valencia in the 2000s",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d6-name-a-player-who-played-for-argentina-at-a-copa-america-since-2015",
+      "input": "Fernandes",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a player who played for Argentina at a Copa América between 2015-16 and 2025-26",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d18-name-a-club-that-reached-the-champions-league-semi-finals-between-1993-94-and-1999-2000",
+      "input": "Chelsea",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club that reached the Champions League semi-finals between 1993-94 and 1999-2000",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2008-africa-cup-of-nations",
+      "input": "togo",
+      "event_count": 3,
+      "new_events": 3,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 2008 Africa Cup of Nations",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d3-name-a-player-who-played-for-both-benfica-and-real-madrid",
+      "input": "Joao Felix",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a player who played for both Benfica and Real Madrid up to 2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1982-world-cup",
+      "input": "mexico",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 1982 World Cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2017-fifa-confederations-cup",
+      "input": "Japan",
+      "event_count": 3,
+      "new_events": 3,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 2017 FIFA Confederations Cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-club-that-won-serie-a-between-1929-30-and-2025-26",
+      "input": "pro vercelli",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club that won Serie A between 1929-30 and 2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-in-a-european-championship-final-1960-to-2024",
+      "input": "Turkey",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played in a European Championship final (1960 to 2024)",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2013-fifa-confederations-cup",
+      "input": "germany",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 2013 FIFA Confederations Cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-euro-2016",
+      "input": "netherlands",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the Euro 2016",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2015-afc-asian-cup",
+      "input": "thailand",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 2015 AFC Asian Cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-euro-1980",
+      "input": "Yugoslavia",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at Euro 1980",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-the-premier-league-between-2020-21-and-2025-26",
+      "input": "stoke city",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club that played in the Premier League between 2020-21 and 2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2017-fifa-confederations-cup",
+      "input": "brazil",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 2017 FIFA Confederations Cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-has-won-the-european-championship-up-to-euro-2024",
+      "input": "Yugoslavia",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that has won the European Championship up to Euro 2024",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-reached-the-euro-semi-finals-between-1996-and-2024",
+      "input": "poland",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that reached the Euro semi-finals between 1996 and 2024",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-reached-the-euro-semi-finals-between-1996-and-2024",
+      "input": "belgium",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that reached the Euro semi-finals between 1996 and 2024",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-reached-the-euro-semi-finals-between-1996-and-2024",
+      "input": "Switzerland",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that reached the Euro semi-finals between 1996 and 2024",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d18-name-a-club-that-played-in-a-european-cup-or-champions-league-final-between-1992-93-and-2025-26",
+      "input": "Roma",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club that played in a European Cup or Champions League final between 1992-93 and 2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-la-liga-between-2020-21-and-2025-26",
+      "input": "Malaga",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club that played in La Liga between 2020-21 and 2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-la-liga-between-2020-21-and-2025-26",
+      "input": "Tenerife",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club that played in La Liga between 2020-21 and 2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-has-won-the-world-cup-up-to-2022",
+      "input": "Croatia",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that has won the World Cup (up to 2022)",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d19-name-a-club-from-istanbul-that-played-in-the-turkish-super-lig-up-to-2025-26",
+      "input": "trabzonspor",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club from Istanbul that played in the Turkish Süper Lig up to 2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d5-name-an-american-who-played-in-the-bundesliga-since-2000",
+      "input": "Reina",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name an American who played in the Bundesliga between 2000-01 and 2025-26",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-euro-2000",
+      "input": "greece",
+      "event_count": 3,
+      "new_events": 3,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at Euro 2000",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-euro-2020",
+      "input": "greece",
+      "event_count": 4,
+      "new_events": 4,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at Euro 2020",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d2-name-a-goalkeeper-who-played-for-arsenal",
+      "input": "neto",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a goalkeeper who played for Arsenal up to 2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2006-world-cup",
+      "input": "Denmark",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 2006 World Cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d25-name-a-player-who-played-for-barcelona-under-pep-guardiola-2008-09-to-2011-12-competitive-first-team-matches",
+      "input": "jordi alba",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a player who played for Barcelona under Pep Guardiola (2008-09 to 2011-12, competitive first-team matches)",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d7-name-a-player-who-played-for-chelsea-in-the-2000s",
+      "input": "Cole",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a player who played for Chelsea in the 2000s",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d25-name-a-player-jose-mourinho-managed-at-real-madrid-2010-11-to-2012-13-competitive-first-team-matches",
+      "input": "Diarra",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a player José Mourinho managed at Real Madrid (2010-11 to 2012-13, competitive first-team matches)",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d25-name-a-player-luis-enrique-managed-at-psg-2023-24-to-2025-26-competitive-first-team-matches",
+      "input": "Neymar ",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a player Luis Enrique managed at PSG (2023-24 to 2025-26, competitive first-team matches)",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-serie-a-in-2015-16",
+      "input": "Cagliari",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club that played in Serie A in 2015-16",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d27-name-a-player-tite-named-in-brazil-s-final-world-cup-squad-2018-or-2022",
+      "input": "endrick",
+      "event_count": 3,
+      "new_events": 3,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a player Tite named in Brazil's final World Cup squad (2018 or 2022)",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2021-copa-america",
+      "input": "Qatar",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 2021 Copa América",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d5-name-an-american-who-played-in-the-bundesliga-since-2000",
+      "input": "Reyna",
+      "event_count": 5,
+      "new_events": 5,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name an American who played in the Bundesliga between 2000-01 and 2025-26",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d12-name-a-senior-iceland-international-who-played-in-the-premier-league-up-to-2025-26",
+      "input": "Sigurdson",
+      "event_count": 3,
+      "new_events": 3,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a senior Iceland international who played in the Premier League up to 2025-26",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1974-world-cup",
+      "input": "spain",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 1974 World Cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d21-name-a-club-relegated-from-la-liga-between-2004-05-and-2013-14",
+      "input": "elche",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club relegated from La Liga between 2004-05 and 2013-14",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d27-name-a-player-zlatko-dalic-named-in-croatia-s-final-squad-at-world-cup-2018-euro-2020-world-cup-2022-or-euro-2024",
+      "input": "pasalic",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a player Zlatko Dalić named in Croatia's final squad at World Cup 2018, Euro 2020, World Cup 2022 or Euro 2024",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d17-name-a-club-that-won-the-bundesliga-between-1963-64-and-2025-26",
+      "input": "rb leipzig",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club that won the Bundesliga between 1963-64 and 2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d18-name-a-club-that-reached-the-champions-league-semi-finals-between-1993-94-and-1999-2000",
+      "input": "inter",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club that reached the Champions League semi-finals between 1993-94 and 1999-2000",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-the-premier-league-in-2005-06",
+      "input": "southampton",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club that played in the Premier League in 2005-06",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-ligue-1-in-2015-16",
+      "input": "dijon",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club that played in Ligue 1 in 2015-16",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-in-a-european-championship-final-1960-to-2024",
+      "input": "sweden",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played in a European Championship final (1960 to 2024)",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2017-africa-cup-of-nations",
+      "input": "zambia",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 2017 Africa Cup of Nations",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-won-the-afc-asian-cup-1956-to-2023",
+      "input": "jordan",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that won the AFC Asian Cup (1956 to 2023)",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d18-name-a-club-that-reached-the-europa-league-semi-finals-between-2009-10-and-2025-26",
+      "input": "barcelona",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club that reached the Europa League semi-finals between 2009-10 and 2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d16-name-a-brazilian-player-who-played-for-the-winning-team-in-a-champions-league-final-between-1992-93-and-2025-26-starter-or-substitute-who-came-on",
+      "input": "rivaldo",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a Brazilian player who played for the winning team in a Champions League final between 1992-93 and 2025-26 (starter or substitute who came on)",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d3-name-a-player-who-played-for-both-real-madrid-and-atl-tico-madrid",
+      "input": "llorente",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a player who played for both Real Madrid and Atlético Madrid up to 2025-26",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d17-name-a-club-that-won-la-liga-between-1928-29-and-2025-26",
+      "input": "espanyol",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club that won La Liga between 1928-29 and 2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d18-name-a-club-that-reached-the-champions-league-semi-finals-between-1993-94-and-1999-2000",
+      "input": "marseille",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club that reached the Champions League semi-finals between 1993-94 and 1999-2000",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d18-name-a-club-that-reached-the-champions-league-quarter-finals-between-2008-09-and-2025-26",
+      "input": "valencia",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club that reached the Champions League quarter-finals between 2008-09 and 2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-club-that-won-serie-a-between-1929-30-and-2025-26",
+      "input": "parma",
+      "event_count": 3,
+      "new_events": 3,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club that won Serie A between 1929-30 and 2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d11-name-a-dutch-midfielder-who-played-in-the-premier-league",
+      "input": "De Yong",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a Dutch midfielder who played in the Premier League up to 2025-26",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d18-name-a-club-that-reached-the-champions-league-semi-finals-between-1993-94-and-1999-2000",
+      "input": "Lazio",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club that reached the Champions League semi-finals between 1993-94 and 1999-2000",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d10-name-a-german-midfielder",
+      "input": "Muller",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a German midfielder",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1986-world-cup",
+      "input": "netherlands",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 1986 World Cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d21-name-a-club-relegated-from-la-liga-between-2004-05-and-2013-14",
+      "input": "las palmas",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club relegated from La Liga between 2004-05 and 2013-14",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2025-africa-cup-of-nations",
+      "input": "cape verde",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 2025 Africa Cup of Nations",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-club-that-won-serie-a-between-1929-30-and-2025-26",
+      "input": "atalanta",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club that won Serie A between 1929-30 and 2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d11-name-an-argentine-defender-who-played-in-la-liga",
+      "input": "romero",
+      "event_count": 3,
+      "new_events": 3,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name an Argentine defender who played in La Liga up to 2025-26",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d22-name-a-country-that-won-the-afc-asian-cup-1956-to-2023",
+      "input": "china",
+      "event_count": 4,
+      "new_events": 4,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that won the AFC Asian Cup (1956 to 2023)",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-serie-a-in-2005-06",
+      "input": "torino",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club that played in Serie A in 2005-06",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-hosted-matches-at-a-european-championship-finals-tournament-1960-to-2024",
+      "input": "Greece",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that hosted matches at a European Championship finals tournament (1960 to 2024)",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d8-name-a-goalkeeper-who-played-in-the-premier-league-since-2000",
+      "input": "Schemicel",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a goalkeeper who played in the Premier League between 2000-01 and 2025-26",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d27-name-a-player-louis-van-gaal-named-in-the-netherlands-final-world-cup-squad-2014-or-2022",
+      "input": "De Jong",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a player Louis van Gaal named in the Netherlands' final World Cup squad (2014 or 2022)",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d4-name-a-player-who-won-la-liga-with-real-madrid-since-2000",
+      "input": "diaz",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a player who won La Liga with Real Madrid between 2000-01 and 2025-26",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d27-name-a-player-roberto-martinez-named-in-belgium-s-final-squad-at-world-cup-2018-euro-2020-or-world-cup-2022",
+      "input": "Hazard",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a player Roberto Martínez named in Belgium's final squad at World Cup 2018, Euro 2020 or World Cup 2022",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d6-name-a-player-who-played-for-portugal-at-a-world-cup-since-2006",
+      "input": "mereira",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a player who played for Portugal at a World Cup from 2006 to 2022",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d8-name-a-left-back-who-played-in-the-premier-league-since-2005",
+      "input": "traoré",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a left-back who played in the Premier League between 2005-06 and 2025-26",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d12-name-a-senior-chile-international-who-played-in-the-premier-league-up-to-2025-26",
+      "input": "arturo vidal",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a senior Chile international who played in the Premier League up to 2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d10-name-a-spanish-striker",
+      "input": "lopez",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a Spanish striker",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d12-name-a-senior-colombia-international-who-played-in-the-premier-league-up-to-2025-26",
+      "input": "Sanches ",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a senior Colombia international who played in the Premier League up to 2025-26",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d12-name-a-senior-ghana-international-who-played-in-the-premier-league-up-to-2025-26",
+      "input": "boateng ",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a senior Ghana international who played in the Premier League up to 2025-26",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d5-name-a-serbian-who-played-in-serie-a-since-2000",
+      "input": "milinkovic savic",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a Serbian who played in Serie A between 2000-01 and 2025-26",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d3-name-a-player-who-played-for-both-juventus-and-milan",
+      "input": "kaka",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a player who played for both Juventus and Milan up to 2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-euro-1984",
+      "input": "england",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at Euro 1984",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2024-copa-america",
+      "input": "haiti",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 2024 Copa América",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2012-africa-cup-of-nations",
+      "input": "egypt",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 2012 Africa Cup of Nations",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d19-name-a-club-from-catalonia-that-played-in-la-liga-up-to-2025-26",
+      "input": "valencia",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club from Catalonia that played in La Liga up to 2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-euro-2004",
+      "input": "norway",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at Euro 2004",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d12-name-a-senior-ecuador-international-who-played-in-the-premier-league-up-to-2025-26",
+      "input": "kendry paez",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a senior Ecuador international who played in the Premier League up to 2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d12-name-a-senior-ecuador-international-who-played-in-the-premier-league-up-to-2025-26",
+      "input": "caicedo´",
+      "event_count": 5,
+      "new_events": 5,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a senior Ecuador international who played in the Premier League up to 2025-26",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d18-name-an-italian-club-that-played-in-the-champions-league-group-or-league-phase-between-2001-02-and-2025-26",
+      "input": "parma",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name an Italian club that played in the Champions League group or league phase between 2001-02 and 2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d18-name-an-italian-club-that-played-in-the-champions-league-group-or-league-phase-between-2001-02-and-2025-26",
+      "input": "palermo",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name an Italian club that played in the Champions League group or league phase between 2001-02 and 2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d25-name-a-player-antonio-conte-managed-at-chelsea-2016-17-to-2017-18-competitive-first-team-matches",
+      "input": "Jorginho",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a player Antonio Conte managed at Chelsea (2016-17 to 2017-18, competitive first-team matches)",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-euro-2016",
+      "input": "Greece",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the Euro 2016",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d7-name-a-player-who-played-for-psg-in-the-2010s",
+      "input": "ronaldinho",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a player who played for PSG in the 2010s",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d2-name-a-striker-who-played-for-inter-since-2000",
+      "input": "esposito",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a striker who played for Inter between 2000-01 and 2025-26",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-la-liga-in-2015-16",
+      "input": "elche",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club that played in La Liga in 2015-16",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-serie-a-in-2005-06",
+      "input": "genoa",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club that played in Serie A in 2005-06",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2021-copa-america",
+      "input": "mexico",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 2021 Copa América",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2006-world-cup",
+      "input": "nigeria",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 2006 World Cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1974-world-cup",
+      "input": "England",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 1974 World Cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1974-world-cup",
+      "input": "Hungary ",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 1974 World Cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d10-name-an-english-centre-back",
+      "input": "Ashley Cole",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name an English centre-back",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-has-played-in-a-world-cup-final-up-to-2022",
+      "input": "portugal",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that has played in a World Cup final (up to 2022)",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d8-name-a-defensive-midfielder-who-played-in-serie-a-since-2005",
+      "input": "ricci",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a defensive midfielder who played in Serie A between 2005-06 and 2025-26",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d17-name-a-club-that-won-la-liga-between-1928-29-and-2025-26",
+      "input": "athlectico",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club that won La Liga between 1928-29 and 2025-26",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-euro-1996",
+      "input": "Poland",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at Euro 1996",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-la-liga-in-2025-26",
+      "input": "leganes",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club that played in La Liga in 2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d21-name-a-club-promoted-to-the-bundesliga-in-the-summers-of-2000-to-2010-automatic-promotion-or-play-offs",
+      "input": "Rb Leipzig",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club promoted to the Bundesliga in the summers of 2000 to 2010 (automatic promotion or play-offs)",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d1-name-a-dutch-player-who-played-for-barcelona",
+      "input": "de boer",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a Dutch player who played for Barcelona up to 2025-26",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d8-name-a-left-back-who-played-in-the-premier-league-since-2005",
+      "input": "Robinson",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a left-back who played in the Premier League between 2005-06 and 2025-26",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-ligue-1-in-2005-06",
+      "input": "Caen",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club that played in Ligue 1 in 2005-06",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-ligue-1-in-2005-06",
+      "input": "lorient",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club that played in Ligue 1 in 2005-06",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d5-name-a-spanish-player-who-played-in-the-bundesliga-since-2000",
+      "input": "cesc fabregas",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a Spanish player who played in the Bundesliga between 2000-01 and 2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2025-africa-cup-of-nations",
+      "input": "namibia",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 2025 Africa Cup of Nations",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2017-africa-cup-of-nations",
+      "input": "nigeria",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 2017 Africa Cup of Nations",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d25-name-a-player-carlo-ancelotti-managed-at-real-madrid-2013-14-to-2014-15-and-2021-22-to-2024-25-competitive-first-team-matches",
+      "input": "Díaz ",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a player Carlo Ancelotti managed at Real Madrid (2013-14 to 2014-15 and 2021-22 to 2024-25, competitive first-team matches)",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d17-name-a-french-club-that-won-the-coupe-de-france-between-2000-01-and-2024-25",
+      "input": "Monaco",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a French club that won the Coupe de France between 2000-01 and 2024-25",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d11-name-a-brazilian-midfielder-who-played-in-la-liga",
+      "input": "Silva",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a Brazilian midfielder who played in La Liga up to 2025-26",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d17-name-a-club-that-won-the-eredivisie-between-1956-57-and-2025-26",
+      "input": "Vitesse",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club that won the Eredivisie between 1956-57 and 2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2019-africa-cup-of-nations",
+      "input": "Gabon",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 2019 Africa Cup of Nations",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d21-name-a-club-relegated-from-ligue-1-between-2004-05-and-2013-14",
+      "input": "Lorient ",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club relegated from Ligue 1 between 2004-05 and 2013-14",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d21-name-a-club-relegated-from-ligue-1-between-2004-05-and-2013-14",
+      "input": "Marseille ",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club relegated from Ligue 1 between 2004-05 and 2013-14",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d11-name-a-spanish-midfielder-who-played-in-the-premier-league",
+      "input": "Fernando Torres ",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a Spanish midfielder who played in the Premier League up to 2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-euro-1992",
+      "input": "Yugoslavia",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at Euro 1992",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-club-that-won-la-liga-between-1928-29-and-2025-26",
+      "input": "Villarreal ",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club that won La Liga between 1928-29 and 2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d21-name-a-club-relegated-from-serie-a-between-2004-05-and-2013-14",
+      "input": "udinese",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club relegated from Serie A between 2004-05 and 2013-14",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d21-name-a-club-relegated-from-serie-a-between-2004-05-and-2013-14",
+      "input": "genoa",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club relegated from Serie A between 2004-05 and 2013-14",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2023-africa-cup-of-nations",
+      "input": "Uganda",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 2023 Africa Cup of Nations",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d27-name-a-player-louis-van-gaal-named-in-the-netherlands-final-world-cup-squad-2014-or-2022",
+      "input": "Denjong",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a player Louis van Gaal named in the Netherlands' final World Cup squad (2014 or 2022)",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2018-world-cup",
+      "input": "Chile",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 2018 World Cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d4-name-a-player-who-won-the-eredivisie-with-ajax-since-2000",
+      "input": "Demjong",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a player who won the Eredivisie with Ajax between 2000-01 and 2025-26",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d4-name-a-player-who-won-the-eredivisie-with-ajax-since-2000",
+      "input": "De Jong",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a player who won the Eredivisie with Ajax between 2000-01 and 2025-26",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1934-world-cup",
+      "input": "Yugoslavia",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 1934 World Cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-the-premier-league-in-2025-26",
+      "input": "Southampton ",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club that played in the Premier League in 2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2013-africa-cup-of-nations",
+      "input": "Cameroon",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 2013 Africa Cup of Nations",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1966-world-cup",
+      "input": "sweden",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 1966 World Cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d10-name-a-french-striker",
+      "input": "Henry",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a French striker",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d7-name-a-player-who-played-for-real-madrid-in-the-2010s",
+      "input": "Zidane",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a player who played for Real Madrid in the 2010s",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-euro-2020",
+      "input": "Serbia",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at Euro 2020",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-in-a-european-championship-final-1960-to-2024",
+      "input": "Russia",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played in a European Championship final (1960 to 2024)",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d25-name-a-player-carlo-ancelotti-managed-at-chelsea-2009-10-to-2010-11-competitive-first-team-matches",
+      "input": "Juan Mata",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a player Carlo Ancelotti managed at Chelsea (2009-10 to 2010-11, competitive first-team matches)",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2026-world-cup",
+      "input": "Nigeria",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 2026 World Cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d23-name-a-country-outside-the-uk-that-had-a-player-in-the-premier-league-for-newcastle-up-to-2025-26-his-national-team-or-country-of-birth-if-uncapped",
+      "input": "Wales",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country outside the UK that had a player in the Premier League for Newcastle up to 2025-26 (his national team, or country of birth if uncapped)",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d23-name-a-country-outside-the-uk-that-had-a-player-in-the-premier-league-for-newcastle-up-to-2025-26-his-national-team-or-country-of-birth-if-uncapped",
+      "input": "Scotland",
+      "event_count": 2,
+      "new_events": 2,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country outside the UK that had a player in the Premier League for Newcastle up to 2025-26 (his national team, or country of birth if uncapped)",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-has-won-the-afc-asian-cup-up-to-2023",
+      "input": "China",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that has won the AFC Asian Cup up to 2023",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d10-name-a-left-footed-brazilian-player",
+      "input": "Kaka",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a left-footed Brazilian player",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d26-name-a-player-who-was-a-teammate-of-kylian-mbappe-at-real-madrid-2024-25-to-2025-26-both-played-a-competitive-game-for-the-club-in-the-same-season",
+      "input": "Joselu",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a player who was a teammate of Kylian Mbappé at Real Madrid (2024-25 to 2025-26; both played a competitive game for the club in the same season)",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2015-africa-cup-of-nations",
+      "input": "Egypt",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 2015 Africa Cup of Nations",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2015-africa-cup-of-nations",
+      "input": "Nigeria",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 2015 Africa Cup of Nations",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-serie-a-in-2025-26",
+      "input": "venezia",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club that played in Serie A in 2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d4-name-a-player-who-won-la-liga-with-barcelona-since-2000",
+      "input": "lopez",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a player who won La Liga with Barcelona between 2000-01 and 2025-26",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2013-africa-cup-of-nations",
+      "input": "senegal",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 2013 Africa Cup of Nations",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d10-name-a-spanish-striker",
+      "input": "perez",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a Spanish striker",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d3-name-a-player-who-played-for-both-barcelona-and-psg",
+      "input": "xavi simons",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a player who played for both Barcelona and PSG up to 2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d27-name-a-player-tite-named-in-brazil-s-final-world-cup-squad-2018-or-2022",
+      "input": "kaka",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a player Tite named in Brazil's final World Cup squad (2018 or 2022)",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d4-name-a-player-who-won-the-champions-league-with-bayern-since-2000",
+      "input": "harry kane",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a player who won the Champions League with Bayern between 2000-01 and 2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d23-name-a-country-outside-the-uk-that-had-a-player-in-the-premier-league-for-chelsea-up-to-2025-26-his-national-team-or-country-of-birth-if-uncapped",
+      "input": "scotland",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country outside the UK that had a player in the Premier League for Chelsea up to 2025-26 (his national team, or country of birth if uncapped)",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2013-fifa-confederations-cup",
+      "input": "Cameroon",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 2013 FIFA Confederations Cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d21-name-a-club-relegated-from-ligue-1-between-2004-05-and-2013-14",
+      "input": "toulouse",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club relegated from Ligue 1 between 2004-05 and 2013-14",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d12-name-a-senior-morocco-international-who-played-in-the-premier-league-up-to-2025-26",
+      "input": "ambrabat",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a senior Morocco international who played in the Premier League up to 2025-26",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d9-name-a-player-with-100-ligue-1-goals",
+      "input": "neymar",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a player with 100+ Ligue 1 goals up to 2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d21-name-a-club-relegated-from-serie-a-between-2014-15-and-2024-25",
+      "input": "torino",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club relegated from Serie A between 2014-15 and 2024-25",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d21-name-a-club-relegated-from-la-liga-between-2014-15-and-2024-25",
+      "input": "real betis",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club relegated from La Liga between 2014-15 and 2024-25",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d21-name-a-club-relegated-from-la-liga-between-2014-15-and-2024-25",
+      "input": "celta vigo",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club relegated from La Liga between 2014-15 and 2024-25",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2008-africa-cup-of-nations",
+      "input": "Burkina Faso",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a country that played at the 2008 Africa Cup of Nations",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-serie-a-in-2005-06",
+      "input": "Brescia",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club that played in Serie A in 2005-06",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d11-name-a-brazilian-striker-who-played-in-serie-a",
+      "input": "Kaka",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a Brazilian striker who played in Serie A up to 2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d25-name-a-player-carlo-ancelotti-managed-at-chelsea-2009-10-to-2010-11-competitive-first-team-matches",
+      "input": "Cole",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a player Carlo Ancelotti managed at Chelsea (2009-10 to 2010-11, competitive first-team matches)",
+      "decision": "ignore_genuine_ambiguity",
+      "matched": null
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-the-scottish-premiership-in-2015-16",
+      "input": "rangers",
+      "event_count": 1,
+      "new_events": 1,
+      "reason": "Need authoritative identity and exact eligibility evidence for: Name a club that played in the Scottish Premiership in 2015-16",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d4-name-a-player-who-won-the-premier-league-with-man-city-since-2000",
+      "input": "carson",
+      "event_count": 13,
+      "reason": "Verify participation in the winning competition campaign.",
+      "new_events": 1,
+      "before": null,
+      "after": "Scott Carson",
+      "decision": "resolved_by_verified_correction",
+      "commit_reference": "0f4b7c50eb92d1a87607e89f777254d5fa5819f4"
+    },
+    {
+      "question_id": "d4-name-a-player-who-won-the-premier-league-with-man-city-since-2000",
+      "input": "scott carson",
+      "event_count": 9,
+      "reason": "Verify participation in the winning competition campaign.",
+      "new_events": 2,
+      "before": null,
+      "after": "Scott Carson",
+      "decision": "resolved_by_verified_correction",
+      "commit_reference": "0f4b7c50eb92d1a87607e89f777254d5fa5819f4"
+    },
+    {
+      "question_id": "d4-name-a-player-who-won-the-premier-league-with-man-city-since-2000",
+      "input": "scott carlson",
+      "event_count": 1,
+      "reason": "Verify participation in the winning competition campaign.",
+      "new_events": 0,
+      "before": null,
+      "after": "Scott Carson",
+      "decision": "resolved_by_verified_correction",
+      "commit_reference": "0f4b7c50eb92d1a87607e89f777254d5fa5819f4"
+    },
+    {
+      "question_id": "d4-name-a-player-who-won-the-eredivisie-with-ajax-since-2000",
+      "input": "Ibra",
+      "event_count": 6,
+      "reason": "Verify participation in the winning competition campaign.",
+      "new_events": 2,
+      "before": null,
+      "after": "Zlatan Ibrahimović",
+      "decision": "resolved_by_verified_correction",
+      "commit_reference": "0f4b7c50eb92d1a87607e89f777254d5fa5819f4"
+    },
+    {
+      "question_id": "d16-name-a-player-capped-by-an-african-national-team-who-played-for-the-winning-team-in-a-champions-league-final-between-1992-93-and-2025-26-starter-or-substitute-who-came-on",
+      "input": "Eto",
+      "event_count": 8,
+      "reason": "Unverified identity or eligibility: need authoritative evidence for every criterion in Name a player capped by an African national team who played for the winning team in a Champions League final between 1992-93 and 2025-26 (starter or substitute who came on).",
+      "new_events": 4,
+      "before": null,
+      "after": "Samuel Eto'o",
+      "decision": "resolved_by_verified_correction",
+      "commit_reference": "0f4b7c50eb92d1a87607e89f777254d5fa5819f4"
+    }
+  ]
+}
