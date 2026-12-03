@@ -7,7 +7,8 @@ sys.path.insert(0, os.path.join(HERE, '..', '..', 'scripts'))
 import sfx_palette as P
 SR = P.SR
 VOICE = sys.argv[1] if len(sys.argv) > 1 else 'am_fenrir'
-plan = json.load(open(os.path.join(HERE, f'vo/{VOICE}/plan.json')))
+VD = os.environ.get('VODIR', 'vo2')
+plan = json.load(open(os.path.join(HERE, f'{VD}/{VOICE}/plan.json')))
 VO = plan['VO']; L = lambda i: VO[i - 1]
 DUR = float(int(plan['end'] + 3.0) + 1); N = int(SR * (DUR + 1))
 def rd(path):
@@ -18,7 +19,7 @@ def rd(path):
     return signal.resample_poly(x, SR, sr) if sr != SR else x
 vo = np.zeros(N)
 for i, t0 in enumerate(VO):
-    x = rd(os.path.join(HERE, f'vo/{VOICE}/t{i+1}.wav')); a = int(t0 * SR); vo[a:a + len(x)] += x[:N - a]
+    x = rd(os.path.join(HERE, f'{VD}/{VOICE}/t{i+1}.wav')); a = int(t0 * SR); vo[a:a + len(x)] += x[:N - a]
 vo = vo / (np.abs(vo).max() + 1e-9) * 0.9
 rng = np.random.default_rng(7)
 def noise(d): return rng.standard_normal(int(SR * d))

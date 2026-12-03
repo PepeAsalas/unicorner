@@ -12,6 +12,7 @@ canvas{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block}
 <script src="motion.js"></script>
 <script src="vo_plan.js"></script>
 <script src="world3d.js"></script>
+<script src="../../../../../duel/sprites.js"></script>
 <script>
 /* "You built a unicorn": a 'build an animal' story that only turns out to be about Unicorner in its last lines.
    One horse in a moonlit forest gains a horn, a neck, a white coat, a rainbow mane and a sparkle; then it walks onto a floodlit pitch.
@@ -66,8 +67,9 @@ const hornM=new T.MeshStandardMaterial({color:'#f2c230',roughness:.35,metalness:
 const hornMesh=new T.Mesh(new T.ConeGeometry(0.13,1,16,6),hornM);hornMesh.position.y=0.5;hornMesh.castShadow=true;horn.add(hornMesh);
 for(let i=0;i<4;i++){const ring=new T.Mesh(new T.TorusGeometry(0.11-i*0.022,0.016,6,16),hornM);ring.rotation.x=Math.PI/2;ring.position.y=0.18+i*0.2;horn.add(ring)}
 const RAIN=['#ff5a5a','#ff9a3a','#ffd93a','#5ad06a','#3ab0ff','#7c5aff','#ff6fd8'];
-const maneM=[];const mane=[];for(let i=0;i<8;i++){const m=new T.MeshStandardMaterial({color:'#3a2418',roughness:.8});maneM.push(m);const b=rbox(0.22,0.34,0.5,0.08,m,-0.32,0.12+i*0.17,0,neck);b.rotation.z=0.35;mane.push(b)}
-const tail=new T.Group();tail.position.set(-1.18,2.15,0);HORSE.add(tail);const tailM=[];for(let i=0;i<4;i++){const m=new T.MeshStandardMaterial({color:'#3a2418',roughness:.8});tailM.push(m);const b=rbox(0.22,0.42,0.22,0.08,m,-0.08-i*0.06,-0.2-i*0.34,0,tail)}
+const maneM=[];const mane=[];for(let i=0;i<9;i++){const m=new T.MeshStandardMaterial({color:'#3a2418',roughness:.7});maneM.push(m);const b=rbox(0.5,0.34,0.96,0.12,m,-0.4,0.0+i*0.165,0,neck);b.rotation.z=0.55+0.1*Math.sin(i*2.1);mane.push(b)}
+{const m=new T.MeshStandardMaterial({color:'#3a2418',roughness:.7});maneM.push(m);const f=rbox(0.3,0.26,0.4,0.08,m,0.02,0.36,0,head);f.rotation.z=-0.4;mane.push(f)}
+const tail=new T.Group();tail.position.set(-1.18,2.15,0);HORSE.add(tail);const tailM=[];for(let i=0;i<6;i++){const m=new T.MeshStandardMaterial({color:'#3a2418',roughness:.7});tailM.push(m);const b=rbox(0.34,0.36,0.4,0.1,m,-0.1-i*0.09,-0.1-i*0.27,0,tail)}
 const sparkles=[];for(let i=0;i<36;i++){const s=new T.Mesh(new T.OctahedronGeometry(0.07,0),glow('#fff6c8'));s.visible=false;scene.add(s);sparkles.push(s)}
 // a second unicorn, nowhere to be seen (L7) — a white shape far off in the trees
 // ── wolves ──
@@ -115,8 +117,8 @@ function horseAt(t){
   // the heavy horn pulls the head down; the stronger neck lifts it again
   neck.rotation.z=-0.55-ST.droop(t)*0.95+(onPitch?0.1:0);head.rotation.z=-0.35-ST.droop(t)*0.3;
   const w=ST.white(t);coatM.color.set('#8a5a3a').lerp(new T.Color('#f6f3ec'),w);muzzle.material.color.set('#6a4430').lerp(new T.Color('#e8dccf'),w);
-  const rb=ST.rainbow(t);mane.forEach((m,i)=>{maneM[i].color.set('#3a2418').lerp(new T.Color(RAIN[i%7]),rb);maneM[i].emissive=maneM[i].emissive||new T.Color();maneM[i].emissive.set(RAIN[i%7]).multiplyScalar(rb*0.25)});
-  tailM.forEach((m,i)=>{m.color.set('#3a2418').lerp(new T.Color(RAIN[(i*2)%7]),rb)});
+  const rb=ST.rainbow(t);mane.forEach((m,i)=>{maneM[i].color.set('#3a2418').lerp(new T.Color(RAIN[i%7]),rb);maneM[i].emissive=maneM[i].emissive||new T.Color();maneM[i].emissive.set(RAIN[i%7]).multiplyScalar(rb*0.5)});
+  tailM.forEach((m,i)=>{m.color.set('#3a2418').lerp(new T.Color(RAIN[(i+2)%7]),rb);m.emissive.set(RAIN[(i+2)%7]).multiplyScalar(rb*0.5)});
   // walking: into the woods at the start, onto the pitch at the end
   let x=0,walk=0;if(t<L(1)+3.2){x=lerp(-3,0,ssstep(0,L(1)+3.2,t));walk=1}
   if(t>L(13)&&!onPitch){x=lerp(0,6,ssstep(L(13),L(13)+1.35,t));walk=1}
@@ -143,34 +145,44 @@ function huntersAt(t){
 
 // ── shots: a cut on every beat ──
 const v3=(x,y,z)=>new T.Vector3(x,y,z);
-const SH=[];function S(t0,p0,p1,a0,a1,fov=34,k=1.75){const pb=(p,a)=>a.clone().add(p.clone().sub(a).multiplyScalar(k));SH.push({t0,p0:pb(p0,a0),p1:pb(p1,a1),a0,a1,fov})}
-function buildShots(){const hx=()=>0;const P=PX;
-  S(0,v3(3,2.0,10),v3(2.4,2.0,9.4),v3(-2,2.0,0),v3(-0.6,2.0,0),34,1.3);                          // the horse walks into the woods
-  S(L(1)+1.6,v3(-9,1.0,5.5),v3(-8.4,1.0,5.0),v3(-4.5,1.0,1.6),v3(-4.2,1.0,1.6),30);   // a wolf's eyes
-  S(L(1)+2.9,v3(0,7.5,11),v3(0,7.0,10),v3(0,1.2,0),v3(0,1.2,0));                     // from above: surrounded
-  S(L(2),v3(3.2,3.2,3.4),v3(2.9,3.3,3.0),v3(1.2,3.2,0),v3(1.25,3.4,0),32);           // the head: the horn grows
-  S(L(2)+2.2,v3(1.2,3.4,4.2),v3(1.3,3.5,3.8),v3(1.2,3.6,0),v3(1.3,3.7,0),30);        // the measurement
-  S(L(3),v3(-1,2.2,8.5),v3(-0.6,2.2,7.8),v3(0,1.6,0),v3(0,1.6,0));                   // wolves back off
-  S(L(3)+1.5,v3(3.4,1.4,3.8),v3(3.2,1.3,3.4),v3(1.6,1.6,0),v3(1.7,1.2,0),32);        // nose in the mud
-  S(L(4),v3(2.8,2.8,4.6),v3(2.6,2.9,4.2),v3(1.0,2.6,0),v3(1.0,2.8,0),32);            // the neck
-  S(L(5),v3(-6,8,16),v3(-5,7.6,15),v3(0,1.2,0),v3(0,1.2,0),30);                       // far away: easy to spot
-  S(L(5)+1.9,v3(0,2.4,6.2),v3(0,2.4,5.6),v3(0,1.9,0),v3(0,1.9,0));
-  S(L(6),v3(-3.4,2.0,5.4),v3(-3.0,2.0,5.0),v3(0,1.9,0),v3(0,1.9,0));                 // the coat turns white
-  S(L(7),v3(-14,3,9),v3(-11,3,8),v3(-6,2,-6),v3(4,2,-6),40);                          // searching an empty forest
-  S(L(7)+1.6,v3(6,2.2,6),v3(5.5,2.2,5.6),v3(0,2.0,0),v3(0,2.0,0));                   // alone
-  S(L(8),v3(-2.6,3.0,3.6),v3(-2.4,3.0,3.3),v3(0.6,2.8,0),v3(0.7,2.8,0),32);          // the mane
-  S(L(8)+1.7,v3(0,2.2,7.2),v3(0.2,2.3,6.6),v3(0,2.0,0),v3(0,2.0,0));
-  S(L(9),v3(-1.0,2.0,7.6),v3(-1.4,2.0,7.0),v3(-5.6,1.6,1.8),v3(-5.2,1.6,1.8),36,1);          // the hunters' torches
-  S(L(9)+2.0,v3(1.0,3.0,11.5),v3(0.6,3.0,11.0),v3(-3.0,1.7,1.4),v3(-3.0,1.7,1.4),40,1);
-  S(L(10),v3(0,2.0,8.4),v3(0,2.2,6.8),v3(0,2.0,0),v3(0,2.1,0));                      // one in a million
-  S(L(11),v3(4.5,1.2,5.6),v3(3.4,1.4,6.4),v3(0,2.2,0),v3(0,2.2,0));                  // the twist: low, slow orbit
-  S(L(12),v3(2.2,0.8,5.6),v3(2.0,0.9,5.2),v3(0.4,2.6,0),v3(0.4,2.7,0),36);           // hero shot
-  S(L(13),v3(-1,2.0,9.5),v3(1,2.0,9.0),v3(2,1.8,0),v3(4,1.8,0));                      // it walks off
-  S(L(13)+1.35,v3(P+2,5.6,17),v3(P+1,4.8,14),v3(P,1.6,0),v3(P,1.6,0),36,1.25);           // onto a floodlit pitch
-  S(L(14)+1.6,v3(P+1.2,3.6,10.2),v3(P+1.0,3.4,9.6),v3(P+0.2,3.4,1.6),v3(P+0.2,3.4,1.6),36,1.9);
+const SH=[];function S(t0,p0,p1,a0,a1,fov=34,k=1.75){const pb=(p,a)=>a.clone().add(p.clone().sub(a).multiplyScalar(k));SH.push({t0,fov,f:u=>({p:pb(p0,a0).lerp(pb(p1,a1),u),a:a0.clone().lerp(a1,u)})})}
+// horse shots fit the camera to the live outline of a part of the horse (horn included), from a chosen angle
+const D2R=Math.PI/180,_bx=new T.Box3(),UPV=new T.Vector3(0,1,0);
+function fitCam(obj,az,el,zoom,fov){if(obj.isBox3)_bx.copy(obj);else _bx.setFromObject(obj);const c=_bx.getCenter(new T.Vector3());
+  const dir=v3(Math.sin(az*D2R)*Math.cos(el*D2R),Math.sin(el*D2R),Math.cos(az*D2R)*Math.cos(el*D2R));
+  const right=new T.Vector3().crossVectors(UPV,dir).normalize(),up=new T.Vector3().crossVectors(dir,right);
+  const tV=Math.tan(fov/2*D2R),tH=tV*W/H;let need=0;
+  for(let i=0;i<8;i++){const q=v3(i&1?_bx.max.x:_bx.min.x,i&2?_bx.max.y:_bx.min.y,i&4?_bx.max.z:_bx.min.z).sub(c);const h=q.dot(right),v=q.dot(up),dl=q.dot(dir);
+    need=Math.max(need,dl+Math.abs(h)/(0.86*tH),dl+(v>0?v/(0.56*tV):-v/(0.84*tV)))}
+  // aim a little high so the top margin (the labels) and the bottom margin (the captions) balance
+  const d=need*zoom;return{p:c.clone().add(dir.multiplyScalar(d)),a:c.clone().add(up.multiplyScalar(-0.14*d*tV))}}
+const _bu=new T.Box3();const OBJ={H:()=>HORSE,N:()=>neck,HD:()=>head,HU:()=>{_bu.setFromObject(HORSE);HUNT.forEach(p=>_bu.union(new T.Box3().setFromObject(p)));return _bu}};
+function O(t0,ob,az0,az1,el0,el1,z0,z1,fov=34){SH.push({t0,fov,f:u=>fitCam(OBJ[ob](),lerp(az0,az1,u),lerp(el0,el1,u),lerp(z0,z1,u),fov)})}
+function buildShots(){
+  O(0,'H',52,42,6,8,1.15,1.05);                                                        // a horse walks into the woods
+  S(L(1)+1.6,v3(-9,1.0,5.5),v3(-8.4,1.0,5.0),v3(-4.5,1.0,1.6),v3(-4.2,1.0,1.6),30);  // a wolf's eyes
+  S(L(1)+2.9,v3(0,7.5,11),v3(0,7.0,10),v3(0,1.2,0),v3(0,1.2,0));                    // from above: surrounded
+  O(L(2),'HD',65,55,6,6,1.15,1.05);                                                    // the head: the horn grows (the camera makes room)
+  O(L(2)+2.2,'HD',6,2,4,4,1.2,1.12);                                                   // broadside: the measurement
+  S(L(3),v3(-1,2.9,8.5),v3(-0.6,2.9,7.8),v3(0.5,2.3,0),v3(0.5,2.3,0),34,2.05);                  // wolves back off
+  O(L(3)+1.5,'H',62,54,2,4,1.1,1.02);                                                  // nose in the mud
+  O(L(4),'N',38,30,8,10,1.15,1.05);                                                    // the neck
+  S(L(5),v3(-6,8,16),v3(-5,7.6,15),v3(0,1.2,0),v3(0,1.2,0),30);                      // far away: easy to spot
+  O(L(5)+1.9,'H',46,38,5,5,1.12,1.05);
+  O(L(6),'H',24,34,6,6,1.08,1.0);                                                      // the coat turns white
+  S(L(7),v3(-14,3,9),v3(-11,3,8),v3(-6,2,-6),v3(4,2,-6),40);                         // searching an empty forest
+  O(L(7)+1.6,'H',36,44,30,30,1.3,1.22);                                                // alone
+  O(L(8),'N',-42,-30,20,16,1.08,1.0);                                                  // the mane, from behind the shoulder
+  O(L(8)+1.7,'H',-16,6,8,8,1.06,1.02);                                                 // the whole rainbow
+  S(L(9),v3(-1.6,2.0,7.6),v3(-1.4,2.0,7.0),v3(-6.6,1.6,1.8),v3(-5.2,1.6,1.8),36,1); // the hunters' torches
+  O(L(9)+2.0,'HU',22,30,8,8,1.02,1.0);
+  O(L(10),'H',36,34,5,5,1.3,1.0);                                                      // one in a million: push in
+  O(L(11),'H',-25,35,-2,2,1.1,1.1);                                                    // the twist: a low orbit
+  O(L(12),'H',46,42,-5,-4,1.06,1.0);                                                   // hero shot, from below
+  S(L(13),v3(-1,2.0,9.5),v3(1,2.0,9.0),v3(2,1.8,0),v3(4,1.8,0));                     // it walks off
 }
 function camAt(t){let i=0;while(i<SH.length-1&&SH[i+1].t0<=t)i++;const s=SH[i],e=i<SH.length-1?SH[i+1].t0:DUR;
-  const u=ease.sineInOut(seg(t,s.t0,e));const p=s.p0.clone().lerp(s.p1,u),a=s.a0.clone().lerp(s.a1,u);return{p,a,fov:s.fov,i}}
+  const u=ease.sineInOut(seg(t,s.t0,e));const r=s.f(u);return{p:r.p,a:r.a,fov:s.fov,i}}
 
 // ── 2D layer: captions, labels, the end card ──
 const C={ink:'#1a1426',gold:'#f2c230',red:'#ff5a5a',green:'#5ad06a'};
@@ -209,18 +221,42 @@ function labels(t){
   chip('ok','RARE',W/2,300,pop(t,L(11)+1.2,L(12)));
 }
 // captions: one word at a time, like the genre
-let WORDS=[];const HI=new Set(['wolves,','horn','sword.','heavy','mud.','muscle,','spot.','white,','nobody','colour,','hunters','rare.','million.','twist:','unicorn.','rare','win.','unicorner.','most.']);
+let WORDS=[];const HI=new Set(['wolves','horn','sword','heavy','mud','muscle','spot','white','nobody','colour','hunters','rare','million','twist','unicorn','win','unicorner','most']);
 function captions(t){let cur=null;for(const w of WORDS){if(w[0]<=t)cur=w;else break}if(!cur||t-cur[0]>.8)return;if(t>L(14)-.05)return;
-  const Lq=OM.letterDrop(t,cur[0],0,{dist:30,omega:32});const s=cur[1].replace(/[.,?:!]+$/,'').toUpperCase();const hi=HI.has(cur[1].toLowerCase());
-  g0.save();g0.translate(W/2,1270-Lq.y);g0.scale(Lq.sx,Lq.sy);tx(s,0,0,{size:104,stroke:16,color:hi?C.gold:'#fff',max:980});g0.restore()}
-// the end card (only now does it say what this was)
-function endCard(t){if(t<L(14)-.05)return;const word='UNICORNER';g0.font="170px 'Jersey 10'";const tw=g0.measureText(word).width;let x=W/2-tw/2;
-  for(let i=0;i<word.length;i++){const ch=word[i],cw=g0.measureText(ch).width,Lq=OM.letterDrop(t,L(14),i,{dist:120});g0.save();g0.globalAlpha=Lq.op;g0.translate(x+cw/2,420-Lq.y);g0.scale(Lq.sx,Lq.sy);
-    g0.font="170px 'Jersey 10'";g0.textAlign='center';g0.textBaseline='middle';g0.lineJoin='round';g0.lineWidth=18;g0.strokeStyle='#000';g0.strokeText(ch,0,0);g0.fillStyle=i<4?'#fff':C.gold;g0.fillText(ch,0,0);g0.restore();x+=cw}
-  const k=OM.popIn(t,L(14)+0.85);g0.save();g0.globalAlpha=k.op;tx('The daily football quiz',W/2,560+k.dy,{size:64,stroke:12});
-  tx('where the rarest answer wins',W/2,640+k.dy,{size:64,stroke:12,color:C.gold});g0.restore();
-  const k2=OM.popIn(t,L(14)+2.2);g0.save();g0.globalAlpha=k2.op;rr(W/2-330,1640+k2.dy,660,110,24);g0.fillStyle=C.gold;g0.fill();g0.lineWidth=6;g0.strokeStyle='#000';g0.stroke();
-  g0.font="66px 'Jersey 10'";g0.textAlign='center';g0.textBaseline='middle';g0.fillStyle=C.ink;g0.fillText('unicornergame.lol',W/2,1697+k2.dy);g0.restore()}
+  const Lq=OM.letterDrop(t,cur[0],0,{dist:30,omega:32});const s=cur[1].replace(/[.,?:!]+$/,'').toUpperCase();const hi=HI.has(cur[1].toLowerCase().replace(/[^a-z]/g,''));
+  g0.save();g0.translate(W/2,(t>=TEND()?1560:1270)-Lq.y);g0.scale(Lq.sx,Lq.sy);tx(s,0,0,{size:104,stroke:16,color:hi?C.gold:'#fff',max:980});g0.restore()}
+// the end: the game's own unicorn (sprite from /duel/sprites.js) on a pixel pitch — only now does it say what this was
+const TEND=()=>L(13)+1.35;
+const PIX=6;const bg=document.createElement('canvas');bg.width=W/PIX;bg.height=H/PIX;
+{const g=bg.getContext('2d'),w=bg.width,h=bg.height;let s=9;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+ g.fillStyle='#0b1030';g.fillRect(0,0,w,h);for(let i=0;i<40;i++){g.fillStyle='#ffffff';g.fillRect((r()*w)|0,(r()*60)|0,1,1)}
+ g.fillStyle='#1a1630';g.fillRect(0,112,w,38);for(let y=114;y<148;y+=2)for(let x=0;x<w;x+=2)if(r()<.8){g.fillStyle=['#c8473b','#f2c230','#3a6ea5','#fbf6e8','#2f9a62','#ff6fb5'][(r()*6)|0];g.fillRect(x,y,1,1)}
+ g.fillStyle='#4a4e6a';g.fillRect(0,150,w,3);
+ for(let x=0;x<w;x+=12){g.fillStyle=(x/12)%2?'#2f8a4f':'#2a7d47';g.fillRect(x,153,12,h-153)}
+ g.fillStyle='rgba(255,255,255,.85)';g.fillRect(0,196,w,1);g.beginPath();g.ellipse(w/2,196,44,14,0,0,7);g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=1;g.stroke();
+ for(const x of[6,w-14]){g.fillStyle='#8a8aa0';g.fillRect(x+3,40,2,72);g.fillStyle='#fffbe8';g.fillRect(x,34,8,6)}}
+const UNI_KIT={id:'og',pal:{}};
+function uni(x,y,S,f){const F=FRAMES[f];g0.save();for(let r=0;r<F.length;r++)for(let c=0;c<F[r].length;c++){const ch=F[r][c];if(ch==='.')continue;g0.fillStyle=kitColor(ch,c,r,UNI_KIT);g0.fillRect(x+c*S,y+r*S,S,S)}g0.restore()}
+function endScene(t){const t0=TEND();if(t<t0)return false;g0.imageSmoothingEnabled=false;
+  // swipe in from the right edge over 0.25 s
+  const sw=ssstep(t0,t0+.25,t);g0.save();g0.beginPath();g0.rect(W*(1-sw),0,W*sw,H);g0.clip();g0.drawImage(bg,0,0,W,H);
+  // floodlight glow
+  for(const x of[60,W-60]){const gr=g0.createRadialGradient(x,220,10,x,220,260);gr.addColorStop(0,'rgba(255,250,220,.55)');gr.addColorStop(1,'rgba(255,250,220,0)');g0.fillStyle=gr;g0.fillRect(x-260,0,520,500)}
+  // the unicorn gallops in, dribbling, and stops at the centre circle
+  const S=16,uw=36*S,u=ease.cubicOut(seg(t,t0+.15,t0+1.6)),ux=lerp(-uw-40,W/2-uw/2,u),uy=1176-30*S/2-40;
+  const run=u<1,fr=run?(Math.floor(t*10)%2?2:0):0,hop=run?(Math.floor(t*10)%2?-S:0):Math.round(Math.sin(t*3)*0.5)*S*0;
+  g0.fillStyle='rgba(0,0,0,.25)';g0.beginPath();g0.ellipse(ux+uw/2,uy+28*S,uw*0.42,S*1.6,0,0,7);g0.fill();
+  uni(Math.round(ux),Math.round(uy+hop),S,fr);
+  // sparkles when it stops
+  if(!run){for(let i=0;i<7;i++){const a=i/7*Math.PI*2+t*.6,rx=W/2+Math.cos(a)*360,ry=uy+200+Math.sin(a)*230,k=Math.abs(Math.sin(t*5+i*1.7));g0.fillStyle='#fff27a';const q=S*(k>.5?1:0.5);g0.fillRect(rx-q/2,ry-q*1.5,q,q*3);g0.fillRect(rx-q*1.5,ry-q/2,q*3,q)}}
+  g0.restore();return true}
+function endCard(t){if(t<L(14)-.05)return;const word='UNICORNER';g0.font="190px 'Jersey 10'";const tw=g0.measureText(word).width;let x=W/2-tw/2;
+  for(let i=0;i<word.length;i++){const ch=word[i],cw=g0.measureText(ch).width,Lq=OM.letterDrop(t,L(14),i,{dist:120});g0.save();g0.globalAlpha=Lq.op;g0.translate(x+cw/2,300-Lq.y);g0.scale(Lq.sx,Lq.sy);
+    g0.font="190px 'Jersey 10'";g0.textAlign='center';g0.textBaseline='middle';g0.lineJoin='round';g0.lineWidth=20;g0.strokeStyle='#000';g0.strokeText(ch,0,0);g0.fillStyle=i<4?'#fff':C.gold;g0.fillText(ch,0,0);g0.restore();x+=cw}
+  const k=OM.popIn(t,L(14)+0.85);g0.save();g0.globalAlpha=k.op;tx('The daily football quiz',W/2,450+k.dy,{size:66,stroke:12});
+  tx('where the rarest answer wins',W/2,535+k.dy,{size:66,stroke:12,color:C.gold});g0.restore();
+  const k2=OM.popIn(t,L(14)+2.2);g0.save();g0.globalAlpha=k2.op;rr(W/2-340,1600+k2.dy,680,120,24);g0.fillStyle=C.gold;g0.fill();g0.lineWidth=8;g0.strokeStyle='#000';g0.stroke();
+  g0.font="72px 'Jersey 10'";g0.textAlign='center';g0.textBaseline='middle';g0.fillStyle=C.ink;g0.fillText('unicornergame.lol',W/2,1662+k2.dy);g0.restore()}
 function vignette(){const vg=g0.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,H*.78);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.45)');g0.fillStyle=vg;g0.fillRect(0,0,W,H)}
 
 let CAMI;
@@ -230,8 +266,8 @@ function seek(t){
   const onPitch=ST.pitch(t);scene.fog.near=onPitch?40:14;scene.fog.far=onPitch?120:48;scene.background.set(onPitch?'#070b1c':'#0a1430');hemi.intensity=onPitch?0.35:0.55;moonL.intensity=onPitch?0.2:1.35;
   moonL.target.position.copy(HORSE.position);moonL.position.copy(HORSE.position).add(new T.Vector3(-8,14,-6));
   CAMI=camAt(t);cam.position.copy(CAMI.p);cam.lookAt(CAMI.a);cam.fov=CAMI.fov;cam.updateProjectionMatrix();
-  scene.updateMatrixWorld(true);R.render(scene,cam);
-  g0.setTransform(1,0,0,1,0,0);g0.clearRect(0,0,W,H);vignette();labels(t);endCard(t);captions(t);
+  scene.updateMatrixWorld(true);if(t<TEND()+.3)R.render(scene,cam);
+  g0.setTransform(1,0,0,1,0,0);g0.clearRect(0,0,W,H);vignette();labels(t);endScene(t);endCard(t);captions(t);
   if(HUD)document.getElementById('hud').textContent=t.toFixed(2)+' shot '+CAMI.i;
 }
 const Q=new URLSearchParams(location.search),HUD=Q.has('hud');if(HUD)document.getElementById('hud').style.display='block';
