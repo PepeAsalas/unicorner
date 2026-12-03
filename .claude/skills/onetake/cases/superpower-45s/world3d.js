@@ -26,7 +26,7 @@
         g.beginPath(); g.ellipse(x, 56, 8, 11, 0, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.ellipse(x + 3, 51, 3.5, 3.5, 0, 0, 7); g.fill(); g.fillStyle = '#1a1426'; };
       eye(42); eye(86);
       g.lineWidth = 6; g.lineCap = 'round'; g.strokeStyle = '#1a1426';
-      if (mood === 'sad') { g.beginPath(); g.moveTo(30, 36); g.lineTo(50, 42); g.moveTo(98, 36); g.lineTo(78, 42); g.stroke(); g.beginPath(); g.arc(64, 104, 16, 1.15 * Math.PI, 1.85 * Math.PI); g.stroke(); g.fillStyle = '#7fc7ff'; g.beginPath(); g.ellipse(94, 76, 5, 8, 0, 0, 7); g.fill(); }
+      if (mood === 'sad') { g.beginPath(); g.moveTo(28, 44); g.lineTo(50, 34); g.moveTo(100, 44); g.lineTo(78, 34); g.stroke(); g.beginPath(); g.arc(64, 104, 16, 1.15 * Math.PI, 1.85 * Math.PI); g.stroke(); g.fillStyle = '#7fc7ff'; g.beginPath(); g.ellipse(94, 76, 5, 8, 0, 0, 7); g.fill(); }
       else if (mood === 'shock') { g.fillStyle = '#5a1a2a'; g.beginPath(); g.ellipse(64, 96, 9, 12, 0, 0, 7); g.fill(); }
       else if (mood === 'talk') { g.fillStyle = '#5a1a2a'; g.beginPath(); g.ellipse(64, 92, 14, 9, 0, 0, Math.PI); g.fill(); g.fillStyle = '#e8606a'; g.beginPath(); g.ellipse(64, 96, 8, 4, 0, 0, Math.PI); g.fill(); }
       else if (mood === 'happy' || mood === 'grin') { g.beginPath(); g.arc(64, 80, mood === 'grin' ? 20 : 16, 0.15 * Math.PI, 0.85 * Math.PI); g.stroke(); }
