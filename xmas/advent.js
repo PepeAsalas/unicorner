@@ -586,10 +586,10 @@ dialog.adv-dlg{border:4px solid #000!important;border-radius:0!important;padding
 .adv-opts{display:grid;gap:8px;margin-bottom:10px}.adv-opts.two{grid-template-columns:1fr 1fr}.adv-opts.kits{grid-template-columns:1fr 1fr}
 .adv-ow{display:flex;gap:6px}
 #adv-dlg .adv-opt{all:unset;box-sizing:border-box;flex:1;position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;background:#fff;border:3px solid #000;font:400 19px/1.1 'Jersey 10',monospace;color:#1d1a2b;text-align:left;cursor:pointer;transition:transform .12s ease-out,background-color .15s ease}
-.adv-opts.kits .adv-opt{flex-direction:column;justify-content:flex-end;padding:8px}
+#adv-dlg .adv-opts.kits .adv-opt{flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;padding:10px 8px 8px;text-align:center}
 #adv-dlg .adv-opt span,#adv-dlg .adv-opt b,#adv-dlg .adv-opt .adv-ok{position:relative;z-index:1}
 #adv-dlg .adv-opt em{position:absolute;left:0;top:0;bottom:0;width:100%;background:#f2c230;opacity:.5;transform-origin:left;transition:transform .5s cubic-bezier(.23,1,.32,1)}
-.adv-ok{display:block;width:100%;height:76px;background:center/contain no-repeat;image-rendering:pixelated}
+.adv-ok{display:block;flex:none;width:100%;height:104px;background:center/contain no-repeat;image-rendering:pixelated}
 @media (hover:hover) and (pointer:fine){#adv-dlg .adv-opt:not([disabled]):hover{background:#fff3c4}}
 #adv-dlg .adv-opt:not([disabled]):active{transform:scale(.97)}
 #adv-dlg .adv-opt[disabled]{cursor:default}
