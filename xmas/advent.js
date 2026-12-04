@@ -183,31 +183,35 @@
     },
     vote(b, n, cfg, o) {
       const key = 'uc-adv-vote-' + n, mine = ls(key);
+      let cur = null;
       const draw = res => {
-        const closed = res && res.closed, counts = (res && res.counts) || {}, tot = Object.values(counts).reduce((a, c) => a + +c, 0);
+        cur = res;
+        const closed = res && res.closed, counts = (res && res.counts) || {}, sum = Object.values(counts).reduce((a, c) => a + +c, 0), tot = Math.max(sum, +(res && res.total) || 0);
         const my = res && res.mine != null ? res.mine : mine != null ? +mine : null;
         const canVote = o.isToday && !o.missed && my == null && !(PREVIEW && closed);
-        const win = closed ? winnerOf(res) : null;
-        b.innerHTML = `<h3>${esc(cfg.q)}</h3><div class="adv-opts${cfg.opts[0][0] ? ' kits' : ''}">${cfg.opts.map(([kid, label, yt], i) => {
-          const pct = closed && tot ? Math.round((counts[i] || 0) / tot * 100) : null, k = kid && kitById(kid);
-          return `<div class="adv-ow"><button type="button" class="adv-opt${my === i ? ' me' : ''}${win === i ? ' win' : ''}" data-v="${i}" ${canVote ? '' : 'disabled'}>
+        const win = closed ? winnerOf(res) : null, live = !closed && my != null && res && res.counts;
+        b.innerHTML = `<h3>${esc(cfg.q)}</h3><div class="adv-opts${cfg.opts[0][0] ? ' kits' : ''}${my != null ? ' voted' : ''}">${cfg.opts.map(([kid, label, yt], i) => {
+          const pct = (closed || live) && sum ? Math.round((counts[i] || 0) / sum * 100) : null, k = kid && kitById(kid);
+          return `<div class="adv-ow"><button type="button" class="adv-opt${my === i ? ' me' : ''}${win === i ? ' win' : ''}" data-v="${i}" ${canVote ? '' : 'disabled'}>${my === i ? `<s class="adv-me">✓ ${T('Your vote', 'Tu voto', 'Seu voto')}</s>` : ''}
             ${k ? `<i class="adv-ok" style="background-image:${kitImg(k)}"></i>` : ''}<span>${esc(label)}</span>${pct != null ? `<b>${pct}%</b><em style="transform:scaleX(${pct / 100})"></em>` : ''}</button>
             ${yt ? `<a class="adv-yt" href="https://www.youtube.com/results?search_query=${encodeURIComponent(yt)}" target="_blank" rel="noopener" aria-label="${T('Watch on YouTube', 'Ver en YouTube', 'Ver no YouTube')}">▶</a>` : ''}</div>`
         }).join('')}</div>
-          <p class="adv-note">${closed ? T(`Voting closed: ${tot} votes.`, `Votación cerrada: ${tot} votos.`, `Votação encerrada: ${tot} votos.`)
-            : my != null ? T('Thanks for voting! Results tomorrow.', '¡Gracias por votar! Resultados mañana.', 'Obrigado por votar! Resultado amanhã.')
+          ${my != null && !closed ? `<p class="adv-thx">✓ ${T('Thanks for voting!', '¡Gracias por votar!', 'Obrigado por votar!')}</p>` : ''}<p class="adv-note">${closed ? T(`Voting closed: ${tot} votes.`, `Votación cerrada: ${tot} votos.`, `Votação encerrada: ${tot} votos.`)
+            : my != null ? (live ? T(`How it's going so far: ${tot} votes. Voting closes at midnight.`, `Así va por ahora: ${tot} votos. Se cierra a medianoche.`, `Como está até agora: ${tot} votos. Fecha à meia-noite.`)
+              : T(`${tot ? tot + ' votes so far. ' : ''}Results tomorrow.`, `${tot ? tot + ' votos por ahora. ' : ''}Resultados mañana.`, `${tot ? tot + ' votos até agora. ' : ''}Resultado amanhã.`))
             : canVote ? T('One vote each. Voting closes at midnight.', 'Un voto por persona. Se cierra a medianoche.', 'Um voto por pessoa. Fecha à meia-noite.')
             : T('You missed this vote.', 'Te perdiste esta votación.', 'Você perdeu esta votação.')} ${esc(cfg.after || '')}</p>
           ${PREVIEW && !closed && my != null ? `<button type="button" class="adv-btn alt" data-adv-res>${T('Preview: show the result', 'Vista previa: ver el resultado', 'Prévia: ver o resultado')}</button>` : ''}`;
         b.querySelectorAll('[data-v]:not([disabled])').forEach(btn => btn.onclick = async () => {
-          const v = +btn.dataset.v; b.querySelectorAll('[data-v]').forEach(x => x.disabled = true);
+          const v = +btn.dataset.v; draw({ closed: false, mine: v, total: cur && cur.total });   // show the vote at once; the server confirms below
           try { const r = await rpc('advent_vote', { p_day: n, p_option: v, p_visitor: visitor() }); ls(key, String(r && r.voted != null ? r.voted : v)) } catch { ls(key, String(v)) }
           track('advent_vote', { n, v }); draw({ closed: false, mine: +ls(key) });
+          if (!PREVIEW) rpc('advent_results', { p_day: n, p_visitor: visitor() }).then(r => { if (dlg.open && r) draw({ ...r, mine: r.mine != null ? r.mine : +ls(key) }) }).catch(() => { });
         });
         b.querySelector('[data-adv-res]')?.addEventListener('click', () => rpc('advent_results', {}).then(r => draw({ ...r, mine: +ls(key) })));
       };
       draw(null);
-      if (!PREVIEW) rpc('advent_results', { p_day: n, p_visitor: visitor() }).then(r => { if (dlg.open && r) draw(r) }).catch(() => { });
+      if (!PREVIEW) rpc('advent_results', { p_day: n, p_visitor: visitor() }).then(r => { if (dlg.open && r) draw({ ...r, mine: r.mine != null ? r.mine : ls(key) != null ? +ls(key) : null }) }).catch(() => { });
     },
     quiz(b, n, cfg, o) {
       if (doneBefore(b, n, cfg.title)) return;
@@ -593,7 +597,10 @@ dialog.adv-dlg{border:4px solid #000!important;border-radius:0!important;padding
 @media (hover:hover) and (pointer:fine){#adv-dlg .adv-opt:not([disabled]):hover{background:#fff3c4}}
 #adv-dlg .adv-opt:not([disabled]):active{transform:scale(.97)}
 #adv-dlg .adv-opt[disabled]{cursor:default}
-#adv-dlg .adv-opt.me{box-shadow:inset 0 0 0 3px #2ebd6b}
+#adv-dlg .adv-opt.me{background:#c9f2d8;box-shadow:inset 0 0 0 4px #2ebd6b}
+#adv-dlg .adv-opts.voted .adv-opt:not(.me):not(.win){opacity:.5}
+#adv-dlg .adv-me{position:absolute;left:0;top:0;z-index:2;padding:3px 8px;background:#2ebd6b;color:#fff;font:400 15px/1 'Jersey 10',monospace;text-decoration:none;border-right:3px solid #000;border-bottom:3px solid #000}
+.adv-thx{margin:2px 0 4px;font:400 26px/1.1 'Jersey 10',monospace;color:#1f8a4c}
 #adv-dlg .adv-opt.win{background:#c9f2d8}#adv-dlg .adv-opt.bad{background:#f6d2cd}
 .adv-yt{display:grid;place-items:center;width:44px;flex:none;background:#c8473b;color:#fff;border:3px solid #000;text-decoration:none;font-size:18px}
 .adv-emoji{font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;font-size:72px;line-height:1.2;text-align:center;margin:4px 0 12px}
