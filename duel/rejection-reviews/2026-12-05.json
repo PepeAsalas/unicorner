@@ -14,7 +14,7 @@
     682
   ],
   "prior_pending_count": 73295,
-  "pending_count": 74801,
+  "pending_count": 74802,
   "grouping": "Exact current question ID plus browser matcher normalization. Cumulative counts group retries and are not unique people.",
   "excluded_records": {
     "duplicate": 151
@@ -133,18 +133,20 @@
         "https://www.psg.fr/en/players/achraf-hakimi",
         "https://datencenter.dfb.de/datencenter/la-liga/2017-2018/15-spieltag/real-madrid-fc-sevilla-2257153"
       ]
-    }
-  ],
-  "important_ambiguity_decisions": [
+    },
     {
       "question_id": "d5-name-an-american-who-played-in-the-bundesliga-since-2000",
       "input": "reyna",
       "event_count": 6,
-      "new_events": 6,
-      "reason": "Verify identity and eligibility: Name an American who played in the Bundesliga between 2000-01 and 2025-26",
-      "decision": "ignore_genuine_ambiguity",
-      "matched": null
-    },
+      "reason": "Current matcher ambiguity is caused by Giovanni Reyna and Claudio Reyna sharing Reyna. Bundesliga’s official history and DFB records place Claudio’s German top-flight career in 1994-1999, outside this question’s 2000-01 to 2025-26 scope. No arbitrary surname alias is added and no accepted entry is removed in this additions-only review; retain for a separately scoped eligibility correction. Full Giovanni Reyna or Gio Reyna already works.",
+      "evidence_urls": [
+        "https://www.bundesliga.com/en/bundesliga/news/from-father-to-son-beckenbauer-gio-reyna-kahn-sane-32534",
+        "https://datencenter.dfb.de/en/data-center/people/claudio-reyna/player",
+        "https://www.newyorkcityfc.com/news/nycfc-flight-path-claudio-reyna"
+      ]
+    }
+  ],
+  "important_ambiguity_decisions": [
     {
       "question_id": "d2-name-a-goalkeeper-who-played-for-milan",
       "input": "donnarumma",
@@ -392,9 +394,14 @@
       "input": "reyna",
       "event_count": 6,
       "new_events": 6,
-      "reason": "Verify identity and eligibility: Name an American who played in the Bundesliga between 2000-01 and 2025-26",
-      "decision": "ignore_genuine_ambiguity",
-      "matched": null
+      "reason": "Current matcher ambiguity is caused by Giovanni Reyna and Claudio Reyna sharing Reyna. Bundesliga’s official history and DFB records place Claudio’s German top-flight career in 1994-1999, outside this question’s 2000-01 to 2025-26 scope. No arbitrary surname alias is added and no accepted entry is removed in this additions-only review; retain for a separately scoped eligibility correction. Full Giovanni Reyna or Gio Reyna already works.",
+      "decision": "pending_bank_scope_conflict",
+      "matched": null,
+      "evidence_urls": [
+        "https://www.bundesliga.com/en/bundesliga/news/from-father-to-son-beckenbauer-gio-reyna-kahn-sane-32534",
+        "https://datencenter.dfb.de/en/data-center/people/claudio-reyna/player",
+        "https://www.newyorkcityfc.com/news/nycfc-flight-path-claudio-reyna"
+      ]
     },
     {
       "question_id": "d5-name-a-serbian-who-played-in-serie-a-since-2000",
@@ -1874,5 +1881,6 @@
       "decision": "resolved_by_verified_correction",
       "commit_reference": "7a3cc59e383afd8c764f22595169c7e4d8d35989"
     }
-  ]
+  ],
+  "audit_followup": "An additional eligibility check reclassified the inherited Reyna matcher ambiguity as an unresolved bank-scope conflict, not genuine eligible-player ambiguity. The pending candidate is retained and the live bank is unchanged."
 }
