@@ -4173,11 +4173,11 @@ async function globalBox(){if(gTab==='rosco')return roscoBox();if(gTab==='millon
  if(!part.me&&!rows.some(r=>r.me)){const n=knownNick();const r=n&&rows.find(x=>String(x.nickname||'').toLowerCase()===n);if(r){r.me=true;part._mine=r.nickname}}
  const mine=part.me&&!rows.some(r=>r.me)?ucwRow({rank:part.me.rank,score:part.me.score,nickname:me?.profile?.nickname||'',me:true,kits:myLook()?.kits,streak:myLook()?.streak,games:myLook()?.games},' gap'):'';
  infMembers(rows);
- const pl=!wk&&playedToday(),ghost=pl&&!part.me&&!rows.some(r=>r.me)&&!remoteMine()&&!(sess&&(me?.profile||!me))?claimCopy(pl,g):null;
+ const pl=!wk&&playedToday(),held=pl&&pl.score>=485,ghost=pl&&!held&&!part.me&&!rows.some(r=>r.me)&&!remoteMine()&&!(sess&&(me?.profile||!me))?claimCopy(pl,g):null;
  let list=rows;
  if(ghost){const gr={ghost:true,score:pl.score},at=ghost.rank&&ghost.rank<=rows.length+1?ghost.rank-1:-1;
   if(at<0)list=rows.concat({...gr,rank:0});else{list=rows.map((r,i)=>i>=at?{...r,rank:r.rank+1}:r);list.splice(at,0,{...gr,rank:ghost.rank});list=list.slice(0,10)}}
- const champ=!wk?champStrip(g.yesterday):'';
+ const champ=(!wk?champStrip(g.yesterday):'')+(held?`<p class="jb-empty" style="margin:0 0 8px">${L('Scores of 485 and over are kept off the leaderboard to keep it fair. Not cheating? Email','Las puntuaciones de 485 o más no salen en el ranking para que sea justo. ¿No has hecho trampa? Escribe a','Pontuações de 485 ou mais ficam fora do ranking para ser justo. Não trapaceou? Escreva para')} <a href="mailto:joseasalasnl@gmail.com?subject=Leaderboard%20appeal" style="color:var(--gold)">joseasalasnl@gmail.com</a> ${L('and we\'ll put it back.','y lo volvemos a poner.','e a gente coloca de volta.')}</p>`:'');
  const body=list.length?champ+ucwList(list,mine):champ+ucwEmpty(wk?L('No scores this week yet. Be the first!','Aún no hay puntos esta semana. ¡Sé el primero!',"Ainda sem pontuações nesta semana. Seja o primeiro!"):L('No one on the board yet today. Be the first!','Nadie en el ranking hoy. ¡Sé el primero!',"Ninguém no ranking hoje ainda. Seja o primeiro!"));
  const fullBtn=part.players?`<span>${part.players} ${wk?L('players this week','jugadores esta semana',"jogadores nesta semana"):L('players today','jugadores hoy',"jogadores hoje")}</span><button type="button" class="ucw-more" data-lg="full" data-scope="${wk?'week':'day'}">${L('See full table','Ver tabla completa',"Ver tabela completa")} ▸</button>`:clickHint();
  return competeShell('UNICORNER LEAGUE',body,fullBtn,sess&&me?.profile&&part.me?'':wk?'':gStatus(part))}
