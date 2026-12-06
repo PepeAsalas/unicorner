@@ -40,14 +40,15 @@ begin
   return jsonb_build_object('voted', mine);
 end $$;
 
--- results: counts per option once the day is over (before that, only the total and your own vote)
+-- results: counts per option once the day is over, or as soon as you have voted (how it's going); before that, only the total
 create or replace function public.advent_results(p_day int, p_visitor text)
 returns jsonb language sql stable security definer set search_path = public as $$
   select jsonb_build_object(
     'closed', coalesce(advent_today(), 25) > p_day,
     'total', (select count(*) from advent_votes where day = p_day),
     'mine', (select option from advent_votes where day = p_day and voter = p_visitor),
-    'counts', case when coalesce(advent_today(), 25) > p_day then
+    'counts', case when coalesce(advent_today(), 25) > p_day
+                     or exists (select 1 from advent_votes where day = p_day and voter = p_visitor) then
       (select coalesce(jsonb_object_agg(option, n), '{}') from (select option, count(*) n from advent_votes where day = p_day group by option) c) end)
 $$;
 

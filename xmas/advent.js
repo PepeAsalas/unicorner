@@ -155,6 +155,7 @@
     if (o.isToday) { rpc('advent_open', { p_day: n, p_visitor: visitor() }).then(c => { if (n === 13 && !o.missed) { ls('uc-adv-13', '1'); if (c >= DAYS[13].target) grant('xm-together') } }).catch(() => { }); }
     checkCommunity(n);
     track('advent_door', { n, missed: o.missed });
+    if (o.isToday && !o.missed && ls('uc-adv-seen-' + n) !== '1') { ls('uc-adv-seen-' + n, '1'); if (!PREVIEW) setTimeout(() => window.ucAdventRedraw?.(), 0) }
     R[cfg.t](body, n, cfg, o);
   }
   // the day 13 goal can be reached after you opened the door: check again on later doors
@@ -169,7 +170,7 @@
   // ── what each kind of door shows ──
   const R = {
     welcome(b) {
-      b.innerHTML = horacio('happy-talk', T("Ho ho ho! Welcome to the Unicorner advent calendar. Play every day to open a door: mini games, votes, quizzes, winter backgrounds to win and a secret kit, piece by piece. Collect all 4 pieces (doors 3, 9, 15 and 21) and it's yours.", '¡Jo, jo, jo! Bienvenido al calendario de Adviento de Unicorner. Juega cada día para abrir una puerta: minijuegos, votaciones, quizzes, fondos de invierno para ganar y una equipación secreta, pieza a pieza. Consigue las 4 piezas (puertas 3, 9, 15 y 21) y es tuya.', 'Ho ho ho! Bem-vindo ao calendário do Advento do Unicorner. Jogue todo dia para abrir uma porta: minijogos, votações, quizzes, fundos de inverno para ganhar e um uniforme secreto, peça por peça. Junte as 4 peças (portas 3, 9, 15 e 21) e ele é seu.'))
+      b.innerHTML = horacio('happy-talk', T("Ho ho ho! Spend Christmas with Unicorner. Play every day to open a door: mini games, votes, quizzes, winter backgrounds to win and a secret kit, piece by piece. Collect all 4 pieces (doors 3, 9, 15 and 21) and it's yours.", '¡Jo, jo, jo! Pasa la Navidad con Unicorner. Juega cada día para abrir una puerta: minijuegos, votaciones, quizzes, fondos de invierno para ganar y una equipación secreta, pieza a pieza. Consigue las 4 piezas (puertas 3, 9, 15 y 21) y es tuya.', 'Ho ho ho! Passe o Natal com o Unicorner. Jogue todo dia para abrir uma porta: minijogos, votações, quizzes, fundos de inverno para ganhar e um uniforme secreto, peça por peça. Junte as 4 peças (portas 3, 9, 15 e 21) e ele é seu.'))
         + `<div class="adv-kit"><i style="background-image:${kitImg(frostKit(4))};filter:brightness(0) opacity(.45)"></i><span class="adv-q">?</span></div>${pieceRow()}`;
     },
     piece(b, n, cfg, o) {
@@ -182,31 +183,35 @@
     },
     vote(b, n, cfg, o) {
       const key = 'uc-adv-vote-' + n, mine = ls(key);
+      let cur = null;
       const draw = res => {
-        const closed = res && res.closed, counts = (res && res.counts) || {}, tot = Object.values(counts).reduce((a, c) => a + +c, 0);
+        cur = res;
+        const closed = res && res.closed, counts = (res && res.counts) || {}, sum = Object.values(counts).reduce((a, c) => a + +c, 0), tot = Math.max(sum, +(res && res.total) || 0);
         const my = res && res.mine != null ? res.mine : mine != null ? +mine : null;
         const canVote = o.isToday && !o.missed && my == null && !(PREVIEW && closed);
-        const win = closed ? winnerOf(res) : null;
-        b.innerHTML = `<h3>${esc(cfg.q)}</h3><div class="adv-opts${cfg.opts[0][0] ? ' kits' : ''}">${cfg.opts.map(([kid, label, yt], i) => {
-          const pct = closed && tot ? Math.round((counts[i] || 0) / tot * 100) : null, k = kid && kitById(kid);
-          return `<div class="adv-ow"><button type="button" class="adv-opt${my === i ? ' me' : ''}${win === i ? ' win' : ''}" data-v="${i}" ${canVote ? '' : 'disabled'}>
+        const win = closed ? winnerOf(res) : null, live = !closed && my != null && res && res.counts;
+        b.innerHTML = `<h3>${esc(cfg.q)}</h3><div class="adv-opts${cfg.opts[0][0] ? ' kits' : ''}${my != null ? ' voted' : ''}">${cfg.opts.map(([kid, label, yt], i) => {
+          const pct = (closed || live) && sum ? Math.round((counts[i] || 0) / sum * 100) : null, k = kid && kitById(kid);
+          return `<div class="adv-ow"><button type="button" class="adv-opt${my === i ? ' me' : ''}${win === i ? ' win' : ''}" data-v="${i}" ${canVote ? '' : 'disabled'}>${my === i ? `<s class="adv-me">✓ ${T('Your vote', 'Tu voto', 'Seu voto')}</s>` : ''}
             ${k ? `<i class="adv-ok" style="background-image:${kitImg(k)}"></i>` : ''}<span>${esc(label)}</span>${pct != null ? `<b>${pct}%</b><em style="transform:scaleX(${pct / 100})"></em>` : ''}</button>
             ${yt ? `<a class="adv-yt" href="https://www.youtube.com/results?search_query=${encodeURIComponent(yt)}" target="_blank" rel="noopener" aria-label="${T('Watch on YouTube', 'Ver en YouTube', 'Ver no YouTube')}">▶</a>` : ''}</div>`
         }).join('')}</div>
-          <p class="adv-note">${closed ? T(`Voting closed: ${tot} votes.`, `Votación cerrada: ${tot} votos.`, `Votação encerrada: ${tot} votos.`)
-            : my != null ? T('Thanks for voting! Results tomorrow.', '¡Gracias por votar! Resultados mañana.', 'Obrigado por votar! Resultado amanhã.')
+          ${my != null && !closed ? `<p class="adv-thx">✓ ${T('Thanks for voting!', '¡Gracias por votar!', 'Obrigado por votar!')}</p>` : ''}<p class="adv-note">${closed ? T(`Voting closed: ${tot} votes.`, `Votación cerrada: ${tot} votos.`, `Votação encerrada: ${tot} votos.`)
+            : my != null ? (live ? T(`How it's going so far: ${tot} votes. Voting closes at midnight.`, `Así va por ahora: ${tot} votos. Se cierra a medianoche.`, `Como está até agora: ${tot} votos. Fecha à meia-noite.`)
+              : T(`${tot ? tot + ' votes so far. ' : ''}Results tomorrow.`, `${tot ? tot + ' votos por ahora. ' : ''}Resultados mañana.`, `${tot ? tot + ' votos até agora. ' : ''}Resultado amanhã.`))
             : canVote ? T('One vote each. Voting closes at midnight.', 'Un voto por persona. Se cierra a medianoche.', 'Um voto por pessoa. Fecha à meia-noite.')
             : T('You missed this vote.', 'Te perdiste esta votación.', 'Você perdeu esta votação.')} ${esc(cfg.after || '')}</p>
           ${PREVIEW && !closed && my != null ? `<button type="button" class="adv-btn alt" data-adv-res>${T('Preview: show the result', 'Vista previa: ver el resultado', 'Prévia: ver o resultado')}</button>` : ''}`;
         b.querySelectorAll('[data-v]:not([disabled])').forEach(btn => btn.onclick = async () => {
-          const v = +btn.dataset.v; b.querySelectorAll('[data-v]').forEach(x => x.disabled = true);
+          const v = +btn.dataset.v; draw({ closed: false, mine: v, total: cur && cur.total });   // show the vote at once; the server confirms below
           try { const r = await rpc('advent_vote', { p_day: n, p_option: v, p_visitor: visitor() }); ls(key, String(r && r.voted != null ? r.voted : v)) } catch { ls(key, String(v)) }
           track('advent_vote', { n, v }); draw({ closed: false, mine: +ls(key) });
+          if (!PREVIEW) rpc('advent_results', { p_day: n, p_visitor: visitor() }).then(r => { if (dlg.open && r) draw({ ...r, mine: r.mine != null ? r.mine : +ls(key) }) }).catch(() => { });
         });
         b.querySelector('[data-adv-res]')?.addEventListener('click', () => rpc('advent_results', {}).then(r => draw({ ...r, mine: +ls(key) })));
       };
       draw(null);
-      if (!PREVIEW) rpc('advent_results', { p_day: n, p_visitor: visitor() }).then(r => { if (dlg.open && r) draw(r) }).catch(() => { });
+      if (!PREVIEW) rpc('advent_results', { p_day: n, p_visitor: visitor() }).then(r => { if (dlg.open && r) draw({ ...r, mine: r.mine != null ? r.mine : ls(key) != null ? +ls(key) : null }) }).catch(() => { });
     },
     quiz(b, n, cfg, o) {
       if (doneBefore(b, n, cfg.title)) return;
@@ -401,7 +406,7 @@
     let goals = 0, phase = 'aim', aim = -1, lean = 1, genuine = true, raf = 0, pw = 0, dir = 1, lastT = 0, cols = [0, 0, 0];
     b.innerHTML = `<h3>${hard ? T('Shootout in the snow: hard mode', 'Tanda en la nieve: modo difícil', 'Disputa na neve: modo difícil') : T('Shootout in the snow', 'Tanda de penaltis en la nieve', 'Disputa de pênaltis na neve')}</h3>
       <p class="adv-note">${T('Read Horacio, pick a corner, then stop the power bar in the green. Gold is a perfect strike. One save and it\'s over.', 'Lee a Horacio, elige esquina y para la barra en el verde. El dorado es un disparo perfecto. Una parada y se acabó.', 'Leia o Horacio, escolha o canto e pare a barra no verde. O dourado é um chute perfeito. Uma defesa e acabou.')}${best != null ? ' ' + T(`Best: ${best} ❄`, `Mejor: ${best} ❄`, `Melhor: ${best} ❄`) : ''}</p>
-      <div class="pk"><div class="cg-hud"><span class="pk-g">⚽ 0</span><span class="pk-tell"></span></div><div class="pk-goal">${Z.map((z, i) => `<button type="button" class="pk-z" data-z="${i}" style="left:${z[0]}%;top:${z[1]}%" aria-label="${T('Aim here', 'Apunta aquí', 'Mire aqui')}"></button>`).join('')}
+      <div class="pk"><div class="cg-hud"><span class="pk-g">⚽ 0</span><span class="pk-tell"></span></div><div class="pk-goal">${Z.map((z, i) => `<button type="button" class="pk-z" data-z="${i}" style="left:${z[0] - 13}%;top:${z[1] - 15.5}%" aria-label="${T('Aim here', 'Apunta aquí', 'Mire aqui')}"></button>`).join('')}
         <img class="pk-keep" src="${GK}ready.png" alt="Horacio"></div><img class="pk-ball" src="/xmas/shootout/ball.png" alt=""></div>
       <div class="pm" hidden><i class="pm-ok"></i><i class="pm-top"></i><i class="pm-n"></i></div>
       ${bgNote(cfg, o)}<p class="adv-big" aria-live="polite"></p><button type="button" class="adv-btn pk-again" hidden>${T('Again', 'Otra vez', 'De novo')}</button>${missedNote(o)}`;
@@ -453,6 +458,9 @@
         if (result === 'goal') {
           goals++; b.querySelector('.pk-g').textContent = '⚽ ' + goals; pk.classList.add('scored'); setTimeout(() => keep.src = GK + 'beaten.png', 200);
           msg.textContent = perfect ? T('Perfect strike! Top bins!', '¡Disparo perfecto! ¡A la escuadra!', 'Chute perfeito! No ângulo!') : goals >= 5 ? T('Unstoppable!', '¡Imparable!', 'Imparável!') : T('GOAL!', '¡GOL!', 'GOL!');
+          // the background is yours the moment you reach the target, even if you close the game before your run ends
+          const won = bgCheck(cfg, o, goals);
+          if (won) { msg.textContent += won; b.querySelector('.adv-bgp')?.insertAdjacentHTML('afterend', bgNote(cfg, o)); b.querySelector('.adv-bgp')?.remove(); track('advent_bg_won', { n, id: cfg.bg.id }) }
           setTimeout(setup, 900);
         } else {
           if (result === 'save') setTimeout(() => keep.src = GK + 'save.png', 200);
@@ -531,6 +539,8 @@
         it.y += it.v * dt; it.el.style.transform = `translate(${it.x}px,${it.y}px)`;
         if (it.y > floor - 30 && it.y < floor + 10 && it.x + 30 > dx && it.x < dx + DW) {
           const pts = it.coal ? -3 : it.gold ? 5 : 1; score += pts; bonus += it.coal ? -2 : it.gold ? 2 : .5; b.querySelector('.cg-s').textContent = score; pop(pts, it.x, floor - 40);
+          // the background is yours the moment you reach the target, even if you close the game before the time runs out
+          { const won = bgCheck(cfg, o, score); if (won) { const m = b.querySelector('.adv-big'); if (m) m.textContent = won.trim(); b.querySelector('.adv-bgp')?.insertAdjacentHTML('afterend', bgNote(cfg, o)); b.querySelector('.adv-bgp')?.remove(); track('advent_bg_won', { n, id: cfg.bg.id }) } }
           deer.classList.remove('hit'); void deer.offsetWidth; deer.classList.add(it.coal ? 'hit' : 'hit');
           it.el.remove(); return false;
         }
@@ -580,14 +590,17 @@ dialog.adv-dlg{border:4px solid #000!important;border-radius:0!important;padding
 .adv-opts{display:grid;gap:8px;margin-bottom:10px}.adv-opts.two{grid-template-columns:1fr 1fr}.adv-opts.kits{grid-template-columns:1fr 1fr}
 .adv-ow{display:flex;gap:6px}
 #adv-dlg .adv-opt{all:unset;box-sizing:border-box;flex:1;position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;background:#fff;border:3px solid #000;font:400 19px/1.1 'Jersey 10',monospace;color:#1d1a2b;text-align:left;cursor:pointer;transition:transform .12s ease-out,background-color .15s ease}
-.adv-opts.kits .adv-opt{flex-direction:column;justify-content:flex-end;padding:8px}
+#adv-dlg .adv-opts.kits .adv-opt{flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;padding:10px 8px 8px;text-align:center}
 #adv-dlg .adv-opt span,#adv-dlg .adv-opt b,#adv-dlg .adv-opt .adv-ok{position:relative;z-index:1}
 #adv-dlg .adv-opt em{position:absolute;left:0;top:0;bottom:0;width:100%;background:#f2c230;opacity:.5;transform-origin:left;transition:transform .5s cubic-bezier(.23,1,.32,1)}
-.adv-ok{display:block;width:100%;height:76px;background:center/contain no-repeat;image-rendering:pixelated}
+.adv-ok{display:block;flex:none;width:100%;height:104px;background:center/contain no-repeat;image-rendering:pixelated}
 @media (hover:hover) and (pointer:fine){#adv-dlg .adv-opt:not([disabled]):hover{background:#fff3c4}}
 #adv-dlg .adv-opt:not([disabled]):active{transform:scale(.97)}
 #adv-dlg .adv-opt[disabled]{cursor:default}
-#adv-dlg .adv-opt.me{box-shadow:inset 0 0 0 3px #2ebd6b}
+#adv-dlg .adv-opt.me{background:#c9f2d8;box-shadow:inset 0 0 0 4px #2ebd6b}
+#adv-dlg .adv-opts.voted .adv-opt:not(.me):not(.win){opacity:.5}
+#adv-dlg .adv-me{position:absolute;left:0;top:0;z-index:2;padding:3px 8px;background:#2ebd6b;color:#fff;font:400 15px/1 'Jersey 10',monospace;text-decoration:none;border-right:3px solid #000;border-bottom:3px solid #000}
+.adv-thx{margin:2px 0 4px;font:400 26px/1.1 'Jersey 10',monospace;color:#1f8a4c}
 #adv-dlg .adv-opt.win{background:#c9f2d8}#adv-dlg .adv-opt.bad{background:#f6d2cd}
 .adv-yt{display:grid;place-items:center;width:44px;flex:none;background:#c8473b;color:#fff;border:3px solid #000;text-decoration:none;font-size:18px}
 .adv-emoji{font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;font-size:72px;line-height:1.2;text-align:center;margin:4px 0 12px}
@@ -602,9 +615,11 @@ dialog.adv-dlg{border:4px solid #000!important;border-radius:0!important;padding
 .goal span{position:relative;display:grid;place-items:center;height:100%;font:400 18px/1 'Jersey 10',monospace}
 .pk{position:relative;aspect-ratio:800/540;background:#1d2a5a url(/xmas/shootout/bg.webp) center/100% 100%;image-rendering:pixelated;border:3px solid #000;overflow:hidden;margin-bottom:10px}
 .pk-goal{position:absolute;left:6%;width:88%;top:13%;aspect-ratio:2/1;background:url(/xmas/shootout/goal.png) center/100% 100%}
-#adv-dlg .pk-z{all:unset;box-sizing:border-box;position:absolute;width:26%;height:31%;transform:translate(-50%,-50%);border:2px dashed rgba(242,194,48,.75);cursor:crosshair;z-index:2}
+#adv-dlg .pk-z{all:unset;box-sizing:border-box;position:absolute;width:26%;height:31%;border:3px dashed #f2c230;background:rgba(242,194,48,.12);cursor:crosshair;z-index:2;touch-action:manipulation}
+#adv-dlg .pk-z:active{transform:none!important;box-shadow:none!important}
 @media (hover:hover) and (pointer:fine){#adv-dlg .pk-z:not([disabled]):hover{background:rgba(242,194,48,.35)}}
 #adv-dlg .pk-z[disabled]{cursor:default;border-color:transparent;pointer-events:none}
+#adv-dlg .pm[hidden]{display:block!important;visibility:hidden}.pk~.adv-big{min-height:1.3em}
 .pm{position:relative;height:30px;border:3px solid #000;margin:-2px 0 10px;overflow:hidden;cursor:pointer;touch-action:manipulation;
  background:linear-gradient(90deg,#f6d2cd 0 50%,#c9f2d8 50% 66%,#f2c230 66% 74%,#c9f2d8 74% 82%,#f6d2cd 82%)}
 .pm-n{position:absolute;left:-2px;top:0;bottom:0;width:100%;pointer-events:none}.pm-n:before{content:"";position:absolute;left:0;top:-2px;bottom:-2px;width:5px;background:#1d1a2b}
@@ -629,7 +644,26 @@ dialog.adv-dlg{border:4px solid #000!important;border-radius:0!important;padding
 @media (prefers-reduced-motion:reduce){.adv-dlg[open],.adv-pop i,.yr div{animation:none}.pk-keep,.pk-ball{transition-duration:0s}}`;
   if (!document.getElementById('adv-css')) { const s = document.createElement('style'); s.id = 'adv-css'; s.textContent = css; document.head.appendChild(s) }
 
-  window.ucAdvent = { open, total, flakes };
+  // what is behind a door, in a few words, for the calendar card on the home page
+  function what(n) {
+    const c = DAYS[n] || {}, game = ['penalty', 'catch', 'quiz', 'emoji', 'hilo', 'year'].includes(c.t);
+    const L = {
+      welcome: ['👋', T("Horacio's welcome", 'La bienvenida de Horacio', 'As boas-vindas do Horacio')],
+      penalty: ['⚽', c.hard ? T('Penalty shootout, hard mode', 'Tanda de penaltis, modo difícil', 'Pênaltis, modo difícil') : T('Penalty shootout', 'Tanda de penaltis', 'Disputa de pênaltis')],
+      catch: ['🎁', T('Catch the presents', 'Atrapa los regalos', 'Pegue os presentes')],
+      quiz: ['❓', c.title || T('Christmas quiz', 'Quiz navideño', 'Quiz de Natal')],
+      emoji: ['🦉', T('Guess the emoji club', 'Adivina el club emoji', 'Adivinhe o clube emoji')],
+      hilo: ['↕️', T('Higher or lower', 'Más o menos', 'Mais ou menos')],
+      year: ['📅', T('Your year in Unicorner', 'Tu año en Unicorner', 'Seu ano no Unicorner')],
+      vote: ['🗳️', T('Vote', 'Votación', 'Votação')],
+      piece: ['🧩', T('A piece of the secret kit', 'Una pieza de la equipación secreta', 'Uma peça do uniforme secreto')],
+      goal: ['🤝', T('Community goal', 'Objetivo de la comunidad', 'Meta da comunidade')],
+      reveal: ['👕', T('The new kit reveal', 'Se revela la nueva equipación', 'A revelação do novo uniforme')],
+      finale: ['🎄', T('The Christmas Eve finale', 'El final de Nochebuena', 'O final da Véspera de Natal')]
+    }[c.t] || ['🎁', T('A surprise', 'Una sorpresa', 'Uma surpresa')];
+    return { icon: L[0], label: L[1], game, prize: c.bg ? c.bg.need : '', seen: ls('uc-adv-seen-' + n) === '1' };
+  }
+  window.ucAdvent = { open, total, flakes, what };
   setTimeout(syncFlakes, 1500);
   if (!PREVIEW) window.ucAdventRedraw?.();
 })();

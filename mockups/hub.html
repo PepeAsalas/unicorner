@@ -1,0 +1,122 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Hub mockups</title>
+<style>
+@font-face{font-family:'Jersey 10';src:url(/fonts/jersey10.woff2)}@font-face{font-family:VT323;src:url(/fonts/vt323.woff2)}@font-face{font-family:Barlow;src:url(/fonts/barlow-600.woff2);font-weight:600}
+:root{--ink:#1d1a2b;--cream:#fbf6e8;--cream2:#f6eed8;--gold:#f2c230;--red:#c8473b;--green:#2fbf71;--navy:#141b3d;--px:'Jersey 10',monospace;--lab:VT323,monospace;--e:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#1f5e39 url(/bg/pitch-tall.webp) center top/cover fixed;font:400 18px/1.3 var(--lab);color:var(--ink)}
+@media (min-width:800px){body{background-image:url(/bg/pitch-wide.webp)}}
+a,button{all:unset;box-sizing:border-box;cursor:pointer}
+.wrap{max-width:1080px;margin:0 auto;padding:16px 16px 48px}
+/* shared header: the same on every page */
+.top{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.brand{background:var(--cream);border:3px solid #000;box-shadow:4px 4px 0 #000;padding:6px 12px 4px;font:400 24px/1 var(--px)}
+.nav{display:flex;gap:6px;margin-left:auto}
+.nav span{background:var(--cream);border:3px solid #000;box-shadow:3px 3px 0 #000;padding:6px 9px 4px;font:400 16px/1 var(--px)}
+.nav .me{display:flex;align-items:center;gap:6px}.nav .me i{width:26px;height:22px;background:center/contain no-repeat;image-rendering:pixelated}
+.btn{display:inline-grid;place-items:center;padding:10px 16px 8px;background:var(--gold);border:3px solid #000;box-shadow:0 4px 0 #000;font:400 20px/1 var(--px);letter-spacing:.04em;text-transform:uppercase;transition:transform 140ms var(--e),box-shadow 140ms var(--e)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #000}.btn.go{background:var(--green);color:#082414}
+.card{background:var(--cream);border:3px solid #000;box-shadow:0 5px 0 #000}
+.chip{font:400 14px/1 var(--px);letter-spacing:.06em;padding:4px 6px 3px;border:2px solid #000;background:var(--gold);text-transform:uppercase}
+.chip.done{background:var(--green);color:#062}.chip.wait{background:var(--red);color:#fff}
+.mute{color:#5b5470}
+.ico{width:56px;height:56px;flex:none;image-rendering:pixelated;background:center/contain no-repeat}
+.lab{color:#fff;text-shadow:2px 2px 0 #000;font:400 15px/1 var(--px);letter-spacing:.12em;text-transform:uppercase;margin:22px 0 10px;display:flex;align-items:center;gap:10px}
+.lab::after{content:"";flex:1;height:3px;background:repeating-linear-gradient(90deg,rgba(251,246,232,.55) 0 8px,transparent 8px 14px)}
+
+/* A · front page */
+.A .mast{display:flex;justify-content:space-between;align-items:baseline;color:#fff;text-shadow:2px 2px 0 #000;margin:4px 0 12px}
+.A .mast b{font:400 clamp(34px,6vw,56px)/.95 var(--px)}.A .mast span{font-size:17px}
+.A .hero{display:grid;grid-template-columns:110px 1fr;gap:0;overflow:hidden}
+.A .hero .side{background:var(--gold);border-right:3px dashed #000;display:grid;place-items:center;text-align:center;font:400 22px/1 var(--px);padding:10px}
+.A .hero .side big{display:block;font-size:52px}
+.A .hero .main{padding:14px 16px}
+.A .hero h2{margin:0 0 4px;font:400 34px/1 var(--px)}.A .hero p{margin:0 0 12px}
+.A .slots{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}.A .slots i{height:34px;border:3px dashed #000;background:repeating-linear-gradient(45deg,#efe3c4 0 6px,#f8efd6 6px 12px)}
+.A .hero .btn{width:100%}
+.A .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:760px){.A .grid{grid-template-columns:1fr 1fr}.A .hero{grid-template-columns:76px 1fr}.A .hero .side{font-size:17px}.A .hero .side big{font-size:38px}}
+.A .tile{display:flex;flex-direction:column;gap:6px;padding:12px;transition:transform 160ms var(--e)}
+@media (hover:hover){.A .tile:hover{transform:translateY(-2px)}}.A .tile:active{transform:scale(.98)}
+.A .tile .row{display:flex;align-items:center;gap:10px}.A .tile b{font:400 26px/1 var(--px)}.A .tile small{font-size:16px;line-height:1.1}
+.A .tile.dark{background:#0b0630;color:#fff}.A .tile.dark small{color:#cfc6ff}
+.A .more{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media (max-width:760px){.A .more{grid-template-columns:1fr 1fr}}
+.A .more a{display:flex;align-items:center;gap:8px;padding:8px 10px;font:400 18px/1 var(--px)}.A .more a i{width:28px;height:28px;background:center/contain no-repeat;image-rendering:pixelated}
+
+/* B · game select (arcade) */
+.B .scr{background:#0d1330;border:4px solid #000;box-shadow:0 6px 0 #000;padding:16px;color:#fff;position:relative;overflow:hidden}
+.B .scr::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,transparent 2px 4px);pointer-events:none}
+.B h1{margin:0 0 2px;font:400 clamp(30px,5vw,44px)/1 var(--px);color:var(--gold);letter-spacing:.08em;text-align:center}
+.B .sub{text-align:center;color:#b9b3d8;margin:0 0 14px}
+.B .prog{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:16px;font:400 18px/1 var(--px)}.B .prog i{width:22px;height:22px;border:3px solid #000;background:#2b2f55}.B .prog i.on{background:var(--green)}
+.B .sel{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:760px){.B .sel{grid-template-columns:1fr 1fr}}
+.B .g{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:14px 10px 12px;background:#1b2350;border:3px solid #000;box-shadow:inset 0 0 0 3px #2f3a7a;transition:transform 160ms var(--e)}
+.B .g:active{transform:scale(.97)}@media (hover:hover){.B .g:hover{box-shadow:inset 0 0 0 3px var(--gold)}}
+.B .g .ico{width:72px;height:72px}.B .g b{font:400 26px/1 var(--px)}.B .g small{color:#b9b3d8;font-size:16px;line-height:1.1}
+.B .g.today{grid-column:span 3;flex-direction:row;text-align:left;gap:16px;background:linear-gradient(90deg,#24306b,#1b2350);box-shadow:inset 0 0 0 3px var(--gold)}
+@media (max-width:760px){.B .g.today{grid-column:span 2}}
+.B .g.today .ico{width:96px;height:80px}.B .g.today b{font-size:38px}.B .g.today .btn{margin-left:auto}
+.B .badge{position:absolute;top:-2px;left:-2px;background:var(--gold);color:#000;font:400 13px/1 var(--px);padding:4px 6px 3px;letter-spacing:.1em}
+.B .g .st{font:400 14px/1 var(--px);letter-spacing:.06em;color:var(--gold)}.B .g .st.ok{color:#7ee08f}
+
+/* C · today's checklist */
+.C .today{display:grid;grid-template-columns:1fr 340px;gap:16px}
+@media (max-width:860px){.C .today{grid-template-columns:1fr}}
+.C .list{overflow:hidden}
+.C .head{display:flex;align-items:baseline;justify-content:space-between;padding:14px 16px 10px;border-bottom:3px solid #000;background:var(--gold)}
+.C .head b{font:400 30px/1 var(--px)}.C .head span{font:400 18px/1 var(--px)}
+.C .bar{height:10px;background:#e5d9b8;border-bottom:3px solid #000}.C .bar i{display:block;height:100%;width:40%;background:var(--green)}
+.C .r{display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:12px;padding:12px 16px;border-bottom:2px dashed #d8caa0;transition:background 160ms ease}
+@media (hover:hover){.C .r:hover{background:#fff3c4}}
+.C .r .ico{width:44px;height:44px}.C .r b{font:400 26px/1 var(--px);display:block}.C .r small{font-size:16px}
+.C .r.done b{text-decoration:line-through;text-decoration-thickness:3px;opacity:.6}
+.C .side{display:flex;flex-direction:column;gap:12px}
+.C .inf{background:#0b0630;color:#fff;padding:14px;display:flex;gap:12px;align-items:center}.C .inf b{font:400 26px/1 var(--px)}.C .inf small{color:#cfc6ff}
+.C .xm{padding:12px 14px;background:#3a2414;color:#f6e7c4;border:3px solid #000;box-shadow:0 5px 0 #000}.C .xm b{font:400 22px/1 var(--px);color:#fff}
+
+/* D · the Daily 5 on its own page */
+.D .crumb{display:flex;align-items:center;gap:8px;margin-bottom:12px}.D .crumb a{background:var(--cream);border:3px solid #000;box-shadow:3px 3px 0 #000;padding:6px 10px 4px;font:400 17px/1 var(--px)}
+.D .game{max-width:640px;margin:0 auto}
+.D .q{padding:16px}.D .q h2{margin:0 0 10px;font:400 30px/1.05 var(--px)}.D .in{display:flex;border:3px solid #000;background:#fff}.D .in span{flex:1;padding:12px;font-size:20px;color:#8a8297}.D .in .btn{box-shadow:none;border:0;border-left:3px solid #000}
+.D .timer{height:12px;border:3px solid #000;background:#e5d9b8;margin:12px 0}.D .timer i{display:block;height:100%;width:64%;background:var(--green)}
+.D .next{margin-top:16px;padding:14px}.D .next h3{margin:0 0 10px;font:400 26px/1 var(--px)}
+.D .nx{display:flex;align-items:center;gap:12px;background:#0d1330;color:#fff;padding:12px;border:3px solid #000}.D .nx b{font:400 28px/1 var(--px)}.D .nx small{color:#b9b3d8;display:block}.D .nx .btn{margin-left:auto}
+.D .others{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.D .others a{display:flex;align-items:center;gap:6px;padding:6px 10px 4px;background:var(--cream2);border:2px solid #000;font:400 17px/1 var(--px)}.D .others i{width:22px;height:22px;background:center/contain no-repeat;image-rendering:pixelated}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="wrap" id="root"></div>
+<script src="/duel/sprites.js"></script>
+<script>
+const v=(new URLSearchParams(location.search).get('v')||'A').toUpperCase();
+const uni=k=>{try{return spriteDraw('happy',0,false,KITS.find(x=>x.id===k)||null).replace(/"/g,"'")}catch{return'none'}};
+const I={daily:uni('classic'),rosco:"url('/rosco/host/pasapalabra.png')",millions:"url('/icons/money.png')",stable:"url('/blackjack/art/card-back.png')",duels:"url('/icons/swords.png')",inf:"url('/bg/mode-inf-cut.png')",cal:"url('/xmas/deco/gift-red.png')",kits:uni('stripes'),trophy:"url('/icons/trophy.png')",board:"url('/icons/medal-gold.png')"};
+const hdr=`<div class="top"><span class="brand">UNICORNER</span><span class="nav"><span>☰ Games</span><span class="me"><i style="background-image:${uni('xm-reindeer')}"></i>Pepo</span><span>🏆</span></span></div>`;
+const GAMES=[['rosco','Rosco','No. 32 · 24 letters','Play',''],['millions','Millions','Start with 1,000,000','Play',''],['stable','Stable Hand','Football blackjack','Play','new'],['duels','Duels','2 waiting for you','Open','wait'],['inf','Infinity','5 free, then unlimited','Start','dark']];
+const R=document.getElementById('root');
+if(v==='A')R.innerHTML=hdr+`<div class="A">
+ <div class="mast"><b>Daily football games</b><span>Mon 1 Dec</span></div>
+ <a class="card hero" href="#"><span class="side"><span>MON<big>1</big>DEC</span></span><span class="main"><span class="chip">Today's main game</span><h2 style="margin-top:8px">Daily 5</h2><p class="mute">Five football questions, 30 seconds each. Rare answers score more.</p><span class="slots"><i></i><i></i><i></i><i></i><i></i></span><span class="btn go">Play today's Daily 5 ▶</span></span></a>
+ <div class="lab">More games today</div>
+ <div class="grid">${GAMES.map(([k,n,s,b,f])=>`<a class="card tile${f==='dark'?' dark':''}" href="#"><span class="row"><i class="ico" style="background-image:${I[k]}"></i><span><b>${n}</b>${f==='new'?' <span class="chip">New</span>':f==='wait'?' <span class="chip wait">2</span>':''}</span></span><small>${s}</small><span class="btn" style="align-self:flex-start;margin-top:auto">${b} ▶</span></a>`).join('')}</div>
+ <div class="lab">Your stuff</div>
+ <div class="more"><a class="card" href="#"><i style="background-image:${I.cal}"></i>Advent calendar</a><a class="card" href="#"><i style="background-image:${I.kits}"></i>Kits</a><a class="card" href="#"><i style="background-image:${I.trophy}"></i>Trophies</a><a class="card" href="#"><i style="background-image:${I.board}"></i>Leaderboards</a></div></div>`;
+if(v==='B')R.innerHTML=hdr+`<div class="B"><div class="scr"><h1>SELECT GAME</h1><p class="sub">Mon 1 Dec · new games every day at midnight</p>
+ <div class="prog">TODAY <i class="on"></i><i class="on"></i><i></i><i></i><i></i> 2 OF 5 PLAYED</div>
+ <div class="sel"><a class="g today" href="#"><span class="badge">TODAY</span><i class="ico" style="background-image:${I.daily}"></i><span><b>Daily 5</b><small style="display:block">Five questions, rare answers score more</small><span class="st">NOT PLAYED YET</span></span><span class="btn go">Play ▶</span></a>
+ ${GAMES.map(([k,n,s,b,f],i)=>`<a class="g" href="#"><i class="ico" style="background-image:${I[k]}"></i><b>${n}</b><small>${s}</small><span class="st${i===0?' ok':''}">${i===0?'✓ PLAYED · 18 LETTERS':f==='wait'?'2 WAITING':f==='dark'?'ANYTIME':'PLAY ▶'}</span></a>`).join('')}</div></div></div>`;
+if(v==='C')R.innerHTML=hdr+`<div class="C"><div class="today"><div class="card list"><div class="head"><b>Today at Unicorner</b><span>2 of 5 played</span></div><div class="bar"><i></i></div>
+ <a class="r" href="#"><i class="ico" style="background-image:${I.daily}"></i><span><b>Daily 5</b><small class="mute">Five questions · 3 min</small></span><span class="btn go">Play ▶</span></a>
+ <a class="r done" href="#"><i class="ico" style="background-image:${I.rosco}"></i><span><b>Rosco</b><small class="mute">You got 18 of 24</small></span><span class="chip done">✓ Done</span></a>
+ <a class="r done" href="#"><i class="ico" style="background-image:${I.millions}"></i><span><b>Millions</b><small class="mute">You kept 250,000</small></span><span class="chip done">✓ Done</span></a>
+ <a class="r" href="#"><i class="ico" style="background-image:${I.stable}"></i><span><b>Stable Hand</b><small class="mute">Football blackjack</small></span><span class="btn">Play</span></a>
+ <a class="r" href="#"><i class="ico" style="background-image:${I.duels}"></i><span><b>Duels</b><small class="mute">2 waiting for you</small></span><span class="btn">Open</span></a></div>
+ <div class="side"><a class="inf" href="#" style="border:3px solid #000;box-shadow:0 5px 0 #000"><i class="ico" style="background-image:${I.inf};width:80px"></i><span><b>Infinity</b><small style="display:block">Play anytime · 5 free questions</small></span></a>
+ <a class="xm" href="#"><b>🎄 Advent calendar</b><br>Door 1 is waiting</a>
+ <div class="card" style="padding:12px 14px"><b style="font:400 22px/1 var(--px)">Your stuff</b><p class="mute" style="margin:6px 0 0">Kits · Backgrounds · Trophies · Leaderboards</p></div></div></div></div>`;
+if(v==='D')R.innerHTML=hdr+`<div class="D"><div class="crumb"><a href="#">← All games</a></div><div class="game">
+ <div class="card q"><span class="chip">Q2 of 5</span><h2 style="margin-top:8px">Name a player who scored in a Champions League final</h2><div class="timer"><i></i></div><div class="in"><span>Type a player…</span><span class="btn">Go</span></div></div>
+ <div class="card next"><h3>After your game</h3><a class="nx" href="#"><i class="ico" style="background-image:${I.rosco}"></i><span><b>Next: today's Rosco</b><small>24 letters, 5 minutes</small></span><span class="btn">Play ▶</span></a>
+ <div class="others">${[['millions','Millions'],['stable','Stable Hand'],['duels','Duels'],['inf','Infinity']].map(([k,n])=>`<a href="#"><i style="background-image:${I[k]}"></i>${n}</a>`).join('')}</div></div></div></div>`;
+document.fonts.ready.then(()=>document.body.dataset.ready=1);
+</script></body></html>

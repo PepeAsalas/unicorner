@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en"><head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PPT4FJC4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>Unicorner · Daily 5 (2027 preview)</title>
+<link rel="preload" href="/fonts/jersey10.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="ds.css">
+<style>
+/* ── hero: the question, the unicorn, the pitch ── */
+.hero{position:relative;display:grid;grid-template-columns:1fr auto;align-items:end;gap:8px;padding:28px 0 18px}
+.hero h1{font:400 clamp(40px,10.5vw,64px)/.95 var(--f-display);margin:0;text-transform:uppercase;text-shadow:3px 3px 0 var(--ink)}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero .uni{width:clamp(110px,30vw,170px);aspect-ratio:36/30;margin-bottom:-6px}
+.hero::after{content:"";position:absolute;left:calc(-1*var(--gutter));right:calc(-1*var(--gutter));bottom:0;border-top:3px solid rgba(255,255,255,.75)}
+.label{display:flex;align-items:center;gap:10px;margin:22px 0 10px;font:400 20px/1 var(--f-display);text-transform:uppercase;text-shadow:2px 2px 0 var(--ink)}
+.label small{font:17px var(--f-body);text-transform:none;color:var(--sand);text-shadow:none}
+.label::after{content:"";flex:1;border-top:2px dashed rgba(255,255,255,.5)}
+
+/* ── the ticket ── */
+.ticket{display:grid;grid-template-columns:76px 1fr}
+.stub{background:var(--gold);border-right:3px dashed var(--ink);display:grid;place-content:center;text-align:center;padding:12px 4px;font:400 18px/1 var(--f-display);text-transform:uppercase}
+.stub b{display:block;font-size:46px;line-height:.9;margin:4px 0}
+.tk{padding:14px 14px 16px;display:grid;gap:12px}
+.tk-top{display:flex;justify-content:space-between;align-items:baseline;font:400 18px/1 var(--f-display);text-transform:uppercase}
+.tk-top a{font:18px var(--f-body);text-transform:none}
+.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.slot{display:grid;gap:4px;text-align:center;font:400 14px/1 var(--f-display);text-transform:uppercase;color:#5d566b}
+.slot i{aspect-ratio:1;max-height:60px;width:100%;border:2px solid var(--ink);background:repeating-linear-gradient(45deg,var(--cream) 0 6px,var(--sand) 6px 8px);display:grid;place-items:center;font:400 22px/1 var(--f-display);font-style:normal;color:#8a8298}
+.slot.got i{color:var(--chalk);font-size:19px;background:var(--c)}
+.play{width:100%;min-height:64px;font-size:clamp(22px,6.4vw,30px);white-space:nowrap;padding:0 10px}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;font-size:18px;color:#5d566b}.meta>span{white-space:nowrap}
+.meta b{color:var(--ink);font-weight:400}
+.score{display:flex;align-items:baseline;gap:10px}
+.score b{font:400 64px/.9 var(--f-display)}
+.score span{font:400 22px/1 var(--f-display);color:#5d566b}
+.next{font-size:19px;color:#5d566b}.next b{font:400 22px/1 var(--f-display);color:var(--ink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* chips enter one by one, only right after a game */
+.slot.got i{animation:pop 260ms var(--ease-out) both;animation-delay:calc(var(--n)*60ms)}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+
+/* ── how it works ── */
+.how{display:grid;gap:10px}
+.how li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;font-size:19px}
+.how ol{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:s}
+.how li::before{counter-increment:s;content:counter(s);font:400 20px/28px var(--f-display);text-align:center;background:var(--gold);border:2px solid var(--ink)}
+.how .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.how .chip{font-size:16px}
+
+/* ── board ── */
+.tabs{display:flex;gap:6px}
+.tab{font:400 17px/1 var(--f-display);padding:6px 8px 5px;border:2px solid var(--gold);background:none;color:var(--gold);cursor:pointer}
+.tab[aria-selected=true]{background:var(--gold);color:var(--ink)}
+.board-foot{display:flex;justify-content:space-between;align-items:center;padding:10px var(--s3);border-top:2px solid var(--sand);font-size:18px}
+
+/* ── more games ── */
+.more{display:flex;align-items:center;gap:12px;padding:12px 14px;text-decoration:none}
+.more .icons{display:flex}
+.more .icons img{width:44px;height:44px;object-fit:cover;border:2px solid var(--ink);margin-left:-10px;background:var(--night)}
+.more .icons img:first-child{margin-left:0}
+.more b{display:block;font:400 24px/1 var(--f-display)}.more>span>span{font-size:17px;color:#5d566b}
+.more .go{margin-left:auto;font:400 28px/1 var(--f-display)}
+
+footer{margin:40px 0 0;padding:24px 0 48px;border-top:3px solid rgba(255,255,255,.5);font-size:18px}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+footer a{color:var(--sand)}
+
+@media (min-width:960px){
+  .layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
+  .layout>.side{position:sticky;top:76px}
+  .hero{grid-column:1/-1}
+  .main .rail{grid-auto-flow:row;grid-template-columns:1fr 1fr;overflow:visible}
+}
+
+/* preview-only switch */
+.pv{position:fixed;left:10px;bottom:10px;z-index:60;display:flex;gap:4px;padding:4px;background:var(--ink);border:2px solid var(--gold)}
+.pv button{font:400 15px/1 var(--f-display);padding:6px 8px 5px;border:0;background:none;color:var(--gold);cursor:pointer}
+.pv button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+</style></head>
+<body>
+<header class="hdr"><div class="wrap">
+  <a class="logo" href="#"><span class="uni" data-kit></span>Unicorner</a>
+  <span class="sp"></span>
+  <a class="hbtn" href="#games">Games ▾</a>
+  <button class="hbtn" type="button" aria-label="Trophies">🏆</button>
+  <button class="hbtn" type="button" aria-label="Your kit and profile"><span class="uni" data-kit></span></button>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>How deep is your <em>ball knowledge?</em></h1>
+    <span class="uni" data-kit data-mood="happy" aria-hidden="true"></span>
+  </section>
+
+  <div class="layout">
+    <div class="main">
+      <h2 class="label">Today <small id="lbl-sub">new game every day at midnight</small></h2>
+      <article class="card ticket enter" id="ticket" aria-live="polite"></article>
+      <div id="after"></div>
+    </div>
+
+    <aside class="side">
+      <h2 class="label">Ranking</h2>
+      <section class="card">
+        <div class="card-bar"><span>Today</span><span class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true">Everyone</button><button class="tab" role="tab" aria-selected="false">Friends</button></span></div>
+        <div class="lb" id="lb"></div>
+        <div class="board-foot"><span id="lb-n">2,148 players today</span><a href="#">Full ranking →</a></div>
+      </section>
+
+      <h2 class="label" id="games">More games</h2>
+      <a class="card more" href="#">
+        <span class="icons"><img src="/bg/rosco-wide.webp" alt=""><img src="/millon/art/studio-landscape.png" alt=""><img src="/blackjack/art/table-wide.webp" alt=""><img src="/bg/mode-duel-v2.webp" alt=""></span>
+        <span><b>All games</b><span>Rosco, Millions, Stable Hand, Duels</span></span><span class="go">›</span>
+      </a>
+    </aside>
+  </div>
+
+  <h2 class="label">How it works</h2>
+  <section class="card card-in how">
+    <ol>
+      <li><span>Five football questions, 30 seconds each. Every question has many right answers.</span></li>
+      <li><span>The rarer your answer, the more it scores:<span class="row"><span class="chip tapin">Tap-in 10</span><span class="chip header">Header 30</span><span class="chip volley">Volley 60</span><span class="chip bicycle">Bicycle 85</span><span class="chip screamer">Screamer 100</span></span></span></li>
+      <li><span>Same five for everyone. Come back tomorrow to keep your streak.</span></li>
+    </ol>
+  </section>
+
+  <footer>
+    <nav><a href="#">How to play</a><a href="#">Past answers</a><a href="#">About</a><a href="#">Contact</a><a href="#">Privacy</a><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">Español</a><a href="#">Português</a></nav>
+  </footer>
+</main>
+
+<div class="pv" role="group" aria-label="Preview state"><button type="button" data-st="new">Not played</button><button type="button" data-st="played">Played</button><button type="button" data-st="real">Mine</button></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="/duel/sprites.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const ls=k=>{try{return localStorage.getItem(k)}catch{return null}};
+const day=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Amsterdam',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const gameNo=Math.round((Date.parse(day)-Date.parse('2026-09-18'))/864e5)+1;
+const D=new Date(day+'T12:00:00Z');
+const kitObj=()=>{try{const id=ls('uc-kit');return KITS.find(k=>k.id===id)||null}catch{return null}};
+const drawKits=()=>document.querySelectorAll('[data-kit]').forEach(e=>{try{const k=e.dataset.kit?KITS.find(x=>x.id===e.dataset.kit):kitObj();e.style.backgroundImage=spriteDraw(e.dataset.mood||'happy',0,false,k)}catch{}});
+const TIER=[[100,'screamer','#c8473b'],[85,'bicycle','#ff6fb5'],[60,'volley','#7c4dff'],[30,'header','#2f9a62'],[10,'tapin','#6b6878'],[0,'miss','#1d1a2b']];
+const tier=p=>TIER.find(t=>p>=t[0]);
+const streak=()=>{let n=0;try{let d=new Date(day+'T12:00:00Z');while(ls('unicorner-played-'+d.toISOString().slice(0,10))){n++;d=new Date(d-864e5)}}catch{}return n};
+const untilMidnight=()=>{const now=new Date(),am=new Date(now.toLocaleString('en-US',{timeZone:'Europe/Amsterdam'}));const m=(24*60)-(am.getHours()*60+am.getMinutes());return `${Math.floor(m/60)}h ${String(m%60).padStart(2,'0')}m`};
+let cats=['country','club','player','manager','club'];
+fetch('/daily/'+day+'.json').then(r=>r.json()).then(j=>{cats=j.questions.map(q=>q.answer_type||'?');render()}).catch(()=>{});
+
+let state=new URLSearchParams(location.search).get('state')||(ls('unicorner-played-'+day)?'real':'new');
+function played(){
+  if(state==='played')return{score:340,picks:[100,60,30,0,85]};
+  try{const r=JSON.parse(ls('unicorner-played-'+day));if(r&&Array.isArray(r.picks))return{score:r.score,picks:r.picks.map(x=>Array.isArray(x)?x[2]:0)}}catch{}
+  return null}
+
+function render(){
+  const p=state==='new'?null:played(),s=streak()||(state==='played'?12:0);
+  const stub=`<div class="stub">${D.toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'})}<b>${D.getUTCDate()}</b>${D.toLocaleDateString('en-GB',{month:'short',timeZone:'UTC'})}</div>`;
+  const slots=cats.map((c,i)=>{if(!p)return`<span class="slot"><i>?</i>${c}</span>`;const t=tier(p.picks[i]||0);return`<span class="slot got" style="--c:${t[2]};--n:${i}"><i>${p.picks[i]||'✗'}</i>${c}</span>`}).join('');
+  $('ticket').innerHTML=stub+(p?`<div class="tk">
+      <div class="tk-top"><span>Daily 5 · #${gameNo}</span><span>🔥 ${s}</span></div>
+      <div class="score"><b>${p.score}</b><span>points</span></div>
+      <div class="slots">${slots}</div>
+      <div class="row2"><button class="btn" type="button" id="share">Share</button><a class="btn secondary" href="#">Answers</a></div>
+      <p class="next" style="margin:0">Next game in <b id="cd">${untilMidnight()}</b></p></div>`
+    :`<div class="tk">
+      <div class="tk-top"><span>Daily 5 · #${gameNo}</span><a href="#">How to play</a></div>
+      <a class="btn go play" href="/">Play today's game</a>
+      <div class="slots">${slots}</div>
+      <div class="meta"><span>5 questions · <b>3 min</b></span><span>${s?`🔥 <b>${s}</b>-day streak`:'Start a streak today'}</span></div></div>`);
+  $('lbl-sub').textContent=p?'done for today':'new game every day at midnight';
+  $('after').innerHTML=p?`<h2 class="label">Up next <small>if you fancy more</small></h2>
+    <div class="rail">
+      <a class="card mini" href="#"><img src="/bg/mode-inf-v3.png" alt=""><span><b>Infinity</b><span>Every past Daily 5</span></span></a>
+      <a class="card mini" href="#"><img src="/bg/rosco-wide.webp" alt=""><span><b>Rosco</b><span>A to Z in 5 minutes</span></span></a>
+      <a class="card mini" href="#"><img src="/blackjack/art/table-wide.webp" alt=""><span><b>Stable Hand</b><span>Don't go bust</span></span></a>
+      <a class="card mini" href="#"><img src="/millon/art/studio-landscape.png" alt=""><span><b>Millions</b><span>Keep the million</span></span></a>
+    </div>`:'';
+  const sh=$('share');if(sh)sh.onclick=()=>toast('✓ Result copied. Paste it to your mates.');
+  document.querySelectorAll('.pv button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st===state));
+  drawKits();
+}
+const LB=[['momspaghetty','leopard',412],['Zizou10','stripes',395],['pepo','rainbow',380],['ballknower','zebra',366],['Kaka_22','gold',351]];
+$('lb').innerHTML=LB.map(([n,k,s],i)=>`<div class="lb-row"><span class="rk">${i+1}</span><span class="uni" data-kit="${k}"></span><span>${n}</span><span class="sc">${s}</span></div>`).join('');
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t)));
+document.querySelectorAll('.pv button').forEach(b=>b.onclick=()=>{state=b.dataset.st;render()});
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2200)}
+setInterval(()=>{const c=$('cd');if(c)c.textContent=untilMidnight()},30000);
+render();
+</script>
+</body></html>

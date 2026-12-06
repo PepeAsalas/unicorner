@@ -1,0 +1,121 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Relay mockups</title>
+<style>
+@font-face{font-family:'Jersey 10';src:url(/fonts/jersey10.woff2)}@font-face{font-family:VT323;src:url(/fonts/vt323.woff2)}@font-face{font-family:Barlow;src:url(/fonts/barlow-600.woff2);font-weight:600}
+:root{--ink:#1d1a2b;--cream:#fbf6e8;--cream2:#f6eed8;--gold:#f2c230;--red:#c8473b;--green:#2fbf71;--navy:#0b0630;--px:'Jersey 10',monospace;--lab:VT323,monospace;--e:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#1f5e39 url(/bg/pitch-tall.webp) center top/cover fixed;font:400 18px/1.3 var(--lab);color:var(--ink)}
+@media (min-width:800px){body{background-image:url(/bg/pitch-wide.webp)}}
+a,button{all:unset;box-sizing:border-box;cursor:pointer}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 48px}.wrap.wide{max-width:1080px}
+.top{display:flex;align-items:center;gap:8px;margin-bottom:18px}
+.brand{background:var(--cream);border:3px solid #000;box-shadow:4px 4px 0 #000;padding:6px 12px 4px;font:400 24px/1 var(--px)}
+.nav{display:flex;gap:6px;margin-left:auto}.nav span{background:var(--cream);border:3px solid #000;box-shadow:3px 3px 0 #000;padding:7px 9px 5px;font:400 16px/1 var(--px);display:flex;align-items:center;gap:6px}
+.nav i{width:24px;height:20px;background:center/contain no-repeat;image-rendering:pixelated}
+.btn{display:inline-grid;place-items:center;padding:12px 18px 10px;background:var(--gold);border:3px solid #000;box-shadow:0 4px 0 #000;font:400 21px/1 var(--px);letter-spacing:.04em;text-transform:uppercase;transition:transform 140ms var(--e),box-shadow 140ms var(--e)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #000}.btn.go{background:var(--green);color:#082414}
+.card{background:var(--cream);border:3px solid #000;box-shadow:0 5px 0 #000}
+.chip{display:inline-block;font:400 14px/1 var(--px);letter-spacing:.08em;padding:4px 7px 3px;border:2px solid #000;background:var(--gold);text-transform:uppercase}
+.mute{color:#5b5470}
+.title{color:#fff;text-shadow:3px 3px 0 #000;font:400 clamp(40px,8vw,64px)/.92 var(--px);margin:6px 0 4px}
+.title em{font-style:normal;color:var(--gold)}
+.lab{color:#fff;text-shadow:2px 2px 0 #000;font:400 15px/1 var(--px);letter-spacing:.12em;text-transform:uppercase;margin:24px 0 10px;display:flex;align-items:center;gap:10px}
+.lab::after{content:"";flex:1;height:3px;background:repeating-linear-gradient(90deg,rgba(251,246,232,.55) 0 8px,transparent 8px 14px)}
+.host{image-rendering:auto}
+
+/* the game hero (each game has its own landing page, built the same way) */
+.hero{display:grid;grid-template-columns:118px 1fr;overflow:hidden}
+.hero .date{background:var(--gold);border-right:3px dashed #000;display:grid;place-items:center;text-align:center;font:400 20px/1 var(--px);padding:10px}.hero .date big{display:block;font-size:56px;line-height:.9}
+.hero .main{padding:16px}.hero h2{margin:0 0 6px;font:400 38px/1 var(--px)}.hero p{margin:0 0 12px}
+.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}.slots i{height:40px;border:3px dashed #000;background:repeating-linear-gradient(45deg,#efe3c4 0 6px,#f8efd6 6px 12px)}
+.hero .btn{width:100%}
+.hero.rosco .date{background:#2f6bff;color:#fff}.hero.rosco .main{background:linear-gradient(#fbf6e8,#eef3ff)}
+@media (max-width:600px){.hero{grid-template-columns:80px 1fr}.hero .date{font-size:16px}.hero .date big{font-size:40px}.hero h2{font-size:32px}}
+
+/* the relay: today's games as a track, the baton is your unicorn */
+.relay{padding:14px 16px 16px}
+.relay h3{margin:0;font:400 26px/1 var(--px);display:flex;align-items:baseline;gap:10px}.relay h3 small{font:400 16px var(--lab);color:#5b5470}
+.track{position:relative;display:grid;grid-template-columns:repeat(5,1fr);margin:40px 0 6px}
+.track::before{content:"";position:absolute;left:10%;right:10%;top:27px;height:6px;background:repeating-linear-gradient(90deg,#1d1a2b 0 10px,transparent 10px 16px)}
+.track .fill{position:absolute;left:10%;top:27px;height:6px;width:var(--w);background:var(--green);transition:width 600ms var(--e)}
+.leg{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.leg .dot{width:60px;height:60px;border:3px solid #000;background:#fff center/76% no-repeat;image-rendering:pixelated;box-shadow:0 4px 0 #000;position:relative}
+.leg.done .dot{background-color:#c9f2d9}.leg.done .dot::after{content:"✓";position:absolute;right:-8px;top:-8px;width:22px;height:22px;display:grid;place-items:center;background:var(--green);border:2px solid #000;font:400 16px/1 var(--px)}
+.leg.next .dot{background-color:#fff3c4;outline:3px solid var(--gold);outline-offset:3px;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{outline-color:#fff8da}}
+.leg b{font:400 18px/1 var(--px)}.leg small{font-size:14px;color:#5b5470;line-height:1}
+.leg .uni{position:absolute;top:-30px;width:46px;height:38px;background:center/contain no-repeat;image-rendering:pixelated}
+.relay .nextrow{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px;background:#0d1330;color:#fff;border:3px solid #000}
+.relay .nextrow img{width:64px;height:64px}.relay .nextrow b{font:400 28px/1 var(--px);display:block}.relay .nextrow small{color:#b9b3d8}.relay .nextrow .btn{margin-left:auto}
+@media (max-width:600px){.leg .dot{width:46px;height:46px}.track::before,.track .fill{top:20px}.leg b{font-size:15px}.leg small{display:none}.relay .nextrow img{width:48px;height:48px}.relay .nextrow b{font-size:22px}}
+
+/* Infinity: the Daily 5's own "keep going" (and the archive for every other game) */
+.inf{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;padding:16px;background:radial-gradient(ellipse at 85% 120%,#7c4dff 0,transparent 55%),var(--navy);color:#fff;border:3px solid #000;box-shadow:0 5px 0 #000}
+.inf::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#9fd8ff 1px,transparent 1.5px);background-size:37px 31px,53px 41px;background-position:0 0,17px 11px;opacity:.7}
+.inf .coin{position:relative;flex:none;width:58px;height:58px;display:grid;place-items:center;border:3px solid #000;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe98a,#f2c230 45%,#c98f12);color:#1d1a2b;font:400 34px/1 var(--px);box-shadow:0 0 0 4px rgba(124,77,255,.6)}
+.inf span{position:relative}.inf b{font:400 30px/1 var(--px);display:block}.inf small{color:#cfc6ff;font-size:17px}.inf .btn{position:relative;margin-left:auto;background:transparent;color:var(--gold);border-color:var(--gold);box-shadow:none}
+
+/* score card at the end of a game */
+.score{display:flex;align-items:center;gap:16px;padding:16px;background:#1e4486;color:#fff;border:3px solid #000;box-shadow:0 5px 0 #000}
+.score .num{background:#0b0e24;border:3px solid #000;padding:8px 14px 6px;font:400 54px/1 var(--px);color:var(--gold)}
+.score b{font:400 30px/1 var(--px);display:block}.score small{color:#cfd8ff}
+.score .sp{width:84px;height:70px;background:center/contain no-repeat;image-rendering:pixelated}
+
+/* friends (signed in) */
+.fr{padding:0;overflow:hidden}.fr .h{display:flex;justify-content:space-between;align-items:baseline;padding:12px 16px 10px;background:var(--gold);border-bottom:3px solid #000}.fr .h b{font:400 24px/1 var(--px)}
+.fr table{width:100%;border-collapse:collapse;font:400 18px/1 var(--lab)}.fr th{font:400 15px/1 var(--px);letter-spacing:.06em;text-align:center;padding:8px 4px;color:#5b5470;border-bottom:2px solid #d8caa0}.fr th:first-child,.fr td:first-child{text-align:left;padding-left:14px}
+.fr td{padding:9px 4px;text-align:center;border-bottom:2px dashed #e5d9b8}.fr td i{display:inline-block;width:26px;height:22px;background:center/contain no-repeat;image-rendering:pixelated;vertical-align:-5px;margin-right:6px}
+.fr tr.me td{background:#fff3c4}.fr .w{color:#1f9a3a}.fr .no{color:#b8ad8f}
+
+/* lobby */
+.lobby{display:grid;grid-template-columns:1fr 340px;gap:16px;align-items:start}
+@media (max-width:900px){.lobby{grid-template-columns:1fr}}
+.hi{display:flex;align-items:flex-end;gap:12px;margin:6px 0 14px}.hi .me{width:96px;height:80px;background:center/contain no-repeat;image-rendering:pixelated}
+.hi b{font:400 44px/.95 var(--px);color:#fff;text-shadow:3px 3px 0 #000}.hi small{display:block;color:#fff;text-shadow:1px 1px 0 #000}
+.duelc{display:flex;align-items:center;gap:12px;padding:12px 14px}.duelc img{width:46px;height:46px;image-rendering:pixelated}.duelc b{font:400 24px/1 var(--px)}
+.feed{padding:12px 14px}.feed p{margin:6px 0;font-size:17px}.feed p b{font:400 18px var(--px)}
+.streak{display:flex;gap:10px;padding:12px 14px;align-items:center}.streak big{font:400 46px/1 var(--px);color:var(--red)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="root"></div>
+<script src="/duel/sprites.js"></script>
+<script>
+const v=new URLSearchParams(location.search).get('v')||'home';
+const kit=k=>{try{return spriteDraw('happy',0,false,KITS.find(x=>x.id===k)||null).replace(/"/g,"'")}catch{return'none'}};
+const IC={d5:kit('classic'),rosco:"url('/rosco/host/pasapalabra.png')",millions:"url('/icons/money.png')",stable:"url('/blackjack/art/horacio-idle.png')",duels:"url('/icons/swords.png')"};
+const hdr=`<div class="top"><span class="brand">UNICORNER</span><span class="nav"><span>☰ Games</span>${v==='home'||v==='end'?'':''}<span><i style="background-image:${kit('xm-reindeer')}"></i>Pepo</span><span>🏆</span></span></div>`;
+const LEGS=[['d5','Daily 5','5 questions'],['rosco','Rosco','24 letters'],['millions','Millions','1,000,000'],['stable','Stable Hand','blackjack'],['duels','Duels','2 waiting']];
+const relay=(done,next,title)=>`<div class="card relay"><h3>Today's relay <small>${done} of 5 · finish all 5 for a 🔥 relay streak</small></h3>
+ <div class="track" style="--w:${Math.max(0,(done-1))*20}%"><i class="fill"></i>${LEGS.map(([k,n,s],i)=>`<div class="leg${i<done?' done':''}${i===next?' next':''}">${i===next?`<i class="uni" style="background-image:${kit('xm-reindeer')}"></i>`:''}<i class="dot" style="background-image:${IC[k]}"></i><b>${n}</b><small>${s}</small></div>`).join('')}</div>
+ ${next!=null?`<a class="nextrow" href="#"><img class="host" src="${next===1?'/rosco/host/point.png':'/rosco/host/happy-talk.png'}" alt=""><span><b>${title}</b><small>${next===1?'24 letters, one question each. 5 minutes.':'Start with a million, keep as much as you can.'}</small></span><span class="btn go">Play ▶</span></a>`:''}</div>`;
+const friends=`<div class="card fr"><div class="h"><b>Your friends today</b><span class="mute">Unicorner League</span></div><table>
+ <tr><th>Player</th><th>Daily 5</th><th>Rosco</th><th>Millions</th></tr>
+ <tr class="me"><td><i style="background-image:${kit('xm-reindeer')}"></i>You</td><td class="w">342</td><td>18</td><td class="no">–</td></tr>
+ <tr><td><i style="background-image:${kit('stripes')}"></i>Juan</td><td>310</td><td class="w">21</td><td>400k</td></tr>
+ <tr><td><i style="background-image:${kit('hoops')}"></i>Laken</td><td>285</td><td class="no">–</td><td class="w">1M</td></tr>
+ <tr><td><i style="background-image:${kit('checks')}"></i>Momo</td><td class="no">–</td><td>15</td><td class="no">–</td></tr></table></div>`;
+const R=document.getElementById('root');
+if(v==='home')R.innerHTML=`<div class="wrap">${hdr}
+ <h1 class="title">How deep is your<br><em>ball knowledge?</em></h1>
+ <div class="card hero" style="margin-top:14px"><span class="date">MON<big>1</big>DEC</span><span class="main"><span class="chip">Daily 5 · No. 75</span><h2 style="margin-top:8px">Today's five questions</h2><p class="mute">30 seconds each. Name an answer: the rarer it is, the more it scores.</p><span class="slots"><i></i><i></i><i></i><i></i><i></i></span><span class="btn go">Play today's game ▶</span></span></div>
+ <div class="lab">Also today</div>${relay(0,null)}
+ <p style="color:#fff;text-shadow:1px 1px 0 #000;text-align:center;margin-top:18px">New games every day at midnight · <u>All games</u></p></div>`;
+if(v==='end')R.innerHTML=`<div class="wrap">${hdr}
+ <div class="score"><i class="sp" style="background-image:${kit('xm-reindeer')}"></i><span><b>Full time!</b><small>You beat 72% of today's players</small></span><span class="num" style="margin-left:auto">342</span></div>
+ <div class="lab">Keep going</div>
+ <a class="inf" href="#"><i class="coin">∞</i><span><b>Infinity</b><small>Same game, no daily limit. 5 free questions.</small></span><span class="btn">Play ▶</span></a>
+ <div class="lab">Keep playing</div>${relay(1,1,"Next: today's Rosco")}
+ <div class="lab">Your friends</div>${friends}</div>`;
+if(v==='rosco')R.innerHTML=`<div class="wrap">${hdr}
+ <div class="score" style="background:#2f6bff"><img class="host" src="/rosco/host/celebrate.png" style="width:84px;height:84px" alt=""><span><b>Rosco done!</b><small>18 of 24 letters · 3:12 left</small></span><span class="num" style="margin-left:auto">18</span></div>
+ <div class="lab">Missed a Rosco?</div>
+ <a class="inf" href="#"><i class="coin">∞</i><span><b>Every past Rosco</b><small>31 Roscos in Infinity, one more every day</small></span><span class="btn">Open ▶</span></a>
+ <div class="lab">Keep playing</div>${relay(2,2,"Next: today's Millions")}</div>`;
+if(v==='lobby')R.innerHTML=`<div class="wrap wide">${hdr}
+ <div class="hi"><i class="me" style="background-image:${kit('xm-reindeer')}"></i><span><b>Hi Pepo</b><small>Monday 1 December · 2 of 5 played today</small></span></div>
+ <div class="lobby"><div>${relay(2,2,"Next: today's Millions")}<div class="lab">Your friends today</div>${friends}</div>
+ <div style="display:flex;flex-direction:column;gap:14px">
+  <div class="card duelc"><img src="/icons/swords.png" alt=""><span><b>2 duels waiting</b><br><small class="mute">Juan challenged you · your turn vs Momo</small></span><span class="btn" style="margin-left:auto">Open</span></div>
+  <div class="card streak"><big>🔥 12</big><span><b style="font:400 22px var(--px)">Day streak</b><br><small class="mute">Relay streak: 3 days</small></span></div>
+  <div class="card feed"><b style="font:400 22px var(--px)">What happened</b><p><b>Juan</b> got a Screamer in the Daily 5</p><p><b>Laken</b> kept the full million</p><p><b>Momo</b> unlocked the Grinch kit</p></div>
+  <a class="inf" href="#"><i class="coin">∞</i><span><b>Infinity</b><small>Play anytime</small></span></a></div></div></div>`;
+</script></body></html>
