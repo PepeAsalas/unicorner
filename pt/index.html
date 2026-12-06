@@ -2315,7 +2315,15 @@ const ansEs=(q,i)=>(ANS_ES[answerType(q)]||['una respuesta','esa respuesta'])[i]
 const answerPlaceholder=q=>PT?`Digite ${ansPt(q,0)}`:ES?`Escribe ${ansEs(q,0)}`:`Type a ${answerLabel(q)}`;
 // VAR check: a common wrong answer gets a short reason instead of the generic message
 const varWhy=t=>PT&&t.why_pt?t.why_pt:ES&&t.why_es?t.why_es:t.why,varEsc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function varCheck(el,t){const box=d=>`<div class="var-box"><span class="var-tag">VAR</span><span class="var-body"><b>${d?`${L('CHECK COMPLETE','REVISIÓN COMPLETA',"CHECAGEM CONCLUÍDA")} · <em>${L('NO GOAL','NO ES GOL',"GOL ANULADO")}</em>`:L('CHECKING…','REVISANDO…',"CHECANDO…")}</b>${d?`<span>${varEsc(varWhy(t))}</span>`:''}</span></div>`;
+// a reason must never give away a right answer: any answer of the question it names is blacked out
+const VAR_ACC={a:'aáàâãäå',e:'eéèêë',i:'iíìîï',o:'oóòôõöø',u:'uúùûü',n:'nñ',c:'cç',y:'yý',s:'sš',z:'zž'};
+function varRedact(txt,t,q){if(!q||!Array.isArray(q.answers))return varEsc(txt);const own=norm(t.name||'');const terms=new Set();
+ for(const a of q.answers){const names=[a.name,a.name_es,a.name_pt,...(a.aliases||[])].filter(Boolean);for(const x of names){terms.add(x);const w=String(x).trim().split(/\s+/);if(w.length>1&&w[w.length-1].length>=4)terms.add(w[w.length-1])}}
+ const list=[...terms].filter(x=>String(x).length>=3&&!own.includes(norm(x))).sort((a,b)=>b.length-a.length);if(!list.length)return varEsc(txt);
+ const pat=x=>[...String(x).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()].map(c=>VAR_ACC[c]?`[${VAR_ACC[c]}]`:c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('');
+ let re;try{re=new RegExp(`(?<![\\p{L}])(?:${list.map(pat).join('|')})(?![\\p{L}])`,'giu')}catch{return varEsc(txt)}
+ return String(txt).split(re).map(varEsc).join('<span class="var-x" aria-label="hidden answer">█████</span>')}
+function varCheck(el,t,q){const box=d=>`<div class="var-box"><span class="var-tag">VAR</span><span class="var-body"><b>${d?`${L('CHECK COMPLETE','REVISIÓN COMPLETA',"CHECAGEM CONCLUÍDA")} · <em>${L('NO GOAL','NO ES GOL',"GOL ANULADO")}</em>`:L('CHECKING…','REVISANDO…',"CHECANDO…")}</b>${d?`<span>${varRedact(varWhy(t),t,q)}</span>`:''}</span></div>`;
  el.className='msg var-msg';el.innerHTML=box(false);clearTimeout(el._var);const now=()=>{if(el.isConnected)el.innerHTML=box(true)};
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)now();else el._var=setTimeout(now,650)}
 // near misses match strictly (full name, a listed spelling, or a person's surname) so a typo of a different answer never gets the wrong reason
@@ -2922,7 +2930,7 @@ function ask(slide){calmDown();document.body.classList.remove('results-view');do
   const trap=!r&&q.traps?.length?trapMatch(typed,q):null;
   if(trap&&trap!=='ambiguous'){track('answer_attempt',{question_id:q.id||slug(q.prompt),position:qi+1,outcome:'trap',elapsed_ms:elapsed(),input_length:typed.trim().length,set_id:dailySetId()});
    track('rejected',{question_id:q.id||slug(q.prompt),prompt:q.prompt,input:typed,matched_known_player:true,outcome:'trap',trap:trap.name,position:qi+1,set_id:dailySetId()});
-   varCheck(msg,trap);playSfx('buzz');inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake');inp.select();return}
+   varCheck(msg,trap,q);playSfx('buzz');inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake');inp.select();return}
   const matchedKnown=r==='ambiguous'||known.has(x)||(isPersonAnswerType(q.answer_type)&&knownLast.has(x));
   const outcome=r==='ambiguous'?'ambiguous':matchedKnown?'wrong_player':'unrecognised';
   track('answer_attempt',{question_id:q.id||slug(q.prompt),position:qi+1,outcome,elapsed_ms:elapsed(),input_length:typed.trim().length,set_id:dailySetId()});
@@ -4634,6 +4642,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .var-box{display:flex;text-align:left;border:3px solid #000;box-shadow:4px 4px 0 rgba(0,0,0,.35);animation:var-in .18s steps(3) both}
 .var-tag{flex:none;display:grid;place-items:center;padding:0 10px;background:#37003c;color:#fff;font:16px "Press Start 2P",monospace;letter-spacing:1px;border-right:3px solid #00ff85}
 .var-body{flex:1;min-width:0;background:#fff;color:#37003c;padding:8px 10px}
+.var-x{display:inline-block;background:#37003c;color:#37003c;border-radius:2px;letter-spacing:-1px;line-height:1;user-select:none}
 .var-body b{display:block;font:9px/1.5 "Press Start 2P",monospace;font-weight:400}
 .var-body em{font-style:normal;color:#e90052}
 .var-body span{display:block;margin-top:4px;font:13px/1.35 var(--lab)}

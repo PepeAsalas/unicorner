@@ -47,7 +47,7 @@ Avoid: tiny lists, plain squad lists, "played for club X in season Y", and anyth
   "answer_count": 26,
   "clash_note": "",
   "answers": [{"name": "Alan Shearer", "aliases": ["Shearer"], "fame": 6}],
-  "traps": [{"name": "Wayne Rooney", "aliases": ["Rooney"], "why": "Rooney never won it: his 26 in 2009-10 was three behind Drogba.", "why_es": "Rooney nunca la ganó: sus 26 de la 2009-10 se quedaron a tres de Drogba."}]
+  "traps": [{"name": "Wayne Rooney", "aliases": ["Rooney"], "why": "Rooney never won it: his 26 in 2009-10 left him three goals short.", "why_es": "Rooney nunca la ganó: sus 26 de la 2009-10 se quedaron a tres goles."}]
 }
 ```
 
@@ -60,7 +60,7 @@ Avoid: tiny lists, plain squad lists, "played for club X in season Y", and anyth
 - `answer_count`: the number of answers.
 - `answers`: EVERY valid answer. `name` is the full name; `aliases` are what people actually type (surname, nickname, spelling without accents, short club name like "Spurs", "Man Utd", "Atleti"). For a club or country with a different Spanish name, add `"name_es"` and also put that name in the aliases.
 - `fame` (how obvious the answer is): 6 = first thing everyone says (10 points), 5 = well known (30), 4 or 3 = a real fan knows it (60), 2 = deep knowledge (85), 1 = almost nobody (100, a Screamer). Every question needs at least one fame 1 answer (a Screamer), and ideally 2-4: a real, correct answer almost nobody thinks of. If a list has no such answer, widen the scope a little (still ending at a finished season) or pick another question; never mark a well-known answer as fame 1 just to pass.
-- `traps`: famous near-misses people will type. A VAR popup shows `why` (or `why_es`) and they can try again. They are never accepted.
+- `traps`: famous near-misses people will type. A VAR popup shows `why` (or `why_es`) and they can try again. They are never accepted. The player is still playing, so a `why` must NEVER name, hint at or describe a right answer of that question (say "he wasn't the youngest", not "the youngest was Pau Cubarsí"; "Barcelona lost that final", not "lost it to São Paulo"). The game blacks out any answer a `why` names, but write it so nothing needs blacking out.
 
 ## Rules every question must pass
 
