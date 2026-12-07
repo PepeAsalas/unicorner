@@ -2302,7 +2302,7 @@ document.getElementById('lvlLabel').textContent=L('Your level','Tu nivel',"Seu n
 const zoneOf=s=>[...ZONES].reverse().find(([f])=>s/MAX>=f)[1];
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ø/g,'o').replace(/ı/g,'i').replace(/[^a-zA-Z0-9 ]/g,' ').toLowerCase().replace(/\s+/g,' ').trim();
 function lev(a,b){const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return m[b.length]}
-const tol=s=>s.length<5?0:s.length<9?1:2;
+const tol=s=>s.length<5?0:s.length<9?1:s.length<13?2:3;   // long names (Greek, Polish, Romanian…) forgive more slips
 const PERSON_ANSWER_TYPES=new Set(['player','person','manager','coach','referee']);
 const ANSWER_TYPE_LABELS={player:'player',person:'person',manager:'manager',coach:'coach',referee:'referee',club:'club',country:'country',stadium:'stadium',city:'city',competition:'competition',league:'league',team:'team'};
 const answerType=q=>String(q?.answer_type||'player').toLowerCase();
@@ -2338,7 +2338,7 @@ function match(input,answers,type='player'){const x=norm(input);if(!x)return nul
  let hit=uniq(keys.filter(k=>k.n===x||k.al.includes(x)));if(hit.length)return pick(hit);
  // Only person-like answers get surname/tail matching. Clubs, countries, stadiums, etc. must use the full name or an explicit alias.
  if(person){hit=uniq(keys.filter(k=>k.last===x||k.lastWord===x));if(hit.length)return pick(hit)}
- const t=v=>v.length<6?0:v.length<9?1:2;
+ const t=v=>v.length<6?0:v.length<9?1:v.length<13?2:3;
  hit=uniq(keys.filter(k=>lev(k.n,x)<=t(k.n)||k.al.some(v=>v.length>=6&&lev(v,x)<=t(v))));if(hit.length)return pick(hit);
  if(person){hit=uniq(keys.filter(k=>k.last!==k.n&&k.last.length>=6&&lev(k.last,x)<=t(k.last)));if(hit.length)return pick(hit)}
  return null}
