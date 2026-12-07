@@ -10,8 +10,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC, OUT = ROOT / 'index.html', ROOT / 'pt' / 'index.html'
-TITLE = 'Unicorner – Quiz diário de futebol | Quanto você entende de bola?'
-DESC = 'O quiz diário de futebol em que a resposta óbvia vale menos. Ache a resposta que ninguém mais pensa.'
+TITLE = 'Quiz de futebol diário e grátis – Trivia de futebol | Unicorner'
+DESC = 'Quiz de futebol grátis e novo todo dia: 5 perguntas de futebol, sem cadastro. Cite qualquer jogador, clube ou país: quanto mais rara a resposta, mais pontos.'
 OG_TITLE = 'Unicorner – Quiz diário de futebol'
 OG_DESC = '5 perguntas de futebol por dia, 30 segundos cada. A resposta óbvia vale menos — quanto você entende de bola?'
 
@@ -71,6 +71,7 @@ def build():
     s = bake(s, pt)
     for en_href, pt_href in (('/answers/', '/pt/respostas/'), ('/football-trivia-questions/', '/pt/perguntas-futebol/'), ('/football-trivia-mistakes/', '/pt/erros-futebol/')):
         s = s.replace(f'<a class="privacy-link" href="{en_href}">', f'<a class="privacy-link" href="{pt_href}">', 1)
+    s = s.replace('<a class="privacy-link" href="/football-quiz/">Football quiz</a><a class="privacy-link" href="/premier-league-quiz/">Premier League quiz</a><a class="privacy-link" href="/world-cup-quiz/">World Cup quiz</a>', '<a class="privacy-link" href="/pt/quiz-de-futebol/">Quiz de futebol</a><a class="privacy-link" href="/pt/quiz-premier-league/">Quiz da Premier</a><a class="privacy-link" href="/pt/quiz-copa-do-mundo/">Quiz da Copa</a>', 1)
     body = s
     q = re.findall(r'<details><summary>(.*?)</summary><p>(.*?)</p></details>', body)
     q = [x for x in q if '${' not in x[0]]

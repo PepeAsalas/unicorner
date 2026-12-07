@@ -14,8 +14,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC, OUT = ROOT / 'index.html', ROOT / 'es' / 'index.html'
 
-TITLE = 'Unicorner – Juego diario de trivia de fútbol | ¿Cuánto sabes de fútbol?'
-DESC = 'El juego diario de trivia de fútbol en el que la respuesta obvia puntúa menos. Encuentra la respuesta que nadie más piensa.'
+TITLE = 'Quiz de fútbol diario y gratis – Trivia de fútbol | Unicorner'
+DESC = 'Quiz de fútbol gratis y nuevo cada día: 5 preguntas de fútbol, sin registro. Nombra cualquier jugador, club o país: cuanto más rara tu respuesta, más puntúa.'
 OG_TITLE = 'Unicorner – Juego diario de trivia de fútbol'
 OG_DESC = '5 preguntas de fútbol al día, 30 segundos cada una. La respuesta obvia puntúa menos — ¿cuánto sabes de fútbol?'
 
@@ -66,6 +66,7 @@ def build():
     s = s.replace('<a class="privacy-link lang-link" href="/es/" hreflang="es">Español</a>', '<a class="privacy-link lang-link" href="/" hreflang="en">English</a>', 1)
     s = s.replace('href="/answers/">Past answers</a>', 'href="/es/respuestas/">Past answers</a>', 1).replace('href="/football-trivia-questions/">Trivia questions</a>', 'href="/es/preguntas-futbol/">Preguntas de fútbol</a>', 1).replace('href="/how-to-play.html">How to play</a>', 'href="/es/como-jugar.html">Cómo se juega</a>', 1).replace('>📲 Get the app</a>', '>📲 Descarga la app</a>', 1).replace('href="/football-trivia-mistakes/">Football trivia mistakes</a>', 'href="/es/errores-futbol/">Errores de fútbol</a>', 1)
     s = s.replace('>Past answers</a>', '>Respuestas anteriores</a>', 1)
+    s = s.replace('<a class="privacy-link" href="/football-quiz/">Football quiz</a><a class="privacy-link" href="/premier-league-quiz/">Premier League quiz</a><a class="privacy-link" href="/world-cup-quiz/">World Cup quiz</a>', '<a class="privacy-link" href="/es/quiz-de-futbol/">Quiz de fútbol</a><a class="privacy-link" href="/es/quiz-premier-league/">Quiz de la Premier</a><a class="privacy-link" href="/es/quiz-mundial/">Quiz del Mundial</a>', 1)
     s = re.sub(r'<a class="privacy-link ft-g" href="/([\w.]*)">', r'<a class="privacy-link ft-g" href="/es/\1">', s)  # footer game links
     s = s.replace('href="/questions/">Question archive</a>', 'href="/es/preguntas/">Archivo de preguntas</a>', 1).replace('href="/duel.html">Duels</a>', 'href="/duel.html">Duelos</a>', 1)
 
