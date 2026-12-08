@@ -10,12 +10,17 @@
 <title>In or Out – Daily Football Rule Game | Unicorner</title>
 <meta name="description" content="Horacio has a secret rule. Name footballers, see who gets In and who stays Out, and crack today's rule in as few names as you can. Free, new every day.">
 <meta name="robots" content="noindex">
+<meta property="og:image" content="https://unicornergame.lol/inout/card.jpg"><meta property="og:title" content="In or Out | Unicorner"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon-32.png" sizes="32x32">
 <link rel="preload" href="/fonts/jersey10.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/inout/ds.css">
 <style>
 
+/* the club door at night behind the game (inout/bg-tall.webp on phones, bg-wide.webp on wider screens) */
+body{background:#111834}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:#111834 url(/inout/bg-tall.webp) center bottom/cover no-repeat}
+@media (min-aspect-ratio:1/1){body::before{background-image:url(/inout/bg-wide.webp);background-position:right bottom}}
 main{max-width:720px}
 [hidden]{display:none!important}
 .top{display:flex;align-items:flex-end;gap:12px;padding:22px 0 12px}
@@ -60,7 +65,7 @@ main{max-width:720px}
 @keyframes flash{30%{box-shadow:0 0 0 4px var(--gold),var(--shadow)}}
 
 .guessbar{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
-.guessbar p{margin:0;font-size:18px;color:var(--sand)}
+.guessbar p{margin:0;font-size:18px;color:var(--sand);justify-self:start;background:rgba(17,24,52,.88);padding:4px 10px}
 
 /* the guess sheet */
 .gform{display:grid;gap:10px;padding:14px}.gform input{height:52px;border:var(--line);background:var(--chalk);font:22px var(--f-body);padding:0 12px;color:var(--ink);border-radius:0;-webkit-appearance:none}
@@ -144,7 +149,7 @@ const ARCH=(d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'')&&d>=FIRST&&d<TODAY?d:null)(new 
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{return null}};
 let P=[],D=null,S=null,sel=-1;
 const save=()=>ls(KEY,JSON.stringify(S));
-// Horacio the bouncer: idle, idle-blink (pleased), welcome (In), stop (Out), check, suspicious, laugh, impressed, celebrate
+// Horacio the bouncer: idle, idle-blink (pleased), check (also gave up), welcome (In), stop (Out), check, suspicious, laugh, impressed, celebrate
 const H=(pose,t)=>{const i=$('hor');i.src='/inout/host/'+pose+'.webp';i.classList.remove('pop');void i.offsetWidth;i.classList.add('pop');$('say').textContent=t};
 ['welcome','stop','check','suspicious','laugh','impressed','celebrate','idle-blink'].forEach(n=>{new Image().src='/inout/host/'+n+'.webp'});
 const rule=()=>byId[D.rule],label=r=>r.label[LANG]||r.label.en;
