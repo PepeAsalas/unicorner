@@ -1,0 +1,206 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Jersey 10';src:url(../../../../../fonts/jersey10.woff2) format('woff2')}
+@font-face{font-family:'BarlowX';src:url(../../../../../fonts/barlow-800.woff2) format('woff2');font-weight:800}
+html,body{margin:0;background:#000;overflow:hidden;width:1080px;height:1920px}
+canvas{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block}
+#hud{position:fixed;left:8px;top:8px;font:14px monospace;color:#fff;background:#0008;padding:4px 6px;display:none;z-index:9}
+</style></head><body>
+<canvas id="gl"></canvas><canvas id="ov" width="1080" height="1920"></canvas><div id="hud"></div>
+<script src="three.min.js"></script>
+<script src="motion.js"></script>
+<script src="vo_plan.js"></script>
+<script src="world3d.js"></script>
+<script src="../../../../../duel/sprites.js"></script>
+<script>
+/* "Team Silva": what if a team could only sign players called Silva? A night stadium, eleven empty spots in a 4-3-3;
+   each player drops on his name, the secret Silvas get their full legal name typed out with SILVA in gold; the
+   whole XI flashes gold, the comment question, and only then the game's own unicorn. Everything is f(t). */
+const W=1080,H=1920,FPS=30;
+const {clamp,lerp,ssstep,ease,spring,seg}=OM;
+const {T,tex,mat,box,rbox,person,pose,LOOKS}=W3D;T.ColorManagement.legacyMode=false;
+const V=PLAN.VO,L=i=>V[i-1];
+const VEND=PLAN.end,TEND=VEND+0.12,DUR=Math.ceil((TEND+2.0)*10)/10;
+
+// ── renderer + night stadium ──
+const R=new T.WebGLRenderer({canvas:document.getElementById('gl'),antialias:true,preserveDrawingBuffer:true});R.setSize(W,H,false);R.setPixelRatio(1);
+R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+const scene=new T.Scene();scene.background=new T.Color('#060a1a');scene.fog=new T.Fog('#060a1a',40,110);
+const cam=new T.PerspectiveCamera(40,W/H,0.05,400);
+const hemi=new T.HemisphereLight('#c8d6ff','#1a2a1a',0.55);scene.add(hemi);
+const key=new T.DirectionalLight('#fff4dc',1.55);key.position.set(-14,26,22);key.castShadow=true;key.shadow.mapSize.set(2048,2048);
+Object.assign(key.shadow.camera,{left:-20,right:20,top:24,bottom:-24,near:1,far:80});key.shadow.radius=3;key.shadow.bias=-0.0006;scene.add(key,key.target);
+const glow=c=>new T.MeshBasicMaterial({color:c,toneMapped:false,fog:false});
+const stripes=tex(512,512,(g,w,h)=>{for(let y=0;y<h;y+=64){g.fillStyle=(y/64)%2?'#2d8f4e':'#277f45';g.fillRect(0,y,w,64)}},[1,7]);
+const turf=new T.Mesh(new T.PlaneGeometry(44,84),new T.MeshStandardMaterial({map:stripes,roughness:.92}));turf.rotation.x=-Math.PI/2;turf.receiveShadow=true;scene.add(turf);
+const lineM=new T.MeshBasicMaterial({color:'#eef3ea',toneMapped:false});
+const line=(w,d,x,z)=>{const l=new T.Mesh(new T.PlaneGeometry(w,d),lineM);l.rotation.x=-Math.PI/2;l.position.set(x,0.015,z);scene.add(l)};
+line(0.14,60,-14,-6);line(0.14,60,14,-6);line(28,0.14,0,24);line(28,0.14,0,-12);line(16,0.14,0,17);line(0.14,7,-8,20.5);line(0.14,7,8,20.5);
+{const c=new T.Mesh(new T.RingGeometry(3.5,3.64,64),lineM);c.rotation.x=-Math.PI/2;c.position.set(0,0.015,-12);scene.add(c)}
+// our goal behind the keeper
+const goal=new T.Group();goal.position.set(0,0,24);scene.add(goal);const postM=mat('#f4f4f0',{roughness:.4});
+box(0.16,2.5,0.16,postM,-3.7,1.25,0,goal);box(0.16,2.5,0.16,postM,3.7,1.25,0,goal);box(7.56,0.16,0.16,postM,0,2.5,0,goal);
+// stands, crowd and floodlights
+const crowdTex=tex(1024,256,(g,w,h)=>{g.fillStyle='#14112a';g.fillRect(0,0,w,h);let s=3;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<3800;i++){g.fillStyle=['#f6d32d','#2f9a62','#1f4fa8','#fbf6e8','#c8473b','#f6d32d'][i%6];g.fillRect(r()*w,10+r()*(h-10),3,4)}});
+for(const[x,z,ry,w]of[[0,-40,0,70],[-26,-6,Math.PI/2,70],[26,-6,-Math.PI/2,70]]){const st=new T.Mesh(new T.PlaneGeometry(w,14),new T.MeshBasicMaterial({map:crowdTex,toneMapped:false,fog:true}));st.position.set(x,7,z);st.rotation.y=ry;scene.add(st)}
+const FL=[];for(const[x,z]of[[-22,-34],[22,-34],[-22,26],[22,26]]){box(0.5,22,0.5,mat('#7d8094'),x,11,z,scene);const pan=box(3.6,1.8,0.4,glow('#fffbe8'),x,22.5,z,scene);pan.lookAt(0,0,0);
+  const halo=new T.Mesh(new T.CircleGeometry(4.5,32),new T.MeshBasicMaterial({color:'#fff4d6',transparent:true,opacity:.18,toneMapped:false,depthWrite:false}));halo.position.set(x,22.5,z);halo.lookAt(0,22.5,0);scene.add(halo);FL.push(halo)}
+
+// ── the eleven: 4-3-3, our goal behind (z+), attacking toward z- ──
+const KIT={skin:'#c68642',hair:'#1a1110',style:'short',top:'#f6d32d',pants:'#1f4fa8',shoe:'#fbf6e8'};
+const XI=[
+ // id, short, legal (null = already Silva by name), x, z, skin, hair, style, when (drop time), group
+ ['thiago','THIAGO SILVA',null,2.6,16,'#c68642','#151515','short',L(2)],
+ ['david','DAVID SILVA',null,-4.3,7,'#e0ac69','#151515','short',L(2)+0.74],
+ ['bernardo','BERNARDO SILVA',null,4.3,7,'#f1c27d','#3a2416','curly',L(2)+1.58],
+ ['neymar','NEYMAR','Neymar da Silva Santos Júnior',-6,-1,'#c68642','#e2b04a','messy',L(4)],
+ ['marcelo','MARCELO','Marcelo Vieira da Silva Júnior',-6.6,14,'#a0662e','#151515','curly',L(5)],
+ ['costa','DIEGO COSTA','Diego da Silva Costa',0,-4.5,'#e0ac69','#151515','short',L(6)],
+ ['rodrygo','RODRYGO','Rodrygo Silva de Goes',6,-1,'#8d5524','#151515','short',L(7)],
+ ['danilo','DANILO','Danilo Luiz da Silva',6.6,14,'#a0662e','#151515','short',L(7)+0.34],
+ ['lucio','LÚCIO','Lucimar Ferreira da Silva',-2.6,16,'#c68642','#151515','bald',L(7)+0.88],
+ ['weverton','WEVERTON','Weverton Pereira da Silva',0,21,'#e0ac69','#151515','short',L(7)+1.18],
+ ['gilberto','GILBERTO SILVA',null,0,9,'#8d5524','#151515','bald',L(7)+1.62],
+];
+const P=XI.map(([id,short,legal,x,z,skin,hair,style,when])=>{
+  LOOKS['p_'+id]={...KIT,skin,hair,style,top:id==='weverton'?'#2f9a62':KIT.top,pants:id==='weverton'?'#1d1a2b':KIT.pants};
+  const g=person('p_'+id);g.scale.setScalar(1.15);g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});scene.add(g);
+  const ringM=new T.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:.55,toneMapped:false,depthWrite:false});
+  const ring=new T.Mesh(new T.RingGeometry(1.05,1.35,48),ringM);ring.rotation.x=-Math.PI/2;ring.position.set(x,0.03,z);scene.add(ring);
+  const disc=new T.Mesh(new T.CircleGeometry(1.05,48),new T.MeshBasicMaterial({color:'#f2c230',transparent:true,opacity:0,toneMapped:false,depthWrite:false}));disc.rotation.x=-Math.PI/2;disc.position.set(x,0.025,z);scene.add(disc);
+  return{id,short,legal,x,z,when,g,ring,ringM,disc,fx:0}});
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+const FIRST={thiago:'THIAGO',david:'DAVID',bernardo:'BERNARDO',neymar:'NEYMAR',marcelo:'MARCELO',costa:'DIEGO COSTA',rodrygo:'RODRYGO',danilo:'DANILO',lucio:'LÚCIO',weverton:'WEVERTON',gilberto:'GILBERTO'};
+const T_ALL=L(7)+1.9;          // "All secretly Silvas": every spot flashes gold
+const LEGAL={neymar:[L(4)+0.26,L(4)+0.62],marcelo:[L(5)+0.5,L(5)+1.14],costa:[L(6)+0.78,L(6)+1.02]};  // [start typing, SILVA flash]
+
+function playersAt(t){
+  for(const p of P){const k=t-p.when;
+    // dropped in from above, landing with a squash
+    const fall=k<0?1:Math.max(0,1-Math.pow(clamp(k/0.32),3));
+    p.g.visible=k>-0.01;p.g.position.set(p.x,fall*9,p.z);p.g.rotation.y=Math.PI;   // facing the camera (behind our goal)
+    const land=k-0.32,sq=land>0&&land<0.4?Math.sin(land/0.4*Math.PI)*0.22*Math.exp(-land*4):0;
+    p.g.scale.set(1.15*(1+sq*0.6),1.15*(1-sq),1.15*(1+sq*0.6));
+    pose(p.g,t,{mood:t>T_ALL&&!p.legal?'happy':'happy',cheer:t>L(8)+0.1&&((P.indexOf(p)+Math.floor(t*2))%3===0)});
+    const empty=k<0;p.ringM.opacity=empty?0.35+0.25*Math.sin(t*5+P.indexOf(p)):0.75;
+    const gold=Math.max(LEGAL[p.id]?ssstep(LEGAL[p.id][1],LEGAL[p.id][1]+0.12,t)*(1-ssstep(LEGAL[p.id][1]+0.5,LEGAL[p.id][1]+1.1,t)):0,
+                        t>T_ALL?ssstep(T_ALL,T_ALL+0.1,t)*(1-0.6*ssstep(T_ALL+0.6,T_ALL+1.3,t)):0);
+    p.disc.material.opacity=gold*0.85;p.ringM.color.set(gold>0.05?'#f2c230':'#ffffff');}
+}
+
+// ── camera: a low sweep, the formation, whips to each reveal, the wide XI ──
+const v3=(x,y,z)=>new T.Vector3(x,y,z);
+const SH=[];const S=(t0,p0,p1,a0,a1,fov=40,ez='sineInOut')=>SH.push({t0,p0,p1,a0,a1,fov,ez});
+const near=(id,dx=3.4,dy=3.6,dz=8.2)=>{const p=byId[id];return[v3(p.x+dx,dy,p.z-dz),v3(p.x+dx*0.8,dy-0.2,p.z-dz*0.85),v3(p.x,2.0,p.z),v3(p.x,2.1,p.z)]};
+function buildShots(){
+  S(0,v3(1.5,1.0,-26),v3(0,7,-31),v3(0,1.2,0),v3(0,0.5,6),42,'cubicOut');          // hook: skimming the grass toward the empty spots
+  S(L(2)-0.25,v3(0,30,-14),v3(0,27,-12),v3(0,0,8.5),v3(0,0,8.5),46);                     // the whole shape from the attackers' end
+  S(L(3),v3(0,6,-16),v3(0,4.5,-11),v3(0,1.5,5),v3(0,1.6,6),40,'cubicIn');            // the twist: push in, lights drop
+  const n=near('neymar',3.2);S(L(4)-0.06,...n,36,'expoOut');
+  const m=near('marcelo',-3.2);S(L(5)-0.06,...m,36,'expoOut');
+  const c=near('costa',3.0);S(L(6)-0.06,...c,36,'expoOut');
+  S(L(7)-0.06,v3(0,30,-8),v3(0,39,-7),v3(0,0,11.5),v3(0,0,11.5),50,'cubicOut');          // quick fill: pull back as they land
+  S(L(8)-0.1,v3(0,40,-7),v3(0,36,-6),v3(0,0,11.5),v3(0,0,11.5),50);                      // the wide XI: can any surname beat this?
+}
+const EZ={sineInOut:ease.sineInOut,cubicOut:ease.cubicOut,cubicIn:ease.cubicInOut,expoOut:ease.expoOut};
+function camAt(t){let i=0;while(i<SH.length-1&&SH[i+1].t0<=t)i++;const s=SH[i],e=i<SH.length-1?SH[i+1].t0:TEND;
+  const u=(EZ[s.ez]||ease.sineInOut)(seg(t,s.t0,e));const p=s.p0.clone().lerp(s.p1,u),a=s.a0.clone().lerp(s.a1,u);
+  // a landing shake on each drop
+  let sh=0;for(const q of P){const k=t-q.when-0.32;if(k>0&&k<0.35)sh+=Math.sin(k*70)*Math.exp(-k*14)*0.06}
+  p.y+=sh;return{p,a,fov:s.fov,i}}
+
+// ── 2D layer ──
+const ov=document.getElementById('ov'),g0=ov.getContext('2d');
+const C={ink:'#1a1426',gold:'#f2c230',red:'#ff5a5a',green:'#5ad06a'};
+function tx(s,x,y,{size=40,font="800 40px BarlowX",color='#fff',align='center',stroke=0,sc='#000',max}={}){g0.font=font.replace(/\d+px/,size+'px');g0.textAlign=align;g0.textBaseline='middle';if(stroke){g0.lineJoin='round';g0.lineWidth=stroke;g0.strokeStyle=sc;g0.strokeText(s,x,y,max)}g0.fillStyle=color;g0.fillText(s,x,y,max)}
+function rr(x,y,w,h,r){g0.beginPath();g0.moveTo(x+r,y);g0.arcTo(x+w,y,x+w,y+h,r);g0.arcTo(x+w,y+h,x,y+h,r);g0.arcTo(x,y+h,x,y,r);g0.arcTo(x,y,x+w,y,r);g0.closePath()}
+const proj=v=>{const p=v.clone().project(cam);return[(p.x+1)/2*W,(1-p.y)/2*H,p.z]};
+const wp=o=>{const v=new T.Vector3();o.getWorldPosition(v);return v};
+
+// name tag over a player (small in wide shots, big in the close-ups)
+function tag(p,t){const k=t-p.when-0.3;if(k<0)return;const head=new T.Vector3(p.x,3.5,p.z);const[x,y,z]=proj(head);if(z>1||x<-200||x>W+200)return;
+  const d=cam.position.distanceTo(head),s=clamp(30/d,0.72,1.5),a=clamp(k/0.15);g0.save();g0.globalAlpha=a;g0.translate(x,y-20*s);g0.scale(s,s);
+  const nm=FIRST[p.id];g0.font="800 44px BarlowX";const w=g0.measureText(nm).width+36;rr(-w/2,-34,w,62,10);g0.fillStyle='rgba(16,16,24,.86)';g0.fill();
+  tx(nm,0,0,{size:44,color:'#fff'});const gs=t>T_ALL?OM.popIn(t,T_ALL+P.indexOf(p)*0.04):null;if(gs&&gs.op>0){g0.globalAlpha=a*gs.op;g0.font="800 40px BarlowX";const w2=g0.measureText('SILVA').width+28;rr(-w2/2,34,w2,52,8);g0.fillStyle='#f2c230';g0.fill();tx('SILVA',0,60,{size:40,color:'#1a1426'})}g0.restore()}
+// the legal-name card: types out, SILVA flashes gold
+function legalCard(t){for(const id in LEGAL){const p=byId[id],[t0,tS]=LEGAL[id],t1=(id==='neymar'?L(5):id==='marcelo'?L(6):L(7))-0.08;  if(t<t0-0.05||t>t1)continue;
+  const full=p.legal,n=Math.round(full.length*clamp((t-t0)/0.42)),txt=full.slice(0,n),y=1430,a=clamp((t-t0+0.05)/0.12);
+  g0.save();g0.globalAlpha=a;g0.font="800 64px BarlowX";const tw=g0.measureText(full).width,pad=40,bw=Math.min(W-60,tw+pad*2);
+  rr(W/2-bw/2,y-70,bw,140,18);g0.fillStyle='rgba(12,12,20,.88)';g0.fill();
+  tx(p.short==='DIEGO COSTA'?'REAL NAME':'REAL NAME',W/2,y-108,{size:40,color:C.gold,stroke:10});
+  // draw the typed part; SILVA gets a gold box once revealed
+  g0.font="800 64px BarlowX";const i=full.indexOf('Silva'),x0=W/2-Math.min(tw,bw-pad*2)/2,sc=Math.min(1,(bw-pad*2)/tw);g0.translate(x0,y);g0.scale(sc,1);g0.textAlign='left';g0.textBaseline='middle';
+  const pre=txt.slice(0,Math.min(n,i)),mid=n>i?txt.slice(i,Math.min(n,i+5)):'',post=n>i+5?txt.slice(i+5):'';
+  let x=0;g0.fillStyle='#fff';g0.fillText(pre,x,2);x+=g0.measureText(full.slice(0,i)).width;
+  if(mid){const fl=ssstep(tS,tS+0.1,t),mw=g0.measureText('Silva').width,pop=1+0.18*Math.max(0,Math.sin(clamp((t-tS)/0.3)*Math.PI));
+    g0.save();g0.translate(x+mw/2,2);g0.scale(pop,pop);if(fl>0){g0.globalAlpha=a*fl;rr(-mw/2-10,-40,mw+20,80,10);g0.fillStyle=C.gold;g0.fill();g0.globalAlpha=a}
+    g0.fillStyle=fl>0.5?C.ink:'#fff';g0.textAlign='center';g0.fillText(mid,0,0);g0.restore()}
+  x+=g0.measureText('Silva').width;g0.fillStyle='#fff';g0.textAlign='left';g0.fillText(post,x,2);g0.restore()}}
+// captions, one word at a time (not over the name cards)
+let WORDS=[];const HI=new Set(['silva','silvas','twist','eleven','surname']);
+function captions(t){if(t>=L(4)-0.05)return;if(t>VEND+0.05)return;let cur=null;for(const w of WORDS){if(w[0]<=t)cur=w;else break}if(!cur||t-cur[0]>.75)return;
+  const Lq=OM.letterDrop(t,cur[0],0,{dist:30,omega:32}),raw=cur[1].replace(/[.,?:!]+$/,''),s=raw.toUpperCase(),hi=HI.has(raw.toLowerCase());
+  g0.save();g0.translate(W/2,1560-Lq.y);g0.scale(Lq.sx,Lq.sy);tx(s,0,0,{size:108,stroke:18,color:hi?C.gold:'#fff',max:980});g0.restore()}
+// the title and the question
+function titles(t){
+  const k=OM.popIn(t,0.45);if(t<L(3)){g0.save();g0.globalAlpha=k.op*(1-ssstep(L(2)-0.3,L(2),t)*0.0);const s=lerp(1,0.62,ssstep(L(2)-0.3,L(2)+0.2,t)),y=lerp(560,300,ssstep(L(2)-0.3,L(2)+0.2,t));
+    g0.translate(W/2,y+k.dy);g0.scale(s,s);tx('TEAM',0,-95,{size:96,stroke:16});tx('SILVA',0,40,{size:190,stroke:22,color:C.gold});g0.restore()}
+  if(t>T_ALL&&t<L(8)-0.1){const a=OM.popIn(t,T_ALL);g0.save();g0.globalAlpha=a.op;g0.translate(W/2,250+a.dy);tx('ALL SECRETLY',0,-60,{size:84,stroke:16});tx('SILVAS',0,60,{size:150,stroke:20,color:C.gold});g0.restore()}
+  if(t>=L(8)-0.1&&t<TEND){const a=OM.popIn(t,L(8)-0.1);g0.save();g0.globalAlpha=a.op;g0.translate(W/2,250+a.dy);tx('CAN ANY SURNAME',0,-55,{size:80,stroke:16});tx('BEAT THIS?',0,55,{size:118,stroke:20,color:C.gold});g0.restore();
+    // a bouncing arrow toward the comments
+    const b=Math.abs(Math.sin(t*6))*22;g0.save();g0.globalAlpha=a.op;g0.fillStyle=C.gold;g0.strokeStyle='#000';g0.lineWidth=8;g0.beginPath();const ax=W-170,ay=1740+b;g0.moveTo(ax-46,ay-40);g0.lineTo(ax+46,ay-40);g0.lineTo(ax,ay+20);g0.closePath();g0.stroke();g0.fill();g0.restore()}}
+function vignette(dark){const vg=g0.createRadialGradient(W/2,H/2,H*.28,W/2,H/2,H*.78);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,`rgba(0,0,0,${.45+dark*.35})`);g0.fillStyle=vg;g0.fillRect(0,0,W,H)}
+// the end: only now, the game's own unicorn
+const PIX=6;const bg=document.createElement('canvas');bg.width=W/PIX;bg.height=H/PIX;
+{const g=bg.getContext('2d'),w=bg.width,h=bg.height;let s=9;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+ g.fillStyle='#0b1030';g.fillRect(0,0,w,h);for(let i=0;i<40;i++){g.fillStyle='#ffffff';g.fillRect((r()*w)|0,(r()*60)|0,1,1)}
+ g.fillStyle='#1a1630';g.fillRect(0,112,w,38);for(let y=114;y<148;y+=2)for(let x=0;x<w;x+=2)if(r()<.8){g.fillStyle=['#c8473b','#f2c230','#3a6ea5','#fbf6e8','#2f9a62','#ff6fb5'][(r()*6)|0];g.fillRect(x,y,1,1)}
+ g.fillStyle='#4a4e6a';g.fillRect(0,150,w,3);
+ for(let x=0;x<w;x+=12){g.fillStyle=(x/12)%2?'#2f8a4f':'#2a7d47';g.fillRect(x,153,12,h-153)}
+ g.fillStyle='rgba(255,255,255,.85)';g.fillRect(0,196,w,1);g.beginPath();g.ellipse(w/2,196,44,14,0,0,7);g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=1;g.stroke();
+ for(const x of[6,w-14]){g.fillStyle='#8a8aa0';g.fillRect(x+3,40,2,72);g.fillStyle='#fffbe8';g.fillRect(x,34,8,6)}}
+const UNI_KIT={id:'og',pal:{}};
+function uni(x,y,S,f){const F=FRAMES[f];g0.save();for(let r=0;r<F.length;r++)for(let c=0;c<F[r].length;c++){const ch=F[r][c];if(ch==='.')continue;g0.fillStyle=kitColor(ch,c,r,UNI_KIT);g0.fillRect(x+c*S,y+r*S,S,S)}g0.restore()}
+
+function endScene(t){const t0=TEND;if(t<t0)return false;g0.imageSmoothingEnabled=false;
+  // swipe in from the right edge over 0.25 s
+  const sw=ssstep(t0,t0+.25,t);g0.save();g0.beginPath();g0.rect(W*(1-sw),0,W*sw,H);g0.clip();g0.drawImage(bg,0,0,W,H);
+  // floodlight glow
+  for(const x of[60,W-60]){const gr=g0.createRadialGradient(x,220,10,x,220,260);gr.addColorStop(0,'rgba(255,250,220,.55)');gr.addColorStop(1,'rgba(255,250,220,0)');g0.fillStyle=gr;g0.fillRect(x-260,0,520,500)}
+  // the unicorn gallops in, dribbling, and stops at the centre circle
+  const S=16,uw=36*S,u=ease.cubicOut(seg(t,t0+.15,t0+1.6)),ux=lerp(-uw-40,W/2-uw/2,u),uy=1176-30*S/2-40;
+  const run=u<1,fr=run?(Math.floor(t*10)%2?2:0):0,hop=run?(Math.floor(t*10)%2?-S:0):Math.round(Math.sin(t*3)*0.5)*S*0;
+  g0.fillStyle='rgba(0,0,0,.25)';g0.beginPath();g0.ellipse(ux+uw/2,uy+28*S,uw*0.42,S*1.6,0,0,7);g0.fill();
+  uni(Math.round(ux),Math.round(uy+hop),S,fr);
+  // sparkles when it stops
+  if(!run){for(let i=0;i<7;i++){const a=i/7*Math.PI*2+t*.6,rx=W/2+Math.cos(a)*360,ry=uy+200+Math.sin(a)*230,k=Math.abs(Math.sin(t*5+i*1.7));g0.fillStyle='#fff27a';const q=S*(k>.5?1:0.5);g0.fillRect(rx-q/2,ry-q*1.5,q,q*3);g0.fillRect(rx-q*1.5,ry-q/2,q*3,q)}}
+  g0.restore();return true}
+
+function endCard(t){if(t<TEND+0.12-.05)return;const word='UNICORNER';g0.font="190px 'Jersey 10'";const tw=g0.measureText(word).width;let x=W/2-tw/2;
+  for(let i=0;i<word.length;i++){const ch=word[i],cw=g0.measureText(ch).width,Lq=OM.letterDrop(t,TEND+0.12,i,{dist:120});g0.save();g0.globalAlpha=Lq.op;g0.translate(x+cw/2,300-Lq.y);g0.scale(Lq.sx,Lq.sy);
+    g0.font="190px 'Jersey 10'";g0.textAlign='center';g0.textBaseline='middle';g0.lineJoin='round';g0.lineWidth=20;g0.strokeStyle='#000';g0.strokeText(ch,0,0);g0.fillStyle=i<4?'#fff':C.gold;g0.fillText(ch,0,0);g0.restore();x+=cw}
+  const k=OM.popIn(t,TEND+0.5);g0.save();g0.globalAlpha=k.op;tx('The daily football quiz',W/2,450+k.dy,{size:66,stroke:12});
+  tx('where the rarest answer wins',W/2,535+k.dy,{size:66,stroke:12,color:C.gold});g0.restore();
+  const k2=OM.popIn(t,TEND+0.85);g0.save();g0.globalAlpha=k2.op;rr(W/2-340,1600+k2.dy,680,120,24);g0.fillStyle=C.gold;g0.fill();g0.lineWidth=8;g0.strokeStyle='#000';g0.stroke();
+  g0.font="72px 'Jersey 10'";g0.textAlign='center';g0.textBaseline='middle';g0.fillStyle=C.ink;g0.fillText('unicornergame.lol',W/2,1662+k2.dy);tx('LINK IN BIO',W/2,1540+k2.dy,{size:64,stroke:12});g0.restore()}
+
+let CAMI;
+function seek(t){
+  playersAt(t);
+  const dim=ssstep(L(3)-0.05,L(3)+0.25,t)*(1-ssstep(L(4)-0.15,L(4),t));       // the twist: the lights drop
+  key.intensity=1.55*(1-dim*0.75);hemi.intensity=0.55*(1-dim*0.6);FL.forEach(h=>h.material.opacity=0.18*(1-dim));
+  CAMI=camAt(t);cam.position.copy(CAMI.p);cam.lookAt(CAMI.a);cam.fov=CAMI.fov;cam.updateProjectionMatrix();
+  scene.updateMatrixWorld(true);if(t<TEND+0.3)R.render(scene,cam);
+  g0.setTransform(1,0,0,1,0,0);g0.clearRect(0,0,W,H);vignette(dim);
+  if(t<TEND+0.25){P.forEach(p=>{if(CAMI.i<3||CAMI.i>=6)tag(p,t)});legalCard(t);titles(t)}
+  endScene(t);endCard(t);captions(t);
+  if(HUD)document.getElementById('hud').textContent=t.toFixed(2)+' shot '+CAMI.i;
+}
+const Q=new URLSearchParams(location.search),HUD=Q.has('hud');if(HUD)document.getElementById('hud').style.display='block';
+window.__meta={dur:DUR,fps:FPS,w:W,h:H};
+window.__events=()=>{const e=[];SH.forEach(s=>e.push(['cut',s.t0]));P.forEach(p=>e.push(['drop',p.when+0.32,p.id]));for(const id in LEGAL)e.push(['silva',LEGAL[id][1],id]);e.push(['all',T_ALL]);e.push(['end',TEND]);return e};
+window.__seek=async t=>{seek(t);return true};
+window.__ready=Promise.all([document.fonts.load("170px 'Jersey 10'"),document.fonts.load("800 60px BarlowX")]).then(()=>{WORDS=window.WORDS2||[];buildShots();seek(Q.has('t')?+Q.get('t'):0)});
+if(Q.has('play')){const t0=performance.now();const loop=()=>{seek(((performance.now()-t0)/1000)%DUR);requestAnimationFrame(loop)};window.__ready.then(loop)}
+</script></body></html>
