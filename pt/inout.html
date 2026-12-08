@@ -144,7 +144,7 @@ dialog[open]{animation:sheet var(--t-panel) var(--ease-out)}
 <script>
 const LANG=location.pathname.startsWith('/es/')?'es':location.pathname.startsWith('/pt/')?'pt':'en',ES=LANG==='es',PT=LANG==='pt';
 const L=(en,es,pt)=>PT?pt:ES?es:en,$=id=>document.getElementById(id),{norm,understand,byId}=InOut;
-const TODAY=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Amsterdam'}),FIRST='2026-12-07';
+const TODAY=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Amsterdam'}),FIRST='2026-12-26';
 const ARCH=(d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'')&&d>=FIRST&&d<TODAY?d:null)(new URLSearchParams(location.search).get('day')),DAY=ARCH||TODAY,KEY='uc-inout-'+DAY;
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{return null}};
 let P=[],D=null,S=null,sel=-1;
