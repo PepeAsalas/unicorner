@@ -40,6 +40,9 @@ CLUB_NAMES = {  # Wikidata label -> the name people use
     'Leeds United F.C.': 'Leeds', 'Fulham F.C.': 'Fulham', 'Crystal Palace F.C.': 'Crystal Palace', 'Brighton & Hove Albion F.C.': 'Brighton',
     'Wolverhampton Wanderers F.C.': 'Wolves', 'Blackburn Rovers F.C.': 'Blackburn', 'Bolton Wanderers F.C.': 'Bolton', 'Sunderland A.F.C.': 'Sunderland',
     'Middlesbrough F.C.': 'Middlesbrough', 'Stoke City F.C.': 'Stoke', 'Nottingham Forest F.C.': 'Nottingham Forest', 'Portsmouth F.C.': 'Portsmouth',
+    'Clube de Regatas do Flamengo': 'Flamengo', 'CR Flamengo': 'Flamengo', 'Al Sadd Sports Club': 'Al Sadd', 'Sport Club Corinthians Paulista': 'Corinthians',
+    'São Paulo FC': 'São Paulo', 'Sociedade Esportiva Palmeiras': 'Palmeiras', 'Santos FC': 'Santos', 'Grêmio Foot-Ball Porto Alegrense': 'Grêmio',
+    'Sport Club Internacional': 'Internacional', 'Club Atlético Boca Juniors': 'Boca Juniors', 'Club Atlético Independiente': 'Independiente',
     'Lille OSC': 'Lille', 'Stade Rennais F.C.': 'Rennes', 'OGC Nice': 'Nice', 'Girondins de Bordeaux': 'Bordeaux', 'FC Girondins de Bordeaux': 'Bordeaux',
 }
 SCOTLAND = {'Celtic', 'Rangers', 'Aberdeen', 'Heart of Midlothian', 'Hibernian', 'Dundee United', 'Dundee', 'Kilmarnock', 'Motherwell', 'St Mirren', 'Livingston'}

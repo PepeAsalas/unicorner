@@ -78,11 +78,13 @@
   add('many-countries', 'Has played in 4 or more countries', 'Ha jugado en 4 países o más', 'Já jogou em 4 países ou mais', p => new Set(leagues(p)).size >= 4, ['many countries', 'four countries', '4 countries', 'lots of countries', 'different countries', 'several countries', 'journeyman', 'travelled', 'varios paises', 'muchos paises', '4 paises', 'muitos paises', 'varios paises', 'trotamundos']);
 
   // ── understanding a typed guess: which rule(s) does it mean? ──
-  const has = (t, w) => (' ' + t + ' ').includes(' ' + norm(w) + ' ');
+  // Spanish and Portuguese plurals ("franceses", "brasileños", "goleiros", "alemães") are matched by their singular too
+  const sing = w => w.length < 5 ? w : /(ao|ae|oe)s$/.test(w) ? w.slice(0, -3) + 'ao' : /ois$/.test(w) ? w.slice(0, -3) + 'ol' : /[lnrsz]es$/.test(w) ? w.slice(0, -2) : /[^s]s$/.test(w) ? w.slice(0, -1) : w;
+  const has = (t, w) => { const k = ' ' + norm(w) + ' '; return (' ' + t + ' ').includes(k) || (' ' + t.split(' ').map(sing).join(' ') + ' ').includes(k) };
   const LEAGUE_CUE = /\b(league|liga|leagues|played in|plays in|play in|playing in|jugo en|juega en|jugado en|jogou|joga|jogado|club in|clubs in|team in|abroad|en la liga|na liga|futbol|football in)\b/;
   function understand(text) {
     const t = norm(text); if (!t) return [];
-    const cue = LEAGUE_CUE.test(t), out = new Set();
+    const cue = LEAGUE_CUE.test(t) || LEAGUE_CUE.test(t.split(' ').map(sing).join(' ')), out = new Set();
     for (const r of R) {
       if (r.id.startsWith('league-')) {
         if (r.say.some(w => has(t, w)) || (cue && r.country.some(w => has(t, w)))) out.add(r.id);

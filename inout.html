@@ -47,7 +47,7 @@ main{max-width:720px}
 .side{min-height:180px;display:grid;grid-template-rows:auto 1fr}
 .side h2{margin:0;font:400 26px/1 var(--f-display);padding:10px 12px 8px;color:var(--chalk);display:flex;justify-content:space-between;align-items:center;border-bottom:var(--line)}
 .side.in h2{background:var(--grass)}.side.out h2{background:var(--clay)}
-.side h2 span{font-size:20px;opacity:.85}
+.side h2 b{font-weight:400}.side h2 span{font-size:20px;opacity:.85}
 .list{list-style:none;margin:0;padding:6px;display:flex;flex-direction:column;gap:6px}
 .list li{background:var(--cream);border:2px solid var(--ink);padding:6px 8px;font-size:19px;line-height:1.1;display:flex;justify-content:space-between;gap:6px}
 .list li small{color:#5d566b;font-size:15px;white-space:nowrap}
@@ -82,6 +82,12 @@ dialog[open]{animation:sheet var(--t-panel) var(--ease-out)}
 .trail{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
 .trail i{width:22px;height:22px;border:2px solid var(--ink)}
 .trail i.y{background:var(--grass)}.trail i.n{background:var(--clay)}.trail i.x{background:var(--ink)}
+.board{width:100%;max-width:420px;display:grid;gap:4px;text-align:left}
+.board h3{margin:4px 0 2px;font:400 24px/1 var(--f-display);text-align:center}
+.board ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.board li{display:flex;justify-content:space-between;gap:8px;padding:5px 10px;border:2px solid var(--ink);background:var(--cream);font-size:19px}
+.board li.me{background:var(--gold)}.board li b{font:400 22px/1 var(--f-display)}
+.board p{margin:0;text-align:center;font-size:18px}
 .win .row2{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 
 
@@ -112,8 +118,8 @@ dialog[open]{animation:sheet var(--t-panel) var(--ease-out)}
       <div class="sug" id="sug" hidden role="listbox"></div>
     </section>
     <div class="sides">
-      <section class="card side in"><h2>IN <span id="cin">0</span></h2><ul class="list" id="lin"></ul></section>
-      <section class="card side out"><h2>OUT <span id="cout">0</span></h2><ul class="list" id="lout"></ul></section>
+      <section class="card side in"><h2><b id="h-in">IN</b> <span id="cin">0</span></h2><ul class="list" id="lin"></ul></section>
+      <section class="card side out"><h2><b id="h-out">OUT</b> <span id="cout">0</span></h2><ul class="list" id="lout"></ul></section>
     </div>
     <div class="guessbar"><p id="l-gb"></p><button class="btn" id="guess" type="button"></button></div>
   </div>
@@ -153,6 +159,7 @@ $('gq').placeholder=L('Type the rule…','Escribe la regla…','Escreva a regra�
 $('gex').textContent=L('Say it any way you like: "played for Chelsea", "Brazilian", "born in the 90s", "goalkeepers"…','Dilo como quieras: «jugó en el Chelsea», «brasileño», «nacido en los 90», «porteros»…','Diga do seu jeito: "jogou no Chelsea", "brasileiro", "nasceu nos anos 90", "goleiros"…');
 $('l-cost').textContent=L('Wrong rule = +3','Regla equivocada = +3','Regra errada = +3');$('giveup').textContent=L('Give up','Rendirse','Desistir');
 if(ES||PT)$('home').href=ES?'/es/':'/pt/';
+$('h-in').textContent=L('IN','DENTRO','DENTRO');$('h-out').textContent=L('OUT','FUERA','FORA');
 function counts(){$('l-n').innerHTML=L('Players tried: ','Jugadores probados: ','Jogadores testados: ')+`<b>${S.tried.length}</b>`;$('l-w').innerHTML=L('Wrong rules: ','Reglas falladas: ','Regras erradas: ')+`<b>${S.wrong.length}</b>`;$('cin').textContent=$('lin').children.length;$('cout').textContent=$('lout').children.length}
 
 // players
@@ -196,19 +203,37 @@ $('giveup').onclick=()=>{$('sheet').close();finish(true)};
 
 // the end
 function finish(gaveUp){S.done=true;S.gaveUp=gaveUp;S.score=gaveUp?null:score();save();end(true)}
+
+// the leaderboard (signed-in players; supabase/inout.sql)
+const SB_URL="https://yujhjepukzdahsppntua.supabase.co",SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl1amhqZXB1a3pkYWhzcHBudHVhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk2NDMzNDcsImV4cCI6MjEwNTIxOTM0N30.YIOdtL7tJnNLPFPy19QuXe6w3Dcnz6Xedw0tFGdV_CE";
+async function tok(){try{let s=JSON.parse(localStorage.getItem('uc-player-session')||'null');if(!s||!s.access_token)return null;
+ if(s.exp<Date.now()+60000){const r=await fetch(SB_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:s.refresh_token})});const j=await r.json();if(!r.ok||!j.access_token)return null;
+  s={...s,access_token:j.access_token,refresh_token:j.refresh_token||s.refresh_token,exp:Date.now()+Math.max(60,(+j.expires_in||3600))*1000};localStorage.setItem('uc-player-session',JSON.stringify(s))}return s.access_token}catch{return null}}
+async function rpc(fn,body,anon){const t=await tok();if(!t&&!anon)return undefined;const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+(t||SB_KEY),'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw 0;return r.json()}
+async function board(){const el=$('board');if(!el)return;let signed=false;
+  try{if(S.done&&!S.synced){const r=await rpc('inout_save',{p_day:DAY,p_tried:S.tried.length,p_wrong:S.wrong.length,p_gave_up:!!S.gaveUp});if(r!==undefined){S.synced=true;save()}}signed=!!(await tok())}catch{}
+  let g=null;try{g=await rpc('inout_board',{p_day:DAY},true)}catch{}
+  el.innerHTML='';const h=document.createElement('h3');h.textContent=L("Today's board",'Ranking de hoy','Ranking de hoje');
+  if(g&&g.rows&&g.rows.length){el.appendChild(h);const ol=document.createElement('ol');g.rows.slice(0,5).forEach(x=>{const li=document.createElement('li');if(x.me)li.className='me';li.innerHTML='<span></span><b></b>';li.firstChild.textContent=`${x.rank}. ${x.nickname||L('Player','Jugador','Jogador')}`;li.lastChild.textContent=x.score;ol.appendChild(li)});el.appendChild(ol)}
+  const p=document.createElement('p');
+  if(!signed){p.innerHTML=`<a href="${PT?'/pt/#signin':ES?'/es/#signin':'/#signin'}"></a>`;p.firstChild.textContent=L('Sign in to get on the board','Inicia sesión para entrar en el ranking','Entre para aparecer no ranking')}
+  else if(g&&g.me)p.innerHTML=L(`🏆 You're <b>#${g.me.rank}</b> of ${g.players} today`,`🏆 Vas <b>${g.me.rank}º</b> de ${g.players} hoy`,`🏆 Você está em <b>#${g.me.rank}</b> de ${g.players} hoje`);
+  else if(S.gaveUp)p.textContent=L('Gave-ups don’t go on the board.','Las rendiciones no entran en el ranking.','Desistências não entram no ranking.');
+  if(p.textContent)el.appendChild(p)}
 function end(fresh){$('game').hidden=true;const r=rule(),sc=S.score;
   const ex=P.filter(p=>r.test(p.r)).slice(0,6).map(p=>p.n).join(', ');
   H(S.gaveUp?'sad':'celebrate',S.gaveUp?L('Unlucky! Come back tomorrow for a new rule.','¡Mala suerte! Vuelve mañana para una regla nueva.','Que azar! Volte amanhã para uma regra nova.'):`${L('Cracked it!','¡La has sacado!','Descobriu!')} ${sc<=4?L('Ball knowledge off the charts.','Sabes muchísimo.','Você entende muito.'):sc<=8?L('Very good.','Muy bien.','Muito bem.'):L('Got there in the end.','Al final lo lograste.','Chegou lá no fim.')}`);
   const trail=S.tried.map(n=>`<i class="${rule().test(P.find(p=>p.n===n)?.r||[])?'y':'n'}"></i>`).join('')+'<i class="x"></i>'.repeat(S.wrong.length);
   $('result').innerHTML=`<section class="card win enter"><span class="muted">${S.gaveUp?L('The rule was','La regla era','A regra era'):L("Today's rule",'La regla de hoy','A regra de hoje')}</span>
     <div class="rulebox"><span class="rule"></span><span class="ex"></span></div>
-    ${S.gaveUp?'':`<span class="big">${sc}</span><span class="muted">${L(`${S.tried.length} players + ${S.wrong.length} wrong ${S.wrong.length===1?'guess':'guesses'} × 3. Lower is better.`,`${S.tried.length} jugadores + ${S.wrong.length} fallos × 3. Cuanto menos, mejor.`,`${S.tried.length} jogadores + ${S.wrong.length} erros × 3. Quanto menos, melhor.`)}</span>`}
-    <div class="trail">${trail}</div>
+    ${S.gaveUp?'':`<span class="big">${sc}</span><span class="muted">${(n=>L(`${n} ${n===1?'player':'players'} + ${S.wrong.length} wrong ${S.wrong.length===1?'guess':'guesses'} × 3. Lower is better.`,`${n} ${n===1?'jugador':'jugadores'} + ${S.wrong.length} ${S.wrong.length===1?'fallo':'fallos'} × 3. Cuanto menos, mejor.`,`${n} ${n===1?'jogador':'jogadores'} + ${S.wrong.length} ${S.wrong.length===1?'erro':'erros'} × 3. Quanto menos, melhor.`))(S.tried.length)}</span>`}
+    <div class="trail">${trail}</div>${ARCH?'':'<div class="board" id="board"></div>'}
     <div class="row2"><button class="btn go" id="share" type="button">${L('Share','Compartir','Compartilhar')}</button>${ARCH?`<button class="btn" id="again" type="button">${L('↻ Play again','↻ Jugar otra vez','↻ Jogar de novo')}</button>`:''}<a class="btn quiet" href="${ES?'/es/':PT?'/pt/':'/'}">${L('More games','Más juegos','Mais jogos')}</a></div></section>`;
   $('result').querySelector('.rule').textContent=label(r);$('result').querySelector('.ex').textContent=L('For example: ','Por ejemplo: ','Por exemplo: ')+ex;
   $('share').onclick=async()=>{const n=Math.round((Date.parse(DAY)-Date.parse(FIRST))/864e5)+1;
-    const t=`${L('In or Out','Dentro o Fuera','Dentro ou Fora')} #${n} ${S.gaveUp?'🏳️':'· '+sc}\n${S.tried.map(nm=>rule().test(P.find(p=>p.n===nm)?.r||[])?'🟩':'🟥').join('')}${'⬛'.repeat(S.wrong.length)}\nunicornergame.lol/inout.html`;
+    const t=`${L('In or Out','Dentro o Fuera','Dentro ou Fora')} #${n} ${S.gaveUp?'🏳️':'· '+sc}\n${S.tried.map(nm=>rule().test(P.find(p=>p.n===nm)?.r||[])?'🟩':'🟥').join('')}${'⬛'.repeat(S.wrong.length)}\nunicornergame.lol/${ES?'es/':PT?'pt/':''}inout.html`;
     try{if(navigator.share)await navigator.share({text:t});else{await navigator.clipboard.writeText(t);toast(L('Copied!','¡Copiado!','Copiado!'))}}catch{}};
+  setTimeout(board,fresh?600:0);
   if($('again'))$('again').onclick=()=>{ls(KEY+'-prev',ls(KEY));ls(KEY,null);location.reload()}}
 
 // start

@@ -11,6 +11,8 @@ const N = +(process.argv[2] || 14);
 const today = process.argv[3] || new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Amsterdam' });
 const kind = id => id.split('-')[0] === 'club' ? 'club' : id.split('-')[0] === 'league' ? 'league' : id.split('-')[0] === 'nation' ? 'nation'
   : id.startsWith('pos') ? 'pos' : id.startsWith('born') ? 'age' : ['tall', 'short'].includes(id) ? 'height' : ['south-america', 'africa'].includes(id) ? 'nation' : ['double', 'one-name', 'short-surname'].includes(id) ? 'name' : 'career';
+// best known as coaches (some barely played): never a free clue
+const COACH = new Set(['José Mourinho', 'Arsène Wenger', 'Rafael Benítez', 'Louis van Gaal', 'André Villas-Boas', 'Maurizio Sarri', 'Jürgen Klopp', 'Erik ten Hag', 'Joachim Löw', 'Sven-Göran Eriksson', 'Fabio Capello', 'Marcelo Bielsa']);
 const share = r => P.filter(r.test).length / P.length;
 const POOL = I.RULES.filter(r => { const s = share(r); return s >= 0.08 && s <= 0.45 });
 // a small seeded random, so a day is the same however often it is rebuilt
@@ -30,7 +32,7 @@ for (let i = 0; i < N; i++) {
   if (!cands.length) cands = POOL;
   const rule = cands[Math.floor(rnd() * cands.length)];
   // the free players: famous (the list is ordered by fame), one In and one Out
-  const famous = P.slice(0, 150), ins = famous.filter(rule.test), outs = famous.filter(p => !rule.test(p));
+  const famous = P.slice(0, 150).filter(p => !COACH.has(p[0])), ins = famous.filter(rule.test), outs = famous.filter(p => !rule.test(p));
   const pick = a => a[Math.floor(rnd() * Math.min(a.length, 25))];
   const free = [pick(ins), pick(outs)].filter(Boolean).map(p => p[0]);
   fs.writeFileSync(f, JSON.stringify({ date: day, rule: rule.id, free }) + '\n');

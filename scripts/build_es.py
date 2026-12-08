@@ -244,6 +244,16 @@ if __name__ == '__main__':
         import html as _h
         x = re.sub(r'<(\w+)((?:\s+[\w-]+="[^"]*")*?) data-pt="([^"]*)"((?:\s+[\w-]+="[^"]*")*)\s*>(.*?)</\1>', lambda m: f'<{m.group(1)}{m.group(2)} data-pt="{m.group(3)}"{m.group(4)}>{_h.unescape(m.group(3))}</{m.group(1)}>', x, flags=re.S)
         (SRC.parent / 'pt' / f'{name}.html').write_text(x, encoding='utf-8')
+    # In or Out: the same page in Spanish and Portuguese (inout.html switches language by its /es/ or /pt/ path)
+    io = (SRC.parent / 'inout.html').read_text(encoding='utf-8')
+    for lang, code, title, desc in (('es', 'es', 'Dentro o Fuera – El juego diario de la regla secreta | Unicorner',
+                                     'Horacio tiene una regla secreta. Nombra futbolistas, mira quién entra y quién se queda fuera, y descubre la regla de hoy con los menos nombres posibles. Gratis y nueva cada día.'),
+                                    ('pt', 'pt-BR', 'Dentro ou Fora – O jogo diário da regra secreta | Unicorner',
+                                     'O Horacio tem uma regra secreta. Cite jogadores, veja quem entra e quem fica de fora e descubra a regra de hoje com o mínimo de nomes. Grátis e nova todo dia.')):
+        x = io.replace('<html lang="en">', f'<html lang="{code}">', 1)
+        x = re.sub(r'<title>[^<]*</title>', f'<title>{title}</title>', x, count=1)
+        x = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{desc}">', x, count=1)
+        (SRC.parent / lang / 'inout.html').write_text(x, encoding='utf-8')
     seo_games()
     import add_gtag  # Google tag on every page, regenerated ones included
     add_gtag.main()
