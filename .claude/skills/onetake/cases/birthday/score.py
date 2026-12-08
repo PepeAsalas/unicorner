@@ -19,7 +19,7 @@ def rd(path):
 vo = np.zeros(N)
 for i, t0 in enumerate(VO):
     if not plan['durs'][i]: continue   # lines left out of the cut
-    x = rd(os.path.join(HERE, f'vo/{VOICE}/t{i+1}.wav')); a = int(t0 * SR); vo[a:a + len(x)] += x[:N - a]
+    x = rd(os.path.join(HERE, f'vo/mix/n{i+1}.wav')); a = int(t0 * SR); vo[a:a + len(x)] += x[:N - a]
 vo = vo / (np.abs(vo).max() + 1e-9) * 0.9
 rng = np.random.default_rng(11)
 def noise(d): return rng.standard_normal(int(SR * d))
@@ -40,7 +40,7 @@ S.place(P.air(.9, 300, 2400, q=1.0), 0.1, .4)                                   
 for t in drops: S.place(P.sub(58, .35), t + .32, .7); S.place(P.wood(170, .1), t + .32, .45)   # each player lands
 for t in whips: S.place(P.air(.32, 600, 4200, q=1.6), t - .12, .42, pan=-.3, pan_to=.3)          # camera whips
 for t in silva: S.place(P.sweep_bp(noise(.35), 2500, 600, q=1.5) * np.linspace(1, 0, int(SR * .35)) * .5, t, .5)
-for i, f in enumerate([196, 147]): S.place(P.glass(f, .7, .4), L(8) + .55 + i * .28, .35)   # 'Nobody': a sad womp
+for i, f in enumerate([196, 147]): S.place(P.glass(f, .7, .4), L(17) + .1 + i * .28, .35)   # 'Nobody': a sad womp
 S.place(P.glass(1046, .9, 1.0), L(15) + .3, .3)   # SILVA in gold
 S.place(P.sub(36, 1.2), L(8) + .2, .5)                                              # the twist: lights drop
 for i, f in enumerate([523, 659, 784, 1046, 1318]): S.place(P.glass(f, .9, .8), T_ALL + i * .05, .25, pan=-.5 + i * .25)   # all Silvas
