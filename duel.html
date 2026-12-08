@@ -574,7 +574,7 @@ const DAY=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Amsterdam',year:'num
 const playedToday=()=>!!ls('unicorner-played-'+DAY);
 // usage events, into the same table as the game's
 const VISITOR=ls('uc-visitor'),SID=Math.random().toString(36).slice(2);
-function track(name,data){try{fetch(SB_URL+'/rest/v1/events',{method:'POST',keepalive:true,headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({name,session:SID,visitor:VISITOR,seconds:0,game_day:DAY,event_version:2,data:{language:'en',page:'duel',...(data||{})}})}).catch(()=>{})}catch{}}
+function track(name,data){if(name==='duel_view'||name==='duel_inbox')return;try{fetch(SB_URL+'/rest/v1/events',{method:'POST',keepalive:true,headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({name,session:SID,visitor:VISITOR,seconds:0,game_day:DAY,event_version:2,data:{language:'en',page:'duel',...(data||{})}})}).catch(()=>{})}catch{}}
 // signed-in players (the game's league login, same browser) send their login, so duel records follow their account
 let UT_P=null;function userToken(){return UT_P||(UT_P=userToken0().finally(()=>setTimeout(()=>UT_P=null,0)))}
 async function userToken0(){let x;try{x=JSON.parse(localStorage.getItem('uc-player-session'))}catch{}if(!x?.access_token)return null;
