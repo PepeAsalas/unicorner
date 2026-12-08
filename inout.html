@@ -23,7 +23,9 @@ main{max-width:720px}
 .top h1 em{font-style:normal;color:var(--gold)}
 .top p{margin:6px 0 0;color:var(--sand);font-size:19px}
 .host{align-items:center;margin:4px 0 14px}
-.host img{width:88px;height:88px}
+.host img{width:128px;height:128px;flex:none;margin:-8px -6px -4px -10px}
+.host img.pop{animation:pop 220ms var(--ease-out)}@keyframes pop{from{transform:scale(.94)}}
+@media (prefers-reduced-motion:reduce){.host img.pop{animation:none}}
 .host .bubble{margin-bottom:0;flex:1;min-height:52px;display:flex;align-items:center}
 .bubble::after{bottom:auto;top:18px}
 
@@ -107,7 +109,7 @@ dialog[open]{animation:sheet var(--t-panel) var(--ease-out)}
   <section class="top">
     <div><h1 id="h1">In <em>or</em> Out</h1><p id="sub"></p></div>
   </section>
-  <div class="host"><img id="hor" src="/rosco/host/wink.png" alt="Horacio"><div class="bubble" id="say">…</div></div>
+  <div class="host"><img id="hor" src="/inout/host/idle.webp" alt="Horacio" width="128" height="128"><div class="bubble" id="say">…</div></div>
   <p class="note" id="load"></p>
   <div id="result"></div>
   <div id="game" hidden>
@@ -142,7 +144,9 @@ const ARCH=(d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'')&&d>=FIRST&&d<TODAY?d:null)(new 
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{return null}};
 let P=[],D=null,S=null,sel=-1;
 const save=()=>ls(KEY,JSON.stringify(S));
-const H=(pose,t)=>{$('hor').src='/rosco/host/'+pose+'.png';$('say').textContent=t};
+// Horacio the bouncer: idle, idle-blink (pleased), welcome (In), stop (Out), check, suspicious, laugh, impressed, celebrate
+const H=(pose,t)=>{const i=$('hor');i.src='/inout/host/'+pose+'.webp';i.classList.remove('pop');void i.offsetWidth;i.classList.add('pop');$('say').textContent=t};
+['welcome','stop','check','suspicious','laugh','impressed','celebrate','idle-blink'].forEach(n=>{new Image().src='/inout/host/'+n+'.webp'});
 const rule=()=>byId[D.rule],label=r=>r.label[LANG]||r.label.en;
 const score=()=>S.tried.length+S.wrong.length*3;
 let toastT;function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,1600)}
@@ -173,7 +177,7 @@ function tryName(){if(S.done)return;const v=$('q').value,p=find(v);closeSug();if
   if(!p){$('err').textContent=L("Horacio doesn't know that player. Pick one from the list.",'Horacio no conoce a ese jugador. Elige uno de la lista.','O Horacio não conhece esse jogador. Escolha um da lista.');return}
   if(D.free.includes(p.n)||S.tried.includes(p.n)){$('err').textContent=L(`${p.n} is already up there.`,`${p.n} ya está arriba.`,`${p.n} já está lá em cima.`);return}
   $('err').textContent='';S.tried.push(p.n);save();const ok=place(p,false,true);counts();$('q').value='';
-  H(ok?'happy-1':'annoyed',`${p.n}? ${(ok?IN:OUT)[S.tried.length%4]}`)}
+  H(ok?'welcome':'stop',`${p.n}? ${(ok?IN:OUT)[S.tried.length%4]}`)}
 function sug(){const k=norm($('q').value),box=$('sug');if(k.length<2){closeSug();return}
   const used=new Set([...D.free,...S.tried]),m=[];for(const p of P){if(used.has(p.n))continue;if(p.k.some(x=>x.startsWith(k)||x.includes(' '+k))){m.push(p);if(m.length>=6)break}}
   if(!m.length){closeSug();return}sel=-1;box.innerHTML='';m.forEach(p=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','option');b.dataset.n=p.n;b.innerHTML='<span></span><small></small>';b.firstChild.textContent=p.n;b.lastChild.textContent=p.r[2];b.onclick=()=>{$('q').value=p.n;tryName();$('q').focus()};box.appendChild(b)});box.hidden=false}
@@ -188,7 +192,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.try'))closeSug()});
 
 // guessing the rule
 function drawWrongs(){$('wrongs').innerHTML='';S.wrong.forEach(id=>{const s=document.createElement('span');s.textContent=label(byId[id]);$('wrongs').appendChild(s)})}
-$('guess').onclick=()=>{$('gmsg').textContent='';$('gq').value='';drawWrongs();$('sheet').showModal();$('gq').focus()};
+$('guess').onclick=()=>{H('suspicious',L('Go on then. What is it?','A ver. ¿Cuál es?','Vai lá. Qual é?'));$('gmsg').textContent='';$('gq').value='';drawWrongs();$('sheet').showModal();$('gq').focus()};
 $('close').onclick=()=>$('sheet').close();
 $('gform').onsubmit=e=>{e.preventDefault();const t=$('gq').value;if(!t.trim())return;const m=understand(t);
   if(!m.length){$('gmsg').textContent=L("Horacio didn't get that. Try saying it another way.",'Horacio no lo ha entendido. Dilo de otra forma.','O Horacio não entendeu. Tente dizer de outro jeito.');return}
@@ -222,7 +226,7 @@ async function board(){const el=$('board');if(!el)return;let signed=false;
   if(p.textContent)el.appendChild(p)}
 function end(fresh){$('game').hidden=true;const r=rule(),sc=S.score;
   const ex=P.filter(p=>r.test(p.r)).slice(0,6).map(p=>p.n).join(', ');
-  H(S.gaveUp?'sad':'celebrate',S.gaveUp?L('Unlucky! Come back tomorrow for a new rule.','¡Mala suerte! Vuelve mañana para una regla nueva.','Que azar! Volte amanhã para uma regra nova.'):`${L('Cracked it!','¡La has sacado!','Descobriu!')} ${sc<=4?L('Ball knowledge off the charts.','Sabes muchísimo.','Você entende muito.'):sc<=8?L('Very good.','Muy bien.','Muito bem.'):L('Got there in the end.','Al final lo lograste.','Chegou lá no fim.')}`);
+  H(S.gaveUp?'check':S.score<=4?'impressed':'celebrate',S.gaveUp?L('Unlucky! Come back tomorrow for a new rule.','¡Mala suerte! Vuelve mañana para una regla nueva.','Que azar! Volte amanhã para uma regra nova.'):`${L('Cracked it!','¡La has sacado!','Descobriu!')} ${sc<=4?L('Ball knowledge off the charts.','Sabes muchísimo.','Você entende muito.'):sc<=8?L('Very good.','Muy bien.','Muito bem.'):L('Got there in the end.','Al final lo lograste.','Chegou lá no fim.')}`);
   const trail=S.tried.map(n=>`<i class="${rule().test(P.find(p=>p.n===n)?.r||[])?'y':'n'}"></i>`).join('')+'<i class="x"></i>'.repeat(S.wrong.length);
   $('result').innerHTML=`<section class="card win enter"><span class="muted">${S.gaveUp?L('The rule was','La regla era','A regra era'):L("Today's rule",'La regla de hoy','A regra de hoje')}</span>
     <div class="rulebox"><span class="rule"></span><span class="ex"></span></div>
@@ -244,6 +248,6 @@ function end(fresh){$('game').hidden=true;const r=rule(),sc=S.score;
   try{S=JSON.parse(ls(KEY)||'null')}catch{S=null}S=S||{tried:[],wrong:[],done:false};
   $('load').hidden=true;$('game').hidden=false;
   D.free.forEach(n=>{const p=P.find(x=>x.n===n);if(p)place(p,true,false)});S.tried.forEach(n=>{const p=P.find(x=>x.n===n);if(p)place(p,false,false)});counts();
-  if(S.done)end(false);else H('wink',L("I'm on the door tonight. Only players who fit my rule get in. Two freebies to start.",'Hoy estoy en la puerta. Solo entran los que cumplen mi regla. Dos gratis para empezar.','Hoje estou na porta. Só entra quem cumpre a minha regra. Dois de graça para começar.'));
+  if(S.done)end(false);else H('idle',L("I'm on the door tonight. Only players who fit my rule get in. Two freebies to start.",'Hoy estoy en la puerta. Solo entran los que cumplen mi regla. Dos gratis para empezar.','Hoje estou na porta. Só entra quem cumpre a minha regra. Dois de graça para começar.'));
  }catch{$('load').textContent=L("Today's rule isn't ready yet. Try again later.",'La regla de hoy aún no está lista. Vuelve luego.','A regra de hoje ainda não está pronta. Volte mais tarde.')}})();
 </script></body></html>
