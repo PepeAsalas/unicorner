@@ -51,17 +51,17 @@ const FL=[];for(const[x,z]of[[-22,-34],[22,-34],[-22,26],[22,26]]){box(0.5,22,0.
 const KIT={skin:'#c68642',hair:'#1a1110',style:'short',top:'#f6d32d',pants:'#1f4fa8',shoe:'#fbf6e8'};
 const XI=[
  // id, short, legal (null = already Silva by name), x, z, skin, hair, style, when (drop time), group
- ['thiago','THIAGO SILVA',null,2.6,16,'#c68642','#151515','short',L(2)],
- ['david','DAVID SILVA',null,-4.3,7,'#e0ac69','#151515','short',L(2)+0.74],
- ['bernardo','BERNARDO SILVA',null,4.3,7,'#f1c27d','#3a2416','curly',L(2)+1.58],
- ['neymar','NEYMAR','Neymar da Silva Santos Júnior',-6,-1,'#c68642','#e2b04a','messy',L(4)],
- ['marcelo','MARCELO','Marcelo Vieira da Silva Júnior',-6.6,14,'#a0662e','#151515','curly',L(5)],
- ['costa','DIEGO COSTA','Diego da Silva Costa',0,-4.5,'#e0ac69','#151515','short',L(6)],
- ['rodrygo','RODRYGO','Rodrygo Silva de Goes',6,-1,'#8d5524','#151515','short',L(7)],
- ['danilo','DANILO','Danilo Luiz da Silva',6.6,14,'#a0662e','#151515','short',L(7)+0.34],
- ['lucio','LÚCIO','Lucimar Ferreira da Silva',-2.6,16,'#c68642','#151515','bald',L(7)+0.88],
- ['weverton','WEVERTON','Weverton Pereira da Silva',0,21,'#e0ac69','#151515','short',L(7)+1.18],
- ['gilberto','GILBERTO SILVA',null,0,9,'#8d5524','#151515','bald',L(7)+1.62],
+ ['thiago','THIAGO SILVA',null,2.6,16,'#c68642','#151515','short',L(2)-0.3],
+ ['david','DAVID SILVA',null,-4.3,7,'#e0ac69','#151515','short',L(3)-0.3],
+ ['bernardo','BERNARDO SILVA',null,4.3,7,'#f1c27d','#3a2416','curly',L(4)-0.3],
+ ['neymar','NEYMAR','Neymar da Silva Santos Júnior',-6,-1,'#c68642','#e2b04a','messy',L(7)-0.32],
+ ['marcelo','MARCELO','Marcelo Vieira da Silva Júnior',-6.6,14,'#a0662e','#151515','curly',L(9)-0.32],
+ ['costa','DIEGO COSTA','Diego da Silva Costa',0,-4.5,'#e0ac69','#151515','short',L(11)-0.32],
+ ['rodrygo','RODRYGO','Rodrygo Silva de Goes',6,-1,'#8d5524','#151515','short',L(12)-0.3],
+ ['danilo','DANILO','Danilo Luiz da Silva',6.6,14,'#a0662e','#151515','short',L(13)-0.3],
+ ['lucio','LÚCIO','Lucimar Ferreira da Silva',-2.6,16,'#c68642','#151515','bald',L(14)-0.3],
+ ['weverton','WEVERTON','Weverton Pereira da Silva',0,21,'#e0ac69','#151515','short',L(15)-0.3],
+ ['gilberto','GILBERTO SILVA',null,0,9,'#8d5524','#151515','bald',L(15)+0.35],
 ];
 const P=XI.map(([id,short,legal,x,z,skin,hair,style,when])=>{
   LOOKS['p_'+id]={...KIT,skin,hair,style,top:id==='weverton'?'#2f9a62':KIT.top,pants:id==='weverton'?'#1d1a2b':KIT.pants};
@@ -72,8 +72,8 @@ const P=XI.map(([id,short,legal,x,z,skin,hair,style,when])=>{
   return{id,short,legal,x,z,when,g,ring,ringM,disc,fx:0}});
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
 const FIRST={thiago:'THIAGO',david:'DAVID',bernardo:'BERNARDO',neymar:'NEYMAR',marcelo:'MARCELO',costa:'DIEGO COSTA',rodrygo:'RODRYGO',danilo:'DANILO',lucio:'LÚCIO',weverton:'WEVERTON',gilberto:'GILBERTO'};
-const T_ALL=L(7)+1.9;          // "All secretly Silvas": every spot flashes gold
-const LEGAL={neymar:[L(4)+0.26,L(4)+0.62],marcelo:[L(5)+0.5,L(5)+1.14],costa:[L(6)+0.78,L(6)+1.02]};  // [start typing, SILVA flash]
+const T_ALL=L(16);          // "All secretly Silvas": every spot flashes gold
+const LEGAL={neymar:[L(7)-0.08,L(7)+0.48],marcelo:[L(9)-0.08,L(9)+0.96],costa:[L(11)-0.08,L(11)+0.5]};  // [start typing, SILVA flash]
 
 function playersAt(t){
   for(const p of P){const k=t-p.when;
@@ -82,7 +82,7 @@ function playersAt(t){
     p.g.visible=k>-0.01;p.g.position.set(p.x,fall*9,p.z);p.g.rotation.y=Math.PI;   // facing the camera (behind our goal)
     const land=k-0.32,sq=land>0&&land<0.4?Math.sin(land/0.4*Math.PI)*0.22*Math.exp(-land*4):0;
     p.g.scale.set(1.15*(1+sq*0.6),1.15*(1-sq),1.15*(1+sq*0.6));
-    pose(p.g,t,{mood:t>T_ALL&&!p.legal?'happy':'happy',cheer:t>L(8)+0.1&&((P.indexOf(p)+Math.floor(t*2))%3===0)});
+    pose(p.g,t,{mood:t>T_ALL&&!p.legal?'happy':'happy',cheer:t>L(17)+0.1&&((P.indexOf(p)+Math.floor(t*2))%3===0)});
     const empty=k<0;p.ringM.opacity=empty?0.35+0.25*Math.sin(t*5+P.indexOf(p)):0.75;
     const gold=Math.max(LEGAL[p.id]?ssstep(LEGAL[p.id][1],LEGAL[p.id][1]+0.12,t)*(1-ssstep(LEGAL[p.id][1]+0.5,LEGAL[p.id][1]+1.1,t)):0,
                         t>T_ALL?ssstep(T_ALL,T_ALL+0.1,t)*(1-0.6*ssstep(T_ALL+0.6,T_ALL+1.3,t)):0);
@@ -95,13 +95,13 @@ const SH=[];const S=(t0,p0,p1,a0,a1,fov=40,ez='sineInOut')=>SH.push({t0,p0,p1,a0
 const near=(id,dx=3.4,dy=3.6,dz=8.2)=>{const p=byId[id];return[v3(p.x+dx,dy,p.z-dz),v3(p.x+dx*0.8,dy-0.2,p.z-dz*0.85),v3(p.x,2.0,p.z),v3(p.x,2.1,p.z)]};
 function buildShots(){
   S(0,v3(1.5,1.0,-26),v3(0,7,-31),v3(0,1.2,0),v3(0,0.5,6),42,'cubicOut');          // hook: skimming the grass toward the empty spots
-  S(L(2)-0.25,v3(0,30,-14),v3(0,27,-12),v3(0,0,8.5),v3(0,0,8.5),46);                     // the whole shape from the attackers' end
-  S(L(3),v3(0,6,-16),v3(0,4.5,-11),v3(0,1.5,5),v3(0,1.6,6),40,'cubicIn');            // the twist: push in, lights drop
-  const n=near('neymar',3.2);S(L(4)-0.06,...n,36,'expoOut');
-  const m=near('marcelo',-3.2);S(L(5)-0.06,...m,36,'expoOut');
-  const c=near('costa',3.0);S(L(6)-0.06,...c,36,'expoOut');
-  S(L(7)-0.06,v3(0,30,-8),v3(0,39,-7),v3(0,0,11.5),v3(0,0,11.5),50,'cubicOut');          // quick fill: pull back as they land
-  S(L(8)-0.1,v3(0,40,-7),v3(0,36,-6),v3(0,0,11.5),v3(0,0,11.5),50);                      // the wide XI: can any surname beat this?
+  S(L(2)-0.45,v3(0,30,-14),v3(0,27,-12),v3(0,0,8.5),v3(0,0,8.5),46);                     // the whole shape from the attackers' end
+  S(L(5),v3(0,6,-16),v3(0,4.5,-11),v3(0,1.5,5),v3(0,1.6,6),40,'cubicIn');            // the twist: push in, lights drop
+  const n=near('neymar',3.2);S(L(7)-0.42,...n,36,'expoOut');
+  const m=near('marcelo',-3.2);S(L(9)-0.42,...m,36,'expoOut');
+  const c=near('costa',3.0);S(L(11)-0.42,...c,36,'expoOut');
+  S(L(12)-0.42,v3(0,30,-8),v3(0,39,-7),v3(0,0,11.5),v3(0,0,11.5),50,'cubicOut');          // quick fill: pull back as they land
+  S(L(17)-0.25,v3(0,40,-7),v3(0,36,-6),v3(0,0,11.5),v3(0,0,11.5),50);                      // the wide XI: can any surname beat this?
 }
 const EZ={sineInOut:ease.sineInOut,cubicOut:ease.cubicOut,cubicIn:ease.cubicInOut,expoOut:ease.expoOut};
 function camAt(t){let i=0;while(i<SH.length-1&&SH[i+1].t0<=t)i++;const s=SH[i],e=i<SH.length-1?SH[i+1].t0:TEND;
@@ -124,7 +124,7 @@ function tag(p,t){const k=t-p.when-0.3;if(k<0)return;const head=new T.Vector3(p.
   const nm=FIRST[p.id];g0.font="800 44px BarlowX";const w=g0.measureText(nm).width+36;rr(-w/2,-34,w,62,10);g0.fillStyle='rgba(16,16,24,.86)';g0.fill();
   tx(nm,0,0,{size:44,color:'#fff'});const gs=t>T_ALL?OM.popIn(t,T_ALL+P.indexOf(p)*0.04):null;if(gs&&gs.op>0){g0.globalAlpha=a*gs.op;g0.font="800 40px BarlowX";const w2=g0.measureText('SILVA').width+28;rr(-w2/2,34,w2,52,8);g0.fillStyle='#f2c230';g0.fill();tx('SILVA',0,60,{size:40,color:'#1a1426'})}g0.restore()}
 // the legal-name card: types out, SILVA flashes gold
-function legalCard(t){for(const id in LEGAL){const p=byId[id],[t0,tS]=LEGAL[id],t1=(id==='neymar'?L(5):id==='marcelo'?L(6):L(7))-0.08;  if(t<t0-0.05||t>t1)continue;
+function legalCard(t){for(const id in LEGAL){const p=byId[id],[t0,tS]=LEGAL[id],t1=(id==='neymar'?L(9):id==='marcelo'?L(11):L(12))-0.45;  if(t<t0-0.05||t>t1)continue;
   const full=p.legal,n=Math.round(full.length*clamp((t-t0)/0.42)),txt=full.slice(0,n),y=1430,a=clamp((t-t0+0.05)/0.12);
   g0.save();g0.globalAlpha=a;g0.font="800 64px BarlowX";const tw=g0.measureText(full).width,pad=40,bw=Math.min(W-60,tw+pad*2);
   rr(W/2-bw/2,y-70,bw,140,18);g0.fillStyle='rgba(12,12,20,.88)';g0.fill();
@@ -139,56 +139,45 @@ function legalCard(t){for(const id in LEGAL){const p=byId[id],[t0,tS]=LEGAL[id],
   x+=g0.measureText('Silva').width;g0.fillStyle='#fff';g0.textAlign='left';g0.fillText(post,x,2);g0.restore()}}
 // captions, one word at a time (not over the name cards)
 let WORDS=[];const HI=new Set(['silva','silvas','twist','eleven','surname']);
-function captions(t){if(t>=L(4)-0.05)return;if(t>VEND+0.05)return;let cur=null;for(const w of WORDS){if(w[0]<=t)cur=w;else break}if(!cur||t-cur[0]>.75)return;
+function captions(t){if(t>VEND+0.05)return;let cur=null;for(const w of WORDS){if(w[0]<=t)cur=w;else break}if(!cur||t-cur[0]>.75)return;
   const Lq=OM.letterDrop(t,cur[0],0,{dist:30,omega:32}),raw=cur[1].replace(/[.,?:!]+$/,''),s=raw.toUpperCase(),hi=HI.has(raw.toLowerCase());
   g0.save();g0.translate(W/2,1560-Lq.y);g0.scale(Lq.sx,Lq.sy);tx(s,0,0,{size:108,stroke:18,color:hi?C.gold:'#fff',max:980});g0.restore()}
 // the title and the question
 function titles(t){
-  const k=OM.popIn(t,0.45);if(t<L(3)){g0.save();g0.globalAlpha=k.op*(1-ssstep(L(2)-0.3,L(2),t)*0.0);const s=lerp(1,0.62,ssstep(L(2)-0.3,L(2)+0.2,t)),y=lerp(560,300,ssstep(L(2)-0.3,L(2)+0.2,t));
+  const k=OM.popIn(t,0.45);if(t<L(5)){g0.save();g0.globalAlpha=k.op*(1-ssstep(L(2)-0.3,L(2),t)*0.0);const s=lerp(1,0.62,ssstep(L(2)-0.3,L(2)+0.2,t)),y=lerp(560,300,ssstep(L(2)-0.3,L(2)+0.2,t));
     g0.translate(W/2,y+k.dy);g0.scale(s,s);tx('TEAM',0,-95,{size:96,stroke:16});tx('SILVA',0,40,{size:190,stroke:22,color:C.gold});g0.restore()}
-  if(t>T_ALL&&t<L(8)-0.1){const a=OM.popIn(t,T_ALL);g0.save();g0.globalAlpha=a.op;g0.translate(W/2,250+a.dy);tx('ALL SECRETLY',0,-60,{size:84,stroke:16});tx('SILVAS',0,60,{size:150,stroke:20,color:C.gold});g0.restore()}
-  if(t>=L(8)-0.1&&t<TEND){const a=OM.popIn(t,L(8)-0.1);g0.save();g0.globalAlpha=a.op;g0.translate(W/2,250+a.dy);tx('CAN ANY SURNAME',0,-55,{size:80,stroke:16});tx('BEAT THIS?',0,55,{size:118,stroke:20,color:C.gold});g0.restore();
+  if(t>T_ALL&&t<L(17)-0.25){const a=OM.popIn(t,T_ALL);g0.save();g0.globalAlpha=a.op;g0.translate(W/2,250+a.dy);tx('ALL SECRETLY',0,-60,{size:84,stroke:16});tx('SILVAS',0,60,{size:150,stroke:20,color:C.gold});g0.restore()}
+  if(t>=L(17)-0.25&&t<TEND){const a=OM.popIn(t,L(17)-0.25);g0.save();g0.globalAlpha=a.op;g0.translate(W/2,205+a.dy);tx('CAN ANY SURNAME',0,-55,{size:80,stroke:16});tx('BEAT THIS?',0,55,{size:118,stroke:20,color:C.gold});tx('COMMENT YOUR XI',0,150,{size:58,stroke:12});g0.restore();
     // a bouncing arrow toward the comments
     const b=Math.abs(Math.sin(t*6))*22;g0.save();g0.globalAlpha=a.op;g0.fillStyle=C.gold;g0.strokeStyle='#000';g0.lineWidth=8;g0.beginPath();const ax=W-170,ay=1740+b;g0.moveTo(ax-46,ay-40);g0.lineTo(ax+46,ay-40);g0.lineTo(ax,ay+20);g0.closePath();g0.stroke();g0.fill();g0.restore()}}
 function vignette(dark){const vg=g0.createRadialGradient(W/2,H/2,H*.28,W/2,H/2,H*.78);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,`rgba(0,0,0,${.45+dark*.35})`);g0.fillStyle=vg;g0.fillRect(0,0,W,H)}
-// the end: only now, the game's own unicorn
-const PIX=6;const bg=document.createElement('canvas');bg.width=W/PIX;bg.height=H/PIX;
-{const g=bg.getContext('2d'),w=bg.width,h=bg.height;let s=9;const r=()=>(s=(s*16807)%2147483647)/2147483647;
- g.fillStyle='#0b1030';g.fillRect(0,0,w,h);for(let i=0;i<40;i++){g.fillStyle='#ffffff';g.fillRect((r()*w)|0,(r()*60)|0,1,1)}
- g.fillStyle='#1a1630';g.fillRect(0,112,w,38);for(let y=114;y<148;y+=2)for(let x=0;x<w;x+=2)if(r()<.8){g.fillStyle=['#c8473b','#f2c230','#3a6ea5','#fbf6e8','#2f9a62','#ff6fb5'][(r()*6)|0];g.fillRect(x,y,1,1)}
- g.fillStyle='#4a4e6a';g.fillRect(0,150,w,3);
- for(let x=0;x<w;x+=12){g.fillStyle=(x/12)%2?'#2f8a4f':'#2a7d47';g.fillRect(x,153,12,h-153)}
- g.fillStyle='rgba(255,255,255,.85)';g.fillRect(0,196,w,1);g.beginPath();g.ellipse(w/2,196,44,14,0,0,7);g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=1;g.stroke();
- for(const x of[6,w-14]){g.fillStyle='#8a8aa0';g.fillRect(x+3,40,2,72);g.fillStyle='#fffbe8';g.fillRect(x,34,8,6)}}
-const UNI_KIT={id:'og',pal:{}};
-function uni(x,y,S,f){const F=FRAMES[f];g0.save();for(let r=0;r<F.length;r++)for(let c=0;c<F[r].length;c++){const ch=F[r][c];if(ch==='.')continue;g0.fillStyle=kitColor(ch,c,r,UNI_KIT);g0.fillRect(x+c*S,y+r*S,S,S)}g0.restore()}
-
-function endScene(t){const t0=TEND;if(t<t0)return false;g0.imageSmoothingEnabled=false;
-  // swipe in from the right edge over 0.25 s
-  const sw=ssstep(t0,t0+.25,t);g0.save();g0.beginPath();g0.rect(W*(1-sw),0,W*sw,H);g0.clip();g0.drawImage(bg,0,0,W,H);
-  // floodlight glow
-  for(const x of[60,W-60]){const gr=g0.createRadialGradient(x,220,10,x,220,260);gr.addColorStop(0,'rgba(255,250,220,.55)');gr.addColorStop(1,'rgba(255,250,220,0)');g0.fillStyle=gr;g0.fillRect(x-260,0,520,500)}
-  // the unicorn gallops in, dribbling, and stops at the centre circle
-  const S=16,uw=36*S,u=ease.cubicOut(seg(t,t0+.15,t0+1.6)),ux=lerp(-uw-40,W/2-uw/2,u),uy=1176-30*S/2-40;
-  const run=u<1,fr=run?(Math.floor(t*10)%2?2:0):0,hop=run?(Math.floor(t*10)%2?-S:0):Math.round(Math.sin(t*3)*0.5)*S*0;
-  g0.fillStyle='rgba(0,0,0,.25)';g0.beginPath();g0.ellipse(ux+uw/2,uy+28*S,uw*0.42,S*1.6,0,0,7);g0.fill();
-  uni(Math.round(ux),Math.round(uy+hop),S,fr);
-  // sparkles when it stops
-  if(!run){for(let i=0;i<7;i++){const a=i/7*Math.PI*2+t*.6,rx=W/2+Math.cos(a)*360,ry=uy+200+Math.sin(a)*230,k=Math.abs(Math.sin(t*5+i*1.7));g0.fillStyle='#fff27a';const q=S*(k>.5?1:0.5);g0.fillRect(rx-q/2,ry-q*1.5,q,q*3);g0.fillRect(rx-q*1.5,ry-q/2,q*3,q)}}
+// the end: the site itself: its mowed pitch, its logo box, the default unicorn (white, dark mane)
+const MOW=new Image();MOW.src='../../../../../bg/pat-mowed-stripes-tall.webp';
+function uni(x,y,S,f){const F=FRAMES[f];for(let r=0;r<F.length;r++)for(let c=0;c<F[r].length;c++){const ch=F[r][c];if(ch==='.')continue;g0.fillStyle=kitColor(ch,c,r,null);g0.fillRect(x+c*S,y+r*S,S,S)}}
+function endScene(t){const t0=TEND;if(t<t0)return;g0.imageSmoothingEnabled=false;
+  const sw=ssstep(t0,t0+.22,t);g0.save();g0.beginPath();g0.rect(0,H*(1-sw),W,H*sw);g0.clip();
+  g0.fillStyle='#1f5e39';g0.fillRect(0,0,W,H);if(MOW.complete&&MOW.naturalWidth){const iw=W,ih=MOW.naturalHeight*W/MOW.naturalWidth;for(let y=0;y<H;y+=ih)g0.drawImage(MOW,0,y,iw,ih)}
+  // halfway line and centre circle, the colour of the site's chalk
+  g0.strokeStyle='rgba(239,231,200,.85)';g0.lineWidth=7;g0.beginPath();g0.moveTo(0,1250);g0.lineTo(W,1250);g0.stroke();g0.beginPath();g0.arc(W/2,1250,230,0,7);g0.stroke();
+  // the unicorn gallops in with the ball and stops on the halfway line
+  const S=17,uw=36*S,u=ease.cubicOut(seg(t,t0+.2,t0+1.3)),ux=Math.round(lerp(-uw-40,W/2-uw/2+30,u)),uy=1250-27*S;
+  const run=u<1,fr=run?(Math.floor(t*10)%2?2:0):0;
+  g0.fillStyle='rgba(0,0,0,.22)';g0.beginPath();g0.ellipse(ux+uw/2-20,1250+6,uw*0.4,S*1.4,0,0,7);g0.fill();
+  uni(ux,uy+(run&&fr===2?-S:0),S,fr);
+  if(!run){for(let i=0;i<5;i++){const a=i/5*Math.PI*2+t*.7,rx=W/2+30+Math.cos(a)*400,ry=uy+190+Math.sin(a)*240,k=Math.abs(Math.sin(t*5+i*1.7));g0.fillStyle='#f6e27a';const q=S*(k>.5?1:.6);g0.fillRect(rx-q/2,ry-q*1.5,q,q*3);g0.fillRect(rx-q*1.5,ry-q/2,q*3,q)}}
   g0.restore();return true}
-
-function endCard(t){if(t<TEND+0.12-.05)return;const word='UNICORNER';g0.font="190px 'Jersey 10'";const tw=g0.measureText(word).width;let x=W/2-tw/2;
-  for(let i=0;i<word.length;i++){const ch=word[i],cw=g0.measureText(ch).width,Lq=OM.letterDrop(t,TEND+0.12,i,{dist:120});g0.save();g0.globalAlpha=Lq.op;g0.translate(x+cw/2,300-Lq.y);g0.scale(Lq.sx,Lq.sy);
-    g0.font="190px 'Jersey 10'";g0.textAlign='center';g0.textBaseline='middle';g0.lineJoin='round';g0.lineWidth=20;g0.strokeStyle='#000';g0.strokeText(ch,0,0);g0.fillStyle=i<4?'#fff':C.gold;g0.fillText(ch,0,0);g0.restore();x+=cw}
-  const k=OM.popIn(t,TEND+0.5);g0.save();g0.globalAlpha=k.op;tx('The daily football quiz',W/2,450+k.dy,{size:66,stroke:12});
-  tx('where the rarest answer wins',W/2,535+k.dy,{size:66,stroke:12,color:C.gold});g0.restore();
-  const k2=OM.popIn(t,TEND+0.85);g0.save();g0.globalAlpha=k2.op;rr(W/2-340,1600+k2.dy,680,120,24);g0.fillStyle=C.gold;g0.fill();g0.lineWidth=8;g0.strokeStyle='#000';g0.stroke();
-  g0.font="72px 'Jersey 10'";g0.textAlign='center';g0.textBaseline='middle';g0.fillStyle=C.ink;g0.fillText('unicornergame.lol',W/2,1662+k2.dy);tx('LINK IN BIO',W/2,1540+k2.dy,{size:64,stroke:12});g0.restore()}
-
+function boxText(txt,cx,cy,size,{bg='#fbf6e8',fg='#1d1a2b',pad=26,shadow=10}={}){g0.font=`${size}px 'Jersey 10'`;const w=g0.measureText(txt).width+pad*2,h=size*0.95+pad;
+  g0.fillStyle='#000';g0.fillRect(cx-w/2+shadow,cy-h/2+shadow,w,h);g0.fillStyle=bg;g0.fillRect(cx-w/2,cy-h/2,w,h);g0.lineWidth=7;g0.strokeStyle='#000';g0.strokeRect(cx-w/2,cy-h/2,w,h);
+  g0.fillStyle=fg;g0.textAlign='center';g0.textBaseline='middle';g0.fillText(txt,cx,cy+size*0.04)}
+function endCard(t){const t0=TEND;if(t<t0+0.1)return;
+  const a=OM.popIn(t,t0+0.15);g0.save();g0.globalAlpha=a.op;g0.translate(0,a.dy);boxText('UNICORNER',W/2,330,150);g0.restore();
+  const b=OM.popIn(t,t0+0.45);g0.save();g0.globalAlpha=b.op;g0.translate(0,b.dy);g0.font="112px 'Jersey 10'";g0.textAlign='center';g0.textBaseline='middle';g0.lineJoin='round';
+  for(const[txt,y,c]of[['HOW DEEP IS YOUR',560,'#fbf6e8'],['BALL KNOWLEDGE?',680,'#f2c230']]){g0.lineWidth=18;g0.strokeStyle='#1d1a2b';g0.strokeText(txt,W/2,y);g0.fillStyle='#1d1a2b';g0.fillText(txt,W/2+6,y+6);g0.fillStyle=c;g0.fillText(txt,W/2,y)}g0.restore();
+  const k=OM.popIn(t,t0+0.85);g0.save();g0.globalAlpha=k.op;g0.translate(0,k.dy);tx('LINK IN BIO',W/2,1545,{size:66,stroke:14});boxText('unicornergame.lol',W/2,1680,84,{bg:'#f2c230'});g0.restore()}
 let CAMI;
 function seek(t){
   playersAt(t);
-  const dim=ssstep(L(3)-0.05,L(3)+0.25,t)*(1-ssstep(L(4)-0.15,L(4),t));       // the twist: the lights drop
+  const dim=ssstep(L(5)-0.05,L(5)+0.25,t)*(1-ssstep(L(7)-0.55,L(7)-0.4,t));       // the twist: the lights drop
   key.intensity=1.55*(1-dim*0.75);hemi.intensity=0.55*(1-dim*0.6);FL.forEach(h=>h.material.opacity=0.18*(1-dim));
   CAMI=camAt(t);cam.position.copy(CAMI.p);cam.lookAt(CAMI.a);cam.fov=CAMI.fov;cam.updateProjectionMatrix();
   scene.updateMatrixWorld(true);if(t<TEND+0.3)R.render(scene,cam);
@@ -201,6 +190,6 @@ const Q=new URLSearchParams(location.search),HUD=Q.has('hud');if(HUD)document.ge
 window.__meta={dur:DUR,fps:FPS,w:W,h:H};
 window.__events=()=>{const e=[];SH.forEach(s=>e.push(['cut',s.t0]));P.forEach(p=>e.push(['drop',p.when+0.32,p.id]));for(const id in LEGAL)e.push(['silva',LEGAL[id][1],id]);e.push(['all',T_ALL]);e.push(['end',TEND]);return e};
 window.__seek=async t=>{seek(t);return true};
-window.__ready=Promise.all([document.fonts.load("170px 'Jersey 10'"),document.fonts.load("800 60px BarlowX")]).then(()=>{WORDS=window.WORDS2||[];buildShots();seek(Q.has('t')?+Q.get('t'):0)});
+window.__ready=Promise.all([new Promise(r=>{if(MOW.complete)r();else{MOW.onload=r;MOW.onerror=r}}),document.fonts.load("170px 'Jersey 10'"),document.fonts.load("800 60px BarlowX")]).then(()=>{WORDS=window.WORDS2||[];buildShots();seek(Q.has('t')?+Q.get('t'):0)});
 if(Q.has('play')){const t0=performance.now();const loop=()=>{seek(((performance.now()-t0)/1000)%DUR);requestAnimationFrame(loop)};window.__ready.then(loop)}
 </script></body></html>
