@@ -6,7 +6,7 @@ no music). The question card, a 10-second clock to comment your answer, the poin
 usage:
   python3 scripts/make_question_video.py --prompt "Name a Brazilian who played for Barcelona" --out reels/x.mp4
   python3 scripts/make_question_video.py --next --out-dir reels      # the next unused Daily 5 question (see pick_question)
-Voice: Kokoro (am_michael, 1.1x), via the onetake skill's vo_tools.py, in the Kokoro venv (KOKORO_PY, default ~/.cache/kokoro/venv/bin/python).
+Voice: Kokoro (Michael mixed with Puck, livelier), in the Kokoro venv (KOKORO_PY, default ~/.cache/kokoro/venv/bin/python).
 """
 import argparse, glob, json, os, re, shutil, subprocess, sys, tempfile, wave
 import numpy as np
@@ -71,13 +71,31 @@ def plain(prompt):
     return prompt
 
 
-def pick_question(used):
-    """The next Daily 5 'Name a…' question about players with 12+ answers that hasn't had a video yet (oldest first)."""
-    for f in sorted(glob.glob(os.path.join(ROOT, 'daily', '2*.json'))):
-        for q in json.load(open(f, encoding='utf-8'))['questions']:
-            if q.get('answer_type') == 'player' and q['prompt'].startswith('Name a') and len(q.get('answers', [])) >= 12 and q['id'] not in used:
-                return q
-    return None
+def tts(lines, out):
+    """The voice: Kokoro's Michael mixed 60/40 with Puck at 1.15x, then a little higher, compressed and brighter (livelier).
+    Writes t1.wav… at 48 kHz, silence trimmed."""
+    os.makedirs(out, exist_ok=True)
+    code = ("import os,sys,json,soundfile as sf\nfrom kokoro_onnx import Kokoro\nK=os.path.expanduser('~/.cache/kokoro')\n"
+            "t=Kokoro(K+'/kokoro-v1.0.onnx',K+'/voices-v1.0.bin');v=0.6*t.get_voice_style('am_michael')+0.4*t.get_voice_style('am_puck')\n"
+            "for i,l in enumerate(json.loads(sys.argv[1]),1):\n x,sr=t.create(l,voice=v,speed=1.15,lang='en-us');sf.write(sys.argv[2]+f'/r{i}.wav',x,sr)")
+    subprocess.run([KPY, '-c', code, json.dumps(lines), out], check=True)
+    fx = ('asetrate=24000*1.06,aresample=24000,atempo=0.97,acompressor=threshold=0.1:ratio=4:attack=5:release=60:makeup=2,'
+          'equalizer=f=3000:t=q:w=1:g=3,silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,aresample=48000')
+    for i in range(1, len(lines) + 1):
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{out}/r{i}.wav', '-af', fx, '-ac', '1', '-sample_fmt', 's16', f'{out}/t{i}.wav'], check=True)
+
+
+def pick_question(used, day):
+    """One of yesterday's Daily 5 questions (the video says "what you would have scored in yesterday's Unicorner"): the
+    "Name a…" one with the most answers, players first. None if yesterday's file is missing or has nothing that fits."""
+    import datetime
+    y = (datetime.date.fromisoformat(day) - datetime.timedelta(days=1)).isoformat()
+    f = os.path.join(ROOT, 'daily', y + '.json')
+    if not os.path.exists(f):
+        return None
+    qs = [q for q in json.load(open(f, encoding='utf-8'))['questions'] if q['prompt'].startswith('Name') and len(q.get('answers', [])) >= 8 and q['id'] not in used]
+    qs.sort(key=lambda q: (q.get('answer_type') != 'player', not q['prompt'].startswith('Name a'), -len(q['answers'])))
+    return qs[0] if qs else None
 
 
 def main():
@@ -86,7 +104,7 @@ def main():
     ap.add_argument('--next', action='store_true')
     ap.add_argument('--out')
     ap.add_argument('--out-dir', default=os.path.join(ROOT, 'reels'))
-    ap.add_argument('--voice', default='am_michael')
+    ap.add_argument('--day', help='the day the video is posted (default today, Amsterdam); the question is from the day before')
     a = ap.parse_args()
     qid = None
     if a.next:
@@ -94,7 +112,9 @@ def main():
         qf = os.path.join(ROOT, 'reels', 'queue.json')
         if os.path.exists(qf):
             used = {x.get('question') for x in json.load(open(qf, encoding='utf-8'))}
-        q = pick_question(used)
+        import datetime, zoneinfo
+        day = a.day or datetime.datetime.now(zoneinfo.ZoneInfo('Europe/Amsterdam')).date().isoformat()
+        q = pick_question(used, day)
         if not q:
             sys.exit('no unused question left')
         prompt, qid = q['prompt'], q['id']
@@ -104,9 +124,9 @@ def main():
     out = a.out or os.path.join(a.out_dir, f'unicorner-q-{qid or re.sub(r"[^a-z0-9]+", "-", prompt.lower())[:40]}.mp4')
     tmp = tempfile.mkdtemp(prefix='qv-')
     lines = [prompt.rstrip('?.!') + '!', "You've got ten seconds. Comment your answer!", 'The rarer your answer, the more points!', 'Time!',
-             'Think you know ball? Play the game! Link in bio.']
+             "Comment your answer, and we'll tell you what you would have scored in yesterday's Unicorner. Link in bio to play today's!"]
     open(os.path.join(tmp, 'lines.txt'), 'w').write('\n'.join(lines) + '\n')
-    subprocess.run([KPY, VO_TOOLS, 'tts', os.path.join(tmp, 'lines.txt'), '--voice', a.voice, '--lang', 'en-us', '--speed', '1.1', '--out', os.path.join(tmp, 'vo')], check=True, cwd=os.path.dirname(VO_TOOLS))
+    tts(lines, os.path.join(tmp, 'vo'))
     clips = []
     for i in range(1, 6):
         x, sr = rd(os.path.join(tmp, 'vo', f't{i}.wav'))
@@ -122,9 +142,9 @@ def main():
     t_end = t_time + 1.3
     v5 = t_end + 0.7
     vo = [v1, v2, v3, t_time, v5]
-    dur = round(t_end + 4.2, 1)
+    dur = round(max(t_end + 4.2, v5 + d[4] + 1.0), 1)
     # the picture
-    Q = {'prompt': prompt, 'kicker': "TODAY'S QUESTION", 'vo': vo}
+    Q = {'prompt': prompt, 'kicker': "YESTERDAY'S QUESTION" if qid else "TODAY'S QUESTION", 'vo': vo, 'dur': dur}
     frames = os.path.join(tmp, 'f')
     os.makedirs(frames)
     js = os.path.join(tmp, 'render.js')
