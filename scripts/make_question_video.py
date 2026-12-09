@@ -119,6 +119,30 @@ TIER_OF_FAME = {6: 0, 5: 1, 4: 2, 3: 2, 2: 3, 1: 4}
 SAY_TIER = ['Tap-in! Ten points.', 'Header! Thirty points.', 'Volley! Sixty points.', 'Bicycle kick! Eighty-five points!']
 
 
+ONES = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen',
+        'sixteen', 'seventeen', 'eighteen', 'nineteen']
+TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety']
+
+
+def two(n):
+    return ONES[n] if n < 20 else TENS[n // 10] + ('-' + ONES[n % 10] if n % 10 else '')
+
+
+def say_year(y):
+    """1990 -> "nineteen ninety", 1905 -> "nineteen oh five", 2002 -> "two thousand and two", 2014 -> "twenty fourteen"."""
+    a, b = divmod(y, 100)
+    if 2000 <= y < 2010:
+        return 'two thousand' + (' and ' + ONES[b] if b else '')
+    return two(a) + ' ' + ('hundred' if b == 0 else ('oh ' + ONES[b]) if b < 10 else two(b))
+
+
+def spoken(s):
+    """What the voice says: years in words, and "the 1990 World Cup in Italy" without the host (country names come out oddly)."""
+    s = re.sub(r'\b(World Cup|Euro(?:pean Championship)?|Copa América|Olympics)( \d{4})? in [A-Z][a-z]+(?: and [A-Z][a-z]+)?', r'\1\2', s)
+    s = re.sub(r'(the )(\d{4})( World Cup| Euro)', r'\1\2\3', s)
+    return re.sub(r'\b(1[89]\d\d|20\d\d)\b', lambda m: say_year(int(m.group(1))), s)
+
+
 def whistle(pattern):
     """A referee's pea whistle: ~3 kHz with the pea's rattle (fast pitch and loudness wobble). pattern: [(start, length), …]"""
     total = max(a + d for a, d in pattern) + 0.2
@@ -159,26 +183,11 @@ def main():
     for k, v in CLARIFY.items():
         prompt = prompt.replace(k, v)
     sub = q.get('subtitle', '')
-    # the examples: a well-known answer, a mid one, a rare one (never a screamer: those stay locked)
-    ans = [x for x in q['answers'] if x.get('name')]
-    low = min(x.get('fame', 3) for x in ans)
-    scream = [x for x in ans if x.get('fame', 3) == 1] or [x for x in ans if x.get('fame', 3) == low]
-    rest = [x for x in ans if x not in scream]
-    rest.sort(key=lambda x: -x.get('fame', 3))
-    ex = []
-    if rest:
-        picks = [rest[0], rest[len(rest) // 2], rest[-1]] if len(rest) >= 3 else rest
-        seen = set()
-        for x in picks:
-            if x['name'] not in seen:
-                seen.add(x['name']); ex.append(x)
     out = a.out or os.path.join(a.out_dir, f'unicorner-q-{q["id"]}.mp4')
     tmp = tempfile.mkdtemp(prefix='qv-')
     end_line = "Comment your answer, we'll tell you your score! Link in bio for today's quiz."
-    n = len(scream)
-    lines = ['Daily football quiz!', prompt.rstrip('?.!') + '!', 'Ten seconds! Pause it, think, and comment your answer!'] + \
-            [SAY_TIER[min(3, TIER_OF_FAME.get(x.get('fame', 3), 2))] for x in ex] + \
-            [f"{['One', 'Two', 'Three', 'Four', 'Five', 'Six'][min(n, 6) - 1] if n <= 6 else n} screamer{'s' if n != 1 else ''} still locked. Think you know {'it' if n == 1 else 'one'}?", end_line]
+    lines = ['Daily football question!', spoken(prompt).rstrip('?.!') + '!', 'Ten seconds! Pause it, think, and comment your answer!',
+             'The rarer your answer, the more points!', end_line]
     tts(lines, os.path.join(tmp, 'vo'))
     clips = []
     for i in range(1, len(lines) + 1):
@@ -190,14 +199,10 @@ def main():
     starts.append(starts[0] + d[0] + 0.25)
     clock = starts[1] + d[1] + 0.35
     starts.append(clock + 0.1)
-    ex_t = []
-    for j in range(len(ex)):
-        t0 = max(starts[-1] + d[len(starts) - 1] + 0.3, clock + 3.4 + j * 2.4)
-        ex_t.append(t0); starts.append(t0 + 0.25)
+    ladder_t = max(clock + 3.6, starts[2] + d[2] + 0.3)
+    starts.append(ladder_t + 0.1)
     t_time = clock + 10
-    locked = t_time + 1.0
-    starts.append(locked + 0.35)
-    t_end = starts[-1] + d[len(starts) - 1] + 0.6
+    t_end = t_time + 1.1
     starts.append(t_end + 0.45)
     dur = round(max(starts[-1] + d[-1] + 1.3, t_end + 3.6), 1)
     # word-by-word captions: each line's words spread over its length, weighted by word length
@@ -210,8 +215,7 @@ def main():
             words.append([round(t0 + du * acc / tot, 3), w.strip('!?,.:'), w.strip('!?,.:').lower() in GOLD])
             acc += len(w) + 2
     Q = {'prompt': prompt, 'sub': sub, 'kicker': "YESTERDAY'S QUESTION" if yest else 'UNICORNER QUESTION', 'clock': clock,
-         'ex': [{'name': x['name'], 'tier': min(3, TIER_OF_FAME.get(x.get('fame', 3), 2)), 't': t} for x, t in zip(ex, ex_t)],
-         'screamers': n, 'locked': locked, 'end': t_end, 'dur': dur, 'words': words}
+         'ladder': ladder_t, 'locked': t_end, 'end': t_end, 'dur': dur, 'words': words}
     frames = os.path.join(tmp, 'f')
     os.makedirs(frames)
     js = os.path.join(tmp, 'render.js')
@@ -233,8 +237,8 @@ console.log(n);await b.close()})();""")
     for k in range(10):
         hot = k >= 7
         put(buf, tone(1500 if hot else 1100, .05, .12 if hot else .08, 80), clock + k)
-    for t0 in ex_t:
-        put(buf, tone(660, .12, .14, 25, 900) + tone(990, .12, .08, 25, 900), t0)
+    for j in range(5):
+        put(buf, tone(660 + j * 110, .1, .1, 25, 600), ladder_t + j * 0.13)
     put(buf, whistle([(0, 0.18), (0.26, 0.18)]), t_time)
     for j, f in enumerate((784, 988, 1175)):
         put(buf, tone(f, .5, .1, 6), t_end + 0.3 + j * 0.12)
@@ -247,7 +251,7 @@ console.log(n);await b.close()})();""")
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', '30', '-i', os.path.join(frames, '%05d.jpg'), '-i', wav, '-c:v', 'libx264', '-pix_fmt', 'yuv420p',
                     '-preset', 'medium', '-crf', '20', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', out], check=True)
     shutil.rmtree(tmp, ignore_errors=True)
-    print(json.dumps({'file': os.path.relpath(out, ROOT), 'question': q['id'], 'from': q['_day'], 'prompt': prompt, 'dur': dur, 'examples': [x['name'] for x in ex], 'screamers': n}))
+    print(json.dumps({'file': os.path.relpath(out, ROOT), 'question': q['id'], 'from': q['_day'], 'prompt': prompt, 'dur': dur}))
 
 
 if __name__ == '__main__':

@@ -38,7 +38,7 @@ function burst(t,base='#1f6f43',ray='#27834f'){g.fillStyle=base;g.fillRect(0,0,W
   const vg=g.createRadialGradient(540,760,200,540,900,1300);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.55)');g.fillStyle=vg;g.fillRect(0,0,W,H)}
 
 function header(t){const k=spring(t,0.05,14,.5);g.save();g.globalAlpha=clamp(k*2);g.translate(0,(1-k)*-60);
-  txt('DAILY FOOTBALL QUIZ',540,150,{size:104,color:C.cream,stroke:18,shadow:8});
+  txt('DAILY FOOTBALL QUESTION',540,150,{size:96,color:C.cream,stroke:18,shadow:8});
   txt(t<T_CLOCK?Q.kicker:'YOU HAVE 10 SECONDS',540,240,{size:52,color:C.gold,stroke:12});g.restore()}
 
 function card(t){const k=spring(t,0.35,13,.5);if(k<=0)return;const lines=wrap(Q.prompt,78,860),lh=88,sub=Q.sub?60:0,ch=60+lines.length*lh+sub;
@@ -57,37 +57,17 @@ function coin(t){if(t<T_CLOCK-0.3||t>T_LOCK)return;const left=clamp(T_TIME-t,0,1
   if(done){const k=spring(t,T_TIME,16,.45);g.scale(k,k);g.rotate(-0.12);txt("TIME'S",0,-44,{size:120,color:C.clay});txt('UP!',0,66,{size:140,color:C.clay})}
   else{const p=1+0.22*Math.exp(-(1-(left%1||1))*9);g.scale(p,p);txt(String(n),0,10,{size:270,color:hot?C.clay:C.ink})}g.restore()}
 
-// example answers on a plinth: the name tag, "+points" and the tier badge pop in; each replaces the last
-function plinth(t){if(t<T_CLOCK||t>T_LOCK-0.2)return;let cur=null;for(const e of Q.ex)if(t>=e.t)cur=e;if(!cur)return;
-  const k=spring(t,cur.t,15,.45),[name,pts,col]=TIERS[cur.tier],cy=1390,o=1-seg(t,T_LOCK-0.5,T_LOCK-0.2);g.save();g.globalAlpha=o;g.translate(540,cy);g.scale(1.45,1.45);g.translate(-540,-cy);
-  g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(540,cy+70,190,40,0,0,7);g.fill();
-  g.fillStyle=C.ink;g.beginPath();g.ellipse(540,cy+48,170,46,0,0,7);g.fill();g.fillStyle='#e9e4d6';g.beginPath();g.ellipse(540,cy+36,170,46,0,0,7);g.fill();g.lineWidth=6;g.strokeStyle=C.ink;g.stroke();
-  // a tier-coloured trophy ball bouncing to rest on the plinth
-  const by=cy-6-Math.abs(Math.sin((t-cur.t)*7))*60*Math.exp(-(t-cur.t)*3);g.fillStyle=C.ink;g.beginPath();g.arc(540,by,46,0,7);g.fill();g.fillStyle=col;g.beginPath();g.arc(540,by,39,0,7);g.fill();
-  g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.arc(526,by-14,11,0,7);g.fill();
-  g.save();g.translate(540,cy-120);g.scale(k,k);g.font="62px 'Jersey 10'";const w=g.measureText(cur.name.toUpperCase()+' ✓').width+50;slab(-w/2,-42,w,84,C.ink,0,5);txt(cur.name.toUpperCase()+' ✓',0,2,{size:62,color:C.cream});g.restore();
-  g.save();g.translate(300,cy+20);g.scale(k,k);txt('+'+pts,0,0,{size:96,color:col,stroke:16,shadow:6});g.restore();
-  g.save();g.translate(790,cy+20);g.scale(k,k);g.font="44px 'Jersey 10'";const bw=g.measureText(name).width+36;slab(-bw/2,-30,bw,60,col,6,5);txt(name,0,2,{size:44,color:C.ink});g.restore();
-  g.restore()}
+// the points ladder: every tier, 3D steps dropping in one by one, a glint running down them, Screamer shining
+function ladder(t){const t0=Q.ladder;if(t<t0-0.2||t>T_LOCK)return;g.save();g.globalAlpha=1-seg(t,T_LOCK-0.4,T_LOCK);
+  txt('RARER ANSWER = MORE POINTS',540,1215,{size:60,color:C.gold,stroke:12,shadow:5});
+  TIERS.forEach(([name,pts,col],i)=>{const k=spring(t,t0+i*0.13,15,.5);if(k<=0)return;const y=1270+i*70-(1-k)*120,x=130,lit=Math.floor((t-t0)*2.5)%6===i;g.save();g.globalAlpha=clamp(k*2);
+    slab(x,y,820,58,lit?shade(col,1.12):col,10,5);txt(name,x+24,y+31,{size:48,color:C.ink,align:'left'});txt(pts+' PTS',x+796,y+31,{size:48,color:C.ink,align:'right'});
+    if(i===4){const gx=x+((t*500)%1500)-300,gr=g.createLinearGradient(gx-80,0,gx+80,0);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(.5,'rgba(255,255,255,.6)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(x,y,820,58)}
+    g.restore()});g.restore()}
 
 // the last three seconds: the edges pulse red with every tick
 function redPulse(t){if(t<T_TIME-3||t>T_TIME+0.4)return;const ph=(t-(T_TIME-3))%1,a=0.55*Math.exp(-ph*4);
   const vg=g.createRadialGradient(540,960,500,540,960,1200);vg.addColorStop(0,'rgba(200,40,40,0)');vg.addColorStop(1,`rgba(220,40,40,${a})`);g.fillStyle=vg;g.fillRect(0,0,W,H)}
-
-// still locked: the screamers nobody has said yet, as glowing mystery shirts
-function shirt(x,y,s,c1,c2){g.save();g.translate(x,y);g.scale(s,s);g.beginPath();g.moveTo(-40,-60);g.lineTo(-90,-30);g.lineTo(-70,10);g.lineTo(-50,0);g.lineTo(-50,70);g.lineTo(50,70);g.lineTo(50,0);g.lineTo(70,10);g.lineTo(90,-30);g.lineTo(40,-60);g.quadraticCurveTo(0,-30,-40,-60);g.closePath();
-  g.fillStyle=C.ink;g.save();g.translate(6,8);g.fill();g.restore();g.fillStyle=c1;g.fill();g.lineWidth=6;g.strokeStyle=C.ink;g.stroke();txt('?',0,10,{size:90,color:c2});g.restore()}
-function locked(t){if(t<T_LOCK||t>=T_END+0.3)return;g.fillStyle=C.navy;g.fillRect(0,0,W,H);
-  for(let r=0;r<27;r++)for(let c=0;c<15;c++){g.fillStyle=(r+c)%2?'#1a2a5e':'#172453';g.fillRect(c*80-((r%2)*40),r*76-76+((t-T_LOCK)*20)%76,72,60)}
-  const vg=g.createRadialGradient(540,900,200,540,900,1200);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.6)');g.fillStyle=vg;g.fillRect(0,0,W,H);
-  const k=spring(t,T_LOCK+0.05,14,.5);g.save();g.globalAlpha=clamp(k*2);txt('STILL LOCKED',540,260,{size:120,color:C.cream,stroke:20,shadow:8});
-  txt(`${Q.screamers} SCREAMER${Q.screamers===1?'':'S'}`,540,385,{size:120,color:C.gold,stroke:20,shadow:8});
-  g.font="44px 'Jersey 10'";slab(540-170,450,340,64,C.gold,6,5);txt('+100 POINTS EACH',540,483,{size:44,color:C.ink});g.restore();
-  const n=Math.min(Q.screamers,6),cols=n<=2?n:n<=4?2:3,rows=Math.ceil(n/cols);
-  for(let i=0;i<n;i++){const cx=540+((i%cols)-(cols-1)/2)*300,cy=820+Math.floor(i/cols)*330-(rows-1)*90,s=spring(t,T_LOCK+0.3+i*0.15,15,.45);if(s<=0)continue;
-    const glow=0.5+0.5*Math.sin(t*4+i);const rg=g.createRadialGradient(cx,cy,10,cx,cy,170);rg.addColorStop(0,`rgba(242,194,48,${0.35*glow})`);rg.addColorStop(1,'rgba(242,194,48,0)');g.fillStyle=rg;g.fillRect(cx-170,cy-170,340,340);
-    g.fillStyle='#e9e4d6';g.beginPath();g.ellipse(cx,cy+(n===1?190:n===2?150:105),n===1?200:n===2?160:110,n===1?44:26,0,0,7);g.fill();g.lineWidth=5;g.strokeStyle=C.ink;g.stroke();shirt(cx,cy+Math.sin(t*3+i)*8,(n===1?2:n===2?1.5:1.05)*s,'#2b2b3a',C.gold)}
-  const b=spring(t,T_LOCK+1.6,14,.5);if(b>0){g.save();g.translate(540,1450+Math.sin(t*6)*6);g.scale(b,b);slab(-360,-56,720,112,C.clay,10,6);txt('THINK YOU KNOW ONE?',0,4,{size:64,color:C.cream});g.restore()}}
 
 // the end: the site's mowed pitch, the logo box, the default unicorn galloping in, trying on skins, back to default
 const SKINS=['fire','galaxy','leopard','stripes','ice','gold'].map(id=>KITS.find(k=>k.id===id)).filter(Boolean),SKIN_T=0.3;
@@ -112,11 +92,11 @@ function end(t){if(t<T_END)return;g.imageSmoothingEnabled=false;const sw=outC(se
 
 // big captions, a word at a time, the key words gold (Q.words: [[t, word, gold?], …])
 function captions(t){if(t>=T_END||!Q.words.length)return;let cur=null;for(const w of Q.words){if(w[0]<=t)cur=w;else break}if(!cur||t-cur[0]>0.9)return;
-  const k=spring(t,cur[0],22,.5),y=t>=T_LOCK?1640:1620;g.save();g.translate(540,y);g.scale(0.7+0.3*k,0.7+0.3*k);
+  const k=spring(t,cur[0],22,.5),y=1680;g.save();g.translate(540,y);g.scale(0.7+0.3*k,0.7+0.3*k);
   txt(cur[1].toUpperCase(),0,0,{size:104,color:cur[2]?C.gold:'#fff',stroke:20,shadow:7});g.restore()}
 
 function seek(t){g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=true;g.clearRect(0,0,W,H);
-  if(t<T_LOCK){burst(t);header(t);card(t);coin(t);plinth(t);redPulse(t)}locked(t);end(t);captions(t)}
+  if(t<T_END+0.3){burst(t);header(t);card(t);coin(t);ladder(t);redPulse(t)}end(t);captions(t)}
 window.__meta={dur:DUR,fps:FPS,w:W,h:H};
 window.__seek=async t=>{seek(t);return true};
 const ld=i=>new Promise(r=>{if(i.complete&&i.naturalWidth)r();else{i.onload=r;i.onerror=r}});
