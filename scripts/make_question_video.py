@@ -245,7 +245,7 @@ console.log(n);await b.close()})();""")
     put(buf, whistle([(0, 0.25), (0.36, 0.25), (0.72, 0.9)]), dur - 1.95)
     # the music bed (audio/music.mp3, Pixabay): low, a little lower under the voice, faded in and out
     mf = os.path.join(ROOT, 'audio', 'music.mp3')
-    if os.path.exists(mf):
+    if os.environ.get('QV_MUSIC') == '1' and os.path.exists(mf):   # off: the videos build tension with sound effects instead
         mw = os.path.join(tmp, 'music.wav')
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', mf, '-ac', '1', '-ar', str(SR), mw], check=True)
         m, _ = rd(mw)
