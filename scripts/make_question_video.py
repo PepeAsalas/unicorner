@@ -234,7 +234,7 @@ def main():
     prompt = plain(q['prompt'])
     for k, v in CLARIFY.items():
         prompt = prompt.replace(k, v)
-    sub = q.get('subtitle', '')
+    sub = ''   # never shown: the bank's fine print ("50+ appearances, 1992-2025") puts people off their niche answers
     out = a.out or os.path.join(a.out_dir, f'unicorner-q-{q["id"]}.mp4')
     tmp = tempfile.mkdtemp(prefix='qv-')
     end_line = "Comment your answer, we'll tell you your score! Link in bio for today's quiz."
