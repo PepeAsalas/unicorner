@@ -68,7 +68,12 @@ function header(t){const k=spring(t,0.05,14,.5);g.save();g.globalAlpha=clamp(k*2
 
 function card(t){const k=spring(t,0.35,13,.5);if(k<=0)return;const lines=wrap(Q.prompt,78,860),lh=88,sub=Q.sub?60:0,ch=60+lines.length*lh+sub;
   const cy=300+(1-k)*-500;g.save();g.translate(540,cy+ch/2);g.rotate((1-clamp(k))*-0.08);g.translate(-540,-(cy+ch/2));
-  slab(70,cy,940,ch,C.cream,14,7);lines.forEach((l,i)=>txt(l,540,cy+30+i*lh+lh/2,{font:'B',size:78,color:C.ink,max:880}));
+  slab(70,cy,940,ch,C.cream,14,7);
+  // each word lights up as Horacio says it (Q.qw: when each word of the question starts); before that it's waiting in grey
+  let wi=0;const QW=Q.qw||[];lines.forEach((l,li)=>{g.font='800 78px BarlowX';const ws=l.split(' '),sp=g.measureText(' ').width,tw=g.measureText(l).width;let x=540-tw/2;const y=cy+30+li*lh+lh/2;
+    ws.forEach(w=>{const ww=g.measureText(w).width,t0=QW[wi],t1=QW[wi+1]??(t0+0.45),said=!QW.length||t>=t0,now=QW.length&&t>=t0&&t<t1;
+      if(now){const p=spring(t,t0,24,.5);g.fillStyle=C.gold;g.fillRect(x-8,y-44-4*p,ww+16,88+8*p);g.lineWidth=5;g.strokeStyle=C.ink;g.strokeRect(x-8,y-44-4*p,ww+16,88+8*p)}
+      txt(w,x,y+(now?-3:0),{font:'B',size:78,color:said?C.ink:'#b9b1a0',align:'left'});x+=ww+sp;wi++})});
   if(Q.sub)txt(Q.sub,540,cy+40+lines.length*lh+18,{font:'B',size:40,color:'#5d566b',max:860});
   if(FL&&FL.naturalWidth){const fk=spring(t,0.75,14,.45);if(fk>0){const fw=150,fh=fw*FL.naturalHeight/FL.naturalWidth;g.save();g.translate(940,cy-10);g.rotate(0.12);g.scale(fk,fk);
     g.fillStyle=C.ink;g.fillRect(-fw/2+8,-fh/2+8,fw,fh);g.drawImage(FL,-fw/2,-fh/2,fw,fh);g.lineWidth=6;g.strokeStyle=C.ink;g.strokeRect(-fw/2,-fh/2,fw,fh);g.restore()}}

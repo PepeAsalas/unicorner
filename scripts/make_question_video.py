@@ -270,9 +270,20 @@ def main():
     hop = SR // 30
     lv = np.array([np.sqrt(np.mean(vob[i * hop:(i + 1) * hop] ** 2)) for i in range(int(dur * 30) + 2)])
     pk = np.percentile(lv[lv > 1e-4], 95) if (lv > 1e-4).any() else 1
-    mouth = [0 if v < pk * 0.12 else 1 if v < pk * 0.35 else 2 if v < pk * 0.65 else 3 for v in lv]
-    mouth = [m if m == 0 or i == 0 or mouth[i - 1] else max(1, m - 1) for i, m in enumerate(mouth)]   # open gradually
-    Q = {'mouth': mouth, 'prompt': prompt, 'sub': sub, 'flag': flag_for(prompt, tmp), 'kicker': "YESTERDAY'S QUESTION" if yest else 'UNICORNER QUESTION', 'clock': clock,
+    # one speaking frame held through each phrase (changing every word looked twitchy); closed only in pauses of 0.2 s+
+    loud = lv >= pk * 0.12
+    mouth = [0] * len(lv)
+    for i in range(len(lv)):
+        near = loud[max(0, i - 3):i + 4].any()
+        mouth[i] = 2 if near else 0
+    # when each word of the question appears lit on the card: spread over the spoken question, by length
+    qws = prompt.split()
+    wlen = [len(say_year(int(w))) + 1 if re.fullmatch(r'(1[89]|20)\d\d', w) else len(w) + 1 for w in qws]
+    tot = sum(wlen)
+    qw, acc = [], 0
+    for w, n in zip(qws, wlen):
+        qw.append(round(starts[1] + d[1] * 0.96 * acc / tot, 3)); acc += n
+    Q = {'qw': qw, 'mouth': mouth, 'prompt': prompt, 'sub': sub, 'flag': flag_for(prompt, tmp), 'kicker': "YESTERDAY'S QUESTION" if yest else 'UNICORNER QUESTION', 'clock': clock,
          'ladder': ladder_t, 'locked': t_end, 'end': t_end, 'dur': dur, 'words': words}
     frames = os.path.join(tmp, 'f')
     os.makedirs(frames)
