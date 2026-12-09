@@ -85,17 +85,27 @@ def tts(lines, out):
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{out}/r{i}.wav', '-af', fx, '-ac', '1', '-sample_fmt', 's16', f'{out}/t{i}.wav'], check=True)
 
 
+def easy_score(q):
+    """How easy and how open a question is: more possible answers and an easy label make people more likely to comment."""
+    return len(q.get('answers', [])) * {'easy': 1.5, 'medium': 1.0}.get(q.get('difficulty'), 0.6)
+
+
 def pick_question(used, day):
-    """One of yesterday's Daily 5 questions (the video says "what you would have scored in yesterday's Unicorner"): the
-    "Name a…" one with the most answers, players first. None if yesterday's file is missing or has nothing that fits."""
+    """Yesterday's easiest, most open Daily 5 question (the video says "what you would have scored in yesterday's Unicorner").
+    If yesterday had nothing open enough (score under 25), the best unused question from the 60 days before."""
     import datetime
-    y = (datetime.date.fromisoformat(day) - datetime.timedelta(days=1)).isoformat()
-    f = os.path.join(ROOT, 'daily', y + '.json')
-    if not os.path.exists(f):
-        return None
-    qs = [q for q in json.load(open(f, encoding='utf-8'))['questions'] if q['prompt'].startswith('Name') and len(q.get('answers', [])) >= 8 and q['id'] not in used]
-    qs.sort(key=lambda q: (q.get('answer_type') != 'player', not q['prompt'].startswith('Name a'), -len(q['answers'])))
-    return qs[0] if qs else None
+    d = datetime.date.fromisoformat(day)
+    def qs(day_):
+        f = os.path.join(ROOT, 'daily', day_.isoformat() + '.json')
+        if not os.path.exists(f):
+            return []
+        return [dict(q, _day=day_.isoformat()) for q in json.load(open(f, encoding='utf-8'))['questions'] if q['prompt'].startswith('Name') and q['id'] not in used]
+    y = sorted(qs(d - datetime.timedelta(days=1)), key=easy_score, reverse=True)
+    if y and easy_score(y[0]) >= 25:
+        return y[0]
+    pool = [q for k in range(2, 62) for q in qs(d - datetime.timedelta(days=k))]
+    pool.sort(key=easy_score, reverse=True)
+    return pool[0] if pool and easy_score(pool[0]) >= 25 else (y[0] if y else None)
 
 
 def main():
@@ -118,13 +128,15 @@ def main():
         if not q:
             sys.exit('no unused question left')
         prompt, qid = q['prompt'], q['id']
+        import datetime as _d
+        yest = q['_day'] == (_d.date.fromisoformat(day) - _d.timedelta(days=1)).isoformat()
     else:
-        prompt = a.prompt
+        prompt, yest = a.prompt, False
     prompt = plain(prompt)
     out = a.out or os.path.join(a.out_dir, f'unicorner-q-{qid or re.sub(r"[^a-z0-9]+", "-", prompt.lower())[:40]}.mp4')
     tmp = tempfile.mkdtemp(prefix='qv-')
     lines = [prompt.rstrip('?.!') + '!', "You've got ten seconds. Comment your answer!", 'The rarer your answer, the more points!', 'Time!',
-             "Comment your answer, and we'll tell you what you would have scored in yesterday's Unicorner. Link in bio to play today's!"]
+             f"Comment your answer, and we'll tell you what you would have scored in {'yesterday' + chr(39) + 's ' if yest else ''}Unicorner. Link in bio to play today's!"]
     open(os.path.join(tmp, 'lines.txt'), 'w').write('\n'.join(lines) + '\n')
     tts(lines, os.path.join(tmp, 'vo'))
     clips = []
@@ -144,7 +156,7 @@ def main():
     vo = [v1, v2, v3, t_time, v5]
     dur = round(max(t_end + 4.2, v5 + d[4] + 1.0), 1)
     # the picture
-    Q = {'prompt': prompt, 'kicker': "YESTERDAY'S QUESTION" if qid else "TODAY'S QUESTION", 'vo': vo, 'dur': dur}
+    Q = {'prompt': prompt, 'kicker': "YESTERDAY'S QUESTION" if yest else "UNICORNER QUESTION", 'vo': vo, 'dur': dur}
     frames = os.path.join(tmp, 'f')
     os.makedirs(frames)
     js = os.path.join(tmp, 'render.js')
@@ -175,7 +187,7 @@ console.log(n);await b.close()})();''')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', '30', '-i', os.path.join(frames, '%05d.jpg'), '-i', wav, '-c:v', 'libx264', '-pix_fmt', 'yuv420p',
                     '-preset', 'medium', '-crf', '20', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', out], check=True)
     shutil.rmtree(tmp, ignore_errors=True)
-    print(json.dumps({'file': os.path.relpath(out, ROOT), 'question': qid, 'prompt': prompt, 'dur': dur}))
+    print(json.dumps({'file': os.path.relpath(out, ROOT), 'question': qid, 'from': q['_day'] if qid else None, 'prompt': prompt, 'dur': dur}))
 
 
 if __name__ == '__main__':

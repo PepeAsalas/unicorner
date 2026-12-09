@@ -34,45 +34,63 @@ function stadium(t){const z=1+t*0.006,w=W*z*1.02,h=w*BG.naturalHeight/BG.natural
   g.fillStyle=`rgba(10,14,40,${0.35+0.25*seg(t,T_CLOCK-0.4,T_CLOCK+0.4)})`;g.fillRect(0,0,W,H);
   const vg=g.createRadialGradient(W/2,H*0.45,H*.25,W/2,H*0.5,H*.8);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.55)');g.fillStyle=vg;g.fillRect(0,0,W,H)}
 
-// the question card: drops in on the first word, then rides up a little to make room for the clock
-function card(t){const k=spring(t,T_Q-0.15,15,.5);if(k<=0)return;const lift=outC(seg(t,T_CLOCK-0.5,T_CLOCK+0.2))*-250;
-  const lines=wrap(Q.prompt,86,840),lh=96,ch=170+lines.length*lh,cy=lerp(-ch-60,520-ch/2,k)+lift;
-  g.save();g.translate(W/2,cy+ch/2);g.rotate((1-k)*-0.06);g.translate(-W/2,-(cy+ch/2));
-  box(90,cy,900,ch,C.cream);g.fillStyle=C.gold;g.fillRect(90,cy,900,74);g.lineWidth=7;g.strokeStyle=C.ink;g.beginPath();g.moveTo(90,cy+74);g.lineTo(990,cy+74);g.stroke();
-  txt(Q.kicker,540,cy+40,{font:'J',size:58,color:C.ink});
-  lines.forEach((l,i)=>txt(l,540,cy+130+i*lh+lh/2-18,{size:86,color:C.ink,max:840}));
+// ── fake 3D: blocks with a visible side, text with depth, a coin that spins in ──
+const shade=(hex,k)=>{const n=parseInt(hex.slice(1),16),f=v=>Math.max(0,Math.min(255,Math.round(v*k)));return `rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`};
+function slab(x,y,w,h,fill,d=18,line=6){for(let i=d;i>0;i-=2){g.fillStyle=i===d?C.ink:shade(fill,0.55);g.fillRect(x+i,y+i,w,h)}
+  g.fillStyle=C.ink;g.fillRect(x+d-1,y+d-1,w+2,h+2);for(let i=d-line;i>0;i--){g.fillStyle=shade(fill,0.5+0.25*(1-i/d));g.fillRect(x+i,y+i,w,h)}
+  const gr=g.createLinearGradient(0,y,0,y+h);gr.addColorStop(0,shade(fill,1.06));gr.addColorStop(1,shade(fill,0.92));g.fillStyle=gr;g.fillRect(x,y,w,h);g.lineWidth=line;g.strokeStyle=C.ink;g.strokeRect(x,y,w,h)}
+function text3d(s,x,y,size,face,{depth=10,side=C.ink,stroke=14,font="'Jersey 10'"}={}){g.font=`${size}px ${font}`;g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
+  for(let i=depth;i>0;i--){g.fillStyle=i===depth?'rgba(0,0,0,.35)':side;if(stroke){g.lineWidth=stroke;g.strokeStyle=side;g.strokeText(s,x+i*0.7,y+i)}g.fillText(s,x+i*0.7,y+i)}
+  if(stroke){g.lineWidth=stroke;g.strokeStyle=C.ink;g.strokeText(s,x,y)}const gr=g.createLinearGradient(0,y-size/2,0,y+size/2);gr.addColorStop(0,shade(face.startsWith('#')?face:'#ffffff',1.1));gr.addColorStop(1,face);g.fillStyle=gr;g.fillText(s,x,y)}
+// a perspective tilt around a horizontal axis: rotateX by a (radians), seen from in front
+function tiltX(cx,cy,a,f){const c=Math.cos(a);g.save();g.translate(cx,cy);g.transform(1,0,-Math.sin(a)*0.12,c,0,0);g.translate(-cx,-cy);f();g.restore()}
+
+// the question card: flips up into place like a scoreboard panel, floats a little, then rises to make room
+function card(t){if(t<T_Q-0.2)return;const k=spring(t,T_Q-0.2,13,.45),ang=(1-clamp(k,-0.3,1.3))*1.35,lift=outC(seg(t,T_CLOCK-0.5,T_CLOCK+0.2))*-250;
+  const lines=wrap(Q.prompt,86,840),lh=96,ch=170+lines.length*lh,cy=520-ch/2+lift+Math.sin(t*1.6)*6;
+  tiltX(540,cy+ch,ang+Math.sin(t*1.3)*0.04,()=>{slab(90,cy,900,ch,C.cream,20,7);slab(90,cy,900,74,C.gold,0,7);
+    txt(Q.kicker,540,cy+40,{font:'J',size:58,color:C.ink});lines.forEach((l,i)=>txt(l,540,cy+130+i*lh+lh/2-18,{size:86,color:C.ink,max:840}))})}
+
+// the clock: a thick coin that spins in, the ring empties, the number punches every second; red for the last three
+function clock(t){if(t<T_CLOCK-0.4||t>T_TIME+0.9)return;const left=clamp(T_TIME-t,0,10),n=Math.ceil(left),hot=left<=3&&left>0,out=seg(t,T_TIME+0.5,T_TIME+0.9);
+  const spin=1-outC(seg(t,T_CLOCK-0.4,T_CLOCK+0.35)),sx=Math.max(0.04,Math.abs(Math.cos(spin*Math.PI*3))),pop=spring(t,T_CLOCK-0.4,12,.5);
+  const cx=540,cy=860,R=170,rim=hot?C.clay:C.gold;g.save();g.globalAlpha=1-out;g.translate(cx,cy);g.scale(sx*Math.min(1.15,pop),Math.min(1.15,pop));
+  for(let i=22;i>0;i-=2){g.fillStyle=i>18?C.ink:shade(rim,0.55);g.beginPath();g.arc(i*0.5,i,R+26,0,7);g.fill()}
+  const rg=g.createLinearGradient(-R,-R,R,R);rg.addColorStop(0,shade(rim,1.25));rg.addColorStop(.5,rim);rg.addColorStop(1,shade(rim,0.8));g.fillStyle=rg;g.beginPath();g.arc(0,0,R+26,0,7);g.fill();
+  g.lineWidth=7;g.strokeStyle=C.ink;g.stroke();g.fillStyle=C.cream;g.beginPath();g.arc(0,0,R,0,7);g.fill();g.stroke();
+  g.lineWidth=30;g.strokeStyle=hot?C.clay:C.grass;g.beginPath();g.arc(0,0,R-30,-Math.PI/2,-Math.PI/2+Math.PI*2*(left/10));g.stroke();
+  const p=1+0.2*Math.exp(-(1-(left%1||1))*9)*(left>0?1:0);g.scale(p,p);text3d(left>0?String(n):'0',0,6,220,hot?C.clay:C.ink,{depth:8,side:shade(hot?C.clay:'#1d1a2b',0.6),stroke:0});g.restore()}
+
+// the ball: keepy-ups on top of the clock, one touch per second in time with the tick, drifting side to side;
+// a ring and sparks on every touch, and a trail. Something always moving while people think.
+function ball(t){if(t<T_CLOCK+0.3||t>T_TIME+0.15)return;const k=t-(T_CLOCK),ph=k%1,b=Math.floor(k);
+  const top=860-196-50,h=115+20*Math.sin(b*1.7),y=top-4*h*ph*(1-ph),x=540+Math.sin(k*1.9)*110,r=50;
+  for(let i=6;i>0;i--){const tt=t-i*0.025,kk=tt-T_CLOCK,pp=kk%1,yy=top-4*(115+20*Math.sin(Math.floor(kk)*1.7))*pp*(1-pp),xx=540+Math.sin(kk*1.9)*110;g.fillStyle=`rgba(255,255,255,${0.05*(7-i)})`;g.beginPath();g.arc(xx,yy,r*(1-i*0.08),0,7);g.fill()}
+  if(ph<0.25){const q=ph/0.25;g.strokeStyle=`rgba(242,194,48,${1-q})`;g.lineWidth=8*(1-q)+2;g.beginPath();g.ellipse(x,top+r*0.9,40+q*140,12+q*40,0,0,7);g.stroke();
+    for(let i=0;i<8;i++){const a=i/8*Math.PI*2+b,d=30+q*150;g.fillStyle=`rgba(255,240,180,${1-q})`;g.fillRect(x+Math.cos(a)*d-5,top+r-Math.abs(Math.sin(a))*d*0.6-5,10,10)}}
+  const sq=ph<0.06||ph>0.94?0.78:1;g.save();g.translate(x,y);g.scale(1/sq,sq);g.rotate(k*7);
+  g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.arc(5,7,r,0,7);g.fill();g.fillStyle='#f4f4f0';g.beginPath();g.arc(0,0,r,0,7);g.fill();g.lineWidth=5;g.strokeStyle=C.ink;g.stroke();
+  g.fillStyle=C.ink;const pent=(px,py,s)=>{g.beginPath();for(let i=0;i<5;i++){const a=-Math.PI/2+i*Math.PI*2/5;g.lineTo(px+Math.cos(a)*s,py+Math.sin(a)*s)}g.fill()};pent(0,0,16);for(let i=0;i<5;i++){const a=-Math.PI/2+i*Math.PI*2/5;pent(Math.cos(a)*38,Math.sin(a)*38,11)}
   g.restore()}
 
-// the clock: ten seconds, a ring that empties, the number punching on every second; red for the last three
-function clock(t){if(t<T_CLOCK-0.3||t>T_TIME+0.9)return;const a=spring(t,T_CLOCK-0.3,14,.5),left=clamp(T_TIME-t,0,10),n=Math.ceil(left);
-  const cx=540,cy=860,R=170,hot=left<=3&&left>0,out=seg(t,T_TIME+0.5,T_TIME+0.9);
-  g.save();g.globalAlpha=1-out;g.translate(cx,cy);g.scale(a,a);
-  g.fillStyle=C.ink;g.beginPath();g.arc(10,12,R+26,0,7);g.fill();g.fillStyle=hot?C.clay:C.gold;g.beginPath();g.arc(0,0,R+26,0,7);g.fill();
-  g.lineWidth=7;g.strokeStyle=C.ink;g.stroke();g.fillStyle=C.cream;g.beginPath();g.arc(0,0,R,0,7);g.fill();g.stroke();
-  g.lineWidth=30;g.strokeStyle=hot?C.clay:C.grass;g.lineCap='butt';g.beginPath();g.arc(0,0,R-30,-Math.PI/2,-Math.PI/2+Math.PI*2*(left/10));g.stroke();
-  const p=1+0.18*Math.exp(-(1-(left%1||1))*9)*(left>0?1:0);g.scale(p,p);
-  txt(left>0?String(n):'0',0,10,{font:'J',size:230,color:hot?C.clay:C.ink});g.restore()}
+// "comment your answer", a 3D button that presses itself on every touch of the ball
+function prompt(t){if(t<T_CLOCK||t>T_TIME+0.6)return;const a=spring(t,T_CLOCK+0.1,13,.5),ph=(t-T_CLOCK)%1,press=ph<0.12?6:0;
+  g.save();g.globalAlpha=1-seg(t,T_TIME+0.2,T_TIME+0.6);g.translate(540,1130);g.scale(a,a);
+  slab(-380+press,-62+press,760,124,C.clay,14-press,7);txt('COMMENT YOUR ANSWER',press,4+press,{font:'J',size:84,color:C.cream});
+  const bob=Math.sin(t*6)*8;g.fillStyle=C.cream;for(const[x,y,w,h]of[[-8,86,16,40],[-24,116,48,14],[-14,130,28,12]])g.fillRect(x,y+bob,w,h);g.restore()}
 
-// "comment your answer", bouncing gently while the clock runs
-function prompt(t){if(t<T_CLOCK||t>T_TIME+0.6)return;const a=spring(t,T_CLOCK+0.1,13,.5),b=Math.sin(t*5)*6;
-  g.save();g.globalAlpha=1-seg(t,T_TIME+0.2,T_TIME+0.6);g.translate(540,1130+b);g.scale(a,a);
-  box(-380,-62,760,124,C.clay,{line:7,shadow:10});txt('COMMENT YOUR ANSWER',0,4,{font:'J',size:84,color:C.cream});
-  // a pixel arrow pointing down at the comments
-  g.fillStyle=C.cream;for(const[x,y,w,h]of[[-8,74,16,40],[-24,104,48,14],[-14,118,28,12]])g.fillRect(x,y,w,h);g.restore()}
-
-// the points ladder: rarer answers score more; how many answers sit on each rung is shown as pips
+// the points ladder: 3D steps that drop in one by one, Screamer glinting
 const TIERS=[['TAP-IN',10,'#cfd8e6'],['HEADER',30,'#7fe0a8'],['VOLLEY',60,'#b48cff'],['BICYCLE KICK',85,'#ff7ac8'],['SCREAMER',100,'#ffd23f']];
 function ladder(t){if(t<T_LADDER-0.2||t>T_TIME+0.6)return;g.save();g.globalAlpha=1-seg(t,T_TIME+0.2,T_TIME+0.6);
-  txt('RARER ANSWER = MORE POINTS',540,1290,{font:'J',size:60,color:C.gold,stroke:12});
-  TIERS.forEach(([name,pts,col],i)=>{const k=outBack(seg(t,T_LADDER+i*0.12,T_LADDER+i*0.12+0.35));if(k<=0)return;const y=1340+i*58,x=lerp(-700,150,k);
-    g.fillStyle=C.ink;g.fillRect(x+6,y+6,780,54);g.fillStyle=col;g.fillRect(x,y,780,54);g.lineWidth=5;g.strokeStyle=C.ink;g.strokeRect(x,y,780,54);
-    txt(name,x+22,y+29,{font:'J',size:44,color:C.ink,align:'left'});txt(pts+' PTS',x+758,y+29,{font:'J',size:44,color:C.ink,align:'right'});
-    if(i===4){const s=0.5+0.5*Math.sin(t*6);g.fillStyle=`rgba(255,255,255,${0.25*s})`;g.fillRect(x,y,780,54)}});
-  g.restore()}
+  text3d('RARER ANSWER = MORE POINTS',540,1300,56,C.gold,{depth:6,stroke:10});
+  TIERS.forEach(([name,pts,col],i)=>{const k=spring(t,T_LADDER+i*0.12,15,.5);if(k<=0)return;const y=1350+i*60-(1-k)*120,x=150;g.save();g.globalAlpha=clamp(k*2);
+    slab(x,y,780,50,col,10,5);txt(name,x+22,y+27,{font:'J',size:42,color:C.ink,align:'left'});txt(pts+' PTS',x+758,y+27,{font:'J',size:42,color:C.ink,align:'right'});
+    if(i===4){const gx=x+((t*500)%1400)-300;const gr=g.createLinearGradient(gx-80,0,gx+80,0);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(.5,'rgba(255,255,255,.6)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(x,y,780,50)}
+    g.restore()});g.restore()}
 
-// TIME!
-function time(t){if(t<T_TIME||t>T_END+0.1)return;const k=spring(t,T_TIME,18,.4),s=lerp(2.2,1,clamp(k)),o=1-seg(t,T_END-0.2,T_END+0.1);
-  g.save();g.globalAlpha=o;g.translate(540,860);g.rotate(-0.05);g.scale(s,s);txt('TIME!',0,0,{font:'J',size:260,color:C.gold,stroke:30,shadow:16});g.restore()}
+// TIME!: slams in with depth and a shake
+function time(t){if(t<T_TIME||t>T_END+0.1)return;const k=spring(t,T_TIME,18,.4),s=lerp(2.4,1,clamp(k)),o=1-seg(t,T_END-0.2,T_END+0.1),sh=Math.exp(-(t-T_TIME)*10)*14;
+  g.save();g.globalAlpha=o;g.translate(540+Math.sin(t*90)*sh,860+Math.cos(t*80)*sh);g.rotate(-0.05);g.scale(s,s);text3d('TIME!',0,0,250,C.gold,{depth:16,side:'#8a5d00',stroke:26});g.restore()}
 
 // the end: the site's mowed pitch, its logo box, the default unicorn (white, dark mane) galloping in
 // once it stops, it tries on skins from the game, a flash on every change, and lands back on the default unicorn
@@ -100,7 +118,7 @@ function end(t){if(t<T_END)return;g.imageSmoothingEnabled=false;const sw=outC(se
   g.restore()}
 
 function seek(t){g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=true;g.clearRect(0,0,W,H);
-  if(t<T_END+0.3){stadium(t);card(t);clock(t);ladder(t);prompt(t);time(t)}end(t)}
+  if(t<T_END+0.3){stadium(t);card(t);clock(t);ladder(t);prompt(t);ball(t);time(t)}end(t)}
 window.__meta={dur:DUR,fps:FPS,w:W,h:H,end:T_END,time:T_TIME,clock:T_CLOCK};
 window.__seek=async t=>{seek(t);return true};
 const ld=i=>new Promise(r=>{if(i.complete&&i.naturalWidth)r();else{i.onload=r;i.onerror=r}});
