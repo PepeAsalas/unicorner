@@ -71,7 +71,31 @@ def plain(prompt):
     return prompt
 
 
+EL_VOICE = 'IKne3meq5aSn9XLyUdCD'   # ElevenLabs "Charlie": young, Australian, hyped
+
+
 def tts(lines, out):
+    """The voice. ElevenLabs Charlie (needs ELEVENLABS_API_KEY, or a proxy that adds the key) and, if that fails, the free
+    Kokoro mix. Writes t1.wav… at 48 kHz mono, silence trimmed at both ends."""
+    os.makedirs(out, exist_ok=True)
+    trim = 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,aresample=48000'
+    try:
+        import urllib.request
+        key = os.environ.get('ELEVENLABS_API_KEY', 'dummy')
+        for i, l in enumerate(lines, 1):
+            body = json.dumps({'text': l, 'model_id': 'eleven_multilingual_v2',
+                               'voice_settings': {'stability': 0.35, 'similarity_boost': 0.8, 'style': 0.45, 'use_speaker_boost': True}}).encode()
+            req = urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{EL_VOICE}?output_format=mp3_44100_128', data=body,
+                                         headers={'xi-api-key': key, 'Content-Type': 'application/json'})
+            open(f'{out}/r{i}.mp3', 'wb').write(urllib.request.urlopen(req, timeout=90).read())
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{out}/r{i}.mp3', '-af', trim, '-ac', '1', '-sample_fmt', 's16', f'{out}/t{i}.wav'], check=True)
+        return
+    except Exception as e:
+        print('ElevenLabs failed, using Kokoro:', e, file=sys.stderr)
+    return tts_kokoro(lines, out)
+
+
+def tts_kokoro(lines, out):
     """The voice: Kokoro's Michael mixed 60/40 with Puck at 1.15x, then a little higher, compressed and brighter (livelier).
     Writes t1.wav… at 48 kHz, silence trimmed."""
     os.makedirs(out, exist_ok=True)
@@ -141,6 +165,31 @@ def spoken(s):
     s = re.sub(r'\b(World Cup|Euro(?:pean Championship)?|Copa América|Olympics)( \d{4})? in [A-Z][a-z]+(?: and [A-Z][a-z]+)?', r'\1\2', s)
     s = re.sub(r'(the )(\d{4})( World Cup| Euro)', r'\1\2\3', s)
     return re.sub(r'\b(1[89]\d\d|20\d\d)\b', lambda m: say_year(int(m.group(1))), s)
+
+
+ISO = {'Brazil': 'br', 'Argentina': 'ar', 'France': 'fr', 'Spain': 'es', 'Germany': 'de', 'Italy': 'it', 'England': 'gb-eng', 'the Netherlands': 'nl',
+       'Netherlands': 'nl', 'Portugal': 'pt', 'Belgium': 'be', 'Croatia': 'hr', 'Uruguay': 'uy', 'Colombia': 'co', 'Chile': 'cl', 'Mexico': 'mx',
+       'the USA': 'us', 'USA': 'us', 'Scotland': 'gb-sct', 'Wales': 'gb-wls', 'Ireland': 'ie', 'Japan': 'jp', 'South Korea': 'kr', 'Korea': 'kr',
+       'Nigeria': 'ng', 'Ghana': 'gh', 'Senegal': 'sn', 'Ivory Coast': 'ci', 'Cameroon': 'cm', 'Egypt': 'eg', 'Morocco': 'ma', 'Algeria': 'dz',
+       'Denmark': 'dk', 'Sweden': 'se', 'Norway': 'no', 'Switzerland': 'ch', 'Austria': 'at', 'Poland': 'pl', 'Serbia': 'rs', 'Turkey': 'tr',
+       'Greece': 'gr', 'Russia': 'ru', 'Ukraine': 'ua', 'the Czech Republic': 'cz', 'Australia': 'au', 'Canada': 'ca', 'Paraguay': 'py',
+       'Peru': 'pe', 'Ecuador': 'ec', 'Venezuela': 've', 'Qatar': 'qa', 'South Africa': 'za'}
+
+
+def flag_for(prompt, tmp):
+    """The flag of the first country the question names (by name, or the host: "the 1990 World Cup in Italy"), as a local PNG."""
+    import urllib.request
+    hits = sorted((prompt.find(k), v) for k, v in ISO.items() if re.search(r'\b' + re.escape(k) + r'\b', prompt))
+    if not hits:
+        return None
+    code = hits[0][1]
+    f = os.path.join(tmp, f'flag-{code}.png')
+    try:
+        open(f, 'wb').write(urllib.request.urlopen(urllib.request.Request(f'https://flagcdn.com/w320/{code}.png', headers={'User-Agent': 'unicorner-video/1.0'}), timeout=30).read())
+        return 'file://' + f
+    except Exception as e:
+        print('no flag:', e, file=sys.stderr)
+        return None
 
 
 def whistle(pattern):
@@ -214,7 +263,7 @@ def main():
         for w in ws:
             words.append([round(t0 + du * acc / tot, 3), w.strip('!?,.:'), w.strip('!?,.:').lower() in GOLD])
             acc += len(w) + 2
-    Q = {'prompt': prompt, 'sub': sub, 'kicker': "YESTERDAY'S QUESTION" if yest else 'UNICORNER QUESTION', 'clock': clock,
+    Q = {'prompt': prompt, 'sub': sub, 'flag': flag_for(prompt, tmp), 'kicker': "YESTERDAY'S QUESTION" if yest else 'UNICORNER QUESTION', 'clock': clock,
          'ladder': ladder_t, 'locked': t_end, 'end': t_end, 'dur': dur, 'words': words}
     frames = os.path.join(tmp, 'f')
     os.makedirs(frames)
@@ -230,19 +279,31 @@ console.log(n);await b.close()})();""")
     # sound: whistle to start, the voice, a whoosh as the card lands, ticks, a pop per example, two short blasts at
     # time's up, a chime as the unicorn arrives, the full-time whistle at the very end
     buf = np.zeros(int(SR * (dur + 0.5)))
-    put(buf, whistle([(0, 0.45)]), 0.05)
+    def sfx(name, t0, gain=1.0, length=None):
+        """audio/sfx/<name>.mp3 (made once with ElevenLabs sound effects), placed at t0, level-matched."""
+        f = os.path.join(ROOT, 'audio', 'sfx', name + '.mp3')
+        if not os.path.exists(f):
+            return False
+        w = os.path.join(tmp, name + '.wav')
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f, '-ac', '1', '-ar', str(SR), w], check=True)
+        x, _ = rd(w)
+        if length:
+            x = x[:int(SR * length)]
+            x = x * np.minimum(1, (len(x) - np.arange(len(x))) / (SR * 0.3))
+        put(buf, x / max(1e-9, rms(x)) * 0.16 * gain, t0)
+        return True
+    sfx('crowd', 0, 0.35) and sfx('crowd', 8, 0.35) and sfx('crowd', 16, 0.3)
+    sfx('whistle-start', 0.02, 0.9) or put(buf, whistle([(0, 0.45)]), 0.05)
     for t0, x in zip(starts, clips):
         put(buf, x, t0)
-    put(buf, noise(.35, .12, 9, .08), 0.3)
-    for k in range(10):
-        hot = k >= 7
-        put(buf, tone(1500 if hot else 1100, .05, .12 if hot else .08, 80), clock + k)
-    for j in range(5):
-        put(buf, tone(660 + j * 110, .1, .1, 25, 600), ladder_t + j * 0.13)
-    put(buf, whistle([(0, 0.18), (0.26, 0.18)]), t_time)
-    for j, f in enumerate((784, 988, 1175)):
-        put(buf, tone(f, .5, .1, 6), t_end + 0.3 + j * 0.12)
-    put(buf, whistle([(0, 0.25), (0.36, 0.25), (0.72, 0.9)]), dur - 1.95)
+    sfx('whoosh', 0.35, 0.6)
+    if not sfx('tension', clock, 0.55, 10.0):
+        for k in range(10):
+            put(buf, tone(1500 if k >= 7 else 1100, .05, .1, 80), clock + k)
+    sfx('pop', ladder_t, 0.5)
+    sfx('whistle-time', t_time, 0.9) or put(buf, whistle([(0, 0.18), (0.26, 0.18)]), t_time)
+    sfx('pop', t_end + 0.3, 0.5)
+    sfx('whistle-full', dur - 3.6, 0.8) or put(buf, whistle([(0, 0.25), (0.36, 0.25), (0.72, 0.9)]), dur - 1.95)
     # the music bed (audio/music.mp3, Pixabay): low, a little lower under the voice, faded in and out
     mf = os.path.join(ROOT, 'audio', 'music.mp3')
     if os.environ.get('QV_MUSIC') == '1' and os.path.exists(mf):   # off: the videos build tension with sound effects instead
