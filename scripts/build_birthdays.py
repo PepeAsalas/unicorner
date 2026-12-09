@@ -33,7 +33,7 @@ Valeriy Lobanovskyi|Giovanni Trapattoni|Dettmar Cramer|Udo Lattek|Hennes Weiswei
 Carlos Alberto Parreira|Héctor Cúper|Manuel Pellegrini|Steve McClaren|Alan Pardew|Mick McCarthy|Gareth Southgate|Raymond Domenech|Hervé Renard|
 Bert van Marwijk|Dick Advocaat|Leo Beenhakker|Morten Olsen|Lars Lagerbäck|Francisco Maturana|Javier Aguirre|Ricardo La Volpe|Juande Ramos|
 Luis Aragonés|Javier Clemente|Joaquín Caparrós|Gregorio Manzano|Imanol Alguacil|José Bordalás|Hans-Dieter Flick|Niko Kovač|Marco Rose|Edin Terzić|
-Domenico Tedesco|Roberto Martínez|Ronald Koeman|Frank de Boer|Peter Bosz|Steve Clarke|Brendan Rodgers|Michael O'Neill|Thomas Frank|Vítor Pereira'''.replace('\n', '').split('|'))
+Domenico Tedesco|Roberto Martínez|Ronald Koeman|Frank de Boer|Peter Bosz|Steve Clarke|Brendan Rodgers|Michael O'Neill|Thomas Frank|Vítor Pereira|Mircea Lucescu|Zlatko Dalić|Tony Popovic|Slaven Bilić|Paulo Bento|Carlos Queiroz|Ståle Solbakken|Avram Grant|Phil Neville|Walter Mazzarri|Stefano Pioli|Vincenzo Montella|Eusebio Di Francesco|Sinisa Mihajlović'''.replace('\n', '').split('|'))
 
 
 def main(raw_f, info_f):
