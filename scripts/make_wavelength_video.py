@@ -17,8 +17,10 @@ ROOT, SR = Mq.ROOT, Mq.SR
 KPY = Mq.KPY
 # label, country (flag), the player Horacio "thinks of", short name for the stamp, how to say him (Kokoro voice, language)
 ROUNDS = [('A PLAYER FROM FRANCE', 'France', 'Kylian Mbappé', 'Mbappé', 'ff_siwis', 'fr-fr', 'A player from France.'),
-          ('A PLAYER FROM BRAZIL', 'Brazil', 'Neymar', 'Neymar', 'pm_alex', 'pt-br', 'A player from Brazil.'),
-          ('A PLAYER FROM ARGENTINA', 'Argentina', 'Lionel Messi', 'Messi', 'em_alex', 'es', 'A player from Argentina.')]
+          ('A PLAYER FROM PORTUGAL', 'Portugal', 'Bruno Fernandes', 'Bruno', 'pm_alex', 'pt-br', 'A player from Portugal.'),
+          ('A PLAYER FROM ARGENTINA', 'Argentina', 'Ángel Di María', 'Di María', 'em_alex', 'es', 'A player from Argentina.')]
+# mix the obvious pick with twists: an obvious one catches people who go with their gut, a twist catches people who
+# dodged the obvious one. Kokoro has no European Portuguese: Portuguese names use its Brazilian voice.
 
 
 def kokoro(items, out):
@@ -44,7 +46,7 @@ def main():
     items = [H('Ninety-nine percent of you will say the same player as me!'), H("Say a different player to me, or you're out!")]
     for lab, _, name, short, v, lg, say in ROUNDS:
         items += [H(say), H('Three!'), H('Two!'), H('One!'), (name + '!', v, lg), H("Out!")]
-    items += [H("Still in? Comment who you said! Link in bio!")]
+    items += [H('Still in?'), H("Today's Unicorner is up, and Horacio's games are ready to play! Unicorner game dot lol, link in bio!")]
     if a.free:
         kokoro(items, os.path.join(tmp, 'vo'))
     else:   # Horacio's ElevenLabs voice for his lines, the names still in their own language with Kokoro
@@ -76,8 +78,9 @@ def main():
         out = t; starts.append(t); t += d[k + 5] + 0.3
         rounds.append({'label': lab, 'name': name, 'short': short, 'flag': Mq.flag_for(country, tmp), 't': r0, 'count': count, 'reveal': reveal, 'out': out})
         k += 6
-    after = t; starts.append(t + 0.1); t_end = t + 0.1 + d[k] + 0.2
-    dur = round(t_end + 3.6, 1)
+    after = t; starts.append(t + 0.1); t_end = t + 0.1 + d[k] + 0.35
+    starts.append(t_end + 0.3)
+    dur = round(max(t_end + 3.6, t_end + 0.3 + d[k + 1] + 0.9), 1)
     # Horacio's mouth: one talking frame through each line, closed in pauses
     vob = np.zeros(int(SR * (dur + 0.5)))
     for t0, x in zip(starts, clips):
@@ -89,10 +92,10 @@ def main():
     mouth = [2 if loud[max(0, i - 3):i + 4].any() else 0 for i in range(len(lv))]
     # captions: Horacio's lines only (the rules and the end), a word at a time
     words = []
-    for idx in (1, len(items) - 1):
+    for idx in (1,):
         ws = items[idx][0].split(); tot = sum(len(w) + 2 for w in ws); acc = 0
         for w in ws:
-            words.append([round(starts[idx] + d[idx] * acc / tot, 3), w.strip('!?,.'), w.strip('!?,.').lower() in ('out', 'same', 'comment', 'link', 'bio', 'still')]); acc += len(w) + 2
+            words.append([round(starts[idx] + d[idx] * acc / tot, 3), w.strip('!?,.'), w.strip('!?,.').lower() in ('out', 'same', 'unicorner', 'link', 'bio', 'still', "horacio's", 'games', 'lol')]); acc += len(w) + 2
     Q = {'hook': [hook0, hook1], 'rules': [rules0, rules1], 'rounds': rounds, 'after': after, 'end': t_end, 'dur': dur, 'mouth': mouth, 'words': words}
     frames = os.path.join(tmp, 'f'); os.makedirs(frames)
     js = os.path.join(tmp, 'render.js')
