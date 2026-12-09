@@ -1,0 +1,64 @@
+// Daily Reel: posts the day's video from unicornergame.lol/reels/queue.json to Instagram at 14:30 Amsterdam time.
+// Runs every 10 minutes (supabase/daily_reel.sql). Once it's 14:30 or later and today's entry hasn't gone out, it asks
+// Instagram to fetch the video, waits until Instagram has processed it (over one or more runs), then publishes it.
+// Each day posts at most once (public.ig_state keeps 'reel:<date>').
+// Uses the same secrets as birthday-replies: IG_TOKEN (needs instagram_content_publish) and IG_USER_ID.
+// DRY_RUN_REELS = "1" makes it only say what it would post.
+// Deploy with "Verify JWT" ON.
+import { createClient } from "npm:@supabase/supabase-js@2.45.4";
+
+const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
+const TOKEN = Deno.env.get("IG_TOKEN") || "", USER = Deno.env.get("IG_USER_ID") || "";
+const FB = TOKEN.startsWith("EAA"), API = FB ? "https://graph.facebook.com/v23.0" : "https://graph.instagram.com/v27.0", ME = FB ? USER : "me";
+const DRY = Deno.env.get("DRY_RUN_REELS") === "1";
+const SITE = "https://unicornergame.lol/reels/";
+
+async function ig(path: string, method = "GET", params: Record<string, string> = {}) {
+  const q = new URLSearchParams({ ...params, access_token: TOKEN });
+  const r = await fetch(`${API}${path}${method === "GET" ? "?" + q : ""}`, method === "GET" ? {} : { method, body: q });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(`Instagram ${r.status}: ${JSON.stringify(j).slice(0, 300)}`);
+  return j;
+}
+const getState = async (k: string) => (await db.from("ig_state").select("value").eq("key", k).maybeSingle()).data?.value as string | undefined;
+const setState = (k: string, v: string) => db.from("ig_state").upsert({ key: k, value: v, updated_at: new Date().toISOString() });
+
+Deno.serve(async () => {
+  try {
+    const now = new Date(), parts = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Amsterdam", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(now).map((p) => [p.type, p.value]));
+    const day = `${parts.year}-${parts.month}-${parts.day}`, hm = `${parts.hour}:${parts.minute}`;
+    if (hm < "14:30") return Response.json({ day, wait: "before 14:30" });
+    const key = "reel:" + day, st = await getState(key);
+    if (st === "posted") return Response.json({ day, done: "already posted today" });
+    const queue: { date: string; file: string; caption: string }[] = await (await fetch(SITE + "queue.json", { cache: "no-store" })).json();
+    const item = queue.find((x) => x.date === day);
+    if (!item) return Response.json({ day, note: "nothing in the queue for today" });
+    if (DRY) return Response.json({ day, dry: true, would_post: item });
+    if (!TOKEN || (FB && !USER)) throw new Error("IG_TOKEN / IG_USER_ID secrets missing");
+
+    // step 1: hand Instagram the video (once); step 2: wait for it to be processed; step 3: publish
+    let container = st && st.startsWith("container:") ? st.slice(10) : "";
+    if (!container) {
+      const c = await ig(`/${ME}/media`, "POST", { media_type: "REELS", video_url: SITE + encodeURIComponent(item.file), caption: item.caption, share_to_feed: "true" });
+      container = c.id;
+      await setState(key, "container:" + container);
+    }
+    for (let i = 0; i < 12; i++) {
+      const s = await ig(`/${container}`, "GET", { fields: "status_code,status" });
+      if (s.status_code === "FINISHED") {
+        const p = await ig(`/${ME}/media_publish`, "POST", { creation_id: container });
+        await setState(key, "posted");
+        await setState(key + ":media", p.id);
+        return Response.json({ day, posted: item.file, media: p.id });
+      }
+      if (s.status_code === "ERROR" || s.status_code === "EXPIRED") {
+        await setState(key, "");   // start again on the next run
+        throw new Error(`Instagram could not process the video: ${JSON.stringify(s)}`);
+      }
+      await new Promise((r) => setTimeout(r, 10000));
+    }
+    return Response.json({ day, processing: container, note: "Instagram is still processing; publishing on the next run" });
+  } catch (e) {
+    return Response.json({ error: String((e as Error).message || e) }, { status: 500 });
+  }
+});
