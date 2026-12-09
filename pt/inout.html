@@ -17,15 +17,12 @@
 <link rel="stylesheet" href="/inout/ds.css">
 <style>
 
-/* the club door at night behind the game (inout/bg-tall.webp on phones, bg-wide.webp on wider screens) */
-body{background:#111834}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:#111834 url(/inout/bg-tall.webp) center bottom/cover no-repeat}
-@media (min-aspect-ratio:1/1){body::before{background-image:url(/inout/bg-wide.webp);background-position:right bottom}}
 main{max-width:720px}
 [hidden]{display:none!important}
 .top{display:flex;align-items:flex-end;gap:12px;padding:22px 0 12px}
 .top h1{font:400 clamp(40px,10vw,56px)/.9 var(--f-display);margin:0;text-shadow:3px 3px 0 var(--ink);text-transform:uppercase}
 .top h1 em{font-style:normal;color:var(--gold)}
+.tag{display:inline-block;margin:8px 6px 0 0;font:400 18px/1 var(--f-display);padding:5px 8px 4px;border:2px solid var(--ink);background:var(--clay);color:var(--chalk);letter-spacing:.05em}.tag.t{background:var(--gold);color:var(--ink)}
 .top p{margin:6px 0 0;color:var(--sand);font-size:19px}
 .host{align-items:center;margin:4px 0 14px}
 .host img{width:128px;height:128px;flex:none;margin:-8px -6px -4px -10px}
@@ -69,7 +66,10 @@ main{max-width:720px}
 
 /* the guess sheet */
 .gform{display:grid;gap:10px;padding:14px}.gform input{height:52px;border:var(--line);background:var(--chalk);font:22px var(--f-body);padding:0 12px;color:var(--ink);border-radius:0;-webkit-appearance:none}
-.gform input:focus{outline:3px solid var(--gold)}.gex{margin:0;font-size:17px;color:#5d566b}.gmsg{min-height:22px;margin:0;font-size:18px;color:var(--clay)}
+.gform input:focus{outline:3px solid var(--gold)}.gsug{display:flex;flex-wrap:wrap;gap:6px}.gsug:empty{display:none}
+.gsug button{all:unset;box-sizing:border-box;cursor:pointer;padding:8px 10px;border:2px solid var(--ink);background:var(--cream);font-size:18px;line-height:1.1;box-shadow:2px 2px 0 var(--ink);transition:transform var(--t-press) var(--ease-out),box-shadow var(--t-press) var(--ease-out)}
+.gsug button:active{transform:translate(2px,2px);box-shadow:none}.gsug button[disabled]{opacity:.45;text-decoration:line-through;box-shadow:none;cursor:default}
+.gex{margin:0;font-size:17px;color:#5d566b}.gmsg{min-height:22px;margin:0;font-size:18px;color:var(--clay)}
 .wrongs{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px}.wrongs span{font-size:16px;padding:2px 8px;border:2px solid var(--ink);background:var(--sand);text-decoration:line-through}
 dialog{border:0;padding:0;background:none;max-width:min(560px,calc(100vw - 24px));width:100%}
 dialog::backdrop{background:rgba(15,21,48,.7)}
@@ -134,7 +134,7 @@ dialog[open]{animation:sheet var(--t-panel) var(--ease-out)}
 
 <dialog id="sheet"><div class="card">
   <div class="card-bar"><span id="l-what"></span><button class="btn quiet" style="color:var(--gold);min-height:0" type="button" id="close" aria-label="Close">✕</button></div>
-  <form class="gform" id="gform"><input id="gq" autocomplete="off" spellcheck="false"><button class="btn go" type="submit" id="l-check"></button><p class="gmsg" id="gmsg" role="status"></p><p class="gex" id="gex"></p></form>
+  <form class="gform" id="gform"><input id="gq" autocomplete="off" spellcheck="false"><div class="gsug" id="gsug"></div><button class="btn go" type="submit" id="l-check"></button><p class="gmsg" id="gmsg" role="status"></p><p class="gex" id="gex"></p></form>
   <div class="wrongs" id="wrongs"></div>
   <div class="sheet-foot"><span id="l-cost"></span><button class="btn quiet" type="button" id="giveup"></button></div>
 </div></dialog>
@@ -145,7 +145,9 @@ dialog[open]{animation:sheet var(--t-panel) var(--ease-out)}
 const LANG=location.pathname.startsWith('/es/')?'es':location.pathname.startsWith('/pt/')?'pt':'en',ES=LANG==='es',PT=LANG==='pt';
 const L=(en,es,pt)=>PT?pt:ES?es:en,$=id=>document.getElementById(id),{norm,understand,byId}=InOut;
 const TODAY=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Amsterdam'}),FIRST='2026-12-26';
-const ARCH=(d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'')&&d>=FIRST&&d<TODAY?d:null)(new URLSearchParams(location.search).get('day')),DAY=ARCH||TODAY,KEY='uc-inout-'+DAY;
+const QS=new URLSearchParams(location.search),TEST=QS.get('test')==='1'&&/^\d{4}-\d{2}-\d{2}$/.test(QS.get('day')||'');
+// ?day= replays a past day (archive); ?day=…&test=1 opens any built day, future ones too, for testing (no leaderboard)
+const ARCH=(d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'')&&(TEST||d>=FIRST&&d<TODAY)?d:null)(QS.get('day')),DAY=ARCH||TODAY,KEY='uc-inout-'+(TEST?'test-':'')+DAY;
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{return null}};
 let P=[],D=null,S=null,sel=-1;
 const save=()=>ls(KEY,JSON.stringify(S));
@@ -165,49 +167,59 @@ $('q').placeholder=L('Name a player…','Nombra un jugador…','Cite um jogador�
 $('l-gb').textContent=L("Think you've got it? A wrong guess costs 3.",'¿Crees que la tienes? Un fallo cuesta 3.','Acha que sabe? Um erro custa 3.');
 $('guess').textContent=L('I know the rule','Sé la regla','Sei a regra');$('l-what').textContent=L("What's the rule?",'¿Cuál es la regla?','Qual é a regra?');
 $('gq').placeholder=L('Type the rule…','Escribe la regla…','Escreva a regra…');$('l-check').textContent=L('Check','Comprobar','Conferir');
-$('gex').textContent=L('Say it any way you like: "played for Chelsea", "Brazilian", "born in the 90s", "goalkeepers"…','Dilo como quieras: «jugó en el Chelsea», «brasileño», «nacido en los 90», «porteros»…','Diga do seu jeito: "jogou no Chelsea", "brasileiro", "nasceu nos anos 90", "goleiros"…');
+$('gex').textContent=L('Say it any way you like: "played for Chelsea", "Brazilian", "born in the 90s", "goalkeepers", "no letter E"…','Dilo como quieras: «jugó en el Chelsea», «brasileño», «nacido en los 90», «porteros», «sin la letra E»…','Diga do seu jeito: "jogou no Chelsea", "brasileiro", "nasceu nos anos 90", "goleiros", "sem a letra E"…');
 $('l-cost').textContent=L('Wrong rule = +3','Regla equivocada = +3','Regra errada = +3');$('giveup').textContent=L('Give up','Rendirse','Desistir');
 if(ES||PT)$('home').href=ES?'/es/':'/pt/';
 $('h-in').textContent=L('IN','DENTRO','DENTRO');$('h-out').textContent=L('OUT','FUERA','FORA');
 function counts(){$('l-n').innerHTML=L('Players tried: ','Jugadores probados: ','Jogadores testados: ')+`<b>${S.tried.length}</b>`;$('l-w').innerHTML=L('Wrong rules: ','Reglas falladas: ','Regras erradas: ')+`<b>${S.wrong.length}</b>`;$('cin').textContent=$('lin').children.length;$('cout').textContent=$('lout').children.length}
 
 // players
-const find=s=>{const k=norm(s);if(!k)return null;return P.find(p=>p.k.includes(k))||null};
+const find=s=>{const k=norm(s);if(!k)return null;return P.find(p=>p.k[0]===k)||P.find(p=>p.k.includes(k))||null};
 function place(p,free,fresh){const ok=rule().test(p.r),li=document.createElement('li');li.className=(free?'free ':'')+(fresh?'new':'');
   li.innerHTML=`<span></span>${free?`<small>${L('free','gratis','grátis')}</small>`:''}`;li.firstChild.textContent=p.n;(ok?$('lin'):$('lout')).prepend(li);
   if(fresh){const side=(ok?$('lin'):$('lout')).closest('.side');side.classList.remove('flash');void side.offsetWidth;side.classList.add('flash')}return ok}
 const IN=[L("He's in. Come on through.",'Dentro. Pasa, pasa.','Dentro. Pode entrar.'),L('In you go.','Adentro.','Pra dentro.'),L('On the list!','¡Está en la lista!','Está na lista!'),L('Welcome in.','Bienvenido.','Bem-vindo.')];
 const OUT=[L('Not tonight, mate.','Hoy no, amigo.','Hoje não, parceiro.'),L('Not on my list.','No está en mi lista.','Não está na minha lista.'),L("Sorry, he's out.",'Lo siento, fuera.','Desculpa, está fora.'),L('Nope. Next!','No. ¡Siguiente!','Não. Próximo!')];
-function tryName(){if(S.done)return;const v=$('q').value,p=find(v);closeSug();if(!v.trim())return;
+function tryName(picked){if(S.done)return;const v=$('q').value,p=picked||find(v);closeSug();if(!v.trim())return;
   if(!p){$('err').textContent=L("Horacio doesn't know that player. Pick one from the list.",'Horacio no conoce a ese jugador. Elige uno de la lista.','O Horacio não conhece esse jogador. Escolha um da lista.');return}
   if(D.free.includes(p.n)||S.tried.includes(p.n)){$('err').textContent=L(`${p.n} is already up there.`,`${p.n} ya está arriba.`,`${p.n} já está lá em cima.`);return}
   $('err').textContent='';S.tried.push(p.n);save();const ok=place(p,false,true);counts();$('q').value='';
   H(ok?'welcome':'stop',`${p.n}? ${(ok?IN:OUT)[S.tried.length%4]}`)}
 function sug(){const k=norm($('q').value),box=$('sug');if(k.length<2){closeSug();return}
   const used=new Set([...D.free,...S.tried]),m=[];for(const p of P){if(used.has(p.n))continue;if(p.k.some(x=>x.startsWith(k)||x.includes(' '+k))){m.push(p);if(m.length>=6)break}}
-  if(!m.length){closeSug();return}sel=-1;box.innerHTML='';m.forEach(p=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','option');b.dataset.n=p.n;b.innerHTML='<span></span><small></small>';b.firstChild.textContent=p.n;b.lastChild.textContent=p.r[2];b.onclick=()=>{$('q').value=p.n;tryName();$('q').focus()};box.appendChild(b)});box.hidden=false}
+  if(!m.length){closeSug();return}sel=-1;box.innerHTML='';m.forEach(p=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','option');b.dataset.n=p.n;b.innerHTML='<span></span>';b.firstChild.textContent=p.n;b.onclick=()=>{$('q').value=p.n;tryName(p);$('q').focus()};box.appendChild(b)});box.hidden=false}
 function closeSug(){$('sug').hidden=true;$('sug').innerHTML=''}
 $('q').addEventListener('input',sug);
 $('q').addEventListener('keydown',e=>{const bs=[...$('sug').querySelectorAll('button')];
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!bs.length)return;e.preventDefault();sel=(sel+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length;bs.forEach((b,i)=>b.setAttribute('aria-selected',i===sel))}
-  else if(e.key==='Enter'){e.preventDefault();if(sel>=0&&bs[sel])$('q').value=bs[sel].dataset.n;else if(!find($('q').value)&&bs.length)$('q').value=bs[0].dataset.n;tryName()}
+  else if(e.key==='Enter'){e.preventDefault();const pk=sel>=0&&bs[sel]?bs[sel]:!find($('q').value)&&bs.length?bs[0]:null;if(pk){$('q').value=pk.dataset.n;tryName(P.find(x=>x.n===pk.dataset.n))}else tryName()}
   else if(e.key==='Escape')closeSug()});
-$('go').onclick=()=>{const bs=$('sug').querySelectorAll('button');if(!find($('q').value)&&bs.length)$('q').value=bs[0].dataset.n;tryName()};
+$('go').onclick=()=>{const bs=$('sug').querySelectorAll('button');if(!find($('q').value)&&bs.length){$('q').value=bs[0].dataset.n;tryName(P.find(x=>x.n===bs[0].dataset.n))}else tryName()};
 document.addEventListener('click',e=>{if(!e.target.closest('.try'))closeSug()});
 
 // guessing the rule
 function drawWrongs(){$('wrongs').innerHTML='';S.wrong.forEach(id=>{const s=document.createElement('span');s.textContent=label(byId[id]);$('wrongs').appendChild(s)})}
-$('guess').onclick=()=>{H('suspicious',L('Go on then. What is it?','A ver. ¿Cuál es?','Vai lá. Qual é?'));$('gmsg').textContent='';$('gq').value='';drawWrongs();$('sheet').showModal();$('gq').focus()};
+$('guess').onclick=()=>{$('gsug').innerHTML='';H('suspicious',L('Go on then. What is it?','A ver. ¿Cuál es?','Vai lá. Qual é?'));$('gmsg').textContent='';$('gq').value='';drawWrongs();$('sheet').showModal();$('gq').focus()};
 $('close').onclick=()=>$('sheet').close();
-$('gform').onsubmit=e=>{e.preventDefault();const t=$('gq').value;if(!t.trim())return;const m=understand(t);
-  if(!m.length){$('gmsg').textContent=L("Horacio didn't get that. Try saying it another way.",'Horacio no lo ha entendido. Dilo de otra forma.','O Horacio não entendeu. Tente dizer de outro jeito.');return}
-  if(m.length>1&&!(m.includes(D.rule)&&m.length===1)){$('gmsg').textContent=L('One rule at a time, please!','¡Una regla cada vez!','Uma regra de cada vez!');return}
-  const id=m[0];
+// rules that fit what they're typing: the ones Horacio understands first, then rules whose words match
+const RW=InOut.RULES.map(x=>({id:x.id,w:norm(label(x)+' '+x.label.en+' '+(x.say||[]).join(' '))}));
+const STOP=new Set('the and has have had with who are was for his their them they players player that this los las del con que son una uno jugador jugadores han ser sus com dos das nos nas jogador jogadores tem sao foi'.split(' '));
+function ruleSug(t){const k=norm(t);if(k.length<2)return[];const u=understand(t),ws=k.split(' ').filter(w=>w.length>=3&&!STOP.has(w));
+  const sc=RW.map(x=>({id:x.id,s:(u.includes(x.id)?100:0)+ws.filter(w=>(' '+x.w).includes(' '+w)).length})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s);
+  const top=sc.length?sc[0].s:0;return sc.filter(x=>x.s>=Math.min(top,Math.max(1,ws.length-1))).slice(0,6).map(x=>x.id)}
+function drawRuleSug(){const box=$('gsug');box.innerHTML='';ruleSug($('gq').value).forEach(id=>{const b=document.createElement('button');b.type='button';b.textContent=label(byId[id]);if(S.wrong.includes(id))b.disabled=true;b.onclick=()=>checkRule(id);box.appendChild(b)})}
+$('gq').addEventListener('input',()=>{$('gmsg').textContent='';drawRuleSug()});
+function checkRule(id){
   if(id===D.rule){$('sheet').close();finish(false);return}
   if(S.wrong.includes(id)){$('gmsg').textContent=L(`You already tried "${label(byId[id])}".`,`Ya probaste «${label(byId[id])}».`,`Você já tentou "${label(byId[id])}".`);return}
-  S.wrong.push(id);save();counts();drawWrongs();$('gq').value='';
+  S.wrong.push(id);save();counts();drawWrongs();$('gq').value='';$('gsug').innerHTML='';
   $('gmsg').textContent=L(`"${label(byId[id])}"? Not that one. +3`,`¿«${label(byId[id])}»? No es esa. +3`,`"${label(byId[id])}"? Não é essa. +3`);
-  H('laugh',L('Ha! Not even close. Keep trying.','¡Ja! Ni de cerca. Sigue probando.','Rá! Nem perto. Continue tentando.'))};
+  H('laugh',L('Ha! Not even close. Keep trying.','¡Ja! Ni de cerca. Sigue probando.','Rá! Nem perto. Continue tentando.'))}
+const ABOUT=()=>L("Horacio's rules are about clubs, leagues, nationality, position, age, height, career and the letters in names. Try one of those.",'Las reglas de Horacio van de clubes, ligas, nacionalidad, posición, edad, altura, carrera y las letras del nombre. Prueba con eso.','As regras do Horacio são sobre clubes, ligas, nacionalidade, posição, idade, altura, carreira e as letras do nome. Tente uma dessas.');
+$('gform').onsubmit=e=>{e.preventDefault();const t=$('gq').value;if(!t.trim())return;const m=understand(t);
+  if(m.length===1){checkRule(m[0]);return}
+  const sg=ruleSug(t);drawRuleSug();
+  $('gmsg').textContent=m.length>1?L('That could be a few rules. Tap the one you mean.','Eso puede ser varias reglas. Toca la que quieres decir.','Isso pode ser várias regras. Toque na que você quer dizer.'):sg.length?L('Did you mean one of these? Tap it.','¿Quieres decir una de estas? Tócala.','Você quis dizer uma destas? Toque nela.'):ABOUT()};
 $('giveup').onclick=()=>{$('sheet').close();finish(true)};
 
 // the end
@@ -250,6 +262,8 @@ function end(fresh){$('game').hidden=true;const r=rule(),sc=S.score;
   const [pl,day]=await Promise.all([fetch('/inout/players.json').then(r=>r.json()),fetch('/inout/days/'+DAY+'.json').then(r=>{if(!r.ok)throw 0;return r.json()})]);
   P=pl.map(r=>{const n=r[0],k=new Set([norm(n),...r[1].map(norm)]);return{n,r,k:[...k]}});D=day;
   if(!byId[D.rule])throw 0;
+  const tags=[];if(byId[D.rule].hard)tags.push(['',L('HARD DAY','DÍA DIFÍCIL','DIA DIFÍCIL')]);if(TEST)tags.push(['t',L('TEST','PRUEBA','TESTE')+' · '+DAY]);
+  tags.forEach(([c,t])=>{const e=document.createElement('span');e.className='tag '+c;e.textContent=t;$('sub').after(e)});
   try{S=JSON.parse(ls(KEY)||'null')}catch{S=null}S=S||{tried:[],wrong:[],done:false};
   $('load').hidden=true;$('game').hidden=false;
   D.free.forEach(n=>{const p=P.find(x=>x.n===n);if(p)place(p,true,false)});S.tried.forEach(n=>{const p=P.find(x=>x.n===n);if(p)place(p,false,false)});counts();
