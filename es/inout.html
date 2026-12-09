@@ -149,9 +149,9 @@ const ARCH=(d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'')&&d>=FIRST&&d<TODAY?d:null)(new 
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{return null}};
 let P=[],D=null,S=null,sel=-1;
 const save=()=>ls(KEY,JSON.stringify(S));
-// Horacio the bouncer: idle, idle-blink (pleased), check (also gave up), welcome (In), stop (Out), check, suspicious, laugh, impressed, celebrate
+// Horacio the bouncer: idle, idle-blink (pleased), shrug (gave up), check, welcome (In), stop (Out), check, suspicious, laugh, impressed, celebrate
 const H=(pose,t)=>{const i=$('hor');i.src='/inout/host/'+pose+'.webp';i.classList.remove('pop');void i.offsetWidth;i.classList.add('pop');$('say').textContent=t};
-['welcome','stop','check','suspicious','laugh','impressed','celebrate','idle-blink'].forEach(n=>{new Image().src='/inout/host/'+n+'.webp'});
+['welcome','stop','shrug','check','suspicious','laugh','impressed','celebrate','idle-blink'].forEach(n=>{new Image().src='/inout/host/'+n+'.webp'});
 const rule=()=>byId[D.rule],label=r=>r.label[LANG]||r.label.en;
 const score=()=>S.tried.length+S.wrong.length*3;
 let toastT;function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,1600)}
@@ -231,7 +231,7 @@ async function board(){const el=$('board');if(!el)return;let signed=false;
   if(p.textContent)el.appendChild(p)}
 function end(fresh){$('game').hidden=true;const r=rule(),sc=S.score;
   const ex=P.filter(p=>r.test(p.r)).slice(0,6).map(p=>p.n).join(', ');
-  H(S.gaveUp?'check':S.score<=4?'impressed':'celebrate',S.gaveUp?L('Unlucky! Come back tomorrow for a new rule.','¡Mala suerte! Vuelve mañana para una regla nueva.','Que azar! Volte amanhã para uma regra nova.'):`${L('Cracked it!','¡La has sacado!','Descobriu!')} ${sc<=4?L('Ball knowledge off the charts.','Sabes muchísimo.','Você entende muito.'):sc<=8?L('Very good.','Muy bien.','Muito bem.'):L('Got there in the end.','Al final lo lograste.','Chegou lá no fim.')}`);
+  H(S.gaveUp?'shrug':S.score<=4?'impressed':'celebrate',S.gaveUp?L('Unlucky! Come back tomorrow for a new rule.','¡Mala suerte! Vuelve mañana para una regla nueva.','Que azar! Volte amanhã para uma regra nova.'):`${L('Cracked it!','¡La has sacado!','Descobriu!')} ${sc<=4?L('Ball knowledge off the charts.','Sabes muchísimo.','Você entende muito.'):sc<=8?L('Very good.','Muy bien.','Muito bem.'):L('Got there in the end.','Al final lo lograste.','Chegou lá no fim.')}`);
   const trail=S.tried.map(n=>`<i class="${rule().test(P.find(p=>p.n===n)?.r||[])?'y':'n'}"></i>`).join('')+'<i class="x"></i>'.repeat(S.wrong.length);
   $('result').innerHTML=`<section class="card win enter"><span class="muted">${S.gaveUp?L('The rule was','La regla era','A regra era'):L("Today's rule",'La regla de hoy','A regra de hoje')}</span>
     <div class="rulebox"><span class="rule"></span><span class="ex"></span></div>

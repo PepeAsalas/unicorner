@@ -5,7 +5,7 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="listdle-verification" content="991c0c59-088a-43e4-ade4-599a885632ee"><script>/* pick the background before first paint, so the old stadium never flashes */(function(){try{var k=new URLSearchParams(location.search).get("bg")||"d-pitch";if(/^[cpsd]-/.test(k)){var d=document.documentElement;d.dataset.bgx=k[0];if(k==="d-pitch"){var t=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Amsterdam",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()),x="pitch";d.style.cssText+=";--w:url(/bg/"+x+"-wide.webp);--t:url(/bg/"+x+"-tall.webp)"}}}catch(e){}})()</script><script>/* Christmas season flag (25 Nov to 6 Jan) */try{var xt=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Amsterdam",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());if(xt>="2026-11-24"&&xt<="2027-01-06")document.documentElement.classList.add("xm")}catch(e){}</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="listdle-verification" content="991c0c59-088a-43e4-ade4-599a885632ee"><script>/* pick the background before first paint, so the old stadium never flashes */(function(){try{var k=new URLSearchParams(location.search).get("bg")||"d-pitch";if(/^[cpsd]-/.test(k)){var d=document.documentElement;d.dataset.bgx=k[0];if(k==="d-pitch"){var t=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Amsterdam",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()),x="pitch";d.style.cssText+=";--w:url(/bg/"+x+"-wide.webp);--t:url(/bg/"+x+"-tall.webp)"}}}catch(e){}})()</script><script>/* Christmas season flag (25 Nov to 6 Jan) */try{var xt=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Amsterdam",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());if(xt>="2026-11-24"&&xt<="2026-12-25")document.documentElement.classList.add("xm")}catch(e){}</script>
 <title>Football Quiz – Free Daily Football Trivia Game | Unicorner</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Unicorner">
@@ -1506,7 +1506,7 @@ body.inf-mode .inf-price{font:400 34px/1 var(--px);color:#5ef0ff;margin:6px 0 2p
 .ih-arch{display:grid;gap:8px;min-width:0}.ih-arch header{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.ih-arch header span{font-size:13px;opacity:.7;white-space:nowrap}
 .ih-days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;margin:0 -2px;scrollbar-width:thin;overscroll-behavior-x:contain}
 .ih-day{flex:none;scroll-snap-align:start;width:86px;display:grid;justify-items:center;gap:3px;padding:10px 6px;border:2px solid #b06bff;border-radius:8px;background:#1d1a2b;color:#fff;text-decoration:none;transition:transform 140ms cubic-bezier(.23,1,.32,1),background-color 150ms ease}
-.ih-millon .ih-day{border-color:#f2c230}.ih-stablehand .ih-day{border-color:#2f8f5b}
+.ih-millon .ih-day{border-color:#f2c230}.ih-stablehand .ih-day{border-color:#2f8f5b}.ih-inout .ih-day{border-color:#c8473b}
 .ih-day small{font:400 15px/1 var(--px);opacity:.65}.ih-day b{font:400 22px/1 var(--px);white-space:nowrap}
 .ih-day span{font-size:12px;font-weight:700;padding:2px 7px;border-radius:99px;background:#5ef0ff;color:#1d1a2b;white-space:nowrap}
 .ih-day.done{opacity:.7}.ih-day.done span{background:transparent;color:#5ef0ff;padding:2px 0}
@@ -2030,6 +2030,22 @@ body.playing .topbar .tb-split .sound-toggle+.sound-toggle{border-left:0!importa
 .lp-title .uni-word{-webkit-text-stroke:0!important}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9034426912596924" crossorigin="anonymous"></script>
 <style id="horacio-games">/* Horacio's games: Rosco + Millions in one panel beside the daily game; Horacio stands in the left strip */
+.hg{background:#fbf6e8;color:#1d1a2b;border:3px solid #1d1a2b;box-shadow:0 4px 0 #1d1a2b;min-width:0;display:flex;flex-direction:column}
+.hg-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;background:#f2c230;border-bottom:3px solid #1d1a2b}
+.hg-h b{font:400 22px/1 "Jersey 10",monospace;letter-spacing:.04em}
+.hg-h a{font:400 19px/1 VT323,monospace;color:#1d1a2b;padding:6px 0}
+.hg-g{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:3px;background:#1d1a2b}
+.hg-t{display:flex;flex-direction:column;background:#fbf6e8;color:inherit;text-decoration:none;position:relative;transition:background-color 160ms ease}
+@media (hover:hover) and (pointer:fine){.hg-t:hover{background:#f3e6bf}.hg-t:hover .hg-art img{transform:translateY(-3px)}}
+.hg-t:active .hg-art img{transform:translateY(2px)}
+.hg-art{flex:1;min-height:104px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;border-bottom:3px solid #1d1a2b}
+.hg-art img{height:100px;width:auto;image-rendering:pixelated;display:block;margin-bottom:-2px;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.hg-i{padding:8px 10px 10px;display:grid;gap:3px;min-width:0}
+.hg-i b{font:400 26px/.9 "Jersey 10",monospace;font-weight:400}
+.hg-i small{font:400 17px/1 VT323,monospace;color:#5b5070;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hg-done{position:absolute;top:6px;right:6px;z-index:1;font:400 14px/1 "Jersey 10",monospace;background:#2f9a62;color:#fbf6e8;border:2px solid #1d1a2b;padding:2px 5px;max-width:calc(100% - 12px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hg-new{position:absolute;top:6px;left:6px;font:400 14px/1 "Jersey 10",monospace;background:#1d1a2b;color:#f2c230;padding:3px 6px 2px;letter-spacing:.06em}
+@media (prefers-reduced-motion:reduce){.hg-t,.hg-art img{transition:none}}
 .hz3{display:grid;grid-template-columns:118px minmax(0,1fr);background:#fbf6e8;color:#1d1a2b;border:3px solid #1d1a2b;box-shadow:0 4px 0 #1d1a2b;overflow:hidden;min-width:0}
 .hz3-side{background:#f2c230;border-right:3px solid #1d1a2b;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:14px 6px 0;text-align:center;gap:8px}
 .hz3-side b{font:400 22px/.95 "Jersey 10",monospace;font-weight:400;color:#1d1a2b;letter-spacing:.04em}
@@ -2384,9 +2400,10 @@ const kSuit=o=>kPat((x,y)=>{if(kHead(x,y))return '#ffffff';if(y>=21)return o.leg
 // add-ons are drawn on top of the finished sprite: the sunglasses' frame and far lens stick out past the face
 const kShades=f=>{const K='#111111',G='#8fa6d6',R=[],r=(x,y,w,h,c)=>R.push([x,y,w,h,c]);r(19,6,15,1,K);r(24,7,5,2,K);r(25,9,3,1,K);r(29,7,2,1,K);r(31,7,4,2,K);r(32,9,2,1,K);r(25,7,2,1,G);r(32,7,1,1,G);return R};
 // ── Christmas 2026: the season, the advent calendar (1-24 Dec: play the Daily 5 to open that day's door) and its kits ──
-const ADV_PIECES=['2026-12-03','2026-12-09','2026-12-15','2026-12-21'];const XM_FROM='2026-11-24',XM_TO='2027-01-06',ADV_FROM='2026-12-01',ADV_TO='2026-12-24',XM_DAY='2026-12-25';
+const ADV_PIECES=['2026-12-03','2026-12-09','2026-12-15','2026-12-21'];const XM_FROM='2026-11-24',XM_TO='2027-01-06',XM_LOOK_TO='2026-12-25',ADV_FROM='2026-12-01',ADV_TO='2026-12-24',XM_DAY='2026-12-25';
 const xmToday=()=>{try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Amsterdam',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}catch{return''}};
-const XMAS_ON=(()=>{const d=xmToday();return d>=XM_FROM&&d<=XM_TO})();
+// the Christmas look (snow, calendar, Santa Horacio) ends after the 25th; the Christmas kits stay unlockable until XM_TO
+const XMAS_ON=(()=>{const d=xmToday();return d>=XM_FROM&&d<=XM_LOOK_TO})();
 const kSantaHat=f=>{const r='#d62828',d='#a51d1d',w='#ffffff';return[[20,5,7,1,w],[20,4,6,1,r],[19,3,6,1,r],[18,2,5,1,d],[17,2,2,1,r],[15,1,3,1,w],[15,2,3,1,w],[16,3,1,1,w]]};
 const kAntler=f=>{const d='#a87a4a',b='#c99a5e',l='#e6c690',t='#fff0cc';return[[19,3,2,1,d],[18,2,1,1,d],[17,1,1,1,d],[16,0,1,1,d],[19,1,1,1,d],[19,0,1,1,d],[22,3,2,1,b],[21,2,2,1,b],[20,1,1,1,b],[18,0,2,1,l],[22,1,1,1,l],[22,0,1,1,t],[24,2,1,1,l],[25,1,1,1,t],[20,0,1,1,t]]};
 const kSnowman=f=>{const k='#1a1030',s='#c8473b';return[[21,2,5,3,k],[20,5,7,1,k],[21,4,5,1,s],[20,11,5,2,s],[18,12,3,4,s]]};
@@ -2683,7 +2700,7 @@ function start(){calmDown();if(INF){({Q,qi,score,results}=INF);INF=null;document
   ${streakStrip(sInfo,'short')}
   ${restoreLink(played)}
  </section></div>
- <div class="hz3"><div class="hz3-side"><b>${L("HORACIO'S<br>GAMES","LOS JUEGOS<br>DE HORACIO","OS JOGOS<br>DO HORACIO")}</b><img src="/rosco/host/point.png" alt="" width="128" height="128"></div><div class="hz3-rows"><a class="hz3-row" href="${PT?'/pt/rosco.html':ES?'/es/rosco.html':'/rosco.html'}" data-track="rosco_card"><span><b class="hz3-t">Rosco</b><small>${L('No.','n.º',"Nº")} ${Math.max(1,Math.round((Date.parse(amsterdamDay())-Date.parse('2026-10-30'))/864e5)+1)} · ${L('24 letters','24 letras',"24 letras")}</small></span><span class="hz3-go">${L('Play','Jugar',"Jogar")}</span></a><a class="hz3-row" href="${PT?'/pt/millon.html':ES?'/es/millon.html':'/millon.html'}" data-track="millon_card"><span><b class="hz3-t">${L('Millions','Millones',"Milhões")}</b><small>${L('Start with 1,000,000','Con 1.000.000 €',"Comece com 1.000.000")}</small></span><span class="hz3-go g">${L('Play','Jugar',"Jogar")}</span></a><a class="hz3-row" href="${PT?'/pt/stablehand.html':ES?'/es/stablehand.html':'/stablehand.html'}" data-track="stablehand_card"><span><b class="hz3-t hz3-long">${L('Stable Hand','Mano de Cuadra',"Stable Hand")}</b><small><em class="hz3-new">${L('New','Nuevo',"Novo")}</em> ${L('Football blackjack','Blackjack',"Vinte-e-um do futebol")}</small></span><span class="hz3-go">${L('Play','Jugar',"Jogar")}</span></a></div></div>
+ ${amsterdamDay()>=GRID_FROM?gamesGrid():`<div class="hz3"><div class="hz3-side"><b>${L("HORACIO'S<br>GAMES","LOS JUEGOS<br>DE HORACIO","OS JOGOS<br>DO HORACIO")}</b><img src="/rosco/host/point.png" alt="" width="128" height="128"></div><div class="hz3-rows"><a class="hz3-row" href="${PT?'/pt/rosco.html':ES?'/es/rosco.html':'/rosco.html'}" data-track="rosco_card"><span><b class="hz3-t">Rosco</b><small>${L('No.','n.º',"Nº")} ${Math.max(1,Math.round((Date.parse(amsterdamDay())-Date.parse('2026-10-30'))/864e5)+1)} · ${L('24 letters','24 letras',"24 letras")}</small></span><span class="hz3-go">${L('Play','Jugar',"Jogar")}</span></a><a class="hz3-row" href="${PT?'/pt/millon.html':ES?'/es/millon.html':'/millon.html'}" data-track="millon_card"><span><b class="hz3-t">${L('Millions','Millones',"Milhões")}</b><small>${L('Start with 1,000,000','Con 1.000.000 €',"Comece com 1.000.000")}</small></span><span class="hz3-go g">${L('Play','Jugar',"Jogar")}</span></a><a class="hz3-row" href="${PT?'/pt/stablehand.html':ES?'/es/stablehand.html':'/stablehand.html'}" data-track="stablehand_card"><span><b class="hz3-t hz3-long">${L('Stable Hand','Mano de Cuadra',"Stable Hand")}</b><small><em class="hz3-new">${L('New','Nuevo',"Novo")}</em> ${L('Football blackjack','Blackjack',"Vinte-e-um do futebol")}</small></span><span class="hz3-go">${L('Play','Jugar',"Jogar")}</span></a></div></div>`}
  </div>
  <div class="lx-h">${L('Anytime','Cuando quieras',"Qualquer hora")} <small>${L('no daily limit','sin límite diario',"sem limite diário")}</small></div>
  <section class="modes" aria-label="${L('Game modes','Modos de juego',"Modos de jogo")}">
@@ -2828,17 +2845,30 @@ async function infEndless(){INF.endless=true;let qs=[];try{qs=await infPool()}ca
  swap(`<div class="card inf-intro inf-hub"><div class="inf-big">∞</div><h2>${L('Infinity mode','Modo Infinito',"Modo Infinito")}</h2>
   <section class="ih-daily"><div><h3>${L('Daily 5, endless','Daily 5, sin fin',"Diário 5, sem fim")}</h3><p>${L('Questions from every past day, shuffled. Leave whenever you want.','Preguntas de todos los días anteriores, mezcladas. Sal cuando quieras.',"Perguntas de todos os dias anteriores, embaralhadas. Saia quando quiser.")}</p></div>
   <button type="button" class="cta" id="inf-go">${L('Play','Jugar',"Jogar")} ▶</button></section>
-  ${infArchive('rosco')}${infArchive('millon')}${infArchive('stablehand')}
+  ${infArchive('inout')}${infArchive('rosco')}${infArchive('millon')}${infArchive('stablehand')}
   <div class="row"><button type="button" class="ghost" data-inf-exit>${L('Back to home','Volver al inicio',"Voltar ao início")}</button></div>
   ${INF_PAY.portal?`<p class="inf-manage"><a href="${INF_PAY.portal}" target="_blank" rel="noopener">${L('Manage or cancel your subscription','Gestiona o cancela tu suscripción',"Gerenciar ou cancelar sua assinatura")}</a></p>`:''}</div>`,()=>{track('infinity_endless_intro',{left:qs.length});document.getElementById('inf-go').onclick=()=>{track('infinity_start',{endless:true});ask()};
   document.querySelectorAll('.ih-day').forEach(a=>a.onclick=()=>track('infinity_archive_open',{game:a.dataset.g,day:a.dataset.d}))})}
 // ── archives: every past Rosco and Millions, newest first, with what you scored on the ones you've played ──
+// Horacio's Games: a grid of tiles (2 per row), from the In or Out launch. Add a game here; NEW shows for 14 days after `from`.
+const GRID_FROM='2026-12-26';
+const HG_GAMES=[
+ {id:'rosco',page:'rosco.html',art:'/rosco/host/think.png',bg:'#1d4486',name:()=>'Rosco',sub:()=>`${L('No.','n.º',"Nº")} ${Math.max(1,Math.round((Date.parse(amsterdamDay())-Date.parse('2026-10-30'))/864e5)+1)} · ${L('24 letters','24 letras',"24 letras")}`},
+ {id:'millon',page:'millon.html',art:'/rosco/host/happy-talk.png',bg:'#c8473b',name:()=>L('Millions','Millones',"Milhões"),sub:()=>L('Start with 1,000,000','Con 1.000.000 €',"Comece com 1.000.000")},
+ {id:'stablehand',page:'stablehand.html',art:'/blackjack/art/horacio-deal.png',bg:'#2f9a62',name:()=>L('Stable Hand','Mano de Cuadra',"Stable Hand"),sub:()=>L('Football blackjack','Blackjack',"Vinte-e-um do futebol")},
+ {id:'inout',page:'inout.html',art:'/inout/host/welcome.webp',bg:'#111834',from:'2026-12-26',name:()=>L('In or Out','Dentro o Fuera',"Dentro ou Fora"),sub:()=>L('Crack the secret rule','Descubre la regla secreta',"Descubra a regra secreta")},
+];
+function gamesGrid(){const d=amsterdamDay(),pre=PT?'/pt/':ES?'/es/':'/',add=(x,n)=>{const t=new Date(x+'T12:00:00Z');t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)};
+ return`<section class="hg" aria-label="${L("Horacio's games",'Los juegos de Horacio',"Os jogos do Horacio")}"><div class="hg-h"><b>${L("HORACIO'S GAMES","LOS JUEGOS DE HORACIO","OS JOGOS DO HORACIO")}</b><a href="${pre}?inf=open" data-track="games_archive">${L('Archive','Archivo',"Arquivo")} ▸</a></div><div class="hg-g">${
+  HG_GAMES.filter(g=>!g.from||d>=g.from).map(g=>`<a class="hg-t" href="${pre}${g.page}" data-track="${g.id}_card">${g.from&&d<add(g.from,14)?`<span class="hg-new">${L('NEW','NUEVO',"NOVO")}</span>`:''}${(st=>st&&st.done?`<span class="hg-done">✓ ${st.t}</span>`:'')(INF_ARCH[g.id]&&INF_ARCH[g.id].st(d))}<div class="hg-art" style="background:${g.bg}"><img src="${g.art}" alt="" width="100" height="100" loading="lazy"></div><div class="hg-i"><b>${g.name()}</b><small>${g.sub()}</small></div></a>`).join('')}</div></section>`}
 const INF_ARCH={rosco:{first:'2026-10-30',name:['Rosco archive','Archivo del Rosco'],page:'rosco.html',
   st:d=>{try{let S=JSON.parse(localStorage.getItem('uc-rosco-v3-'+d));if(!S||!S.start||!S.done){const P=JSON.parse(localStorage.getItem('uc-rosco-v3-'+d+'-prev'));if(P&&P.done)S=P}if(!S||!S.start)return null;const ok=Object.values(S.res||{}).filter(x=>x==='ok').length;return S.done?{done:1,t:L(`${ok} right`,`${ok} aciertos`,`${ok} certas`)}:{t:L('Resume','Seguir',"Retomar")}}catch{return null}}},
  millon:{first:'2026-11-03',name:['Millions archive','Archivo de Millones'],page:'millon.html',
   st:d=>{try{const k='millon-'+d+(d==='2026-11-03'?'-r1':'');let s=JSON.parse(localStorage.getItem(k));if(!s||!s.done)s=JSON.parse(localStorage.getItem(k+'-prev'));if(!s||!s.done)return null;const b=s.bank;return{done:1,t:b>=1e6?'1M':b>=1e3?Math.round(b/1e3)+'k':String(b)}}catch{return null}}},
  stablehand:{first:'2026-11-10',name:['Stable Hand archive','Archivo de Mano de Cuadra'],page:'stablehand.html',
-  st:d=>{try{let S=JSON.parse(localStorage.getItem('uc-rb-'+d));if(!S||!S.done){const P=JSON.parse(localStorage.getItem('uc-rb-'+d+'-prev'));if(P&&P.done)S=P}if(!S||!(S.hand||[]).length)return null;const t=S.hand.reduce((a,c)=>a+(+c.p||0),0);return S.done?{done:1,t:S.t&&t>S.t?L('Bust','Te pasaste',"Estourou"):String(t)}:{t:L('Resume','Seguir',"Retomar")}}catch{return null}}}};
+  st:d=>{try{let S=JSON.parse(localStorage.getItem('uc-rb-'+d));if(!S||!S.done){const P=JSON.parse(localStorage.getItem('uc-rb-'+d+'-prev'));if(P&&P.done)S=P}if(!S||!(S.hand||[]).length)return null;const t=S.hand.reduce((a,c)=>a+(+c.p||0),0);return S.done?{done:1,t:S.t&&t>S.t?L('Bust','Te pasaste',"Estourou"):String(t)}:{t:L('Resume','Seguir',"Retomar")}}catch{return null}}},
+ inout:{first:'2026-12-26',name:['In or Out archive','Archivo de Dentro o Fuera','Arquivo do Dentro ou Fora'],page:'inout.html',
+  st:d=>{try{let S=JSON.parse(localStorage.getItem('uc-inout-'+d));if(!S||!S.done){const P=JSON.parse(localStorage.getItem('uc-inout-'+d+'-prev'));if(P&&P.done)S=P}if(!S||!(S.tried||[]).length)return null;return S.done?{done:1,t:S.gaveUp?L('Gave up','Rendido',"Desistiu"):String(S.score)}:{t:L('Playing','Jugando',"Jogando")}}catch{return null}}}};
 function infArchive(g){const A=INF_ARCH[g],today=amsterdamDay(),days=[];for(const d=new Date(A.first+'T12:00:00Z');;d.setUTCDate(d.getUTCDate()+1)){const k=d.toISOString().slice(0,10);if(k>=today)break;days.push(k)}
  if(!days.length)return'';const fmtD=k=>new Date(k+'T12:00:00Z').toLocaleDateString(PT?'pt-BR':ES?'es-ES':'en-GB',{day:'numeric',month:'short',timeZone:'UTC'}).replace('.','');
  const rows=days.map((k,i)=>({k,n:i+1,st:A.st(k)})).reverse(),played=rows.filter(r=>r.st&&r.st.done).length;
