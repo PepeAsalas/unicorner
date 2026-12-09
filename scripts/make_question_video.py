@@ -71,11 +71,14 @@ def plain(prompt):
     return prompt
 
 
-EL_VOICE = 'IKne3meq5aSn9XLyUdCD'   # ElevenLabs "Charlie": young, Australian, hyped
+EL_VOICE = 'ayN2ap4mwqC0aY14NsUt'   # ElevenLabs "Chris - Conversacional mexicano": hyped, Mexican accent
+# made raspier and a little deeper: about 7% lower (same speed), soft-clipped grit, more chest and bite
+EL_FX = ('asetrate=44100*0.93,aresample=44100,atempo=1.075,asoftclip=type=tanh:threshold=0.35:output=1,equalizer=f=150:t=q:w=1:g=4,'
+         'equalizer=f=3000:t=q:w=1:g=5,acompressor=threshold=0.1:ratio=5:makeup=2.5')
 
 
 def tts(lines, out):
-    """The voice. ElevenLabs Charlie (needs ELEVENLABS_API_KEY, or a proxy that adds the key) and, if that fails, the free
+    """The voice. ElevenLabs Chris (raspier) (needs ELEVENLABS_API_KEY, or a proxy that adds the key) and, if that fails, the free
     Kokoro mix. Writes t1.wav… at 48 kHz mono, silence trimmed at both ends."""
     os.makedirs(out, exist_ok=True)
     trim = 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,aresample=48000'
@@ -84,11 +87,11 @@ def tts(lines, out):
         key = os.environ.get('ELEVENLABS_API_KEY', 'dummy')
         for i, l in enumerate(lines, 1):
             body = json.dumps({'text': l, 'model_id': 'eleven_multilingual_v2',
-                               'voice_settings': {'stability': 0.35, 'similarity_boost': 0.8, 'style': 0.45, 'use_speaker_boost': True}}).encode()
+                               'voice_settings': {'stability': 0.25, 'similarity_boost': 0.85, 'style': 0.75, 'use_speaker_boost': True}}).encode()
             req = urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{EL_VOICE}?output_format=mp3_44100_128', data=body,
                                          headers={'xi-api-key': key, 'Content-Type': 'application/json'})
             open(f'{out}/r{i}.mp3', 'wb').write(urllib.request.urlopen(req, timeout=90).read())
-            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{out}/r{i}.mp3', '-af', trim, '-ac', '1', '-sample_fmt', 's16', f'{out}/t{i}.wav'], check=True)
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{out}/r{i}.mp3', '-af', EL_FX + ',' + trim, '-ac', '1', '-sample_fmt', 's16', f'{out}/t{i}.wav'], check=True)
         return
     except Exception as e:
         print('ElevenLabs failed, using Kokoro:', e, file=sys.stderr)
