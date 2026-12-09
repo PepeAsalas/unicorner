@@ -6,7 +6,7 @@ no music). The question card, a 10-second clock to comment your answer, the poin
 usage:
   python3 scripts/make_question_video.py --prompt "Name a Brazilian who played for Barcelona" --out reels/x.mp4
   python3 scripts/make_question_video.py --next --out-dir reels      # the next unused Daily 5 question (see pick_question)
-Voice: Kokoro (am_puck), via the onetake skill's vo_tools.py, in the Kokoro venv (KOKORO_PY, default ~/.cache/kokoro/venv/bin/python).
+Voice: Kokoro (am_michael, 1.1x), via the onetake skill's vo_tools.py, in the Kokoro venv (KOKORO_PY, default ~/.cache/kokoro/venv/bin/python).
 """
 import argparse, glob, json, os, re, shutil, subprocess, sys, tempfile, wave
 import numpy as np
@@ -50,6 +50,27 @@ def put(buf, x, t):
     buf[a:b] += x[:b - a]
 
 
+# "Name a Brazilian who…" -> "Name a player from Brazil who…": the voice says country names well, nationality words badly
+DEMONYM = {'Brazilian': 'Brazil', 'Argentine': 'Argentina', 'Argentinian': 'Argentina', 'French': 'France', 'Frenchman': 'France', 'Spanish': 'Spain',
+           'Spaniard': 'Spain', 'German': 'Germany', 'Italian': 'Italy', 'English': 'England', 'Englishman': 'England', 'Dutch': 'the Netherlands',
+           'Dutchman': 'the Netherlands', 'Portuguese': 'Portugal', 'Belgian': 'Belgium', 'Croatian': 'Croatia', 'Uruguayan': 'Uruguay',
+           'Colombian': 'Colombia', 'Chilean': 'Chile', 'Mexican': 'Mexico', 'American': 'the USA', 'Scottish': 'Scotland', 'Scot': 'Scotland',
+           'Welsh': 'Wales', 'Welshman': 'Wales', 'Irish': 'Ireland', 'Irishman': 'Ireland', 'Japanese': 'Japan', 'Korean': 'South Korea',
+           'South Korean': 'South Korea', 'Nigerian': 'Nigeria', 'Ghanaian': 'Ghana', 'Senegalese': 'Senegal', 'Ivorian': 'Ivory Coast',
+           'Cameroonian': 'Cameroon', 'Egyptian': 'Egypt', 'Moroccan': 'Morocco', 'Algerian': 'Algeria', 'African': 'Africa', 'Danish': 'Denmark',
+           'Dane': 'Denmark', 'Swedish': 'Sweden', 'Swede': 'Sweden', 'Norwegian': 'Norway', 'Swiss': 'Switzerland', 'Austrian': 'Austria',
+           'Polish': 'Poland', 'Pole': 'Poland', 'Serbian': 'Serbia', 'Turkish': 'Turkey', 'Greek': 'Greece', 'Russian': 'Russia',
+           'Ukrainian': 'Ukraine', 'Czech': 'the Czech Republic', 'Australian': 'Australia', 'Canadian': 'Canada', 'Paraguayan': 'Paraguay',
+           'Peruvian': 'Peru', 'Ecuadorian': 'Ecuador', 'Venezuelan': 'Venezuela', 'South American': 'South America'}
+
+
+def plain(prompt):
+    m = re.match(r'^Name an? ((?:South )?[A-Z][a-z]+(?: [A-Z][a-z]+)?)\b(.*)$', prompt)
+    if m and m.group(1) in DEMONYM:
+        return f'Name a player from {DEMONYM[m.group(1)]}{m.group(2)}'
+    return prompt
+
+
 def pick_question(used):
     """The next Daily 5 'Name a…' question about players with 12+ answers that hasn't had a video yet (oldest first)."""
     for f in sorted(glob.glob(os.path.join(ROOT, 'daily', '2*.json'))):
@@ -65,7 +86,7 @@ def main():
     ap.add_argument('--next', action='store_true')
     ap.add_argument('--out')
     ap.add_argument('--out-dir', default=os.path.join(ROOT, 'reels'))
-    ap.add_argument('--voice', default='am_puck')
+    ap.add_argument('--voice', default='am_michael')
     a = ap.parse_args()
     qid = None
     if a.next:
@@ -79,12 +100,13 @@ def main():
         prompt, qid = q['prompt'], q['id']
     else:
         prompt = a.prompt
+    prompt = plain(prompt)
     out = a.out or os.path.join(a.out_dir, f'unicorner-q-{qid or re.sub(r"[^a-z0-9]+", "-", prompt.lower())[:40]}.mp4')
     tmp = tempfile.mkdtemp(prefix='qv-')
-    lines = [prompt.rstrip('?.') + '.', "You've got ten seconds. Comment your answer.", 'The rarer your answer, the more points.', 'Time!',
-             'Think you know ball? Play the game. Link in bio.']
+    lines = [prompt.rstrip('?.!') + '!', "You've got ten seconds. Comment your answer!", 'The rarer your answer, the more points!', 'Time!',
+             'Think you know ball? Play the game! Link in bio.']
     open(os.path.join(tmp, 'lines.txt'), 'w').write('\n'.join(lines) + '\n')
-    subprocess.run([KPY, VO_TOOLS, 'tts', os.path.join(tmp, 'lines.txt'), '--voice', a.voice, '--lang', 'en-us', '--out', os.path.join(tmp, 'vo')], check=True, cwd=os.path.dirname(VO_TOOLS))
+    subprocess.run([KPY, VO_TOOLS, 'tts', os.path.join(tmp, 'lines.txt'), '--voice', a.voice, '--lang', 'en-us', '--speed', '1.1', '--out', os.path.join(tmp, 'vo')], check=True, cwd=os.path.dirname(VO_TOOLS))
     clips = []
     for i in range(1, 6):
         x, sr = rd(os.path.join(tmp, 'vo', f't{i}.wav'))
