@@ -2,7 +2,7 @@
 // with famous footballers born that day. Runs every 10 minutes (supabase/birthday_bot.sql schedules it).
 //
 // Only looks at posts from the last 30 days whose caption contains IG_KEYWORD (default "birthday"), replies once per
-// comment, skips comments without a date or with a date that could be read both ways (03/04), and stops at
+// comment (and never to one you already answered yourself), skips comments without a date or with a date that could be read both ways (03/04), and stops at
 // 20 replies a run and 200 a day. The player list is unicornergame.lol/bot/birthdays.json (Wikidata, best known first).
 //
 // Secrets (Supabase → Edge Functions → Secrets):
@@ -124,10 +124,12 @@ Deno.serve(async () => {
     const media = await ig(`/${ME}/media?fields=id,caption,timestamp&limit=25`, tk);
     const posts = (media.data || []).filter((p: any) => (p.caption || "").toLowerCase().includes(KEYWORD) && Date.now() - Date.parse(p.timestamp) < 30 * 864e5);
     for (const post of posts) {
-      let url = `/${post.id}/comments?fields=id,text,username,timestamp&limit=50`;
+      let url = `/${post.id}/comments?fields=id,text,username,timestamp,replies{username}&limit=50`;
       while (url && budget > 0) {
         const page = await ig(url, tk);
-        const list = (page.data || []).filter((c: any) => c.username !== me.username);
+        // skip our own comments, and comments we already answered by hand (a reply from our account under them)
+        const ours = (c: any) => (c.replies?.data || []).some((x: any) => x.username === me.username);
+        const list = (page.data || []).filter((c: any) => c.username !== me.username && !ours(c));
         if (!list.length) break;
         const { data: seen } = await db.from("ig_replies").select("comment_id").eq("dry", DRY).in("comment_id", list.map((c: any) => c.id));
         const skip = new Set((seen || []).map((s: any) => s.comment_id));
