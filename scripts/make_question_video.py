@@ -243,6 +243,22 @@ console.log(n);await b.close()})();""")
     for j, f in enumerate((784, 988, 1175)):
         put(buf, tone(f, .5, .1, 6), t_end + 0.3 + j * 0.12)
     put(buf, whistle([(0, 0.25), (0.36, 0.25), (0.72, 0.9)]), dur - 1.95)
+    # the music bed (audio/music.mp3, Pixabay): low, a little lower under the voice, faded in and out
+    mf = os.path.join(ROOT, 'audio', 'music.mp3')
+    if os.path.exists(mf):
+        mw = os.path.join(tmp, 'music.wav')
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', mf, '-ac', '1', '-ar', str(SR), mw], check=True)
+        m, _ = rd(mw)
+        off = int(SR * (hash(q['id']) % 60))
+        m = np.resize(m[off:] if off < len(m) - len(buf) else m, len(buf))
+        m = m / max(1e-9, rms(m)) * 0.16
+        duck = np.full(len(buf), 0.30)
+        for t0, x in zip(starts, clips):
+            duck[int(t0 * SR):int(t0 * SR) + len(x)] = 0.17
+        k = np.ones(int(SR * 0.25)) / int(SR * 0.25)
+        duck = np.convolve(duck, k, mode='same')
+        fade = np.minimum(1, np.arange(len(buf)) / (SR * 0.4)) * np.minimum(1, (len(buf) - np.arange(len(buf))) / (SR * 1.2))
+        buf += m * duck * fade
     buf = np.clip(buf / max(1e-9, np.abs(buf).max()) * 0.9, -1, 1)
     wav = os.path.join(tmp, 'mix.wav')
     with wave.open(wav, 'wb') as w:
