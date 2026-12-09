@@ -17,8 +17,11 @@
 // Deploy with "Verify JWT" ON: the schedule calls it with the project's anon key.
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 
-const IG_USER_ID = Deno.env.get("IG_USER_ID") || "";
-const IG = IG_USER_ID ? "https://graph.facebook.com/v23.0" : "https://graph.instagram.com/v27.0";
+// tokens starting "EAA" are Facebook-login (system-user) tokens and go to graph.facebook.com with the account ID;
+// Instagram-login tokens ("IG…") go to graph.instagram.com and work with "me"
+const FB_TOKEN = (Deno.env.get("IG_TOKEN") || "").startsWith("EAA");
+const IG_USER_ID = FB_TOKEN ? (Deno.env.get("IG_USER_ID") || "") : "";
+const IG = FB_TOKEN ? "https://graph.facebook.com/v23.0" : "https://graph.instagram.com/v27.0";
 const ME = IG_USER_ID || "me";
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 const DRY = Deno.env.get("DRY_RUN") === "1";
@@ -94,7 +97,7 @@ async function token(): Promise<string> {
   const row = data?.[0];
   let t = row?.value || Deno.env.get("IG_TOKEN") || "";
   if (!t) throw new Error("IG_TOKEN secret is missing");
-  if (IG_USER_ID) return t;   // a system-user token never expires
+  if (FB_TOKEN) { if (!IG_USER_ID) throw new Error("This token needs the IG_USER_ID secret too"); return t }   // a system-user token never expires
   // renew once a week (the token must be at least a day old; it lasts 60 days)
   const age = row ? Date.now() - Date.parse(row.updated_at) : Infinity;
   if (age > 7 * 864e5) {
