@@ -75,14 +75,22 @@ function time(t){if(t<T_TIME||t>T_END+0.1)return;const k=spring(t,T_TIME,18,.4),
   g.save();g.globalAlpha=o;g.translate(540,860);g.rotate(-0.05);g.scale(s,s);txt('TIME!',0,0,{font:'J',size:260,color:C.gold,stroke:30,shadow:16});g.restore()}
 
 // the end: the site's mowed pitch, its logo box, the default unicorn (white, dark mane) galloping in
-function uni(x,y,S,f){const F=FRAMES[f];for(let r=0;r<F.length;r++)for(let c=0;c<F[r].length;c++){const ch=F[r][c];if(ch==='.')continue;g.fillStyle=kitColor(ch,c,r,null);g.fillRect(x+c*S,y+r*S,S,S)}}
+// once it stops, it tries on skins from the game, a flash on every change, and lands back on the default unicorn
+const SKINS=['fire','galaxy','leopard','stripes','ice','gold'].map(id=>KITS.find(k=>k.id===id)).filter(Boolean),SKIN_T=0.32;
+function uni(x,y,S,f,kit=null){const F=FRAMES[f];for(let r=0;r<F.length;r++)for(let c=0;c<F[r].length;c++){const ch=F[r][c];if(ch==='.')continue;g.fillStyle=kitColor(ch,c,r,kit);g.fillRect(x+c*S,y+r*S,S,S)}}
 function boxText(s,cx,cy,size,bg=C.cream){g.font=`${size}px 'Jersey 10'`;const w=g.measureText(s).width+56,h=size*0.95+26;box(cx-w/2,cy-h/2,w,h,bg,{line:7,shadow:10});txt(s,cx,cy+size*0.04,{font:'J',size,color:C.ink})}
 function end(t){if(t<T_END)return;g.imageSmoothingEnabled=false;const sw=outC(seg(t,T_END,T_END+0.25));
   g.save();g.beginPath();g.rect(0,H*(1-sw),W,H*sw);g.clip();g.fillStyle='#1f5e39';g.fillRect(0,0,W,H);
   if(MOW.naturalWidth){const ih=MOW.naturalHeight*W/MOW.naturalWidth;for(let y=0;y<H;y+=ih)g.drawImage(MOW,0,y,W,ih)}
   g.strokeStyle='rgba(239,231,200,.85)';g.lineWidth=7;g.beginPath();g.moveTo(0,1250);g.lineTo(W,1250);g.stroke();g.beginPath();g.arc(W/2,1250,230,0,7);g.stroke();
   const S=17,uw=36*S,u=outC(seg(t,T_END+0.25,T_END+1.35)),ux=Math.round(lerp(-uw-40,W/2-uw/2+30,u)),uy=1250-27*S,run=u<1,fr=run?(Math.floor(t*10)%2?2:0):0;
-  g.fillStyle='rgba(0,0,0,.22)';g.beginPath();g.ellipse(ux+uw/2-20,1256,uw*0.4,S*1.4,0,0,7);g.fill();uni(ux,uy+(run&&fr===2?-S:0),S,fr);
+  g.fillStyle='rgba(0,0,0,.22)';g.beginPath();g.ellipse(ux+uw/2-20,1256,uw*0.4,S*1.4,0,0,7);g.fill();const ks=T_END+1.45,ki=Math.floor((t-ks)/SKIN_T),kit=!run&&ki>=0&&ki<SKINS.length?SKINS[ki]:null,kk=(t-ks)/SKIN_T-ki;
+  const sq=kit||(ki===SKINS.length&&kk<1)?1+0.12*Math.exp(-kk*8):1;
+  g.save();g.translate(ux+uw/2,1250);g.scale(sq,1/sq);g.translate(-(ux+uw/2),-1250);uni(ux,uy+(run&&fr===2?-S:0),S,fr,kit);g.restore();
+  if(!run&&ki>=0&&ki<=SKINS.length&&kk<0.3){g.fillStyle=`rgba(255,255,255,${0.75*(1-kk/0.3)})`;g.fillRect(ux-30,uy-30,uw+60,27*S+60)}
+  if(!run&&ki>=0&&ki<SKINS.length+2){const o=clamp((t-ks)/0.2)*(1-seg(t,ks+SKIN_T*(SKINS.length+1),ks+SKIN_T*(SKINS.length+2)));g.save();g.globalAlpha=o;
+    txt(kit?kit.en.toUpperCase():'40+ SKINS TO UNLOCK',540,1300,{font:'J',size:60,color:C.cream,stroke:12})
+    ;g.restore()}
   if(!run){for(let i=0;i<5;i++){const a=i/5*Math.PI*2+t*.7,rx=W/2+30+Math.cos(a)*400,ry=uy+190+Math.sin(a)*240,k=Math.abs(Math.sin(t*5+i*1.7)),q=S*(k>.5?1:.6);g.fillStyle='#f6e27a';g.fillRect(rx-q/2,ry-q*1.5,q,q*3);g.fillRect(rx-q*1.5,ry-q/2,q*3,q)}}
   const pop=(t0,f)=>{const k=spring(t,t0,15,.5);if(k<=0)return;g.save();g.globalAlpha=clamp(k*2);g.translate(0,(1-k)*40);f();g.restore()};
   pop(T_END+0.2,()=>boxText('UNICORNER',540,270,150));
