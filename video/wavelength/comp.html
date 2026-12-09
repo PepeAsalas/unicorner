@@ -42,7 +42,7 @@ function burst(t){g.fillStyle='#0b1330';g.fillRect(0,0,W,H);
 
 
 const HF={};['idle-1','idle-2','talk-1','talk-2','talk-3','think','point','surprised','excited','laugh','wink'].forEach(n=>HF[n]=img('../../rosco/host/'+n+'.png'));
-const FLAGS=(Q.rounds||[]).map(r=>r.flag?img(r.flag):null);
+const FLAGS=(Q.rounds||[]).map(r=>r.flag?img(r.flag):null),NF=(Q.rounds||[]).map(r=>r.natflag?img(r.natflag):null);
 const curRound=t=>{let r=-1;(Q.rounds||[]).forEach((x,i)=>{if(t>=x.t)r=i});return r};
 
 // Horacio, bottom left: talks with the voice; thinks during the count; points at the reveal; laughs at the OUT stamp
@@ -82,7 +82,7 @@ function header(t){const k=spring(t,Q.hook[0]-0.1,14,.5);if(k<=0)return;g.save()
 // the hook: a slammed claim, letters shaking
 function hook(t){const[a,b]=Q.hook;if(t<a||t>b+0.25)return;const k=spring(t,a,16,.42),o=1-seg(t,b,b+0.25),sh=Math.exp(-(t-a)*6)*12;
   g.save();g.globalAlpha=o;g.translate(540+Math.sin(t*80)*sh,560);g.rotate(-0.04);g.scale(lerp(1.8,1,clamp(k)),lerp(1.8,1,clamp(k)));
-  txt('99% OF YOU',0,-150,{size:140,color:C.gold,stroke:24,shadow:10});txt('WILL NAME THE',0,-10,{size:110,color:C.cream,stroke:22,shadow:9});
+  txt('87.3% OF YOU',0,-150,{size:130,color:C.gold,stroke:24,shadow:10});txt('WILL NAME THE',0,-10,{size:110,color:C.cream,stroke:22,shadow:9});
   txt('SAME FOOTBALLER',0,110,{size:110,color:C.cream,stroke:22,shadow:9});txt('AS ME',0,230,{size:150,color:C.clay,stroke:26,shadow:10});g.restore()}
 
 // the rules: three steps ticking in
@@ -112,7 +112,7 @@ function round(t){const ri=curRound(t);if(ri<0||t>=T_END)return;const R=Q.rounds
     if(t>=R.reveal){const glow=g.createRadialGradient(0,0,100,0,0,520);glow.addColorStop(0,'rgba(242,194,48,.45)');glow.addColorStop(1,'rgba(242,194,48,0)');g.fillStyle=glow;g.fillRect(-520,-520,1040,1040)}
     g.fillStyle=C.ink;g.fillRect(-w/2+14,-h/2+16,w,h);const gr=g.createLinearGradient(0,-h/2,0,h/2);gr.addColorStop(0,'#ffe27a');gr.addColorStop(1,'#d9a520');g.fillStyle=gr;g.fillRect(-w/2,-h/2,w,h);
     g.lineWidth=8;g.strokeStyle=C.ink;g.strokeRect(-w/2,-h/2,w,h);g.strokeRect(-w/2+22,-h/2+22,w-44,h-44);
-    if(front){txt(R.pos||'',0,-h/2+80,{size:54,color:C.ink});const F=FLAGS[ri];if(F&&F.naturalWidth){const fw=120,fh=fw*F.naturalHeight/F.naturalWidth;g.drawImage(F,-fw/2,-h/2+120,fw,fh);g.strokeRect(-fw/2,-h/2+120,fw,fh)}
+    if(front){txt(R.pos||'',0,-h/2+80,{size:54,color:C.ink});const F=NF[ri];if(F&&F.naturalWidth){const fw=120,fh=fw*F.naturalHeight/F.naturalWidth;g.drawImage(F,-fw/2,-h/2+120,fw,fh);g.strokeRect(-fw/2,-h/2+120,fw,fh)}
       g.font="400 120px 'Jersey 10'";txt('?',0,40,{size:10,color:'rgba(0,0,0,0)'});
       // silhouette bust
       g.fillStyle='rgba(29,26,43,.85)';g.beginPath();g.arc(0,-10,78,0,7);g.fill();g.beginPath();g.ellipse(0,140,150,90,0,Math.PI,0);g.fill();
@@ -160,5 +160,5 @@ function seek(t){g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=true;g.clea
 window.__meta={dur:DUR,fps:FPS,w:W,h:H};
 window.__seek=async t=>{seek(t);return true};
 const ld=i=>new Promise(r=>{if(i.complete&&i.naturalWidth)r();else{i.onload=r;i.onerror=r}});
-window.__ready=Promise.all([ld(MOW),ld(STAD),ld(PIX),ld(BALL),...Object.values(HF).map(ld),...FLAGS.filter(Boolean).map(ld),document.fonts.load("170px 'Jersey 10'"),document.fonts.load("800 60px BarlowX")]).then(()=>seek(+(new URLSearchParams(location.search).get('t')||0)));
+window.__ready=Promise.all([ld(MOW),ld(STAD),ld(PIX),ld(BALL),...Object.values(HF).map(ld),...FLAGS.filter(Boolean).map(ld),...NF.filter(Boolean).map(ld),document.fonts.load("170px 'Jersey 10'"),document.fonts.load("800 60px BarlowX")]).then(()=>seek(+(new URLSearchParams(location.search).get('t')||0)));
 </script></body></html>

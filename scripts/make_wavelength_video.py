@@ -15,10 +15,12 @@ import make_question_video as Mq  # noqa: E402
 
 ROOT, SR = Mq.ROOT, Mq.SR
 KPY = Mq.KPY
-# label, country (flag), the player Horacio "thinks of", short name for the stamp, how to say him (Kokoro voice, language)
-ROUNDS = [('A PLAYER FROM FRANCE', 'France', 'Kylian Mbappé', 'Mbappé', 'ff_siwis', 'fr-fr', 'A player from France.'),
-          ('A PLAYER FROM PORTUGAL', 'Portugal', 'Bruno Fernandes', 'Bruno', 'pm_alex', 'pt-br', 'A player from Portugal.'),
-          ('A PLAYER FROM ARGENTINA', 'Argentina', 'Ángel Di María', 'Di María', 'em_alex', 'es', 'A player from Argentina.')]
+# label, the category's country (its flag on the card, or None), the player Horacio "thinks of", short name for the stamp,
+# how to say him (Kokoro voice, language; 'H' = Horacio's own voice, for English players), what Horacio says, the player's country
+ROUNDS = [('A REAL MADRID PLAYER', None, 'Cristiano Ronaldo', 'Ronaldo', 'pm_alex', 'pt-br', 'A player who played for Real Madrid.', 'Portugal'),
+          ('A PLAYER FROM BRAZIL', 'Brazil', 'Kaká', 'Kaká', 'pm_alex', 'pt-br', 'A player from Brazil.', 'Brazil'),
+          ('A STRIKER FROM ENGLAND', 'England', 'Wayne Rooney', 'Rooney', 'H', 'en-us', 'A striker from England.', 'England')]
+HOOK = 'Football wavelength! Eighty-seven point three percent of you will name the same footballer as me!'
 # mix the obvious pick with twists: an obvious one catches people who go with their gut, a twist catches people who
 # dodged the obvious one. Kokoro has no European Portuguese: Portuguese names use its Brazilian voice.
 
@@ -43,8 +45,8 @@ def main():
     a = ap.parse_args()
     tmp = tempfile.mkdtemp(prefix='wl-')
     H = lambda s: (s, 'H', 'en-us')
-    items = [H('Football wavelength! Ninety-nine percent of you will name the same footballer as me!'), H("Say a different one, or you're out!")]
-    for lab, _, name, short, v, lg, say in ROUNDS:
+    items = [H(HOOK), H("Say a different one, or you're out!")]
+    for lab, _, name, short, v, lg, say, _n in ROUNDS:
         items += [H(say), H('Three!'), H('Two!'), H('One!'), (name + '!', v, lg), H("Out!")]
     items += [H('Still in?'), H("Today's Unicorner is up, and Horacio's games are ready to play! Unicorner game dot lol, link in bio!")]
     if a.free:
@@ -70,14 +72,14 @@ def main():
     rules0 = t; starts.append(t); t += d[1] + 0.3
     rules1 = t
     rounds, k = [], 2
-    for lab, country, name, short, *_ in ROUNDS:
+    for lab, country, name, short, v_, lg_, say_, nat in ROUNDS:
         r0 = t; starts.append(t); t += d[k] + 0.08
         count = []
         for n in range(3):
             count.append(t); starts.append(t); t = t + max(0.55, d[k + 1 + n] + 0.06)
         reveal = t; starts.append(t); t += d[k + 4] + 0.15
         out = t; starts.append(t); t += d[k + 5] + 0.3
-        rounds.append({'label': lab, 'name': name, 'short': short, 'flag': Mq.flag_for(country, tmp), 't': r0, 'count': count, 'reveal': reveal, 'out': out})
+        rounds.append({'label': lab, 'name': name, 'short': short, 'flag': Mq.flag_for(country, tmp) if country else None, 'natflag': Mq.flag_for(nat, tmp), 't': r0, 'count': count, 'reveal': reveal, 'out': out})
         k += 6
     after = t; starts.append(t + 0.1); t_end = t + 0.1 + d[k] + 0.35
     starts.append(t_end + 0.3)
