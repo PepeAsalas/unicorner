@@ -108,77 +108,137 @@ def pick_question(used, day):
     return pool[0] if pool and easy_score(pool[0]) >= 25 else (y[0] if y else None)
 
 
+# tournament nicknames people outside football won't know: said in full on screen and in the voice
+CLARIFY = {'Italia 90': 'the 1990 World Cup in Italy', 'USA 94': 'the 1994 World Cup in the USA', 'France 98': 'the 1998 World Cup in France',
+           'Mexico 86': 'the 1986 World Cup in Mexico', 'Spain 82': 'the 1982 World Cup in Spain', 'Korea/Japan 2002': 'the 2002 World Cup in Korea and Japan',
+           'Germany 2006': 'the 2006 World Cup in Germany', 'South Africa 2010': 'the 2010 World Cup in South Africa', 'Brazil 2014': 'the 2014 World Cup in Brazil',
+           'Russia 2018': 'the 2018 World Cup in Russia', 'Qatar 2022': 'the 2022 World Cup in Qatar', 'Euro 96': 'Euro 96 in England'}
+GOLD = {'football', 'quiz', 'ten', 'seconds', 'comment', 'screamers', 'screamer', 'hundred', 'points', 'tap-in', 'header', 'volley', 'bicycle', 'kick',
+        'score', 'link', 'bio', "today's", 'locked', 'think'}
+TIER_OF_FAME = {6: 0, 5: 1, 4: 2, 3: 2, 2: 3, 1: 4}
+SAY_TIER = ['Tap-in! Ten points.', 'Header! Thirty points.', 'Volley! Sixty points.', 'Bicycle kick! Eighty-five points!']
+
+
+def whistle(pattern):
+    """A referee's pea whistle: ~3 kHz with the pea's rattle (fast pitch and loudness wobble). pattern: [(start, length), …]"""
+    total = max(a + d for a, d in pattern) + 0.2
+    out = np.zeros(int(SR * total))
+    for a, d in pattern:
+        t = np.arange(int(SR * d)) / SR
+        rattle = np.sin(2 * np.pi * 34 * t)
+        f = 2950 + 110 * rattle
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        env = np.minimum(1, t / 0.012) * np.minimum(1, (d - t) / 0.04) * (0.75 + 0.25 * rattle)
+        y = (np.sin(ph) + 0.25 * np.sin(2 * ph) + 0.04 * np.random.default_rng(3).standard_normal(len(t))) * env
+        put(out, 0.22 * y, a)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--prompt')
-    ap.add_argument('--next', action='store_true')
+    ap.add_argument('--next', action='store_true', help='pick the question (default)')
+    ap.add_argument('--qid', help='a question id from the Daily 5 bank instead')
     ap.add_argument('--out')
     ap.add_argument('--out-dir', default=os.path.join(ROOT, 'reels'))
     ap.add_argument('--day', help='the day the video is posted (default today, Amsterdam); the question is from the day before')
     a = ap.parse_args()
-    qid = None
-    if a.next:
-        used = set()
-        qf = os.path.join(ROOT, 'reels', 'queue.json')
-        if os.path.exists(qf):
-            used = {x.get('question') for x in json.load(open(qf, encoding='utf-8'))}
-        import datetime, zoneinfo
-        day = a.day or datetime.datetime.now(zoneinfo.ZoneInfo('Europe/Amsterdam')).date().isoformat()
-        q = pick_question(used, day)
-        if not q:
-            sys.exit('no unused question left')
-        prompt, qid = q['prompt'], q['id']
-        import datetime as _d
-        yest = q['_day'] == (_d.date.fromisoformat(day) - _d.timedelta(days=1)).isoformat()
+    import datetime, zoneinfo
+    day = a.day or datetime.datetime.now(zoneinfo.ZoneInfo('Europe/Amsterdam')).date().isoformat()
+    used = set()
+    qf = os.path.join(ROOT, 'reels', 'queue.json')
+    if os.path.exists(qf):
+        used = {x.get('question') for x in json.load(open(qf, encoding='utf-8'))}
+    if a.qid:
+        q = next(dict(x, _day=os.path.basename(f)[:10]) for f in glob.glob(os.path.join(ROOT, 'daily', '2*.json')) for x in json.load(open(f, encoding='utf-8'))['questions'] if x['id'] == a.qid)
     else:
-        prompt, yest = a.prompt, False
-    prompt = plain(prompt)
-    out = a.out or os.path.join(a.out_dir, f'unicorner-q-{qid or re.sub(r"[^a-z0-9]+", "-", prompt.lower())[:40]}.mp4')
+        q = pick_question(used, day)
+    if not q:
+        sys.exit('no question left')
+    yest = q['_day'] == (datetime.date.fromisoformat(day) - datetime.timedelta(days=1)).isoformat()
+    prompt = plain(q['prompt'])
+    for k, v in CLARIFY.items():
+        prompt = prompt.replace(k, v)
+    sub = q.get('subtitle', '')
+    # the examples: a well-known answer, a mid one, a rare one (never a screamer: those stay locked)
+    ans = [x for x in q['answers'] if x.get('name')]
+    low = min(x.get('fame', 3) for x in ans)
+    scream = [x for x in ans if x.get('fame', 3) == 1] or [x for x in ans if x.get('fame', 3) == low]
+    rest = [x for x in ans if x not in scream]
+    rest.sort(key=lambda x: -x.get('fame', 3))
+    ex = []
+    if rest:
+        picks = [rest[0], rest[len(rest) // 2], rest[-1]] if len(rest) >= 3 else rest
+        seen = set()
+        for x in picks:
+            if x['name'] not in seen:
+                seen.add(x['name']); ex.append(x)
+    out = a.out or os.path.join(a.out_dir, f'unicorner-q-{q["id"]}.mp4')
     tmp = tempfile.mkdtemp(prefix='qv-')
-    lines = [prompt.rstrip('?.!') + '!', "You've got ten seconds. Comment your answer!", 'The rarer your answer, the more points!', 'Time!',
-             f"Comment your answer, and we'll tell you what you would have scored in {'yesterday' + chr(39) + 's ' if yest else ''}Unicorner. Link in bio to play today's!"]
-    open(os.path.join(tmp, 'lines.txt'), 'w').write('\n'.join(lines) + '\n')
+    end_line = "Comment your answer, we'll tell you your score! Link in bio for today's quiz."
+    n = len(scream)
+    lines = ['Daily football quiz!', prompt.rstrip('?.!') + '!', 'Ten seconds! Pause it, think, and comment your answer!'] + \
+            [SAY_TIER[min(3, TIER_OF_FAME.get(x.get('fame', 3), 2))] for x in ex] + \
+            [f"{['One', 'Two', 'Three', 'Four', 'Five', 'Six'][min(n, 6) - 1] if n <= 6 else n} screamer{'s' if n != 1 else ''} still locked. Think you know {'it' if n == 1 else 'one'}?", end_line]
     tts(lines, os.path.join(tmp, 'vo'))
     clips = []
-    for i in range(1, 6):
+    for i in range(1, len(lines) + 1):
         x, sr = rd(os.path.join(tmp, 'vo', f't{i}.wav'))
-        assert sr == SR
         clips.append(x * (0.16 / rms(x)))
     d = [len(x) / SR for x in clips]
-    # timings: the clock starts as line 2 ends; "time!" at 10 s; the end card 1.3 s later
-    v1 = 0.35
-    v2 = v1 + d[0] + 0.35
-    clock = v2 + 0.2
+    # timing
+    starts = [0.6]
+    starts.append(starts[0] + d[0] + 0.25)
+    clock = starts[1] + d[1] + 0.35
+    starts.append(clock + 0.1)
+    ex_t = []
+    for j in range(len(ex)):
+        t0 = max(starts[-1] + d[len(starts) - 1] + 0.3, clock + 3.4 + j * 2.4)
+        ex_t.append(t0); starts.append(t0 + 0.25)
     t_time = clock + 10
-    v3 = clock + 3.4
-    t_end = t_time + 1.3
-    v5 = t_end + 0.7
-    vo = [v1, v2, v3, t_time, v5]
-    dur = round(max(t_end + 4.2, v5 + d[4] + 1.0), 1)
-    # the picture
-    Q = {'prompt': prompt, 'kicker': "YESTERDAY'S QUESTION" if yest else "UNICORNER QUESTION", 'vo': vo, 'dur': dur}
+    locked = t_time + 1.0
+    starts.append(locked + 0.35)
+    t_end = starts[-1] + d[len(starts) - 1] + 0.6
+    starts.append(t_end + 0.45)
+    dur = round(max(starts[-1] + d[-1] + 1.3, t_end + 3.6), 1)
+    # word-by-word captions: each line's words spread over its length, weighted by word length
+    words = []
+    for t0, du, l in zip(starts, d, lines):
+        ws = l.split()
+        tot = sum(len(w) + 2 for w in ws)
+        acc = 0
+        for w in ws:
+            words.append([round(t0 + du * acc / tot, 3), w.strip('!?,.:'), w.strip('!?,.:').lower() in GOLD])
+            acc += len(w) + 2
+    Q = {'prompt': prompt, 'sub': sub, 'kicker': "YESTERDAY'S QUESTION" if yest else 'UNICORNER QUESTION', 'clock': clock,
+         'ex': [{'name': x['name'], 'tier': min(3, TIER_OF_FAME.get(x.get('fame', 3), 2)), 't': t} for x, t in zip(ex, ex_t)],
+         'screamers': n, 'locked': locked, 'end': t_end, 'dur': dur, 'words': words}
     frames = os.path.join(tmp, 'f')
     os.makedirs(frames)
     js = os.path.join(tmp, 'render.js')
-    open(js, 'w').write(r'''
+    open(js, 'w').write(r"""
 const {chromium}=require('playwright');
 (async()=>{const [,,url,q,dir]=process.argv;const b=await chromium.launch({args:['--allow-file-access-from-files']});
 const p=await b.newPage({viewport:{width:1080,height:1920}});await p.addInitScript(q=>{window.Q=JSON.parse(q)},q);
 await p.goto(url);await p.evaluate(()=>window.__ready);const m=await p.evaluate(()=>window.__meta);const n=Math.round(m.dur*m.fps);
 for(let i=0;i<n;i++){await p.evaluate(t=>window.__seek(t),i/m.fps);await p.screenshot({path:`${dir}/${String(i).padStart(5,'0')}.jpg`,type:'jpeg',quality:92})}
-console.log(n);await b.close()})();''')
+console.log(n);await b.close()})();""")
     subprocess.run(['node', js, 'file://' + os.path.join(ROOT, 'video', 'question', 'comp.html'), json.dumps(Q), frames], check=True)
-    # the sound: voice, a whoosh as the card lands, a tick every second, a buzzer at "time!", a chime as the unicorn arrives
+    # sound: whistle to start, the voice, a whoosh as the card lands, ticks, a pop per example, two short blasts at
+    # time's up, a chime as the unicorn arrives, the full-time whistle at the very end
     buf = np.zeros(int(SR * (dur + 0.5)))
-    for t0, x in zip(vo, clips):
+    put(buf, whistle([(0, 0.45)]), 0.05)
+    for t0, x in zip(starts, clips):
         put(buf, x, t0)
-    put(buf, noise(.35, .12, 9, .08), v1 - 0.12)
+    put(buf, noise(.35, .12, 9, .08), 0.3)
     for k in range(10):
         hot = k >= 7
         put(buf, tone(1500 if hot else 1100, .05, .12 if hot else .08, 80), clock + k)
-    put(buf, tone(180, .6, .25, 4) + tone(240, .6, .15, 4), t_time)
+    for t0 in ex_t:
+        put(buf, tone(660, .12, .14, 25, 900) + tone(990, .12, .08, 25, 900), t0)
+    put(buf, whistle([(0, 0.18), (0.26, 0.18)]), t_time)
     for j, f in enumerate((784, 988, 1175)):
         put(buf, tone(f, .5, .1, 6), t_end + 0.3 + j * 0.12)
+    put(buf, whistle([(0, 0.25), (0.36, 0.25), (0.72, 0.9)]), dur - 1.95)
     buf = np.clip(buf / max(1e-9, np.abs(buf).max()) * 0.9, -1, 1)
     wav = os.path.join(tmp, 'mix.wav')
     with wave.open(wav, 'wb') as w:
@@ -187,7 +247,7 @@ console.log(n);await b.close()})();''')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', '30', '-i', os.path.join(frames, '%05d.jpg'), '-i', wav, '-c:v', 'libx264', '-pix_fmt', 'yuv420p',
                     '-preset', 'medium', '-crf', '20', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', out], check=True)
     shutil.rmtree(tmp, ignore_errors=True)
-    print(json.dumps({'file': os.path.relpath(out, ROOT), 'question': qid, 'from': q['_day'] if qid else None, 'prompt': prompt, 'dur': dur}))
+    print(json.dumps({'file': os.path.relpath(out, ROOT), 'question': q['id'], 'from': q['_day'], 'prompt': prompt, 'dur': dur, 'examples': [x['name'] for x in ex], 'screamers': n}))
 
 
 if __name__ == '__main__':
