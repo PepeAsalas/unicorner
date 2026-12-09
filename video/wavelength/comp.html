@@ -55,15 +55,35 @@ function horacio(t){if(t>=T_END)return;const f=Math.round(t*FPS),m=(Q.mouth||[])
   const e=spring(t,0.1,12,.5);if(e<=0||!i.naturalWidth)return;g.save();g.imageSmoothingEnabled=false;g.globalAlpha=clamp(e*2);
   g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.ellipse(x+32*S,y+64*S,26*S,4*S,0,0,7);g.fill();g.drawImage(i,x,y,64*S,64*S);g.restore()}
 
-function header(t){const k=spring(t,Q.hook[1]-0.1,14,.5);if(k<=0)return;g.save();g.globalAlpha=clamp(k*2);g.translate(0,(1-k)*-60);
+// the whole video sits in the site's 8-bit stadium (bg/duel-b-tall): floodlights flicker, a few pixel sparks drift up
+const PIX=img('../../bg/duel-b-tall.webp'),BALL=img('../../icons/ball.png');
+function stadium8(t){g.imageSmoothingEnabled=false;g.fillStyle='#14163a';g.fillRect(0,0,W,H);
+  if(PIX.naturalWidth){const sc=Math.max(W/PIX.naturalWidth,H/PIX.naturalHeight)*(1.02+t*0.004),w=PIX.naturalWidth*sc,h=PIX.naturalHeight*sc;g.drawImage(PIX,(W-w)/2,(H-h)/2,w,h)}
+  g.fillStyle='rgba(10,12,40,.30)';g.fillRect(0,0,W,H);
+  for(const[x,y]of[[230,250],[850,250]]){const f=0.55+0.25*Math.sin(t*9+x)+0.2*Math.sin(t*23+y);const gr=g.createRadialGradient(x,y,10,x,y,260);gr.addColorStop(0,`rgba(255,250,215,${0.32*f})`);gr.addColorStop(1,'rgba(255,250,215,0)');g.fillStyle=gr;g.fillRect(x-260,y-260,520,520)}
+  for(let i=0;i<22;i++){const sx=(i*197)%W,sy=(i*331+t*(60+i%4*25))%H,q=6+(i%3)*3;g.fillStyle=['#f2c230','#fbf6e8','#2f9a62'][i%3];g.globalAlpha=0.5;g.fillRect(Math.round(sx/6)*6,Math.round((H-sy)/6)*6,q,q)}g.globalAlpha=1}
+
+// the opening: a pixel football is kicked up off the pitch at the camera, spinning in 90-degree steps, and smashes the
+// screen: a white flash, a ring of pixel shards, and the title bursts out
+const T_HIT=0.9;
+function opening(t){if(t>2.6)return;g.save();g.imageSmoothingEnabled=false;
+  if(t<T_HIT&&BALL.naturalWidth){const k=t/T_HIT,e=k*k,sz=Math.round(lerp(80,1500,e)/16)*16,x=540+Math.sin(k*3)*60,y=lerp(1700,900,Math.sqrt(k))-Math.sin(k*Math.PI)*300;
+    g.translate(x,y);g.rotate(Math.floor(t*14)*Math.PI/2);g.drawImage(BALL,-sz/2,-sz/2,sz,sz)}
+  else{const q=t-T_HIT;if(q<0.35){g.fillStyle=`rgba(255,255,255,${0.9*(1-q/0.35)})`;g.fillRect(0,0,W,H)}
+    for(let i=0;i<26;i++){const a=i/26*Math.PI*2+i,d=q*(900+(i%5)*160),px=540+Math.cos(a)*d,py=800+Math.sin(a)*d+q*q*900;if(q>1.4)break;g.fillStyle=i%2?'#fbf6e8':'#1d1a2b';g.fillRect(Math.round(px/8)*8,Math.round(py/8)*8,24,24)}
+    const k=spring(t,T_HIT,14,.42),o=1-seg(t,Q.hook[0]-0.25,Q.hook[0]);if(o>0){g.globalAlpha=o;g.translate(540,780);g.scale(lerp(2.2,1,clamp(k)),lerp(2.2,1,clamp(k)));g.rotate(-0.05);
+      txt('FOOTBALL',0,-90,{size:200,color:C.cream,stroke:30,shadow:14});txt('WAVELENGTH',0,90,{size:170,color:C.gold,stroke:28,shadow:12})}}
+  g.restore()}
+
+function header(t){const k=spring(t,Q.hook[0]-0.1,14,.5);if(k<=0)return;g.save();g.globalAlpha=clamp(k*2);g.translate(0,(1-k)*-60);
   txt('FOOTBALL WAVELENGTH',540,150,{size:100,color:C.cream,stroke:18,shadow:8});
   txt("DON'T SAY THE SAME PLAYER AS HORACIO",540,236,{size:46,color:C.gold,stroke:12});g.restore()}
 
 // the hook: a slammed claim, letters shaking
 function hook(t){const[a,b]=Q.hook;if(t<a||t>b+0.25)return;const k=spring(t,a,16,.42),o=1-seg(t,b,b+0.25),sh=Math.exp(-(t-a)*6)*12;
   g.save();g.globalAlpha=o;g.translate(540+Math.sin(t*80)*sh,560);g.rotate(-0.04);g.scale(lerp(1.8,1,clamp(k)),lerp(1.8,1,clamp(k)));
-  txt('99% OF YOU',0,-150,{size:140,color:C.gold,stroke:24,shadow:10});txt('WILL SAY THE',0,-10,{size:110,color:C.cream,stroke:22,shadow:9});
-  txt('SAME PLAYER',0,110,{size:110,color:C.cream,stroke:22,shadow:9});txt('AS ME',0,230,{size:150,color:C.clay,stroke:26,shadow:10});g.restore()}
+  txt('99% OF YOU',0,-150,{size:140,color:C.gold,stroke:24,shadow:10});txt('WILL NAME THE',0,-10,{size:110,color:C.cream,stroke:22,shadow:9});
+  txt('SAME FOOTBALLER',0,110,{size:110,color:C.cream,stroke:22,shadow:9});txt('AS ME',0,230,{size:150,color:C.clay,stroke:26,shadow:10});g.restore()}
 
 // the rules: three steps ticking in
 function rules(t){const[a,b]=Q.rules;if(t<a||t>b+0.3)return;const o=1-seg(t,b,b+0.3);g.save();g.globalAlpha=o;
@@ -136,9 +156,9 @@ function captions(t){if(t>=T_END||!Q.words.length)return;let cur=null;for(const 
 
 
 function seek(t){g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=true;g.clearRect(0,0,W,H);
-  if(t<T_END+0.3){burst(t);header(t);hook(t);rules(t);round(t);stillIn(t);horacio(t)}end(t);captions(t)}
+  if(t<T_END+0.3){stadium8(t);header(t);hook(t);rules(t);round(t);stillIn(t);horacio(t);opening(t)}end(t);captions(t)}
 window.__meta={dur:DUR,fps:FPS,w:W,h:H};
 window.__seek=async t=>{seek(t);return true};
 const ld=i=>new Promise(r=>{if(i.complete&&i.naturalWidth)r();else{i.onload=r;i.onerror=r}});
-window.__ready=Promise.all([ld(MOW),ld(STAD),...Object.values(HF).map(ld),...FLAGS.filter(Boolean).map(ld),document.fonts.load("170px 'Jersey 10'"),document.fonts.load("800 60px BarlowX")]).then(()=>seek(+(new URLSearchParams(location.search).get('t')||0)));
+window.__ready=Promise.all([ld(MOW),ld(STAD),ld(PIX),ld(BALL),...Object.values(HF).map(ld),...FLAGS.filter(Boolean).map(ld),document.fonts.load("170px 'Jersey 10'"),document.fonts.load("800 60px BarlowX")]).then(()=>seek(+(new URLSearchParams(location.search).get('t')||0)));
 </script></body></html>

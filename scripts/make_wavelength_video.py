@@ -43,7 +43,7 @@ def main():
     a = ap.parse_args()
     tmp = tempfile.mkdtemp(prefix='wl-')
     H = lambda s: (s, 'H', 'en-us')
-    items = [H('Ninety-nine percent of you will say the same player as me!'), H("Say a different player to me, or you're out!")]
+    items = [H('Football wavelength! Ninety-nine percent of you will name the same footballer as me!'), H("Say a different one, or you're out!")]
     for lab, _, name, short, v, lg, say in ROUNDS:
         items += [H(say), H('Three!'), H('Two!'), H('One!'), (name + '!', v, lg), H("Out!")]
     items += [H('Still in?'), H("Today's Unicorner is up, and Horacio's games are ready to play! Unicorner game dot lol, link in bio!")]
@@ -63,8 +63,9 @@ def main():
         clips.append(x * (0.16 / Mq.rms(x)))
     d = [len(x) / SR for x in clips]
     # timing: hook, rules, then per round: label, 3, 2, 1 (0.75 s apart), the name (card flips), "you're out" (stamp)
-    starts, t = [], 0.45
-    hook0 = t; starts.append(t); t += d[0] + 0.2
+    # the ball smashes the screen at 0.9 s; the voice starts on the hit; the hook text lands on "ninety-nine"
+    starts, t = [], 0.95
+    hook0 = t + d[0] * 0.3; starts.append(t); t += d[0] + 0.2
     hook1 = t
     rules0 = t; starts.append(t); t += d[1] + 0.3
     rules1 = t
