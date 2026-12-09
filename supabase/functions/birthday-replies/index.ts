@@ -6,14 +6,20 @@
 // 20 replies a run and 200 a day. The player list is unicornergame.lol/bot/birthdays.json (Wikidata, best known first).
 //
 // Secrets (Supabase → Edge Functions → Secrets):
-//   IG_TOKEN    the Instagram access token from the Meta app (instagram_business_basic + instagram_business_manage_comments)
+//   IG_TOKEN    the access token from the Meta app. Two kinds work:
+//               - Unified login (newer apps): a system-user token that never expires, with instagram_basic +
+//                 instagram_manage_comments. Also set IG_USER_ID (the Instagram account's ID from Business settings).
+//               - Instagram login (older apps): a 60-day token with instagram_business_basic + instagram_business_manage_comments.
+//                 Leave IG_USER_ID unset; the bot renews this token every week.
+//   IG_USER_ID  the Instagram account's ID (Unified login only)
 //   DRY_RUN     "1" = decide the replies and save them, but don't post anything (start with this on). Remove it to go live.
 //   IG_KEYWORD  optional, the word the post caption must contain (default "birthday")
-// The token lasts 60 days; the bot renews it every week and keeps the new one in public.ig_state.
 // Deploy with "Verify JWT" ON: the schedule calls it with the project's anon key.
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 
-const IG = "https://graph.instagram.com/v27.0";
+const IG_USER_ID = Deno.env.get("IG_USER_ID") || "";
+const IG = IG_USER_ID ? "https://graph.facebook.com/v23.0" : "https://graph.instagram.com/v27.0";
+const ME = IG_USER_ID || "me";
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 const DRY = Deno.env.get("DRY_RUN") === "1";
 const KEYWORD = (Deno.env.get("IG_KEYWORD") || "birthday").toLowerCase();
@@ -88,6 +94,7 @@ async function token(): Promise<string> {
   const row = data?.[0];
   let t = row?.value || Deno.env.get("IG_TOKEN") || "";
   if (!t) throw new Error("IG_TOKEN secret is missing");
+  if (IG_USER_ID) return t;   // a system-user token never expires
   // renew once a week (the token must be at least a day old; it lasts 60 days)
   const age = row ? Date.now() - Date.parse(row.updated_at) : Infinity;
   if (age > 7 * 864e5) {
@@ -104,14 +111,14 @@ Deno.serve(async () => {
   try {
     const birthdays: Record<string, [string, number, boolean][]> = await (await fetch("https://unicornergame.lol/bot/birthdays.json")).json();
     const tk = await token();
-    const me = await ig("/me?fields=user_id,username", tk);
+    const me = await ig(`/${ME}?fields=username`, tk);
     const since = new Date(Date.now() - 864e5).toISOString();
     const { count: today } = await db.from("ig_replies").select("comment_id", { count: "exact", head: true }).gte("created_at", since).eq("dry", DRY);
     let budget = Math.min(PER_RUN, PER_DAY - (today || 0));
     const done: unknown[] = [];
     if (budget <= 0) return Response.json({ dry: DRY, note: "daily limit reached", done });
 
-    const media = await ig("/me/media?fields=id,caption,timestamp&limit=25", tk);
+    const media = await ig(`/${ME}/media?fields=id,caption,timestamp&limit=25`, tk);
     const posts = (media.data || []).filter((p: any) => (p.caption || "").toLowerCase().includes(KEYWORD) && Date.now() - Date.parse(p.timestamp) < 30 * 864e5);
     for (const post of posts) {
       let url = `/${post.id}/comments?fields=id,text,username,timestamp&limit=50`;
@@ -127,12 +134,12 @@ Deno.serve(async () => {
           const dt = readDate(c.text || "");
           const key = dt ? `${String(dt[0]).padStart(2, "0")}-${String(dt[1]).padStart(2, "0")}` : null;
           const text = dt && key ? reply(dt[0], dt[1], dt[2], birthdays[key] || [], c.id) : null;
-          if (text && !DRY) await ig(`/${c.id}/replies`, tk, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: text }) });
+          if (text && !DRY) await ig(`/${c.id}/replies?message=${encodeURIComponent(text)}`, tk, { method: "POST" });
           // comments with no date are saved too (reply null), so they aren't read again every 10 minutes
           await db.from("ig_replies").insert({ comment_id: c.id, media_id: post.id, comment: (c.text || "").slice(0, 300), reply: text, dry: DRY });
           if (text) { budget--; done.push({ comment: c.text, reply: text }) }
         }
-        url = page.paging?.next ? page.paging.next.replace(IG, "").replace(/[?&]access_token=[^&]+/, "") : "";
+        url = page.paging?.next ? page.paging.next.replace(/^https:\/\/graph\.(instagram|facebook)\.com\/v[\d.]+/, "").replace(/([?&])access_token=[^&]+&?/, "$1") : "";
       }
     }
     return Response.json({ dry: DRY, posts: posts.length, replied: done.length, done });
