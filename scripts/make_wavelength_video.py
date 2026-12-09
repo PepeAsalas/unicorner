@@ -17,9 +17,31 @@ ROOT, SR = Mq.ROOT, Mq.SR
 KPY = Mq.KPY
 # label, the category's country (its flag on the card, or None), the player Horacio "thinks of", short name for the stamp,
 # how to say him (Kokoro voice, language; 'H' = Horacio's own voice, for English players), what Horacio says, the player's country
-ROUNDS = [('A REAL MADRID PLAYER', None, 'Cristiano Ronaldo', 'Ronaldo', 'pm_alex', 'pt-br', 'A player who played for Real Madrid.', 'Portugal'),
-          ('A PLAYER FROM BRAZIL', 'Brazil', 'Kaká', 'Kaká', 'pm_alex', 'pt-br', 'A player from Brazil.', 'Brazil'),
-          ('A STRIKER FROM ENGLAND', 'England', 'Wayne Rooney', 'Rooney', 'H', 'en-us', 'A striker from England.', 'England')]
+PT, ES, FR, IT, EN = ('pm_alex', 'pt-br'), ('em_alex', 'es'), ('ff_siwis', 'fr-fr'), ('im_nicola', 'it'), ('H', 'en-us')
+def rd_(label, cat, name, short, voice, say, nat):
+    return (label, cat, name, short, voice[0], voice[1], say, nat)
+# each episode mixes the obvious pick with twists
+EPISODES = [
+    [rd_('A REAL MADRID PLAYER', None, 'Cristiano Ronaldo', 'Ronaldo', PT, 'A player who played for Real Madrid.', 'Portugal'),
+     rd_('A PLAYER FROM BRAZIL', 'Brazil', 'Kaká', 'Kaká', PT, 'A player from Brazil.', 'Brazil'),
+     rd_('A STRIKER FROM ENGLAND', 'England', 'Wayne Rooney', 'Rooney', EN, 'A striker from England.', 'England')],
+    [rd_('A BARCELONA PLAYER', None, 'Lionel Messi', 'Messi', ES, 'A player who played for Barcelona.', 'Argentina'),
+     rd_('A PLAYER FROM FRANCE', 'France', 'Thierry Henry', 'Henry', FR, 'A player from France.', 'France'),
+     rd_('A PLAYER FROM ITALY', 'Italy', 'Paolo Maldini', 'Maldini', IT, 'A player from Italy.', 'Italy')],
+    [rd_('A CHELSEA PLAYER', None, 'Didier Drogba', 'Drogba', FR, 'A player who played for Chelsea.', 'Ivory Coast'),
+     rd_('A PLAYER FROM SPAIN', 'Spain', 'Andrés Iniesta', 'Iniesta', ES, 'A player from Spain.', 'Spain'),
+     rd_('A PLAYER FROM BRAZIL', 'Brazil', 'Ronaldinho', 'Ronaldinho', PT, 'A player from Brazil.', 'Brazil')],
+    [rd_('A LIVERPOOL PLAYER', None, 'Steven Gerrard', 'Gerrard', EN, 'A player who played for Liverpool.', 'England'),
+     rd_('A PLAYER FROM PORTUGAL', 'Portugal', 'Luís Figo', 'Figo', PT, 'A player from Portugal.', 'Portugal'),
+     rd_('A PLAYER FROM ARGENTINA', 'Argentina', 'Ángel Di María', 'Di María', ES, 'A player from Argentina.', 'Argentina')],
+    [rd_('A MAN UNITED PLAYER', None, 'David Beckham', 'Beckham', EN, 'A player who played for Manchester United.', 'England'),
+     rd_('A PLAYER FROM FRANCE', 'France', 'Zinedine Zidane', 'Zidane', FR, 'A player from France.', 'France'),
+     rd_('A PLAYER FROM BRAZIL', 'Brazil', 'Roberto Carlos', 'Roberto Carlos', PT, 'A player from Brazil.', 'Brazil')],
+    [rd_('AN ARSENAL PLAYER', None, 'Thierry Henry', 'Henry', FR, 'A player who played for Arsenal.', 'France'),
+     rd_('A PLAYER FROM ITALY', 'Italy', 'Francesco Totti', 'Totti', IT, 'A player from Italy.', 'Italy'),
+     rd_('A PLAYER FROM SPAIN', 'Spain', 'Fernando Torres', 'Torres', ES, 'A player from Spain.', 'Spain')],
+]
+ROUNDS = EPISODES[0]
 HOOK = 'Football wavelength! Eighty-seven point three percent of you will name the same footballer as me!'
 # mix the obvious pick with twists: an obvious one catches people who go with their gut, a twist catches people who
 # dodged the obvious one. Kokoro has no European Portuguese: Portuguese names use its Brazilian voice.
@@ -42,7 +64,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', required=True)
     ap.add_argument('--free', action='store_true')
+    ap.add_argument('--episode', type=int, default=1)
     a = ap.parse_args()
+    global ROUNDS
+    ROUNDS = EPISODES[a.episode - 1]
     tmp = tempfile.mkdtemp(prefix='wl-')
     H = lambda s: (s, 'H', 'en-us')
     items = [H(HOOK), H("Say a different one, or you're out!")]

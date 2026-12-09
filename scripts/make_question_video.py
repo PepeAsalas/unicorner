@@ -87,7 +87,8 @@ def tts(lines, out):
         key = os.environ.get('ELEVENLABS_API_KEY', 'dummy')
         for i, l in enumerate(lines, 1):
             body = json.dumps({'text': l, 'model_id': 'eleven_multilingual_v2',
-                               'voice_settings': {'stability': 0.25, 'similarity_boost': 0.85, 'style': 0.75, 'use_speaker_boost': True}}).encode()
+                               'voice_settings': {'stability': 0.25, 'similarity_boost': 0.85, 'style': 0.75, 'use_speaker_boost': True,
+                                                                  'speed': float(os.environ.get('EL_SPEED', '1.0'))}}).encode()
             req = urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{EL_VOICE}?output_format=mp3_44100_128', data=body,
                                          headers={'xi-api-key': key, 'Content-Type': 'application/json'})
             open(f'{out}/r{i}.mp3', 'wb').write(urllib.request.urlopen(req, timeout=90).read())
