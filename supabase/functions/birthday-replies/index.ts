@@ -74,9 +74,12 @@ const TPL: Record<string, ((d: string, n: string) => string)[]> = {
   es: [(d, n) => `¡${d}! Compartes cumpleaños con ${n} 🎂⚽ Vaya equipazo.`, (d, n) => `¡Feliz cumple! 🎂 El ${d} nacieron ${n} ⚽`, (d, n) => `${d}: mismo cumpleaños que ${n} ⚽🎂 ¡Buena compañía!`],
   pt: [(d, n) => `${d}! Você faz aniversário no mesmo dia que ${n} 🎂⚽ Que timaço.`, (d, n) => `Feliz aniversário! 🎂 Em ${d} nasceram ${n} ⚽`, (d, n) => `${d}: mesmo aniversário de ${n} ⚽🎂 Boa companhia!`],
 };
-function reply(m: number, d: number, lang: string, list: [string, number, boolean][], seed: string): string | null {
-  const known = list.filter((p) => p[2]).slice(0, 3).map((p) => p[0]);
-  const names = known.length >= 2 ? known : list.slice(0, 3).map((p) => p[0]);
+// the list is best known first; a player the commenter already named ("born the same day as Panenka") leads the reply
+function reply(m: number, d: number, lang: string, list: [string, number, boolean][], seed: string, comment = ""): string | null {
+  const c = " " + norm(comment).replace(/[^a-z0-9]+/g, " ") + " ";
+  const named = list.filter((p) => { const w = norm(p[0]).replace(/[^a-z0-9 ]+/g, " ").split(" ").filter(Boolean), last = w[w.length - 1] || "";
+    return c.includes(" " + w.join(" ") + " ") || (last.length >= 4 && c.includes(" " + last + " ")) });
+  const names = [...new Set([...named, ...list].map((p) => p[0]))].slice(0, 3);
   if (names.length < 2) return null;
   const last = names.pop()!, joined = `${names.join(", ")} ${AND[lang]} ${last}`;
   const date = lang === "en" ? `${d} ${MN.en[m - 1]}` : lang === "es" ? `${d} de ${MN.es[m - 1]}` : `${d} de ${MN.pt[m - 1]}`;
@@ -138,7 +141,7 @@ Deno.serve(async () => {
           if (skip.has(c.id)) continue;
           const dt = readDate(c.text || "");
           const key = dt ? `${String(dt[0]).padStart(2, "0")}-${String(dt[1]).padStart(2, "0")}` : null;
-          const text = dt && key ? reply(dt[0], dt[1], dt[2], birthdays[key] || [], c.id) : null;
+          const text = dt && key ? reply(dt[0], dt[1], dt[2], birthdays[key] || [], c.id, c.text || "") : null;
           if (text && !DRY) await ig(`/${c.id}/replies?message=${encodeURIComponent(text)}`, tk, { method: "POST" });
           // comments with no date are saved too (reply null), so they aren't read again every 10 minutes
           await db.from("ig_replies").insert({ comment_id: c.id, media_id: post.id, comment: (c.text || "").slice(0, 300), reply: text, dry: DRY });
