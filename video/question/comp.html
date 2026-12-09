@@ -50,6 +50,18 @@ function burst(t){g.fillStyle='#0b1330';g.fillRect(0,0,W,H);
   g.restore();
   const vg=g.createRadialGradient(540,900,300,540,900,1300);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.6)');g.fillStyle=vg;g.fillRect(0,0,W,H)}
 
+// Horacio, the presenter (Rosco's pixel host): his mouth follows the voice (Q.mouth: one level 0-3 per frame);
+// big and centre while he reads the question, then beside the clock, thinking, blinking now and then, surprised at "time's up"
+const HF={};['idle-1','idle-2','talk-1','talk-2','talk-3','think','point','surprised','excited'].forEach(n=>HF[n]=img('../../rosco/host/'+n+'.png'));
+function horacio(t){if(t>=T_END)return;const f=Math.round(t*FPS),m=(Q.mouth||[])[f]||0,talking=m>0;
+  let pose=talking?['idle-1','talk-1','talk-2','talk-3'][m]:t<T_CLOCK?'idle-1':'think';
+  if(!talking&&(t%3.1)<0.12)pose='idle-2';
+  if(t>=T_TIME&&t<T_TIME+0.9)pose=talking?'talk-3':'surprised';
+  const k=outC(seg(t,T_CLOCK-0.5,T_CLOCK+0.15)),S=lerp(9,4.6,k),x=lerp(540-32*9,8,k),y=lerp(1040,820,k)+Math.sin(t*2)*4,i=HF[pose];
+  const enter=spring(t,0.25,12,.5);if(enter<=0||!i.naturalWidth)return;
+  g.save();g.imageSmoothingEnabled=false;g.globalAlpha=clamp(enter*2);g.translate(0,(1-clamp(enter))*200);
+  g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.ellipse(x+32*S,y+64*S,26*S,4*S,0,0,7);g.fill();g.drawImage(i,x,y,64*S,64*S);g.restore()}
+
 function header(t){const k=spring(t,0.05,14,.5);g.save();g.globalAlpha=clamp(k*2);g.translate(0,(1-k)*-60);
   txt('DAILY FOOTBALL QUESTION',540,150,{size:96,color:C.cream,stroke:18,shadow:8});
   txt(t<T_CLOCK?Q.kicker:'YOU HAVE 10 SECONDS',540,240,{size:52,color:C.gold,stroke:12});g.restore()}
@@ -65,7 +77,7 @@ function card(t){const k=spring(t,0.35,13,.5);if(k<=0)return;const lines=wrap(Q.
 // the gold coin: spins in, the ring empties, the number punches every second; red in the last three; "time's up" inside
 function coin(t){if(t<T_CLOCK-0.3||t>T_LOCK)return;const left=clamp(T_TIME-t,0,10),n=Math.ceil(left),hot=left<=3,done=t>=T_TIME;
   const sx=Math.max(0.05,Math.abs(Math.cos((1-outC(seg(t,T_CLOCK-0.3,T_CLOCK+0.35)))*Math.PI*3))),out=seg(t,T_LOCK-0.35,T_LOCK);
-  const cx=540,cy=990,R=165,rim=done||hot?C.clay:C.gold;g.save();g.globalAlpha=1-out;g.translate(cx,cy);g.scale(sx,1);
+  const cx=600,cy=990,R=165,rim=done||hot?C.clay:C.gold;g.save();g.globalAlpha=1-out;g.translate(cx,cy);g.scale(sx,1);
   for(let i=18;i>0;i-=2){g.fillStyle=i>14?C.ink:shade(rim,0.55);g.beginPath();g.arc(0,i,R+24,0,7);g.fill()}
   const rg=g.createLinearGradient(-R,-R,R,R);rg.addColorStop(0,shade(rim,1.25));rg.addColorStop(.5,rim);rg.addColorStop(1,shade(rim,0.8));g.fillStyle=rg;g.beginPath();g.arc(0,0,R+24,0,7);g.fill();
   g.lineWidth=7;g.strokeStyle=C.ink;g.stroke();g.fillStyle=C.cream;g.beginPath();g.arc(0,0,R,0,7);g.fill();g.stroke();
@@ -112,9 +124,9 @@ function captions(t){if(t>=T_END||!Q.words.length)return;let cur=null;for(const 
   txt(cur[1].toUpperCase(),0,0,{size:92,color:cur[2]?C.gold:'#fff',stroke:20,shadow:7});g.restore()}
 
 function seek(t){g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=true;g.clearRect(0,0,W,H);
-  if(t<T_END+0.3){burst(t);header(t);card(t);coin(t);ladder(t);redPulse(t)}end(t);captions(t)}
+  if(t<T_END+0.3){burst(t);header(t);card(t);horacio(t);coin(t);ladder(t);redPulse(t)}end(t);captions(t)}
 window.__meta={dur:DUR,fps:FPS,w:W,h:H};
 window.__seek=async t=>{seek(t);return true};
 const ld=i=>new Promise(r=>{if(i.complete&&i.naturalWidth)r();else{i.onload=r;i.onerror=r}});
-window.__ready=Promise.all([ld(MOW),ld(STAD),document.fonts.load("170px 'Jersey 10'"),document.fonts.load("800 60px BarlowX")]).then(()=>seek(+(new URLSearchParams(location.search).get('t')||0)));
+window.__ready=Promise.all([ld(MOW),ld(STAD),...Object.values(HF).map(ld),document.fonts.load("170px 'Jersey 10'"),document.fonts.load("800 60px BarlowX")]).then(()=>seek(+(new URLSearchParams(location.search).get('t')||0)));
 </script></body></html>

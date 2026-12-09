@@ -263,7 +263,16 @@ def main():
         for w in ws:
             words.append([round(t0 + du * acc / tot, 3), w.strip('!?,.:'), w.strip('!?,.:').lower() in GOLD])
             acc += len(w) + 2
-    Q = {'prompt': prompt, 'sub': sub, 'flag': flag_for(prompt, tmp), 'kicker': "YESTERDAY'S QUESTION" if yest else 'UNICORNER QUESTION', 'clock': clock,
+    # Horacio's mouth: how loud the voice is in each video frame -> 0 (closed) to 3 (wide open)
+    vob = np.zeros(int(SR * (dur + 0.5)))
+    for t0, x in zip(starts, clips):
+        put(vob, x, t0)
+    hop = SR // 30
+    lv = np.array([np.sqrt(np.mean(vob[i * hop:(i + 1) * hop] ** 2)) for i in range(int(dur * 30) + 2)])
+    pk = np.percentile(lv[lv > 1e-4], 95) if (lv > 1e-4).any() else 1
+    mouth = [0 if v < pk * 0.12 else 1 if v < pk * 0.35 else 2 if v < pk * 0.65 else 3 for v in lv]
+    mouth = [m if m == 0 or i == 0 or mouth[i - 1] else max(1, m - 1) for i, m in enumerate(mouth)]   # open gradually
+    Q = {'mouth': mouth, 'prompt': prompt, 'sub': sub, 'flag': flag_for(prompt, tmp), 'kicker': "YESTERDAY'S QUESTION" if yest else 'UNICORNER QUESTION', 'clock': clock,
          'ladder': ladder_t, 'locked': t_end, 'end': t_end, 'dur': dur, 'words': words}
     frames = os.path.join(tmp, 'f')
     os.makedirs(frames)
@@ -292,7 +301,7 @@ console.log(n);await b.close()})();""")
             x = x * np.minimum(1, (len(x) - np.arange(len(x))) / (SR * 0.3))
         put(buf, x / max(1e-9, rms(x)) * 0.16 * gain, t0)
         return True
-    sfx('crowd', 0, 0.35) and sfx('crowd', 8, 0.35) and sfx('crowd', 16, 0.3)
+    sfx('crowd', 0, 0.16) and sfx('crowd', 8, 0.16) and sfx('crowd', 16, 0.14)
     sfx('whistle-start', 0.02, 0.9) or put(buf, whistle([(0, 0.45)]), 0.05)
     for t0, x in zip(starts, clips):
         put(buf, x, t0)
