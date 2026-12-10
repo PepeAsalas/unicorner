@@ -42,7 +42,8 @@
   };
   // backgrounds won in the mini games (permanent, shown in the background picker)
   const bgWon = () => { try { return JSON.parse(ls('uc-bgwin') || '[]') } catch { return [] } };
-  const grantBg = id => { const d = bgWon(); if (!d.includes(id)) { d.push(id); ls('uc-bgwin', JSON.stringify(d)); return true } return false };
+  // won on this device: saved to the account too (advent_bgs.sql); from the account: just kept here
+  const grantBg = (id, fromServer) => { const d = bgWon(); if (d.includes(id)) return false; d.push(id); ls('uc-bgwin', JSON.stringify(d)); if (!fromServer && !PREVIEW) srpc('advent_bg_save', { p_bg: id, p_visitor: visitor() }).catch(() => { }); return true };
   // the prize line under a game, and the check at the end of a run
   const bgNote = (cfg, o) => cfg.bg && !o.missed ? `<p class="adv-note adv-bgp">${bgWon().includes(cfg.bg.id) ? T(`✓ You've won the <b>${cfg.bg.name}</b> background.`, `✓ Ya tienes el fondo <b>${cfg.bg.name}</b>.`, `✓ Você já ganhou o fundo <b>${cfg.bg.name}</b>.`) : T(`Prize: ${cfg.bg.need} to win the <b>${cfg.bg.name}</b> background, yours to keep.`, `Premio: ${cfg.bg.need} y ganas el fondo <b>${cfg.bg.name}</b> para siempre.`, `Prêmio: ${cfg.bg.need} e o fundo <b>${cfg.bg.name}</b> é seu para sempre.`)}</p>` : '';
   const bgCheck = (cfg, o, val) => (cfg.bg && !o.missed && val >= cfg.bg.min && grantBg(cfg.bg.id)) ? ' ' + T(`New background: ${cfg.bg.name}!`, `¡Nuevo fondo: ${cfg.bg.name}!`, `Novo fundo: ${cfg.bg.name}!`) : '';
@@ -61,6 +62,14 @@
       for (const k in f) if ((+srv[k] || 0) < f[k]) srpc('advent_flakes_save', { p_day: +k, p_flakes: Math.min(30, f[k]), p_visitor: visitor() }).catch(() => { });
       if (changed) { ls('uc-adv-flakes', JSON.stringify(f)); refreshFlakes() }
       bgsFromFlakes();
+    }).catch(() => { });
+    // the backgrounds themselves (advent_bgs.sql): take the account's, send up the ones only this device has
+    srpc('advent_bgs_mine', { p_visitor: visitor() }).then(srv => {
+      if (!Array.isArray(srv)) return;
+      let got = false;
+      for (const id of srv) if (grantBg(id, true)) got = true;
+      for (const id of bgWon()) if (!srv.includes(id)) srpc('advent_bg_save', { p_bg: id, p_visitor: visitor() }).catch(() => { });
+      if (got) try { window.ucBgRefresh?.() } catch { }
     }).catch(() => { });
   };
   // backgrounds follow the account: a door's best snowflakes (synced above) show whether its prize was won, so a background
