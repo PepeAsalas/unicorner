@@ -34,12 +34,16 @@ const cache={};function frameAt(rec,rt){const R=Q.recs[rec];let i=0;const f=R.fr
   if(!cache[k]){cache[k]=img(R.dir+'/f/'+String(i).padStart(5,'0')+'.jpg')}return cache[k]}
 const shotAt=t=>{let s=null;for(const x of Q.shots)if(t>=x.at&&t<x.at+(x.to-x.from)/(x.speed||1))s=x;return s};
 // where a shot puts the phone screen: [dx,dy,scale] so CSS point (x,y) lands at dx+x*scale, dy+y*scale
-function placement(s,t){const vp=Q.recs[s.rec].vp;if(s.mode==='zoom'){const[cx,cy,cw,ch]=s.crop,sc=(s.w||840)/cw,k=s.push?lerp(1,1.08,seg(t,s.at,s.at+(s.to-s.from)/(s.speed||1))):1;return[540-(cx+cw/2)*sc*k,(s.cy||760)-(cy+ch/2)*sc*k,sc*k]}
+// a moving camera: a shot with crop2 travels from crop to crop2 (and w/cy to w2/cy2) over its length, ease in-out
+const ioC=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,inC=k=>k*k*k;
+function cropAt(s,t){if(!s.crop2)return[s.crop,s.w||840,s.cy||760];const len=(s.to-s.from)/(s.speed||1),k=(s.ease==='in'?inC:ioC)(seg(t,s.at+(s.hold0||0),s.at+len-(s.hold1||0)));
+ return[s.crop.map((v,i)=>lerp(v,s.crop2[i],k)),lerp(s.w||840,s.w2||s.w||840,k),lerp(s.cy||760,s.cy2||s.cy||760,k)]}
+function placement(s,t){const vp=Q.recs[s.rec].vp;if(s.mode==='zoom'){const[crop,W0,CY]=cropAt(s,t);const[cx,cy,cw,ch]=crop,sc=W0/cw,k=s.push?lerp(1,1.08,seg(t,s.at,s.at+(s.to-s.from)/(s.speed||1))):1;return[540-(cx+cw/2)*sc*k,CY-(cy+ch/2)*sc*k,sc*k]}
   const sc=1180/vp.height;return[540-vp.width*sc/2,170,sc]}
 async function screen(t){const s=shotAt(t);if(!s)return null;const rt=s.from+(t-s.at)*(s.speed||1),im=frameAt(s.rec,rt);
   if(!im.complete||!im.naturalWidth)await new Promise(r=>{im.onload=r;im.onerror=r});const vp=Q.recs[s.rec].vp,[dx,dy,sc]=placement(s,t);
-  g.save();const pop=spring(t,s.at,18,.55),k=s.mode==='zoom'?lerp(0.92,1,clamp(pop)):1;g.translate(540,960);g.scale(k,k);g.translate(-540,-960);
-  if(s.mode==='zoom'){const[cx,cy,cw,ch]=s.crop,x=dx+cx*sc,y=dy+cy*sc,w=cw*sc,h=ch*sc;slab(x-10,y-10,w+20,h+20,C.ink,16,0);g.beginPath();g.rect(x,y,w,h);g.clip();}
+  g.save();const pop=spring(t,s.at,18,.55),k=s.mode==='zoom'&&!s.nopop?lerp(0.92,1,clamp(pop)):1;g.translate(540,960);g.scale(k,k);g.translate(-540,-960);
+  if(s.mode==='zoom'){const[cx,cy,cw,ch]=cropAt(s,t)[0],x=Math.max(-40,dx+cx*sc),y=Math.max(-40,dy+cy*sc),w=Math.min(1160,cw*sc),h=Math.min(2000,ch*sc);slab(x-10,y-10,w+20,h+20,C.ink,16,0);g.beginPath();g.rect(x,y,w,h);g.clip();}
   else{const w=vp.width*sc,h=vp.height*sc;g.fillStyle=C.ink;g.fillRect(dx-22,dy-22,w+44,h+44);g.fillStyle='#000';g.fillRect(dx+16,dy+16,w,h);g.beginPath();g.rect(dx,dy,w,h);g.clip()}
   g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(im,dx,dy,vp.width*sc,vp.height*sc);g.restore();
   if(s.dim){g.fillStyle=`rgba(10,12,40,${s.dim})`;g.fillRect(0,0,W,H)}

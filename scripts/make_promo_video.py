@@ -2,9 +2,11 @@
 """Game promo videos: the real game recorded on the site, cut into shots, Horacio presenting, his pixel hand tapping.
 Daily 5 ("Love Krillion? You'll love the football version"): Brazilians in the Premier League, Roberto Firmino =
 tap-in, rewind, Fábio Rochemback = SCREAMER.
+Home (the advent calendar): through door 2 into the penalty shootout (3 goals, a new background), back out, down the
+whole home page.
 Rosco ("Can you go A to Z in 5 minutes?"): an old Rosco played from A: five green in a row, a pass, a wrong one in red.
 
-usage: python3 scripts/make_promo_video.py daily5|rosco --out reels/promo-daily5.mp4 [--free]
+usage: python3 scripts/make_promo_video.py daily5|rosco|home --out reels/promo-daily5.mp4 [--free]
 --free: Kokoro voices (mock-ups). Otherwise Horacio is ElevenLabs Chris. Player names in their own language (CLAUDE.md).
 """
 import argparse, json, os, shutil, subprocess, sys, tempfile, wave
@@ -202,15 +204,95 @@ def rosco(a, tmp):
     finish(a, tmp, {'r1': r1}, Q, items, clips, starts, events, (2, 3, 5, 6), ('green', 'five', 'row', 'wrong', 'red', 'pass'))
 
 
+def home(a, tmp, day='2026-12-13'):
+    """The home page with the advent calendar, one camera: the calendar → into door 2 → the penalty shootout played
+    live (3 goals win the Snowy stadium background) → back out to the whole phone → down the home page → the comment
+    prompt. Recorded on the posting day with the doors before it opened (scripts/promo_record_home.js)."""
+    out = os.path.join(tmp, 'r1')
+    subprocess.run(['node', os.path.join(ROOT, 'scripts', 'promo_record_home.js'), out, day, '2', '3'], check=True)
+    r1 = json.load(open(os.path.join(out, 'frames.json')))
+    r1['rel'] = r1['frames']
+    m, R = r1['marks'], r1['rects']
+    H = lambda s: (s, 'H', 'en-us')
+    items = [H('This football quiz has an advent calendar!'), H('Behind every door, a football game.'), H('Score three goals...'),
+             H('and win a new background!'), H('A new door every day, until Christmas Eve.'), H('Which door are you on? Comment below!'),
+             H('Unicorner. Free, every day. Link in bio!')]
+    clips = voices(items, tmp, a.free)
+    d = [len(x) / SR for x in clips]
+    shots, starts, taps, titles, poses = [], [0.0] * len(items), [], [], []
+    def shot(frm, to, at, speed=1, **kw):
+        shots.append(dict(rec='r1', **{'from': frm}, to=to, at=at, speed=speed, **kw))
+        return at + (to - frm) / speed
+    def tap(name, at, frm, speed):
+        for x in r1['taps']:
+            if x['name'] == name:
+                taps.append(dict(rec='r1', t=at + (x['t'] - frm) / speed, x=x['x'], y=x['y']))
+    cal = R['cal']; door = R['door']
+    CAL = [cal['x'] - 8, cal['y'] - 20, cal['w'] + 16, cal['h'] + 40]
+    DOOR = [door['x'] + door['w'] / 2 - 21, door['y'] + door['h'] / 2 - 18, 42, 36]
+    GAME = [30, 322, 330, 350]
+    TOUR = [0, 60, r1['vp']['width'], 720]   # the page filling the screen (a whole phone is too small to read)
+    # 0: the hook, close on the real calendar
+    h0 = max(2.4, d[0] + 0.45)
+    t = shot(m['start'], m['start'] + 0.6, 0, 0.6 / h0, mode='zoom', crop=CAL, w=1000, cy=1080, dim=0.4)
+    starts[0] = 0.2
+    titles.append([0.1, t, [['24 DOORS', 190, 'gold'], ['24 FOOTBALL GAMES', 92, 'cream']], 560, True])
+    poses.append([0, t, 'wink'])
+    # 1: the hand taps door 2 and the camera dives into it
+    a1 = t
+    f1 = m['start'] + 0.6
+    t = shot(f1, m['tap-door'] + 0.45, t, 1.0, mode='zoom', crop=CAL, crop2=DOOR, w=1000, w2=1000, cy=1080, cy2=960, ease='in', nopop=True)
+    tap('tap-door', a1, f1, 1.0)
+    starts[1] = a1 + 0.05
+    # 2: out of the door into the shootout, played live
+    a2, f2, sp2 = t, m['tap-door'] + 0.45, 1.35
+    t = shot(f2, m['prize'] + 1.0, t, sp2, mode='zoom', crop=DOOR, crop2=GAME, w=1000, w2=1000, cy=960, cy2=900, nopop=True,
+             hold1=((m['prize'] + 1.0 - f2) / sp2) - 0.8)
+    for k in ('aim-0', 'shot-0', 'aim-1', 'shot-1', 'aim-2', 'shot-2'):
+        tap(k, a2, f2, sp2)
+    goals = [a2 + (m[f'goal-{g}'] - f2) / sp2 for g in range(3)]
+    starts[2] = max(starts[1] + d[1] + 0.15, a2 + (m['shot-0'] - f2) / sp2 - 0.3)
+    prize = a2 + (m['prize'] - f2) / sp2
+    starts[3] = max(starts[2] + d[2] + 0.1, prize - 0.4)
+    t = max(t, starts[3] + d[3] + 0.2)
+    shots[-1]['to'] = shots[-1]['from'] + (t - a2) * sp2
+    shots[-1]['hold1'] = (t - a2) - 0.8
+    # 3: back out to the whole phone, then down the home page
+    a3, f3 = t, m['closed'] - 0.15
+    t = shot(f3, m['closed'] + 0.75, t, 1.0, mode='zoom', crop=GAME, crop2=TOUR, w=1000, w2=1000, cy=900, cy2=960, nopop=True)
+    a4, f4, sp4 = t, m['closed'] + 0.75, 1.45
+    t = shot(f4, m['modes'] + 0.3, t, sp4, mode='zoom', crop=TOUR, w=1000, cy=960, nopop=True)
+    starts[4] = a3 + 0.3
+    t = max(t, starts[4] + d[4] + 0.2)
+    # 4: the comment prompt over the last frame
+    t_rule = t
+    rl = max(2.4, d[5] + 0.5)
+    titles.append([t, t + rl, [['WHICH DOOR', 130, 'gold'], ['ARE YOU ON?', 130, 'cream'], ['COMMENT BELOW', 84, 'cream']], 760, False])
+    shots.append(dict(rec='r1', **{'from': m['done'] - 0.05}, to=m['done'], at=t, speed=0.05 / rl, mode='zoom', crop=TOUR, w=1000, cy=960, nopop=True, dim=0.6))
+    starts[5] = t + 0.1
+    t += rl
+    t_end = t
+    starts[6] = t_end + 0.5
+    dur = round(max(t_end + 4.0, starts[6] + d[6] + 0.8), 1)
+    gapfill(shots)
+    events = [('whistle-start', 0.0, 0.8)] + [('crowd', c, 0.12) for c in range(0, int(dur), 8)] + [('whoosh', a1 + 0.5, 0.45), ('whoosh', a3, 0.4), ('whoosh', t_rule - 0.1, 0.3)] + \
+             [('pop', g, 0.8) for g in goals] + [('whistle-time', prize, 0.5), ('whistle-full', dur - 3.6, 0.7)]
+    Q = {'shots': shots, 'taps': taps, 'titles': titles, 'poses': poses, 'hostOnDim': True, 'capY': 1815, 'end': t_end, 'dur': dur,
+         'endLines': [['THE ADVENT CALENDAR IS OPEN', 'cream'], ["TODAY'S DOOR IS WAITING", 'gold']]}
+    finish(a, tmp, {'r1': r1}, Q, items, clips, starts, events, (1, 2, 3, 4), ('door', 'football', 'three', 'goals', 'background', 'every', 'day'))
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('game', choices=['daily5', 'rosco'])
+    ap.add_argument('game', choices=['daily5', 'rosco', 'home'])
     ap.add_argument('--out', required=True)
     ap.add_argument('--free', action='store_true')
     a = ap.parse_args()
     tmp = tempfile.mkdtemp(prefix='promo-')
     if a.game == 'rosco':
         return rosco(a, tmp)
+    if a.game == 'home':
+        return home(a, tmp)
     # a question people love (Brazilians in the Premier League), a well-known tap-in and a deep-cut screamer,
     # each take with the game's unicorn in a different skin
     r1 = record(os.path.join(tmp, 'r1'), 'Roberto Firmino', 'w109', 'leopard')
