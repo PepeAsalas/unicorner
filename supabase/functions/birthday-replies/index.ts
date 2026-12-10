@@ -1,4 +1,6 @@
-// Birthday bot: replies to Instagram comments that give a birthday ("15 September", "15/09", "15 de septiembre"…)
+// @ts-nocheck (plain JS helpers inside)
+// Birthday + score bot. Score: on the "Name a…" question videos (bot/reel-answers.json) a comment naming a listed player gets
+// its tier and points; nothing else. Birthday: replies to Instagram comments that give a birthday ("15 September", "15/09", "15 de septiembre"…)
 // with famous footballers born that day. Runs every 10 minutes (supabase/birthday_bot.sql schedules it).
 //
 // Only looks at posts from the last 30 days whose caption contains IG_KEYWORD (default "birthday"), replies once per
@@ -87,6 +89,73 @@ function reply(m: number, d: number, lang: string, list: [string, number, boolea
   return t[k](date.charAt(0).toUpperCase() + date.slice(1), joined);
 }
 
+// ── the score bot: on "Name a…" question videos, a comment naming a player on the list gets that player's tier ──
+// (bot/reel-answers.json, built by scripts/build_reel_answers.py: caption first line -> answers with points).
+// Comments naming nobody on the list are left alone (could be a typo or a correct player we don't have): the owner answers those.
+// SCORE_START
+const TIER = { 10: "Tap-in", 30: "Header", 60: "Volley", 85: "Bicycle kick", 100: "Screamer" };
+const words = (s) => " " + norm(s).replace(/ø/g, "o").replace(/[^a-z0-9]+/g, " ").trim() + " ";
+// players named in the comment, in the order they appear: a full name or alias, or a surname (4+ letters) no other answer
+// shares. A name two answers share ("Ronaldo", "Danilo") counts for neither, and a name inside a longer one that matched
+// ("Ronaldo" inside "Cristiano Ronaldo") doesn't count either.
+function namedPlayers(comment, answers) {
+  const c = words(comment), uses = {};
+  const keys = answers.map(([n, al]) => {
+    const w = words(n).trim().split(" "), l = w[w.length - 1];
+    const ks = [...new Set([n, ...al].map((k) => words(k)).filter((k) => k.trim().length >= 3))];
+    if (w.length > 1 && l.length >= 4) ks.push(" " + l + " ");
+    return [...new Set(ks)];
+  });
+  keys.forEach((ks) => ks.forEach((k) => { uses[k] = (uses[k] || 0) + 1 }));
+  // the comment's words as typed, to see what stands right next to a short name ("Ronaldo Nazario", "R9 Ronaldo")
+  const toks = [...comment.matchAll(/[\p{L}\p{N}'’-]+/gu)].map((m) => ({ raw: m[0], n: words(m[0]).trim(), i: m.index, j: m.index + m[0].length }));
+  const strangerNextTo = (k, own) => {
+    const kw = k.trim().split(" ");
+    for (let t = 0; t + kw.length <= toks.length; t++) {
+      if (!kw.every((w, x) => toks[t + x].n === w)) continue;
+      const nb = [];
+      if (t > 0 && /^\s+$/.test(comment.slice(toks[t - 1].j, toks[t].i))) nb.push(toks[t - 1]);
+      const e = t + kw.length;
+      if (e < toks.length && /^\s+$/.test(comment.slice(toks[e - 1].j, toks[e].i))) nb.push(toks[e]);
+      return nb.some((b) => /^\p{Lu}/u.test(b.raw) && !own.has(b.n));
+    }
+    return false;
+  };
+  const hits = [];
+  answers.forEach(([n, , pts], i) => {
+    const own = new Set(words([n, ...answers[i][1]].join(" ")).trim().split(" "));
+    for (const k of keys[i]) {
+      if (uses[k] > 1) continue;
+      const at = c.indexOf(k);
+      if (at < 0) continue;
+      // a surname or short alias with an unknown capitalised name beside it may be someone else: leave it to the owner
+      if (k !== words(n) && strangerNextTo(k, own)) continue;
+      hits.push({ at, end: at + k.length, n, pts });
+    }
+  });
+  const keep = hits.filter((h) => !hits.some((o) => o.n !== h.n && o.at <= h.at && o.end >= h.end && o.end - o.at > h.end - h.at));
+  keep.sort((x, y) => x.at - y.at);
+  const out = [];
+  for (const h of keep) if (!out.some((x) => x[0] === h.n)) out.push([h.n, h.pts]);
+  return out;
+}
+const ONE = {
+  10: [(n) => `${n}: Tap-in ⚽ 10 points. Correct, but loads of people said it. Go rarer!`, (n) => `Tap-in! ${n} gets you 10 points ⚽ Can you find a rarer one?`],
+  30: [(n) => `${n}: Header 🟢 30 points. Solid!`, (n) => `Header! ${n} = 30 points 🟢 Not bad at all.`],
+  60: [(n) => `${n}: Volley 🟣 60 points. Ball knowledge!`, (n) => `Volley! 🟣 ${n} is worth 60 points 👀`],
+  85: [(n) => `${n}: BICYCLE KICK 🚲 85 points! Proper deep cut.`, (n) => `Bicycle kick! 🩷 ${n} = 85 points. Respect.`],
+  100: [(n) => `${n}: SCREAMER 🚀 100 points! Hardly anyone gets that one.`, (n) => `SCREAMER!!! 🚀 ${n} = the full 100 points. Ball knowledge.`],
+};
+function scoreReply(comment, answers, seed) {
+  const named = namedPlayers(comment, answers).slice(0, 3);
+  if (!named.length) return null;
+  const k = [...seed].reduce((a, ch) => a + ch.charCodeAt(0), 0);
+  if (named.length === 1) { const [n, p] = named[0], t = ONE[p] || ONE[85]; return t[k % t.length](n) }
+  const best = named.reduce((a, b) => (b[1] > a[1] ? b : a));
+  return named.map(([n, p]) => `${n}: ${TIER[p] || "Bicycle kick"} (${p})`).join(" · ") + ` ⚽ Best one: ${best[0]}!`;
+}
+// SCORE_END
+
 // ── Instagram ──
 async function ig(path: string, token: string, init?: RequestInit) {
   const sep = path.includes("?") ? "&" : "?";
@@ -116,6 +185,8 @@ async function token(): Promise<string> {
 Deno.serve(async () => {
   try {
     const birthdays: Record<string, [string, number, boolean][]> = await (await fetch("https://unicornergame.lol/bot/birthdays.json")).json();
+    const reels: Record<string, { answers: [string, string[], number][] }> = await (await fetch("https://unicornergame.lol/bot/reel-answers.json")).json().catch(() => ({}));
+    const quizOf = (p: any) => reels[((p.caption || "").split("\n")[0] || "").trim()];
     const tk = await token();
     const me = await ig(`/${ME}?fields=username`, tk);
     const since = new Date(Date.now() - 864e5).toISOString();
@@ -125,7 +196,7 @@ Deno.serve(async () => {
     if (budget <= 0) return Response.json({ dry: DRY, note: "daily limit reached", done });
 
     const media = await ig(`/${ME}/media?fields=id,caption,timestamp&limit=25`, tk);
-    const posts = (media.data || []).filter((p: any) => (p.caption || "").toLowerCase().includes(KEYWORD) && Date.now() - Date.parse(p.timestamp) < 30 * 864e5);
+    const posts = (media.data || []).filter((p: any) => ((p.caption || "").toLowerCase().includes(KEYWORD) || quizOf(p)) && Date.now() - Date.parse(p.timestamp) < 30 * 864e5);
     for (const post of posts) {
       let url = `/${post.id}/comments?fields=id,text,username,timestamp,replies{username}&limit=50`;
       while (url && budget > 0) {
@@ -139,9 +210,14 @@ Deno.serve(async () => {
         for (const c of list) {
           if (budget <= 0) break;
           if (skip.has(c.id)) continue;
-          const dt = readDate(c.text || "");
-          const key = dt ? `${String(dt[0]).padStart(2, "0")}-${String(dt[1]).padStart(2, "0")}` : null;
-          const text = dt && key ? reply(dt[0], dt[1], dt[2], birthdays[key] || [], c.id, c.text || "") : null;
+          const quiz = quizOf(post);
+          let text: string | null = null;
+          if (quiz) text = scoreReply(c.text || "", quiz.answers, c.id);
+          else {
+            const dt = readDate(c.text || "");
+            const key = dt ? `${String(dt[0]).padStart(2, "0")}-${String(dt[1]).padStart(2, "0")}` : null;
+            text = dt && key ? reply(dt[0], dt[1], dt[2], birthdays[key] || [], c.id, c.text || "") : null;
+          }
           if (text && !DRY) await ig(`/${c.id}/replies?message=${encodeURIComponent(text)}`, tk, { method: "POST" });
           // comments with no date are saved too (reply null), so they aren't read again every 10 minutes
           await db.from("ig_replies").insert({ comment_id: c.id, media_id: post.id, comment: (c.text || "").slice(0, 300), reply: text, dry: DRY });
