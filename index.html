@@ -2725,7 +2725,7 @@ function start(){calmDown();if(INF){({Q,qi,score,results}=INF);INF=null;document
  </div>
  <div class="lx-h">${L('Anytime','Cuando quieras',"Qualquer hora")} <small>${L('no daily limit','sin límite diario',"sem limite diário")}</small></div>
  <section class="modes" aria-label="${L('Game modes','Modos de juego',"Modos de jogo")}">
-  <a class="mode m-duel" id="lp-duel" href="/duel.html"><span class="m-pic lx-thumb"><img class="lx-i" src="/bg/mode-duel-v2.webp" alt="" width="843" height="253"></span><span class="m-txt"><b>${L('Duels','Duelos',"Duelos")}</b><small id="lp-duel-sub">${L('1v1 a mate. Rarer answers hit harder','Reta a un amigo. Las respuestas raras pegan más',"1x1 com um amigo. Respostas raras batem mais forte")}</small><span class="m-rec" id="lp-duel-rec" hidden></span></span><span class="m-go" id="lp-duel-go">${L('Challenge','Retar',"Desafiar")}</span></a>
+  <a class="mode m-duel" id="lp-duel" href="/duel.html"><span class="m-pic lx-thumb"><img class="lx-i" src="/bg/mode-duel-vs.webp" alt="" width="1920" height="576"></span><span class="m-txt"><b>${L('Duels','Duelos',"Duelos")}</b><small id="lp-duel-sub">${L('1v1 a mate. Rarer answers hit harder','Reta a un amigo. Las respuestas raras pegan más',"1x1 com um amigo. Respostas raras batem mais forte")}</small><span class="m-rec" id="lp-duel-rec" hidden></span></span><span class="m-go" id="lp-duel-go">${L('Challenge','Retar',"Desafiar")}</span></a>
   <button type="button" class="mode m-inf" data-infinite><span class="m-pic lx-thumb"><img class="lx-i" src="/bg/mode-archive-arcade.webp" alt="" width="1920" height="576"></span><span class="m-txt"><b>${L('Archive','Archivo',"Arquivo")}</b><small>${L('Every past game: Daily 5, Rosco, Millions and more','Todos los juegos pasados: Diario 5, Rosco, Millones y más',"Todos os jogos passados: Diário 5, Rosco, Milhões e mais")}</small></span><span class="m-go">${L('Open','Abrir',"Abrir")}</span></button>
  </section>
 
@@ -5283,6 +5283,7 @@ body.landing .landing-wrap .modes .mode .m-tag{top:8px!important;left:8px!import
 html body .modes .mode .m-pic.lx-thumb.lx-thumb{background:linear-gradient(transparent 78%,rgba(0,0,0,.22) 78%),linear-gradient(rgba(255,255,255,.07) 2px,transparent 2px) 0 0/24px 24px,linear-gradient(90deg,rgba(255,255,255,.07) 2px,transparent 2px) 0 0/24px 24px,#1d4486!important;overflow:hidden!important;display:block!important;position:relative!important;padding:0!important}
 html body .modes .mode .m-pic.lx-thumb.lx-thumb::before,html body .modes .mode .m-pic.lx-thumb.lx-thumb::after{display:none!important;content:none!important}
 html body .modes .mode.mode .m-pic.lx-thumb.lx-thumb img.lx-i,html body .modes .mode .m-pic.lx-thumb.lx-thumb img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:78% 50%!important;image-rendering:pixelated;margin:0!important}
+html body .modes .mode.mode.m-duel .m-pic.lx-thumb.lx-thumb img.lx-i{object-position:100% 50%!important}   /* the VS sits at the right edge */
 body.landing .landing-wrap #hb-home.hb{width:100%!important;max-width:none!important;height:120px!important;border:3px solid #1d1a2b!important;box-shadow:0 4px 0 #1d1a2b!important}
 @media (max-width:700px){
  .lx-today{grid-template-columns:1fr;gap:14px}
