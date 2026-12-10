@@ -102,7 +102,7 @@ def main():
     a6 = t
     rs2 = 1.35
     t = shot('r2', m2['tap-submit'] + 0.35, m2['tap-submit'] + 4.4, t, 'zoom', rs2, crop=CARD, push=True)
-    scream = a6 + (3.25 - 0.35) / rs2
+    scream = a6 + (3.05 - 0.35) / rs2
     starts[6] = scream - d[6] - 0.05
     starts[7] = scream + 0.05
     poses.append([scream, scream + 1.2, 'excited'])
