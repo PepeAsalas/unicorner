@@ -5,7 +5,7 @@
 //
 // Only looks at posts from the last 30 days whose caption contains IG_KEYWORD (default "birthday"), replies once per
 // comment (and never to one you already answered yourself), skips comments without a date or with a date that could be read both ways (03/04), and stops at
-// 20 replies a run; 400 a day on question videos and 150 a day on birthday posts, counted apart. The player list is unicornergame.lol/bot/birthdays.json (Wikidata, best known first).
+// 5 replies a run, 4 seconds apart; 150 a day on question videos and 50 a day on birthday posts, counted apart. The player list is unicornergame.lol/bot/birthdays.json (Wikidata, best known first).
 //
 // Secrets (Supabase → Edge Functions → Secrets):
 //   IG_TOKEN    the access token from the Meta app. Two kinds work:
@@ -29,7 +29,8 @@ const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SE
 const DRY = Deno.env.get("DRY_RUN") === "1";
 const KEYWORD = (Deno.env.get("IG_KEYWORD") || "birthday").toLowerCase();
 // separate daily allowances, so a busy birthday post never uses up the answers on the question videos
-const PER_RUN = 20, QUIZ_DAY = 400, BDAY_DAY = 150;
+// gentle pace (Meta blocked the app once after a burst): a few replies a run, a pause between them
+const PER_RUN = 5, QUIZ_DAY = 150, BDAY_DAY = 50, GAP_MS = 4000;
 // when the matching rules last changed: comments skipped before this are looked at once more
 const RULES_FROM = "2026-12-10T14:30:00Z";
 
@@ -216,8 +217,11 @@ async function token(): Promise<string> {
   return t;
 }
 
-Deno.serve(async () => {
+Deno.serve(async (req: Request) => {
   try {
+    // {"check":true}: only test that Instagram answers (no comments read, nothing posted)
+    const body = await req.json().catch(() => ({}));
+    if (body && body.check) { const me = await ig(`/${ME}?fields=username`, await token()); return Response.json({ ok: true, username: me.username }) }
     const birthdays: Record<string, [string, number, boolean][]> = await (await fetch("https://unicornergame.lol/bot/birthdays.json")).json();
     const reels: Record<string, { answers: [string, string[], number][] }> = await (await fetch("https://unicornergame.lol/bot/reel-answers.json")).json().catch(() => ({}));
     // a post is a question video when its caption's first line matches one (letters and digits only, so emoji and spacing don't matter)
@@ -262,7 +266,7 @@ Deno.serve(async () => {
             const key = dt ? `${String(dt[0]).padStart(2, "0")}-${String(dt[1]).padStart(2, "0")}` : null;
             text = dt && key ? reply(dt[0], dt[1], dt[2], birthdays[key] || [], c.id, c.text || "") : null;
           }
-          if (text && !DRY) await ig(`/${c.id}/replies?message=${encodeURIComponent(text)}`, tk, { method: "POST" });
+          if (text && !DRY) { await ig(`/${c.id}/replies?message=${encodeURIComponent(text)}`, tk, { method: "POST" }); await new Promise((r) => setTimeout(r, GAP_MS)) }
           // comments with no date are saved too (reply null), so they aren't read again every 10 minutes
           await db.from("ig_replies").upsert({ comment_id: c.id, media_id: post.id, comment: (c.text || "").slice(0, 300), reply: text, dry: DRY, created_at: new Date().toISOString() });
           if (text) { budget[kind]--; done.push({ comment: c.text, reply: text }) }
