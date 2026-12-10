@@ -5,7 +5,7 @@
 //
 // Only looks at posts from the last 30 days whose caption contains IG_KEYWORD (default "birthday"), replies once per
 // comment (and never to one you already answered yourself), skips comments without a date or with a date that could be read both ways (03/04), and stops at
-// 20 replies a run and 200 a day. The player list is unicornergame.lol/bot/birthdays.json (Wikidata, best known first).
+// 20 replies a run; 400 a day on question videos and 150 a day on birthday posts, counted apart. The player list is unicornergame.lol/bot/birthdays.json (Wikidata, best known first).
 //
 // Secrets (Supabase → Edge Functions → Secrets):
 //   IG_TOKEN    the access token from the Meta app. Two kinds work:
@@ -28,7 +28,8 @@ const ME = IG_USER_ID || "me";
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 const DRY = Deno.env.get("DRY_RUN") === "1";
 const KEYWORD = (Deno.env.get("IG_KEYWORD") || "birthday").toLowerCase();
-const PER_RUN = 20, PER_DAY = 200;
+// separate daily allowances, so a busy birthday post never uses up the answers on the question videos
+const PER_RUN = 20, QUIZ_DAY = 400, BDAY_DAY = 150;
 // when the matching rules last changed: comments skipped before this are looked at once more
 const RULES_FROM = "2026-12-10T14:30:00Z";
 
@@ -226,17 +227,22 @@ Deno.serve(async () => {
     const tk = await token();
     const me = await ig(`/${ME}?fields=username`, tk);
     const since = new Date(Date.now() - 864e5).toISOString();
-    // the daily limit counts replies sent, not every comment read (skipped ones are saved too)
-    const { count: today } = await db.from("ig_replies").select("comment_id", { count: "exact", head: true }).gte("created_at", since).eq("dry", DRY).not("reply", "is", null);
-    let budget = Math.min(PER_RUN, PER_DAY - (today || 0));
+    // the daily limits count replies sent in the last 24 hours (skipped comments are saved too, with no reply);
+    // birthday replies all carry a 🎂, so the two kinds are counted apart
+    const sent = (bday: boolean) => { const q = db.from("ig_replies").select("comment_id", { count: "exact", head: true }).gte("created_at", since).eq("dry", DRY).not("reply", "is", null);
+      return bday ? q.ilike("reply", "%🎂%") : q.not("reply", "ilike", "%🎂%") };
+    const [{ count: bdays }, { count: quizzes }] = await Promise.all([sent(true), sent(false)]);
+    const budget: Record<string, number> = { quiz: Math.min(PER_RUN, QUIZ_DAY - (quizzes || 0)), bday: Math.min(PER_RUN, BDAY_DAY - (bdays || 0)) };
     const done: unknown[] = [];
-    if (budget <= 0) return Response.json({ dry: DRY, note: "daily limit reached", done });
+    if (budget.quiz <= 0 && budget.bday <= 0) return Response.json({ dry: DRY, note: "daily limits reached", done });
 
     const media = await ig(`/${ME}/media?fields=id,caption,timestamp&limit=25`, tk);
     const posts = (media.data || []).filter((p: any) => ((p.caption || "").toLowerCase().includes(KEYWORD) || quizOf(p)) && Date.now() - Date.parse(p.timestamp) < 30 * 864e5);
+    posts.sort((x: any, y: any) => (quizOf(y) ? 1 : 0) - (quizOf(x) ? 1 : 0));   // question videos first
     for (const post of posts) {
+      const kind = quizOf(post) ? "quiz" : "bday";
       let url = `/${post.id}/comments?fields=id,text,username,timestamp,replies{username}&limit=50`;
-      while (url && budget > 0) {
+      while (url && budget[kind] > 0) {
         const page = await ig(url, tk);
         // skip our own comments, and comments we already answered by hand (a reply from our account under them)
         const ours = (c: any) => (c.replies?.data || []).some((x: any) => x.username === me.username);
@@ -246,7 +252,7 @@ Deno.serve(async () => {
         const { data: seen } = await db.from("ig_replies").select("comment_id,reply,created_at").eq("dry", DRY).in("comment_id", list.map((c: any) => c.id));
         const skip = new Set((seen || []).filter((s: any) => s.reply || s.created_at >= RULES_FROM).map((s: any) => s.comment_id));
         for (const c of list) {
-          if (budget <= 0) break;
+          if (budget[kind] <= 0) break;
           if (skip.has(c.id)) continue;
           const quiz = quizOf(post);
           let text: string | null = null;
@@ -259,12 +265,12 @@ Deno.serve(async () => {
           if (text && !DRY) await ig(`/${c.id}/replies?message=${encodeURIComponent(text)}`, tk, { method: "POST" });
           // comments with no date are saved too (reply null), so they aren't read again every 10 minutes
           await db.from("ig_replies").upsert({ comment_id: c.id, media_id: post.id, comment: (c.text || "").slice(0, 300), reply: text, dry: DRY, created_at: new Date().toISOString() });
-          if (text) { budget--; done.push({ comment: c.text, reply: text }) }
+          if (text) { budget[kind]--; done.push({ comment: c.text, reply: text }) }
         }
         url = page.paging?.next ? page.paging.next.replace(/^https:\/\/graph\.(instagram|facebook)\.com\/v[\d.]+/, "").replace(/([?&])access_token=[^&]+&?/, "$1") : "";
       }
     }
-    return Response.json({ dry: DRY, posts: posts.length, replied: done.length, done });
+    return Response.json({ dry: DRY, posts: posts.length, replied: done.length, left: budget, done });
   } catch (e) {
     return Response.json({ error: String((e as Error).message || e) }, { status: 500 });
   }
