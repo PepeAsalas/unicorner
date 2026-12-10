@@ -89,9 +89,15 @@ def tts(lines, out):
             body = json.dumps({'text': l, 'model_id': 'eleven_multilingual_v2',
                                'voice_settings': {'stability': 0.25, 'similarity_boost': 0.85, 'style': 0.75, 'use_speaker_boost': True,
                                                                   'speed': float(os.environ.get('EL_SPEED', '1.0'))}}).encode()
-            req = urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{EL_VOICE}?output_format=mp3_44100_128', data=body,
-                                         headers={'xi-api-key': key, 'Content-Type': 'application/json'})
-            open(f'{out}/r{i}.mp3', 'wb').write(urllib.request.urlopen(req, timeout=90).read())
+            # cached by text + settings, so a re-render never pays for the same line twice
+            import hashlib
+            cdir = os.path.expanduser('~/.cache/unicorner-tts'); os.makedirs(cdir, exist_ok=True)
+            cf = os.path.join(cdir, hashlib.sha1(body + EL_VOICE.encode()).hexdigest() + '.mp3')
+            if not os.path.exists(cf):
+                req = urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{EL_VOICE}?output_format=mp3_44100_128', data=body,
+                                             headers={'xi-api-key': key, 'Content-Type': 'application/json'})
+                open(cf + '.part', 'wb').write(urllib.request.urlopen(req, timeout=90).read()); os.replace(cf + '.part', cf)
+            shutil.copy(cf, f'{out}/r{i}.mp3')
             subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{out}/r{i}.mp3', '-af', EL_FX + ',' + trim, '-ac', '1', '-sample_fmt', 's16', f'{out}/t{i}.wav'], check=True)
         return
     except Exception as e:

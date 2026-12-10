@@ -59,6 +59,11 @@ def gapfill(shots):
 def finish(a, tmp, recs_, Q, items, clips, starts, events, cap_idx, hi, extra=None):
     """Horacio's mouth and the captions from the voice, render the comp frame by frame, mix the sound, encode."""
     dur = Q['dur']
+    # never two lines at once
+    sp = sorted((t0, t0 + len(x) / SR, i) for i, (t0, x) in enumerate(zip(starts, clips)))
+    for (a0, a1_, i), (b0, _, j) in zip(sp, sp[1:]):
+        if b0 < a1_ - 0.02:
+            raise SystemExit(f'voice lines overlap: {items[i][0]!r} ends {a1_:.2f}s, {items[j][0]!r} starts {b0:.2f}s')
     vob = np.zeros(int(SR * (dur + 0.5)))
     for t0, x in zip(starts, clips):
         Mq.put(vob, x, t0)
@@ -224,7 +229,8 @@ def main():
         return at + (to - frm) / speed
     CARD = [10, 135, 370, 440]   # the question card on the phone, CSS px
     # 0: the hook over the real question screen, dimmed
-    t = shot('r1', m1['question'] + 0.2, m1['question'] + 0.25, 0, 'phone', 0.025, dim=0.6)
+    h0 = max(2.0, d[0] + 0.4)   # the hook holds until the line is finished
+    t = shot('r1', m1['question'] + 0.2, m1['question'] + 0.25, 0, 'phone', 0.05 / h0, dim=0.6)
     starts[0] = 0.25
     titles.append([0.1, t, [['LOVE KRILLION?', 150, 'gold'], ["YOU'LL LOVE THE", 96, 'cream'], ['FOOTBALL VERSION', 104, 'cream']], 760, True])
     poses.append([0, t, 'wink'])
@@ -232,6 +238,7 @@ def main():
     a1 = t
     t = shot('r1', m1['home'] - 0.1, m1['question'] + 0.3, t)
     starts[1] = a1 + 0.1
+    t = max(t, starts[1] + d[1] + 0.1)
     taps.append(dict(rec='r1', t=a1 + (m1['tap-play'] - (m1['home'] - 0.1)), x=r1['boxes']['play']['x'] + r1['boxes']['play']['width'] / 2, y=r1['boxes']['play']['y'] + r1['boxes']['play']['height'] / 2))
     # 2: close on the question; the hand taps the box, types, taps SUBMIT
     a2 = t
@@ -241,9 +248,10 @@ def main():
     for k, b in (('tap-input', 'inp'), ('tap-submit', 'sub')):
         bx = r1['boxes'][b]
         taps.append(dict(rec='r1', t=a2 + (m1[k] - (m1['question'] + 0.3)) / sp, x=bx['x'] + bx['width'] * (0.3 if b == 'inp' else 0.5), y=bx['y'] + bx['height'] / 2))
-    # 3: the reveal: tap-in
-    a3 = t
+    # 3: the reveal: tap-in (not before the question has been read out)
     rs = 1.5
+    t = max(t, starts[2] + d[2] + 0.2 - 2.0 / rs)
+    a3 = t
     t = shot('r1', m1['tap-submit'] + 0.35, m1['tap-submit'] + 4.0, t, 'zoom', rs, crop=CARD)
     starts[3] = a3 + (2.0 / rs)
     starts[4] = starts[3] + d[3] + 0.1
