@@ -115,7 +115,7 @@ const COMMON = new Set("about above after again against answer answers banger br
 // players named in the comment, in the order they appear: a full name or alias, or a surname (4+ letters) no other answer
 // shares. A name two answers share ("Ronaldo", "Danilo") counts for neither, and a name inside a longer one that matched
 // ("Ronaldo" inside "Cristiano Ronaldo") doesn't count either.
-function namedPlayers(comment, answers) {
+function namedPlayers(comment, answers, known = { last: new Set(), owners: {} }) {
   const c = words(comment), uses = {};
   const keys = answers.map(([n, al]) => {
     const w = words(n).trim().split(" "), l = w[w.length - 1];
@@ -147,6 +147,10 @@ function namedPlayers(comment, answers) {
       if (at < 0) continue;
       // a surname or short alias with an unknown capitalised name beside it may be someone else: leave it to the owner
       if (k !== words(n) && strangerNextTo(k, own)) continue;
+      // a bare surname of one of our little-known players (85+ points) that another footballer also carries is left alone:
+      // "Vinicius" means Vinícius Júnior, not Carlos Vinícius. A famous one ("Henry", "Vieira") is clear enough.
+      const kt = k.trim(), full = words(n).trim();
+      if (answers[i][2] >= 85 && !kt.includes(" ") && kt !== full && !answers[i][1].some((al) => words(al).trim() === kt) && (known.owners[kt] || []).some((o) => o !== full)) continue;
       hits.push({ at, end: at + k.length, n, pts });
     }
   });
@@ -155,13 +159,14 @@ function namedPlayers(comment, answers) {
   const exact = new Set(hits.map((h) => h.n)), taken = new Set(Object.keys(uses).map((k) => k.trim()));
   for (const tk of toks) {
     const w = tk.n;
-    if (w.length < 5 || w.includes(" ") || COMMON.has(w) || taken.has(w)) continue;
+    // a word that is itself another footballer's name (from the birthday list) is never "corrected" into one of ours
+    if (w.length < 5 || w.includes(" ") || COMMON.has(w) || taken.has(w) || known.last.has(w)) continue;
     let best = 9, who = [];
     answers.forEach(([n, , pts], i) => {
       for (const k of keys[i]) {
         const kw = k.trim();
         if (kw.includes(" ") || kw.length < 5 || uses[k] > 1) continue;
-        const lim = kw.length >= 8 ? 2 : 1, dd = typoDist(w, kw);
+        const lim = kw.length >= 9 ? 2 : 1, dd = typoDist(w, kw);   // two typos only on long names (Savinho is not Sylvinho)
         if (dd > lim) continue;
         if (dd < best) { best = dd; who = [[n, pts]] } else if (dd === best && !who.some((x) => x[0] === n)) who.push([n, pts]);
       }
@@ -181,8 +186,8 @@ const ONE = {
   85: [(n) => `${n}: BICYCLE KICK 🚲 85 points! Proper deep cut.`, (n) => `Bicycle kick! 🩷 ${n} = 85 points. Respect.`],
   100: [(n) => `${n}: SCREAMER 🚀 100 points! Hardly anyone gets that one.`, (n) => `SCREAMER!!! 🚀 ${n} = the full 100 points. Ball knowledge.`],
 };
-function scoreReply(comment, answers, seed) {
-  const named = namedPlayers(comment, answers).slice(0, 3);
+function scoreReply(comment, answers, seed, known) {
+  const named = namedPlayers(comment, answers, known).slice(0, 3);
   if (!named.length) return null;
   const k = [...seed].reduce((a, ch) => a + ch.charCodeAt(0), 0);
   if (named.length === 1) { const [n, p] = named[0], t = ONE[p] || ONE[85]; return t[k % t.length](n) }
@@ -228,8 +233,28 @@ Deno.serve(async (req: Request) => {
     const capKey = (x: string) => norm((x || "").split("\n")[0] || "").replace(/[^a-z0-9]+/g, "");
     const byKey: Record<string, any> = {}; for (const k in reels) byKey[capKey(k)] = reels[k];
     const quizOf = (p: any) => byKey[capKey(p.caption || "")];
+    // surnames and one-word names of ~4,400 well-known footballers, so a real player's name isn't read as a typo
+    const KNOWN = { last: new Set<string>(), owners: {} as Record<string, string[]> };
+    for (const day in birthdays) for (const pl of birthdays[day]) { const f = words(pl[0]).trim(), w = f.split(" "); KNOWN.last.add(w[w.length - 1]); for (const x of w) if (x.length >= 4) (KNOWN.owners[x] ||= []).push(f) }
     const tk = await token();
     const me = await ig(`/${ME}?fields=username`, tk);
+    // {"dedupe":true}: delete our own repeated replies (the same text twice under one comment), keeping the first
+    if (body && body.dedupe) {
+      const media = await ig(`/${ME}/media?fields=id,caption,timestamp&limit=25`, tk), removed: unknown[] = [];
+      for (const post of (media.data || []).filter((p: any) => Date.now() - Date.parse(p.timestamp) < 30 * 864e5)) {
+        let url = `/${post.id}/comments?fields=id,text,replies{id,username,text,timestamp}&limit=50`;
+        while (url) {
+          const page = await ig(url, tk);
+          for (const c of page.data || []) {
+            const mine = (c.replies?.data || []).filter((x: any) => x.username === me.username).sort((a: any, b: any) => Date.parse(a.timestamp) - Date.parse(b.timestamp));
+            const kept = new Set<string>();
+            for (const r of mine) { if (!kept.has(r.text)) { kept.add(r.text); continue } await ig(`/${r.id}`, tk, { method: "DELETE" }); removed.push({ comment: c.text, reply: r.text }); await new Promise((z) => setTimeout(z, 1500)) }
+          }
+          url = page.paging?.next ? page.paging.next.replace(/^https:\/\/graph\.(instagram|facebook)\.com\/v[\d.]+/, "").replace(/([?&])access_token=[^&]+&?/, "$1") : "";
+        }
+      }
+      return Response.json({ dedupe: true, removed: removed.length, list: removed });
+    }
     const since = new Date(Date.now() - 864e5).toISOString();
     // the daily limits count replies sent in the last 24 hours (skipped comments are saved too, with no reply);
     // birthday replies all carry a 🎂, so the two kinds are counted apart
@@ -258,17 +283,27 @@ Deno.serve(async (req: Request) => {
         for (const c of list) {
           if (budget[kind] <= 0) break;
           if (skip.has(c.id)) continue;
+          // claim the comment in the database first: if two runs overlap, only the one that claims it replies
+          let claimed = false;
+          if ((seen || []).some((x: any) => x.comment_id === c.id)) {
+            const { data: got } = await db.from("ig_replies").update({ created_at: new Date().toISOString() }).eq("comment_id", c.id).eq("dry", DRY).is("reply", null).lt("created_at", RULES_FROM).select("comment_id");
+            claimed = !!(got && got.length);
+          } else {
+            const { error } = await db.from("ig_replies").insert({ comment_id: c.id, media_id: post.id, comment: (c.text || "").slice(0, 300), reply: null, dry: DRY });
+            claimed = !error;
+          }
+          if (!claimed) continue;
           const quiz = quizOf(post);
           let text: string | null = null;
-          if (quiz) text = scoreReply(c.text || "", quiz.answers, c.id);
+          if (quiz) text = scoreReply(c.text || "", quiz.answers, c.id, KNOWN);
           else {
             const dt = readDate(c.text || "");
             const key = dt ? `${String(dt[0]).padStart(2, "0")}-${String(dt[1]).padStart(2, "0")}` : null;
             text = dt && key ? reply(dt[0], dt[1], dt[2], birthdays[key] || [], c.id, c.text || "") : null;
           }
           if (text && !DRY) { await ig(`/${c.id}/replies?message=${encodeURIComponent(text)}`, tk, { method: "POST" }); await new Promise((r) => setTimeout(r, GAP_MS)) }
-          // comments with no date are saved too (reply null), so they aren't read again every 10 minutes
-          await db.from("ig_replies").upsert({ comment_id: c.id, media_id: post.id, comment: (c.text || "").slice(0, 300), reply: text, dry: DRY, created_at: new Date().toISOString() });
+          // comments with nothing to answer stay saved with no reply, so they aren't read again every 10 minutes
+          if (text) await db.from("ig_replies").update({ reply: text }).eq("comment_id", c.id).eq("dry", DRY);
           if (text) { budget[kind]--; done.push({ comment: c.text, reply: text }) }
         }
         url = page.paging?.next ? page.paging.next.replace(/^https:\/\/graph\.(instagram|facebook)\.com\/v[\d.]+/, "").replace(/([?&])access_token=[^&]+&?/, "$1") : "";
