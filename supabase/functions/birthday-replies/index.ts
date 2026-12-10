@@ -115,6 +115,7 @@ const COMMON = new Set("about above after again against answer answers banger br
 // players named in the comment, in the order they appear: a full name or alias, or a surname (4+ letters) no other answer
 // shares. A name two answers share ("Ronaldo", "Danilo") counts for neither, and a name inside a longer one that matched
 // ("Ronaldo" inside "Cristiano Ronaldo") doesn't count either.
+const kt0 = (k) => { const w = k.trim().split(" "); return w[w.length - 1] };
 function namedPlayers(comment, answers, known = { last: new Set(), owners: {} }) {
   const c = words(comment), uses = {};
   const keys = answers.map(([n, al]) => {
@@ -147,6 +148,8 @@ function namedPlayers(comment, answers, known = { last: new Set(), owners: {} })
       if (at < 0) continue;
       // a surname or short alias with an unknown capitalised name beside it may be someone else: leave it to the owner
       if (k !== words(n) && strangerNextTo(k, own)) continue;
+      // part of another real footballer's full name in the comment ("Alex" in "Alex Telles") is not our player
+      if ((known.owners[kt0(k)] || []).some((o) => o !== words(n).trim() && o.includes(" ") && c.includes(" " + o + " ") && !words(n).includes(" " + o + " "))) continue;
       // a bare surname of one of our little-known players (85+ points) that another footballer also carries is left alone:
       // "Vinicius" means Vinícius Júnior, not Carlos Vinícius. A famous one ("Henry", "Vieira") is clear enough.
       const kt = k.trim(), full = words(n).trim();
