@@ -188,7 +188,7 @@ def rosco(a, tmp):
     t_rule = t
     rl = max(2.6, d[7] + 0.4)
     titles.append([t, t + rl, [['A NEW ROSCO', 124, 'gold'], ['EVERY DAY', 124, 'cream'], ['COMMENT', 92, 'cream'], ['YOUR SCORE', 110, 'gold']], 760, False])
-    shots.append(dict(rec='r1', **{'from': m['done'] - 0.05}, to=m['done'], at=t, speed=0.02, dim=0.6, **FULL))
+    shots.append(dict(rec='r1', **{'from': m['done'] - 0.05}, to=m['done'], at=t, speed=0.05 / rl, dim=0.6, **FULL))
     starts[7] = t + 0.1
     t += rl
     t_end = t
