@@ -34,7 +34,7 @@ const cache={};function frameAt(rec,rt){const R=Q.recs[rec];let i=0;const f=R.fr
   if(!cache[k]){cache[k]=img(R.dir+'/f/'+String(i).padStart(5,'0')+'.jpg')}return cache[k]}
 const shotAt=t=>{let s=null;for(const x of Q.shots)if(t>=x.at&&t<x.at+(x.to-x.from)/(x.speed||1))s=x;return s};
 // where a shot puts the phone screen: [dx,dy,scale] so CSS point (x,y) lands at dx+x*scale, dy+y*scale
-function placement(s,t){const vp=Q.recs[s.rec].vp;if(s.mode==='zoom'){const[cx,cy,cw,ch]=s.crop,sc=840/cw,k=s.push?lerp(1,1.08,seg(t,s.at,s.at+(s.to-s.from)/(s.speed||1))):1;return[540-(cx+cw/2)*sc*k,760-(cy+ch/2)*sc*k,sc*k]}
+function placement(s,t){const vp=Q.recs[s.rec].vp;if(s.mode==='zoom'){const[cx,cy,cw,ch]=s.crop,sc=(s.w||840)/cw,k=s.push?lerp(1,1.08,seg(t,s.at,s.at+(s.to-s.from)/(s.speed||1))):1;return[540-(cx+cw/2)*sc*k,(s.cy||760)-(cy+ch/2)*sc*k,sc*k]}
   const sc=1180/vp.height;return[540-vp.width*sc/2,170,sc]}
 async function screen(t){const s=shotAt(t);if(!s)return null;const rt=s.from+(t-s.at)*(s.speed||1),im=frameAt(s.rec,rt);
   if(!im.complete||!im.naturalWidth)await new Promise(r=>{im.onload=r;im.onerror=r});const vp=Q.recs[s.rec].vp,[dx,dy,sc]=placement(s,t);
@@ -55,7 +55,7 @@ function hand(t,P){if(!P||!Q.taps)return;const se=P.s.at+(P.s.to-P.s.from)/(P.s.
 
 // Horacio, bottom left, talking with the voice
 const HF={};['idle-1','idle-2','talk-2','point','excited','surprised','wink','laugh'].forEach(n=>HF[n]=img('../../rosco/host/'+n+'.png'));
-function horacio(t){if(t>=T_END)return;const m=(Q.mouth||[])[Math.round(t*FPS)]||0;let pose=m?'talk-2':'idle-1';if(!m&&(t%3.2)<0.12)pose='idle-2';
+function horacio(t){if(t>=T_END)return;if(Q.hostOnDim){const s=shotAt(t);if(s&&!s.dim)return}const m=(Q.mouth||[])[Math.round(t*FPS)]||0;let pose=m?'talk-2':'idle-1';if(!m&&(t%3.2)<0.12)pose='idle-2';
   for(const[a,b,p]of Q.poses||[])if(t>=a&&t<b)pose=m&&p!=='excited'?pose:p;
   const i=HF[pose],S=4.6,x=6,y=1330+Math.sin(t*2)*4,e=spring(t,0.15,12,.5);if(!i||!i.naturalWidth||e<=0)return;g.save();g.imageSmoothingEnabled=false;g.globalAlpha=clamp(e*2);
   g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.ellipse(x+32*S,y+64*S,26*S,4*S,0,0,7);g.fill();g.drawImage(i,x,y,64*S,64*S);g.restore()}
@@ -73,6 +73,9 @@ function rewind(t){if(!Q.rewind)return;const[a,b]=Q.rewind;if(t<a||t>b)return;co
 // confetti on the screamer
 function confetti(t){if(!Q.confetti)return;const a=Q.confetti;if(t<a||t>a+2.4)return;const q=t-a;
   for(let i=0;i<70;i++){const x=540+Math.cos(i*2.39)*(80+q*520*(0.5+(i%7)/7)),y=760+Math.sin(i*2.39)*q*300+q*q*700-120,s=12+(i%3)*6;g.fillStyle=['#ffd23f','#ff7ac8','#7fe0a8','#b48cff','#fbf6e8'][i%5];g.globalAlpha=Math.max(0,1-q/2.4);g.fillRect(Math.round(x/6)*6,Math.round(y/6)*6,s,s)}g.globalAlpha=1}
+
+// a quick colour flash on a big moment (Q.flash: [[t, colour]])
+function flash(t){for(const[a,col]of Q.flash||[]){if(t<a||t>a+0.45)continue;const q=seg(t,a,a+0.45);g.fillStyle=C[col]||col;g.globalAlpha=0.45*(1-q);g.fillRect(0,0,W,H);g.globalAlpha=1}}
 
 // the end: the site's pitch, the logo, the unicorn trying on skins (shared with the other templates)
 const SKINS=['leopard','ocean','sunset','zebra','ice','gold'].map(id=>KITS.find(k=>k.id===id)).filter(Boolean),SKIN_T=0.3;
@@ -95,10 +98,10 @@ function end(t){if(t<T_END)return;g.imageSmoothingEnabled=false;const sw=outC(se
 
 // captions, a word at a time
 function captions(t){if(t>=T_END||!Q.words||!Q.words.length)return;let cur=null;for(const w of Q.words){if(w[0]<=t)cur=w;else break}if(!cur||t-cur[0]>0.8)return;
-  const k=spring(t,cur[0],22,.5);g.save();g.translate(540,1250);g.scale(0.7+0.3*k,0.7+0.3*k);txt(cur[1].toUpperCase(),0,0,{size:78,color:cur[2]?C.gold:'#fff',stroke:16,shadow:6});g.restore()}
+  const k=spring(t,cur[0],22,.5);g.save();g.translate(540,Q.capY||1250);g.scale(0.7+0.3*k,0.7+0.3*k);txt(cur[1].toUpperCase(),0,0,{size:78,color:cur[2]?C.gold:'#fff',stroke:16,shadow:6});g.restore()}
 
 async function seek(t){g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);
-  if(t<T_END+0.3){stadium(t);const P=await screen(t);confetti(t);rewind(t);titles(t);horacio(t);hand(t,P);captions(t)}end(t)}
+  if(t<T_END+0.3){stadium(t);const P=await screen(t);flash(t);confetti(t);rewind(t);titles(t);horacio(t);hand(t,P);captions(t)}end(t)}
 window.__meta={dur:DUR,fps:FPS,w:W,h:H};
 window.__seek=async t=>{await seek(t);return true};
 const ld=i=>new Promise(r=>{if(i.complete&&i.naturalWidth)r();else{i.onload=r;i.onerror=r}});
