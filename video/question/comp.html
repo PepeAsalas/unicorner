@@ -103,7 +103,7 @@ function redPulse(t){if(t<T_TIME-3||t>T_TIME+0.4)return;const ph=(t-(T_TIME-3))%
   const vg=g.createRadialGradient(540,960,500,540,960,1200);vg.addColorStop(0,'rgba(200,40,40,0)');vg.addColorStop(1,`rgba(220,40,40,${a})`);g.fillStyle=vg;g.fillRect(0,0,W,H)}
 
 // the end: the site's mowed pitch, the logo box, the default unicorn galloping in, trying on skins, back to default
-const SKINS=['fire','galaxy','leopard','stripes','ice','gold'].map(id=>KITS.find(k=>k.id===id)).filter(Boolean),SKIN_T=0.3;
+const SKINS=['leopard','ocean','sunset','zebra','ice','gold'].map(id=>KITS.find(k=>k.id===id)).filter(Boolean),SKIN_T=0.3;
 function uni(x,y,S,f,kit=null){const F=FRAMES[f];for(let r=0;r<F.length;r++)for(let c=0;c<F[r].length;c++){const ch=F[r][c];if(ch==='.')continue;g.fillStyle=kitColor(ch,c,r,kit);g.fillRect(x+c*S,y+r*S,S,S)}}
 function end(t){if(t<T_END)return;g.imageSmoothingEnabled=false;const sw=outC(seg(t,T_END,T_END+0.25));
   g.save();g.beginPath();g.rect(0,H*(1-sw),W,H*sw);g.clip();g.fillStyle='#1f5e39';g.fillRect(0,0,W,H);

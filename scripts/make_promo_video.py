@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Game promo videos: the real game recorded on the site, cut into shots, Horacio presenting, his pixel hand tapping.
-Daily 5 ("Love Krillion? This is the football version"): Ballon d'Or question, Cristiano Ronaldo = tap-in,
-rewind, Michael Owen = SCREAMER.
+Daily 5 ("Love Krillion? You'll love the football version"): Brazilians in the Premier League, Roberto Firmino =
+tap-in, rewind, Fábio Rochemback = SCREAMER.
 
 usage: python3 scripts/make_promo_video.py daily5 --out reels/promo-daily5.mp4 [--free]
 --free: Kokoro voices (mock-ups). Otherwise Horacio is ElevenLabs Chris. Player names in their own language (CLAUDE.md).
@@ -16,8 +16,8 @@ import make_wavelength_video as Mw  # noqa: E402
 ROOT, SR = Mq.ROOT, Mq.SR
 
 
-def record(out, answer):
-    subprocess.run(['node', os.path.join(ROOT, 'scripts', 'promo_record_daily.js'), out, answer], check=True)
+def record(out, answer, qid, kit):
+    subprocess.run(['node', os.path.join(ROOT, 'scripts', 'promo_record_daily.js'), out, answer, qid, kit], check=True)
     d = json.load(open(os.path.join(out, 'frames.json')))
     f0 = d['frames'][0]
     d['m'] = {k: v - f0 for k, v in d['marks'].items()}
@@ -32,11 +32,13 @@ def main():
     ap.add_argument('--free', action='store_true')
     a = ap.parse_args()
     tmp = tempfile.mkdtemp(prefix='promo-')
-    r1 = record(os.path.join(tmp, 'r1'), 'Cristiano Ronaldo')
-    r2 = record(os.path.join(tmp, 'r2'), 'Michael Owen')
+    # a question people love (Brazilians in the Premier League), a well-known tap-in and a deep-cut screamer,
+    # each take with the game's unicorn in a different skin
+    r1 = record(os.path.join(tmp, 'r1'), 'Roberto Firmino', 'w109', 'leopard')
+    r2 = record(os.path.join(tmp, 'r2'), 'Fábio Rochemback', 'w109', 'gold')
     H = lambda s: (s, 'H', 'en-us')
-    items = [H('Love Krillion? This is the football version!'), H('Five football questions, every day.'), H("Name a player who won the Ballon d'Or."),
-             ('Cristiano Ronaldo?', 'pm_alex', 'pt-br'), H('Tap-in. Ten points.'), H('But!'), H('Michael Owen?'),
+    items = [H("Love Krillion? You'll love the football version!"), H('Five football questions, every day.'), H('Name a player from Brazil who played in the Premier League.'),
+             ('Roberto Firmino?', 'pm_alex', 'pt-br'), H('Tap-in. Ten points.'), H('But!'), ('Fábio Rochemback?', 'pm_alex', 'pt-br'),
              H('Screamer! A hundred points!'), H('The rarer your answer, the more you score!'), H('Unicorner. Free, every day. Link in bio!')]
     if a.free:
         Mw.kokoro(items, os.path.join(tmp, 'vo'))
@@ -63,7 +65,7 @@ def main():
     # 0: the hook over the real question screen, dimmed
     t = shot('r1', m1['question'] + 0.2, m1['question'] + 0.25, 0, 'phone', 0.025, dim=0.6)
     starts[0] = 0.25
-    titles.append([0.1, t, [['LOVE KRILLION?', 150, 'gold'], ['THIS IS THE', 96, 'cream'], ['FOOTBALL VERSION', 104, 'cream']], 760, True])
+    titles.append([0.1, t, [['LOVE KRILLION?', 150, 'gold'], ["YOU'LL LOVE THE", 96, 'cream'], ['FOOTBALL VERSION', 104, 'cream']], 760, True])
     poses.append([0, t, 'wink'])
     # 1: the home page, the hand taps PLAY
     a1 = t
