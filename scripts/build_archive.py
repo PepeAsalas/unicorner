@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build the public question archive: one page per Daily 5 question and one page per day, in English, Spanish and
-Brazilian Portuguese, for every day at least ARCHIVE_DELAY days old (newer days stay part of Infinity mode).
+Brazilian Portuguese, for every day at least ARCHIVE_DELAY days old (newer days stay in the Archive).
 
   /questions/<slug>/        /es/preguntas/<slug>/        /pt/perguntas/<slug>/     every valid answer to one question
   /answers/<day>/           /es/respuestas/<day>/        /pt/respostas/<day>/      that day's five questions
@@ -40,7 +40,7 @@ L = {
    d_h1='Unicorner answers · {d}', d_lead='The five questions of the daily football trivia game on {d}, with every valid answer.',
    idx_title='Football trivia questions with every answer | Unicorner archive', idx_h1='Question archive',
    idx_desc='{n} football trivia questions from Unicorner\'s daily game, each with its complete list of valid answers: squads, clubs, managers, stadiums and countries.',
-   idx_lead='Every Daily 5 question from more than {k} days ago, with its full list of answers. Newer questions are part of Infinity mode.',
+   idx_lead='Every Daily 5 question from more than {k} days ago, with its full list of answers. Newer questions are in the Archive.',
    types={'player': 'Players', 'club': 'Clubs', 'manager': 'Managers', 'country': 'Countries', 'stadium': 'Stadiums'},
    prev='◀ Previous day', next='Next day ▶', archive='Question archive', back='Back to Unicorner'),
  'es': dict(home='/es/', qdir='es/preguntas', ddir='es/respuestas', html='es', locale='es_ES',
@@ -57,7 +57,7 @@ L = {
    d_h1='Respuestas de Unicorner · {d}', d_lead='Las cinco preguntas del juego diario de fútbol del {d}, con todas las respuestas válidas.',
    idx_title='Preguntas de fútbol con todas las respuestas | Archivo de Unicorner', idx_h1='Archivo de preguntas',
    idx_desc='{n} preguntas de fútbol del juego diario de Unicorner, cada una con su lista completa de respuestas válidas: plantillas, clubes, entrenadores, estadios y selecciones.',
-   idx_lead='Todas las preguntas del Daily 5 de hace más de {k} días, con su lista completa de respuestas. Las más recientes son parte del Modo Infinito.',
+   idx_lead='Todas las preguntas del Daily 5 de hace más de {k} días, con su lista completa de respuestas. Las más recientes están en el Archivo.',
    types={'player': 'Jugadores', 'club': 'Clubes', 'manager': 'Entrenadores', 'country': 'Selecciones', 'stadium': 'Estadios'},
    prev='◀ Día anterior', next='Día siguiente ▶', archive='Archivo de preguntas', back='Volver a Unicorner'),
  'pt': dict(home='/pt/', qdir='pt/perguntas', ddir='pt/respostas', html='pt-BR', locale='pt_BR',
@@ -74,7 +74,7 @@ L = {
    d_h1='Respostas do Unicorner · {d}', d_lead='As cinco perguntas do quiz diário de futebol de {d}, com todas as respostas válidas.',
    idx_title='Perguntas de futebol com todas as respostas | Arquivo do Unicorner', idx_h1='Arquivo de perguntas',
    idx_desc='{n} perguntas de futebol do jogo diário do Unicorner, cada uma com a lista completa de respostas válidas: elencos, clubes, técnicos, estádios e seleções.',
-   idx_lead='Todas as perguntas do Diário 5 de mais de {k} dias atrás, com a lista completa de respostas. As mais recentes fazem parte do Modo Infinito.',
+   idx_lead='Todas as perguntas do Diário 5 de mais de {k} dias atrás, com a lista completa de respostas. As mais recentes estão no Arquivo.',
    types={'player': 'Jogadores', 'club': 'Clubes', 'manager': 'Técnicos', 'country': 'Seleções', 'stadium': 'Estádios'},
    prev='◀ Dia anterior', next='Próximo dia ▶', archive='Arquivo de perguntas', back='Voltar ao Unicorner'),
 }

@@ -50,7 +50,7 @@ forgotten and you score more than with the obvious pick.</p>
 <li><strong>Millions:</strong> start with 1,000,000 and spread it over the answers to eight questions. Only the money on the right answer stays.</li>
 <li><strong>Duels:</strong> one-on-one matches against a friend or another player. Rare answers hit harder.</li>
 <li><strong>Chairman:</strong> an idle game where you build a football club from a muddy pitch to a golden stadium.</li>
-<li><strong>Infinity:</strong> an optional paid mode with every past daily question and every past Rosco and Millions game.</li>
+<li><strong>The Archive:</strong> every past day of every game: past Daily 5 questions without limit, plus every past Rosco, Millions, Stable Hand and In or Out. Try it free, then unlock it with an optional payment.</li>
 </ul>
 <p>Everything is in English and Spanish. The daily games are free and always will be.</p>
 
@@ -66,7 +66,7 @@ usually within a day. You can see the questions and every accepted answer from r
 
 <h2>Who makes it</h2>
 <p>Unicorner is an independent project made and run by Pepo, a football fan from Madrid, with no club, league or
-betting company behind it. It is paid for by a few ads and by the players who choose Infinity mode.</p>
+betting company behind it. It is paid for by a few ads and by the players who unlock the Archive.</p>
 
 <h2>Get in touch</h2>
 <p>Questions, ideas, corrections or partnership requests: see the <a href="/contact.html">contact page</a> or email
@@ -82,8 +82,8 @@ reply within two working days.</p>
 <li><strong>A wrong or missing answer:</strong> tell us the date, the game and the answer. You can also use the
 report button inside the game, which sends us the question automatically.</li>
 <li><strong>Your account, rankings or leagues:</strong> include the email address you signed in with.</li>
-<li><strong>Infinity mode payments, refunds or cancelling:</strong> see the <a href="/terms.html">terms</a>, or email
-us with the email address you paid with. Monthly players can also cancel themselves from the link in Infinity mode.</li>
+<li><strong>Archive payments, refunds or cancelling:</strong> see the <a href="/terms.html">terms</a>, or email
+us with the email address you paid with. Monthly players can also cancel themselves from the link in the Archive.</li>
 <li><strong>Privacy:</strong> to see or delete your data, email us; the <a href="/privacy.html">privacy policy</a>
 explains what we keep and why.</li>
 <li><strong>Question ideas, partnerships and press:</strong> always welcome.</li>
@@ -144,10 +144,11 @@ played the day's Daily 5.</p>
 <p>An idle football club game. Kick the unicorn to earn money, then spend it on your club: better pitches, stands,
 staff and finally a golden stadium. The club keeps earning while you are away.</p>
 
-<h2>Infinity mode</h2>
-<p>An optional paid mode for players who don't want to wait for tomorrow. It unlocks every question from past Daily 5
-games, shuffled, plus every past Rosco and Millions game. Archive games don't count for the rankings. The daily games
-stay free.</p>
+<h2>The Archive</h2>
+<p>Every past day of every game, for players who don't want to wait for tomorrow: questions from every past Daily 5,
+shuffled and without limit, plus every past Rosco, Millions, Stable Hand and In or Out. Try it free first (5 past
+questions a day and one past day of each game), then unlock it all with an optional payment. Archive games don't
+count for the rankings. The daily games stay free.</p>
 
 <h2>Spotted a mistake?</h2>
 <p>Use the report button in the game, or write to us from the <a href="/contact.html">contact page</a>. We fix
@@ -156,7 +157,7 @@ wrong and missing answers quickly.</p>'''
 PAGES = [
     ('about.html', 'About', 'Unicorner is a free daily football trivia site where rare answers score more. Who makes it and how the questions are written and checked.', ABOUT),
     ('contact.html', 'Contact', 'How to contact Unicorner, the free daily football trivia game: answers, accounts, payments, privacy and ideas.', CONTACT),
-    ('how-to-play.html', 'How to play', 'How to play every Unicorner game: the Daily 5, Rosco, Millions, Duels, Chairman and Infinity mode. Rules, scoring and tips.', HOW),
+    ('how-to-play.html', 'How to play', 'How to play every Unicorner game: the Daily 5, Rosco, Millions, Duels, Chairman and the Archive. Rules, scoring and tips.', HOW),
 ]
 
 for slug, title, desc, body in PAGES:

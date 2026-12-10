@@ -259,6 +259,8 @@ function end(fresh){$('game').hidden=true;const r=rule(),sc=S.score;
 
 // start
 (async()=>{try{
+  // past days are in the Archive: members, or the one free taster day picked there (test mode is the owner's)
+  if(ARCH&&!TEST&&ls('uc-inf-sub')!=='1'&&ls('uc-taste-inout')!==DAY){$('load').innerHTML=`${L('Past nights at the door are in the Archive. Your first one is free.','Las noches anteriores en la puerta están en el Archivo. La primera es gratis.','As noites anteriores na porta estão no Arquivo. A primeira é grátis.')}<br><a class="btn" style="margin-top:12px;display:inline-block" href="${ES?'/es/':PT?'/pt/':'/'}?inf=open">${L('Open the Archive','Abrir el Archivo','Abrir o Arquivo')}</a>`;return}
   const [pl,day]=await Promise.all([fetch('/inout/players.json').then(r=>r.json()),fetch('/inout/days/'+DAY+'.json').then(r=>{if(!r.ok)throw 0;return r.json()})]);
   P=pl.map(r=>{const n=r[0],k=new Set([norm(n),...r[1].map(norm)]);return{n,r,k:[...k]}});D=day;
   if(!byId[D.rule])throw 0;
