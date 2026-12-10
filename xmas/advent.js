@@ -60,7 +60,19 @@
       for (const k in srv) if ((f[k] || 0) < +srv[k]) { f[k] = +srv[k]; changed = true }
       for (const k in f) if ((+srv[k] || 0) < f[k]) srpc('advent_flakes_save', { p_day: +k, p_flakes: Math.min(30, f[k]), p_visitor: visitor() }).catch(() => { });
       if (changed) { ls('uc-adv-flakes', JSON.stringify(f)); refreshFlakes() }
+      bgsFromFlakes();
     }).catch(() => { });
+  };
+  // backgrounds follow the account: a door's best snowflakes (synced above) show whether its prize was won, so a background
+  // won on one device appears on every device you're signed in on. Penalties give 3 ❄ a goal, catch games mult ❄ a present.
+  const bgsFromFlakes = () => {
+    const f = flakes(); let got = false;
+    for (const n in DAYS) {
+      const c = DAYS[n]; if (!c.bg) continue;
+      const need = c.bg.min * (c.t === 'penalty' ? 3 : (c.mult || 1));
+      if (need <= 30 && (+f[n] || 0) >= need && grantBg(c.bg.id)) got = true;
+    }
+    if (got) try { window.ucBgRefresh?.() } catch { }
   };
   const PIECE_DAYS = [3, 9, 15, 21];
   const pieces = upTo => PIECE_DAYS.filter(n => n <= upTo && played(dateOf(n))).length;
@@ -664,6 +676,7 @@ dialog.adv-dlg{border:4px solid #000!important;border-radius:0!important;padding
     return { icon: L[0], label: L[1], game, prize: c.bg ? c.bg.need : '', seen: ls('uc-adv-seen-' + n) === '1' };
   }
   window.ucAdvent = { open, total, flakes, what };
+  bgsFromFlakes();
   setTimeout(syncFlakes, 1500);
   if (!PREVIEW) window.ucAdventRedraw?.();
 })();

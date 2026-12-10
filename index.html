@@ -1917,12 +1917,23 @@ html.ios-app a[href^="/tycoon"],html.ios-app:not(.inf-member) details.faq-inf,ht
 .topbar .tb-split .sound-toggle{height:100%!important;padding:0 11px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#1d1a2b!important;box-shadow:none!important;align-items:center!important;transition:background .15s ease!important}
 .topbar .tb-split .lang-toggle{font:700 14px Silkscreen,monospace!important;letter-spacing:1px}
 .topbar .tb-split .sound-toggle+.sound-toggle{border-left:2px solid #1d1a2b!important}
-#volPanel{position:fixed;z-index:300;width:min(280px,calc(100vw - 16px));box-sizing:border-box;background:#fbf6e8;border:3px solid #1d1a2b;box-shadow:4px 4px 0 #1d1a2b;padding:12px 14px;display:grid;gap:12px;color:#1d1a2b;animation:volIn 160ms cubic-bezier(.23,1,.32,1)}
+#volPanel{position:fixed;z-index:300;width:min(300px,calc(100vw - 16px));box-sizing:border-box;background:#fbf6e8;border:3px solid #1d1a2b;box-shadow:4px 4px 0 #1d1a2b;padding:12px 14px;display:grid;gap:12px;color:#1d1a2b;animation:volIn 160ms cubic-bezier(.23,1,.32,1)}
 #volPanel[hidden]{display:none}
 @keyframes volIn{from{opacity:0;transform:translateY(-4px)}}
-#volPanel label{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;font:400 20px/1 'Jersey 10',monospace;letter-spacing:.03em}
-#volPanel input{grid-column:1/-1;width:100%;accent-color:#2f9a62;height:28px;margin:0}
-#volPanel b{font:400 18px/1 VT323,monospace;color:#5d566b}
+#volPanel label{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;font:400 22px/1 'Jersey 10',monospace;letter-spacing:.03em}
+#volPanel b{font:400 20px/1 'Jersey 10',monospace;color:#1d1a2b;min-width:3.2em;text-align:right;font-variant-numeric:tabular-nums}
+/* the volume sliders: the game's pixel look, the same on every phone and desktop (the site's input styles reset) */
+#volPanel input[type=range]{grid-column:1/-1;-webkit-appearance:none!important;appearance:none!important;width:100%;height:36px;margin:0;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;cursor:pointer;touch-action:none;--p:50%}
+#volPanel input[type=range]:focus{outline:none}
+#volPanel input[type=range]::-webkit-slider-runnable-track{box-sizing:border-box;height:16px;border:3px solid #1d1a2b;background:linear-gradient(90deg,#2f9a62 var(--p),#fff var(--p));box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+#volPanel input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;box-sizing:border-box;width:22px;height:32px;margin-top:-11px;background:#f2c230;border:3px solid #1d1a2b;border-radius:0;box-shadow:3px 3px 0 #1d1a2b,inset 0 -4px 0 #c99a10,inset 0 3px 0 #ffe27a;transition:transform 120ms ease-out}
+#volPanel input[type=range]:active::-webkit-slider-thumb{transform:scale(1.12)}
+#volPanel input[type=range]:focus-visible::-webkit-slider-thumb{outline:3px solid #2f9a62;outline-offset:2px}
+#volPanel input[type=range]::-moz-range-track{box-sizing:border-box;height:16px;border:3px solid #1d1a2b;background:#fff;border-radius:0}
+#volPanel input[type=range]::-moz-range-progress{height:10px;background:#2f9a62}
+#volPanel input[type=range]::-moz-range-thumb{box-sizing:border-box;width:22px;height:32px;background:#f2c230;border:3px solid #1d1a2b;border-radius:0;box-shadow:3px 3px 0 #1d1a2b,inset 0 -4px 0 #c99a10,inset 0 3px 0 #ffe27a}
+#volPanel input[type=range][data-zero]::-webkit-slider-runnable-track{background:#fff}
+@media (prefers-reduced-motion:reduce){#volPanel{animation:none}}
 .topbar #soundToggle{font-size:0!important;width:44px!important;padding:0!important;justify-content:center!important;background:center/18px auto no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 7' shape-rendering='crispEdges'%3E%3Cpath d='M0 2h2v3H0zM2 1h1v5H2zM3 0h1v7H3zM5 2h1v3H5zM6 1h1v1H6zM6 5h1v1H6zM7 2h1v3H7z' fill='%231a1030'/%3E%3C/svg%3E")!important;image-rendering:pixelated}
 .topbar #soundToggle[data-on="0"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 7' shape-rendering='crispEdges'%3E%3Cpath d='M0 2h2v3H0zM2 1h1v5H2zM3 0h1v7H3z' fill='%231a1030'/%3E%3Cpath d='M5 2h1v1H5zM7 2h1v1H7zM6 3h1v1H6zM5 4h1v1H5zM7 4h1v1H7z' fill='%23e3262f'/%3E%3C/svg%3E")!important}
 body.playing .topbar .tb-split .sound-toggle+.sound-toggle{border-left:0!important}
@@ -3619,7 +3630,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)BGM.pause()
 const volPanel=document.createElement('div');volPanel.id='volPanel';volPanel.hidden=true;volPanel.setAttribute('role','dialog');volPanel.setAttribute('aria-label',L('Sound','Sonido','Som'));
 volPanel.innerHTML=`<label><span>${L('Music','Música','Música')}</span><b id="volMusicN"></b><input type="range" min="0" max="100" step="5" id="volMusic"></label><label><span>${L('Sound effects','Efectos','Efeitos')}</span><b id="volSfxN"></b><input type="range" min="0" max="100" step="5" id="volSfx"></label>`;
 document.body.appendChild(volPanel);
-const vm=volPanel.querySelector('#volMusic'),vs=volPanel.querySelector('#volSfx'),paintVol=()=>{vm.value=Math.round(VOL.music*100);vs.value=Math.round(VOL.sfx*100);volPanel.querySelector('#volMusicN').textContent=vm.value+'%';volPanel.querySelector('#volSfxN').textContent=vs.value+'%';paintSoundToggle()};
+const vm=volPanel.querySelector('#volMusic'),vs=volPanel.querySelector('#volSfx'),paintVol=()=>{vm.value=Math.round(VOL.music*100);vs.value=Math.round(VOL.sfx*100);volPanel.querySelector('#volMusicN').textContent=vm.value+'%';volPanel.querySelector('#volSfxN').textContent=vs.value+'%';[vm,vs].forEach(r=>{r.style.setProperty('--p',r.value+'%');r.toggleAttribute('data-zero',+r.value===0)});paintSoundToggle()};
 vm.oninput=()=>{VOL.music=vm.value/100;saveVol();paintVol();bgmPlay()};vs.oninput=()=>{VOL.sfx=vs.value/100;saveVol();paintVol()};vs.onchange=()=>playSfx(10);
 const placeVol=()=>{const b=soundToggle.getBoundingClientRect();volPanel.style.top=Math.round(b.bottom+8)+'px';volPanel.style.right=Math.max(8,Math.round(innerWidth-b.right))+'px'};
 soundToggle.onclick=e=>{e.stopPropagation();if(volPanel.hidden){paintVol();placeVol();volPanel.hidden=false}else volPanel.hidden=true};
