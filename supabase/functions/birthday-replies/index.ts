@@ -29,6 +29,8 @@ const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SE
 const DRY = Deno.env.get("DRY_RUN") === "1";
 const KEYWORD = (Deno.env.get("IG_KEYWORD") || "birthday").toLowerCase();
 const PER_RUN = 20, PER_DAY = 200;
+// when the matching rules last changed: comments skipped before this are looked at once more
+const RULES_FROM = "2026-12-10T14:30:00Z";
 
 // ── reading a date ──
 const MONTHS: Record<string, [number, string]> = {};
@@ -95,6 +97,19 @@ function reply(m: number, d: number, lang: string, list: [string, number, boolea
 // SCORE_START
 const TIER = { 10: "Tap-in", 30: "Header", 60: "Volley", 85: "Bicycle kick", 100: "Screamer" };
 const words = (s) => " " + norm(s).replace(/ø/g, "o").replace(/[^a-z0-9]+/g, " ").trim() + " ";
+// typos: edits to turn a into b (insert, delete, change, or swap two neighbouring letters)
+function typoDist(a, b) {
+  if (Math.abs(a.length - b.length) > 2) return 9;
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) {
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+  }
+  return d[a.length][b.length];
+}
+// everyday words that are a typo away from a name ("alles"/"allan", "never"/"neves") never count as one
+const COMMON = new Set("about above after again against answer answers banger brazil brazilian brazilians class could easy every first football going great guess heres think thing those three tough twice where which while would years their there these other people still never maybe might since shouldve couldve wouldve right wrong legend legends player players goals assists league premier season really pretty little better should sorry thanks clean screamer header volley bicycle points score scored".split(" "));
 // players named in the comment, in the order they appear: a full name or alias, or a surname (4+ letters) no other answer
 // shares. A name two answers share ("Ronaldo", "Danilo") counts for neither, and a name inside a longer one that matched
 // ("Ronaldo" inside "Cristiano Ronaldo") doesn't count either.
@@ -117,7 +132,7 @@ function namedPlayers(comment, answers) {
       if (t > 0 && /^\s+$/.test(comment.slice(toks[t - 1].j, toks[t].i))) nb.push(toks[t - 1]);
       const e = t + kw.length;
       if (e < toks.length && /^\s+$/.test(comment.slice(toks[e - 1].j, toks[e].i))) nb.push(toks[e]);
-      return nb.some((b) => /^\p{Lu}/u.test(b.raw) && !own.has(b.n));
+      return nb.some((b) => /^\p{Lu}/u.test(b.raw) && !own.has(b.n) && ![...own].some((o) => o.length >= 4 && typoDist(b.n, o) <= 1));
     }
     return false;
   };
@@ -133,6 +148,24 @@ function namedPlayers(comment, answers) {
       hits.push({ at, end: at + k.length, n, pts });
     }
   });
+  // near misses ("Firminho", "Coutino", "Rochembak"): a word of 5+ letters one typo away from a one-word name, alias or
+  // surname (two typos for 8+ letters), when exactly one player is that close and the word isn't already a name
+  const exact = new Set(hits.map((h) => h.n)), taken = new Set(Object.keys(uses).map((k) => k.trim()));
+  for (const tk of toks) {
+    const w = tk.n;
+    if (w.length < 5 || w.includes(" ") || COMMON.has(w) || taken.has(w)) continue;
+    let best = 9, who = [];
+    answers.forEach(([n, , pts], i) => {
+      for (const k of keys[i]) {
+        const kw = k.trim();
+        if (kw.includes(" ") || kw.length < 5 || uses[k] > 1) continue;
+        const lim = kw.length >= 8 ? 2 : 1, dd = typoDist(w, kw);
+        if (dd > lim) continue;
+        if (dd < best) { best = dd; who = [[n, pts]] } else if (dd === best && !who.some((x) => x[0] === n)) who.push([n, pts]);
+      }
+    });
+    if (who.length === 1 && !exact.has(who[0][0])) { const at = c.indexOf(" " + w + " "); hits.push({ at: at < 0 ? 1e6 : at, end: (at < 0 ? 1e6 : at) + w.length + 2, n: who[0][0], pts: who[0][1] }); exact.add(who[0][0]) }
+  }
   const keep = hits.filter((h) => !hits.some((o) => o.n !== h.n && o.at <= h.at && o.end >= h.end && o.end - o.at > h.end - h.at));
   keep.sort((x, y) => x.at - y.at);
   const out = [];
@@ -186,11 +219,15 @@ Deno.serve(async () => {
   try {
     const birthdays: Record<string, [string, number, boolean][]> = await (await fetch("https://unicornergame.lol/bot/birthdays.json")).json();
     const reels: Record<string, { answers: [string, string[], number][] }> = await (await fetch("https://unicornergame.lol/bot/reel-answers.json")).json().catch(() => ({}));
-    const quizOf = (p: any) => reels[((p.caption || "").split("\n")[0] || "").trim()];
+    // a post is a question video when its caption's first line matches one (letters and digits only, so emoji and spacing don't matter)
+    const capKey = (x: string) => norm((x || "").split("\n")[0] || "").replace(/[^a-z0-9]+/g, "");
+    const byKey: Record<string, any> = {}; for (const k in reels) byKey[capKey(k)] = reels[k];
+    const quizOf = (p: any) => byKey[capKey(p.caption || "")];
     const tk = await token();
     const me = await ig(`/${ME}?fields=username`, tk);
     const since = new Date(Date.now() - 864e5).toISOString();
-    const { count: today } = await db.from("ig_replies").select("comment_id", { count: "exact", head: true }).gte("created_at", since).eq("dry", DRY);
+    // the daily limit counts replies sent, not every comment read (skipped ones are saved too)
+    const { count: today } = await db.from("ig_replies").select("comment_id", { count: "exact", head: true }).gte("created_at", since).eq("dry", DRY).not("reply", "is", null);
     let budget = Math.min(PER_RUN, PER_DAY - (today || 0));
     const done: unknown[] = [];
     if (budget <= 0) return Response.json({ dry: DRY, note: "daily limit reached", done });
@@ -205,8 +242,9 @@ Deno.serve(async () => {
         const ours = (c: any) => (c.replies?.data || []).some((x: any) => x.username === me.username);
         const list = (page.data || []).filter((c: any) => c.username !== me.username && !ours(c));
         if (!list.length) break;
-        const { data: seen } = await db.from("ig_replies").select("comment_id").eq("dry", DRY).in("comment_id", list.map((c: any) => c.id));
-        const skip = new Set((seen || []).map((s: any) => s.comment_id));
+        // answered comments are never read again; a skipped one saved before the current matching rules is read once more
+        const { data: seen } = await db.from("ig_replies").select("comment_id,reply,created_at").eq("dry", DRY).in("comment_id", list.map((c: any) => c.id));
+        const skip = new Set((seen || []).filter((s: any) => s.reply || s.created_at >= RULES_FROM).map((s: any) => s.comment_id));
         for (const c of list) {
           if (budget <= 0) break;
           if (skip.has(c.id)) continue;
@@ -220,7 +258,7 @@ Deno.serve(async () => {
           }
           if (text && !DRY) await ig(`/${c.id}/replies?message=${encodeURIComponent(text)}`, tk, { method: "POST" });
           // comments with no date are saved too (reply null), so they aren't read again every 10 minutes
-          await db.from("ig_replies").insert({ comment_id: c.id, media_id: post.id, comment: (c.text || "").slice(0, 300), reply: text, dry: DRY });
+          await db.from("ig_replies").upsert({ comment_id: c.id, media_id: post.id, comment: (c.text || "").slice(0, 300), reply: text, dry: DRY, created_at: new Date().toISOString() });
           if (text) { budget--; done.push({ comment: c.text, reply: text }) }
         }
         url = page.paging?.next ? page.paging.next.replace(/^https:\/\/graph\.(instagram|facebook)\.com\/v[\d.]+/, "").replace(/([?&])access_token=[^&]+&?/, "$1") : "";
