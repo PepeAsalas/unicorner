@@ -361,6 +361,8 @@ function answer(){const q=cur(),raw=$('in').value.trim();if(!q)return;if(!raw)re
  const t=norm(raw),L0=q.letter.toLowerCase(),con=q.mode==='contains',okf=a=>forms(a.name,a.aliases).filter(f=>!con||f.includes(L0));
  // contains letters: what you type has to have the letter in it (Ronaldo Nazário counts for I, plain Ronaldo doesn't)
  let good=(!con||t.includes(L0))?q.answers.find(a=>hit(t,okf(a))):null;
+ // one-name players typed in full: Zlatan Ibrahimović for 'Zlatan', Ronaldo Nazário for 'Ronaldo' (the first word has to be the name)
+ if(!good&&(q.answer_type==='player'||q.answer_type==='manager')&&t.includes(' ')){const fw0=t.split(' ')[0];const c=q.answers.filter(a=>!norm(a.name).includes(' ')&&fw0.length>=3&&[a.name,...(a.aliases||[])].some(n=>{const f=norm(n);return!f.includes(' ')&&(f===fw0||(fw0.length>=5&&lev(fw0,f)<=1))}));if(c.length===1&&(!con||okf(c[0]).length))good=c[0]}
  // clubs: the first real word is enough when only one club in the list starts with it (Werder, Wolverhampton, Eintracht, Atlético)
  let firstOther=false;
  if(!good&&q.answer_type!=='player'&&q.answer_type!=='manager'&&t.length>=4&&!t.includes(' ')){const fw=n=>norm(n).split(' ').find(w=>w.length>=3&&!CPRE.has(w))||'';
