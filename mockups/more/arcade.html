@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>Arcade icons: variations</title>
+<style>
+@font-face{font-family:'Jersey 10';src:url(/fonts/jersey10.woff2)}
+@font-face{font-family:'VT323';src:url(/fonts/vt323.woff2)}
+@font-face{font-family:'Bar';src:url(/fonts/barlow-500.woff2);font-weight:500}
+@font-face{font-family:'Bar';src:url(/fonts/barlow-600.woff2);font-weight:600}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#1d1a2b;padding:28px;display:flex;gap:24px;font-family:Bar,sans-serif;color:#fbf6e8}
+.col h1{font:400 30px/1 'Jersey 10';color:#f2c230;margin-bottom:4px}.col p.d{font:500 14px/1.3 Bar;color:#c9c2dd;margin-bottom:12px;height:36px;width:370px}
+.phone{width:370px;height:680px;overflow:hidden;border:4px solid #000;border-radius:26px;background:#2f6b33 url(/blackjack/art/table-tall.webp) center/cover;padding:18px 14px;display:flex;flex-direction:column;gap:14px}
+.arch{background:#14102a;border:3px solid #000;box-shadow:0 0 0 3px #f2c230,5px 5px 0 3px #000;padding:12px 14px;text-align:center}
+.arch b{display:block;font:400 25px/1 'Jersey 10';color:#f2c230}.arch span{display:block;margin-top:9px;background:#f2c230;color:#1d1a2b;border:3px solid #000;box-shadow:0 4px 0 #000;font:400 22px/1 'Jersey 10';padding:9px 0 7px}
+.fb{background:#fbf6e8;color:#1d1a2b;border:3px solid #000;padding:11px 12px}.fb b{font:600 15px Bar}.fb .r{display:flex;gap:4px;margin-top:8px}.fb .r i{flex:1;height:30px;border:2px solid #000;background:#fff;font:400 18px/26px 'VT323';text-align:center;font-style:normal}
+.lbl{font:400 24px/1 'Jersey 10';color:#f2c230;text-shadow:2px 2px 0 #000;text-align:center}
+.list{display:flex;flex-direction:column;gap:8px}
+.list a{display:flex;align-items:center;gap:12px;background:#14102a;border:3px solid #000;box-shadow:3px 3px 0 #000;padding:5px 12px 5px 5px}
+.list b{flex:1;font:400 25px/1 'Jersey 10'}.list em{font:400 20px/1 'Jersey 10';font-style:normal;color:#f2c230}
+.list a.done b{opacity:.6}.list a.done em{color:#7ee08a}
+.strip{margin-top:auto;display:flex;gap:12px;justify-content:center;background:rgba(10,8,26,.7);border:3px solid #000;padding:12px}
+.th{width:58px;height:58px;flex:none;position:relative;display:grid;place-items:center}
+.strip .th{width:72px;height:72px}
+.th svg{width:64%;height:64%;shape-rendering:crispEdges;overflow:visible}
+.th .t{font:400 34px/1 'Jersey 10';color:#f2c230;text-shadow:2px 2px 0 #000}.strip .th .t{font-size:42px}
+.th img.c{width:66%;image-rendering:pixelated}
+.ro{--a:#2246a8;--b:#16307a;--g:#5ef0ff}.mi{--a:#c2401f;--b:#8a2a12;--g:#ffb347}.sh{--a:#2c8a3e;--b:#1d5e2a;--g:#7ee08a}.io{--a:#6b2a7a;--b:#491c55;--g:#ff6fd8}
+.list a.done .th{filter:saturate(.35) brightness(.75)}
+
+/* A · the one you picked, as it was */
+.vA .th{border-radius:12px;border:3px solid #000;background:var(--a);box-shadow:inset 0 -6px 0 rgba(0,0,0,.25),inset 0 4px 0 rgba(255,255,255,.15)}
+/* B · pixel bevel: stepped corners, 3D edge like an old console button */
+.vB .th{background:var(--a);clip-path:polygon(0 6px,3px 6px,3px 3px,6px 3px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 3px) calc(100% - 6px),calc(100% - 3px) calc(100% - 3px),calc(100% - 6px) calc(100% - 3px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 6px),0 calc(100% - 6px));box-shadow:inset 0 0 0 3px #000,inset 6px 6px 0 rgba(255,255,255,.22),inset -6px -6px 0 rgba(0,0,0,.3)}
+/* C · round arcade push-buttons */
+.vC .th{border-radius:50%;background:radial-gradient(circle at 38% 32%,rgba(255,255,255,.45) 0 14%,transparent 15%),var(--a);border:3px solid #000;box-shadow:0 0 0 4px #c9c2dd,0 0 0 7px #000,inset 0 -7px 0 var(--b)}
+.vC .th .t{font-size:28px}.vC .strip .th .t{font-size:34px}
+/* D · pixel glyphs instead of letters */
+.vD .th{border-radius:12px;border:3px solid #000;background:var(--a);box-shadow:inset 0 -6px 0 rgba(0,0,0,.25),inset 0 4px 0 rgba(255,255,255,.15)}
+/* E · neon on dark */
+.vE .th{border-radius:12px;background:#0b0820;border:3px solid var(--g);box-shadow:0 0 10px var(--g),inset 0 0 10px color-mix(in srgb,var(--g) 40%,transparent)}
+.vE .th .t{color:var(--g);text-shadow:0 0 8px var(--g)}
+.vE .th svg{filter:drop-shadow(0 0 4px var(--g))}
+/* F · icon with Horacio peeking from the corner */
+.vF .th{border-radius:12px;border:3px solid #000;background:var(--a);box-shadow:inset 0 -6px 0 rgba(0,0,0,.25),inset 0 4px 0 rgba(255,255,255,.15);overflow:hidden;place-items:start}
+.vF .th .t{margin:6px 0 0 8px;font-size:28px}.vF .strip .th .t{font-size:34px}
+.vF .th img.h{position:absolute;right:-12%;bottom:-10%;width:72%;image-rendering:pixelated}
+</style></head><body>
+<script>
+const GAMES=[['ro','Rosco'],['mi','Millions'],['sh','Stable Hand'],['io','In or Out']];
+const H={ro:'/rosco/host/happy-1.png',mi:'/rosco/host/excited.png',sh:'/blackjack/art/horacio-idle.png',io:'/inout/host/welcome.webp'};
+const T={ro:'<span class="t">A</span>',mi:'<span class="t">1M</span>',sh:'<img class="c" src="/blackjack/art/chip.png">',io:'<span class="t">IN</span>'};
+const px=(rows,cols)=>{let s='';rows.forEach((r,y)=>[...r].forEach((c,x)=>{if(c!=='.')s+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${cols[c]}"/>`}));return`<svg viewBox="0 0 ${rows[0].length} ${rows.length}">${s}</svg>`};
+// 12x12 pixel glyphs: a letter tile, a money bag, a playing card, a door
+const G={
+ ro:px(['.kkkkkkkkkk.','kyyyyyyyyyyk','kyyyykkyyyyk','kyyykyykyyyk','kyykyyyykyyk','kyykyyyykyyk','kyykkkkkkyyk','kyykyyyykyyk','kyykyyyykyyk','kyyyyyyyyyyk','kyyyyyyyyyyk','.kkkkkkkkkk.'],{k:'#000',y:'#f2c230'}),
+ mi:px(['....kkkk....','...kyyyyk...','....kyyk....','...kyyyyk...','..kyyyyyyk..','.kyykkkkyyk.','.kykyyyyyyk.','.kyykkkyyyk.','.kykyyyyyyk.','.kyykkkkyyk.','..kyyyyyyk..','...kkkkkk...'],{k:'#000',y:'#f2c230'}),
+ sh:px(['.kkkkkkkk...','kwwwwwwwwk..','kwrwwwwwwk..','kwwwwwwwwkk.','kwwwyyywwwwk','kwwykwkywwwk','kwwykwkywwwk','kwwwkwkwwwwk','kwwwwwwwwrwk','kwwwwwwwwwwk','.kwwwwwwwwk.','..kkkkkkkk..'],{k:'#000',w:'#fbf6e8',r:'#d62839',y:'#f2c230'}),
+ io:px(['..kkkkkkkk..','.kbbbbbbbbk.','.kbccccccbk.','.kbcbbbbcbk.','.kbcbbbbcbk.','.kbcbbbbcbk.','.kbcbbyycbk.','.kbcbbbbcbk.','.kbcbbbbcbk.','.kbcbbbbcbk.','.kbcbbbbcbk.','kkkkkkkkkkkk'],{k:'#000',b:'#7a3a1e',c:'#a85a2e',y:'#f2c230'}),
+};
+const V=[
+ ['A · As you picked it','Rounded app icons: A, 1M, the chip, IN.',g=>T[g]],
+ ['B · Pixel bevel','Stepped pixel corners and a 3D edge, like an old console.',g=>T[g]],
+ ['C · Arcade buttons','Round push-buttons from an arcade cabinet.',g=>T[g]],
+ ['D · Pixel symbols','The same tiles, with little drawn symbols: letter, money bag, card, door.',g=>G[g]],
+ ['E · Neon','Dark tiles that glow in each game\'s colour.',g=>T[g]],
+ ['F · Horacio peeking','The icon, with Horacio leaning in from the corner.',g=>T[g]+`<img class="h" src="${H[g]}">`],
+];
+document.body.innerHTML=V.map(([t,d,f],k)=>{const th=g=>`<span class="th ${g}">${f(g)}</span>`;return`<div class="col v${'ABCDEF'[k]}"><h1>${t}</h1><p class="d">${d}</p><div class="phone">
+<div class="arch"><b>All past days are here</b><span>Play a past Stable Hand free ▶</span></div>
+<div class="lbl">More from Horacio</div>
+<div class="list">${GAMES.filter(([g])=>g!=='sh').map(([g,n],i)=>`<a class="${i===1?'done':''}">${th(g)}<b>${n}</b><em>${i===1?'✓':'▶'}</em></a>`).join('')}</div>
+<div class="fb"><b>How was today's table?</b><div class="r">${Array.from({length:10},(_,i)=>`<i>${i+1}</i>`).join('')}</div></div>
+<div class="strip">${GAMES.map(([g])=>th(g)).join('')}</div></div></div>`}).join('');
+</script></body></html>
