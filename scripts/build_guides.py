@@ -5,8 +5,8 @@ import html, re, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 CSS = '''<style>
-.guide{max-width:640px;margin:64px auto 0;width:100%;box-sizing:border-box;padding:0;color:rgba(251,246,232,.85);font:16px/1.5 Barlow,system-ui,sans-serif;text-align:left}
-.guide .g-fold>summary{list-style:none;cursor:pointer;text-align:center;font:600 14px/1.3 Barlow,system-ui,sans-serif;color:rgba(251,246,232,.55);padding:12px 8px;text-decoration:underline;text-underline-offset:3px}
+.guide{max-width:640px;margin:8px auto 0;width:100%;box-sizing:border-box;padding:0;color:rgba(251,246,232,.85);font:16px/1.5 Barlow,system-ui,sans-serif;text-align:left}
+.guide .g-fold{margin-top:36px}.guide .g-fold>summary{list-style:none;cursor:pointer;text-align:center;font:600 14px/1.3 Barlow,system-ui,sans-serif;color:rgba(251,246,232,.55);padding:12px 8px;text-decoration:underline;text-underline-offset:3px}
 .guide .g-fold>summary::-webkit-details-marker{display:none}.guide .g-fold>summary:hover{color:#f2c230}.guide .g-fold[open]>summary{color:#f2c230;text-decoration:none}
 .guide .g-body{padding:20px 16px;background:#1d1a2b;border:3px solid #000;box-shadow:4px 4px 0 rgba(0,0,0,.5)}
 .guide h2{font:400 30px/1 "Jersey 10",monospace;color:#f2c230;margin:0 0 6px;text-shadow:2px 2px 0 #000}
@@ -30,9 +30,10 @@ def t(tag, en, es, pt, cls=''):
     c = f' class="{cls}"' if cls else ''
     return f'<{tag}{c} data-es="{html.escape(es, quote=True)}" data-pt="{html.escape(pt, quote=True)}">{en}</{tag}>'
 
-def section(g):
+def section(g, gid):
     # folded away like a footer: the game stays the focus, and the text is still on the page for search engines
-    o = ['<section class="about guide">', CSS, '<details class="g-fold">', t('summary', 'How to play, tips and FAQ', 'Cómo se juega, consejos y preguntas', 'Como jogar, dicas e perguntas'),
+    # the other Horacio games as picture tiles (moregames.js), then the guide folded away
+    o = ['<section class="about guide">', CSS, f'<div class="uc-more" data-g="{gid}"></div><script src="/moregames.js" defer></script>', '<details class="g-fold">', t('summary', 'How to play, tips and FAQ', 'Cómo se juega, consejos y preguntas', 'Como jogar, dicas e perguntas'),
          '<div class="g-body">', t('h2', *g['title']), t('p', *g['lede'], cls='lede'),
          t('h3', 'How to play', 'Cómo se juega', 'Como jogar'), '<ol>']
     o += ['<li>' + t('span', *s) + '</li>' for s in g['steps']] + ['</ol>', t('h3', 'Tips', 'Consejos', 'Dicas'), '<ul>']
@@ -202,7 +203,7 @@ S = dict(
 for name, g in (('rosco.html', R), ('millon.html', M), ('stablehand.html', S)):
     p = ROOT / name
     s = p.read_text()
-    new, n = re.subn(r'<section class="about[^"]*">.*?</section>', lambda m: section(g), s, count=1, flags=re.S)
+    new, n = re.subn(r'<section class="about[^"]*">.*?</section>', lambda m: section(g, name[:-5]), s, count=1, flags=re.S)
     assert n == 1, name
     p.write_text(new)
     print('guide:', name)
