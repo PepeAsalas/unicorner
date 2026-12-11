@@ -29,6 +29,11 @@ const INF = `<svg viewBox="0 0 9 5" width="30" height="17" shape-rendering="cris
 .uc-taste-over b{display:block;margin:6px 0 4px;font:400 30px/1 "Jersey 10",monospace;color:#fbf6e8}
 .uc-taste-over p{margin:0 0 12px;font:500 15px/1.3 Barlow,system-ui,sans-serif;color:rgba(251,246,232,.8)}
 .uc-taste-over a{display:block;background:#f2c230;color:#1d1a2b;border:3px solid #000;box-shadow:0 4px 0 #000;padding:11px 0 9px;font:400 24px/1 "Jersey 10",monospace;text-decoration:none}
+.uc-galaxy{position:fixed;inset:0;z-index:5;pointer-events:none;
+ background:radial-gradient(1.4px 1.4px at 12% 18%,#fff 60%,transparent),radial-gradient(1px 1px at 68% 9%,#cfe9ff 60%,transparent),radial-gradient(1.6px 1.6px at 86% 34%,#fff 60%,transparent),radial-gradient(1px 1px at 33% 52%,#5ef0ff 60%,transparent),radial-gradient(1.3px 1.3px at 6% 74%,#fff 60%,transparent),radial-gradient(1px 1px at 54% 81%,#d9c2ff 60%,transparent),radial-gradient(1.5px 1.5px at 92% 88%,#fff 60%,transparent),radial-gradient(1px 1px at 44% 26%,#fff 60%,transparent),
+  radial-gradient(ellipse at 50% 45%,transparent 50%,rgba(52,18,110,.55) 100%),linear-gradient(rgba(44,16,100,.16),rgba(44,16,100,.16));
+ box-shadow:inset 0 0 0 3px rgba(94,240,255,.45),inset 0 0 46px rgba(94,240,255,.22);animation:ucTw 4s ease-in-out infinite alternate}
+@keyframes ucTw{from{opacity:.85}to{opacity:1}}@media (prefers-reduced-motion:reduce){.uc-galaxy{animation:none}}
 .uc-archbar em{margin-left:auto;font:400 18px/1 "Jersey 10",monospace;font-style:normal;color:#f2c230;white-space:nowrap}`;
   const track = (n, d) => { try { if (typeof window.track === 'function') window.track(n, d) } catch {} };
 
@@ -78,6 +83,7 @@ const INF = `<svg viewBox="0 0 9 5" width="30" height="17" shape-rendering="cris
     const bar = () => {
       const host = document.querySelector('main') || document.querySelector('.wrap'); if (!host || document.querySelector('.uc-archbar')) return;
       const d = new Date(pd + 'T12:00:00Z').toLocaleDateString(PT ? 'pt-BR' : ES ? 'es-ES' : 'en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+      document.body.insertAdjacentHTML('beforeend', '<div class="uc-galaxy" aria-hidden="true"></div>'); document.body.classList.add('uc-archive');
       host.insertAdjacentHTML('afterbegin', `<a class="uc-archbar" href="${HOME}?inf=open">${INF}<b>${L('THE ARCHIVE', 'EL ARCHIVO', 'O ARQUIVO')}</b><span>${d}</span><em>◀ ${L('Archive', 'Archivo', 'Arquivo')}</em></a>`);
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bar); else bar();
