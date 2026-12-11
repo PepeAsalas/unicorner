@@ -53,7 +53,7 @@ const R_DEMO=[
  ['PLAYED FOR INTER IN A TITLE SEASON, 2020-21 OR 2023-24',['TAJON BUCHANAN','SCREAMER',100],['LAUTARO MARTINEZ','TAP-IN',10]],
 ];
 const RD=5;let INTRO=1.6;
-function setup(){INTRO=O.intro==='vs'?3.6:O.intro==='sd'?3.8:1.6;N=R.length;HP=[(O.hp||[300,300]).slice()];for(let i=0;i<N;i++){const[a,b]=HP[i],[,y,o]=R[i];const blk=!!y[0]&&y[0]===o[0];HP.push([Math.max(0,a-(blk?0:o[2])),Math.max(0,b-(blk?0:y[2]))]);{const h=HP[i+1];if((O.q0||0)+i>=15&&h[0]&&h[0]===h[1]&&(blk||y[2]===o[2])&&y[2]>0&&o[2]>0&&y[3]>0&&o[3]>0&&y[3]!==o[3])h[y[3]>o[3]?0:1]-=1}/* extra time: the slower right answer loses 1 HP */if(!HP[i+1][0]||!HP[i+1][1]){N=i+1;R=R.slice(0,N);break}}
+function setup(){INTRO=O.intro==='vs'?3.6:O.intro==='sd'?3.8:1.6;N=R.length;HP=[(O.hp||[300,300]).slice()];for(let i=0;i<N;i++){const[a,b]=HP[i],[,y,o]=R[i];const blk=!!y[0]&&y[0]===o[0];const gap=O.dmg==='diff';/* damage 'diff': only the better answer hits, by the gap */HP.push(gap?[Math.max(0,a-(blk?0:Math.max(0,o[2]-y[2]))),Math.max(0,b-(blk?0:Math.max(0,y[2]-o[2])))]:[Math.max(0,a-(blk?0:o[2])),Math.max(0,b-(blk?0:y[2]))]);{const h=HP[i+1];if((O.q0||0)+i>=15&&h[0]&&h[0]===h[1]&&(blk||y[2]===o[2])&&y[2]>0&&o[2]>0&&y[3]>0&&o[3]>0&&y[3]!==o[3])h[y[3]>o[3]?0:1]-=1}/* extra time: the slower right answer loses 1 HP */if(!HP[i+1][0]||!HP[i+1][1]){N=i+1;R=R.slice(0,N);break}}
  KO=!!O.final&&(!HP[N][0]||!HP[N][1]);TOTAL=INTRO+RD*N+(KO?5.6+(SW/SLOW-SW):O.final?3.4:3)}
 function px(s,x,y,size,col,{align='center',out=true,font='disp'}={}){g.font=`${size}px ${font==='disp'?'"Jersey 10","Pixelify Sans"':'VT323'},monospace`;g.textAlign=align;g.textBaseline='alphabetic';
  if(out){g.fillStyle='#06041a';const o=Math.max(2,Math.round(size*.06));for(const[dx,dy]of[[-o,0],[o,0],[0,-o],[0,o],[o,o],[-o,o],[0,o*2],[o,o*2]])g.fillText(s,x+dx,y+dy)}g.fillStyle=col;g.fillText(s,x,y)}
@@ -119,7 +119,7 @@ function frame(now){if(!cv.isConnected)return;let r=paused?pausedAt:(now-t0)/100
  // attacks fly between them
  if(inR&&lt>A0&&lt<A1&&!blk){for(const k of[0,1]){const mine=k?op:yo;if(!mine[1])continue;const P=k?P2:P1,[sx,sy]=pos[k],[tx,ty]=pos[1-k];g.save();ATK[P.atk].f(g,seg(lt,A0,A1-.1),sx+(k?-50:50),sy,tx,ty,1);g.restore()}}
  const res=O.final&&ri>=N?(HP[N][0]===HP[N][1]?-1:HP[N][0]>HP[N][1]?0:1):-1;
- for(const k of[0,1]){const P=k?P2:P1,mine=k?op:yo,their=k?yo:op,took=blk?0:their[2];let mood='happy';if(inR&&lt>LAND[k])mood=!mine[1]?'sad':mine[1]==='SCREAMER'?'scream':'wow';if(ri>=N&&!ko[k])mood=res>=0&&res!==k?'sad':'wow';
+ for(const k of[0,1]){const P=k?P2:P1,mine=k?op:yo,their=k?yo:op,took=blk?0:O.dmg==='diff'?Math.max(0,their[2]-mine[2]):their[2];let mood='happy';if(inR&&lt>LAND[k])mood=!mine[1]?'sad':mine[1]==='SCREAMER'?'scream':'wow';if(ri>=N&&!ko[k])mood=res>=0&&res!==k?'sad':'wow';
   const f=Math.floor(t*4+k)%2,bob=-Math.abs(Math.sin(t*3+k))*4,rec=inR&&lt>HIT&&lt<HIT+.4&&took>0?(k?1:-1)*22*Math.sin(seg(lt,HIT,HIT+.4)*Math.PI):0;
   let u={rot:0,sx:1,sy:1,px:14,py:28},fr=f,dx=0,dy=0,horn=false;
   // blink now and then while nothing is happening
@@ -153,7 +153,7 @@ function frame(now){if(!cv.isConnected)return;let r=paused?pausedAt:(now-t0)/100
   uniDraw(sp(mood,fr,P.kit),x,y,k,u);
   if(horn&&Math.floor(t*14)%3){const[hx,hy]=hornAt(x,y,k,u);star(hx,hy)}}
  if(blk&&lt>A0+.1&&lt<A1){const s=eob(seg(lt,A0+.1,A0+.35));g.save();g.translate(W/2,420);g.scale(s,s);g.fillStyle='#06041a';g.fillRect(-90,-38,180,64);g.fillStyle='#4fc3ff';g.fillRect(-84,-32,168,52);g.restore();if(s>.3)px('BLOCK!',W/2,430,46,'#06041a',{out:false})}
- if(inR&&lt>HIT&&lt<HIT+1.5&&!blk){for(const k of[0,1]){const dealt=(k?yo:op)[2];if(!dealt)continue;const a=lt-HIT,sc=(k?yo:op)[1]==='SCREAMER';if(sc){const z=1+.12*Math.sin(a*18)*(1-seg(a,0,.8));g.save();g.translate(Math.min(W-170,Math.max(170,pos[k][0])),300-a*40);g.scale(z,z);px('-'+dealt+' CRIT!',0,0,50,'#ffd23f');g.restore()}else px('-'+dealt,pos[k][0],330-a*40,44,'#ffffff')}}
+ if(inR&&lt>HIT&&lt<HIT+1.5&&!blk){for(const k of[0,1]){const dealt=O.dmg==='diff'?Math.max(0,(k?yo:op)[2]-(k?op:yo)[2]):(k?yo:op)[2];if(!dealt)continue;const a=lt-HIT,sc=(k?yo:op)[1]==='SCREAMER';if(sc){const z=1+.12*Math.sin(a*18)*(1-seg(a,0,.8));g.save();g.translate(Math.min(W-170,Math.max(170,pos[k][0])),300-a*40);g.scale(z,z);px('-'+dealt+' CRIT!',0,0,50,'#ffd23f');g.restore()}else px('-'+dealt,pos[k][0],330-a*40,44,'#ffffff')}}
  crit(lt,inR,blk,yo,op,pos);
  // move names
  if(inR&&lt>A0-.15&&lt<A0+.5&&!blk)for(const k of[0,1]){const m=k?op:yo;if(!m[1])continue;px(ATK[(k?P2:P1).atk].name.toUpperCase()+'!',pos[k][0],515,26,'#ffffff')}

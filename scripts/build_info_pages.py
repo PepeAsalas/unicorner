@@ -49,7 +49,6 @@ forgotten and you score more than with the obvious pick.</p>
 <li><strong>Rosco:</strong> a daily football alphabet. One clue per letter, five minutes on the clock.</li>
 <li><strong>Millions:</strong> start with 1,000,000 and spread it over the answers to eight questions. Only the money on the right answer stays.</li>
 <li><strong>Duels:</strong> one-on-one matches against a friend or another player. Rare answers hit harder.</li>
-<li><strong>Chairman:</strong> an idle game where you build a football club from a muddy pitch to a golden stadium.</li>
 <li><strong>The Archive:</strong> every past day of every game: past Daily 5 questions without limit, plus every past Rosco, Millions, Stable Hand and In or Out. Try it free, then unlock it with an optional payment.</li>
 </ul>
 <p>Everything is in English and Spanish. The daily games are free and always will be.</p>
@@ -95,7 +94,7 @@ explains what we keep and why.</li>
 
 HOW = '''<h1>How to play Unicorner</h1>
 <p>Unicorner has a few different games. The Daily 5, Rosco and Millions are new every day at midnight
-(Amsterdam time), and everyone in the world gets the same questions. Duels and Chairman can be played any time.</p>
+(Amsterdam time), and everyone in the world gets the same questions. Duels can be played any time.</p>
 
 <h2>Daily 5</h2>
 <p>Five football questions, 30 seconds each. Every question has lots of correct answers, for example
@@ -137,12 +136,9 @@ questions, each on their own time.</p>
 the same answer, it is blocked and nobody takes damage. After each round you watch the battle. The duel ends with a KO
 at 0 HP, or after 15 questions, when the higher HP wins. If it is still level, it goes to extra time, one question at a time:
 if you both get it right and are still level, the faster answer wins. You can
-choose how many questions per round and how many seconds per question when you create a duel. Duels open once you have
+choose how many questions per round, how many seconds per question and the damage when you create a duel: both
+answers hit (the usual), or only the gap, where just the better answer hits, by the difference between the two. Duels open once you have
 played the day's Daily 5.</p>
-
-<h2>Chairman</h2>
-<p>An idle football club game. Kick the unicorn to earn money, then spend it on your club: better pitches, stands,
-staff and finally a golden stadium. The club keeps earning while you are away.</p>
 
 <h2>The Archive</h2>
 <p>Every past day of every game, for players who don't want to wait for tomorrow: questions from every past Daily 5,
@@ -157,7 +153,7 @@ wrong and missing answers quickly.</p>'''
 PAGES = [
     ('about.html', 'About', 'Unicorner is a free daily football trivia site where rare answers score more. Who makes it and how the questions are written and checked.', ABOUT),
     ('contact.html', 'Contact', 'How to contact Unicorner, the free daily football trivia game: answers, accounts, payments, privacy and ideas.', CONTACT),
-    ('how-to-play.html', 'How to play', 'How to play every Unicorner game: the Daily 5, Rosco, Millions, Duels, Chairman and the Archive. Rules, scoring and tips.', HOW),
+    ('how-to-play.html', 'How to play', 'How to play every Unicorner game: the Daily 5, Rosco, Millions, Duels and the Archive. Rules, scoring and tips.', HOW),
 ]
 
 for slug, title, desc, body in PAGES:

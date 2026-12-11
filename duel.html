@@ -87,7 +87,7 @@ button:focus-visible{outline:3px solid var(--pink);outline-offset:4px}
 .find-or{display:flex;align-items:center;gap:10px;font:18px var(--mono);opacity:.75;margin-top:4px}.find-or::before,.find-or::after{content:"";flex:1;height:2px;background:currentColor;opacity:.4}
 .rules{display:grid;gap:6px;margin:4px 0 2px}.rl-lbl{font-family:var(--mono);font-size:19px;color:var(--muted)}
 .seg{display:flex;gap:8px;margin-bottom:6px}.seg button{flex:1;width:auto;font-size:22px;padding:7px 4px;background:#1d1a2b;color:var(--cream);box-shadow:0 0 0 3px var(--ink),0 4px 0 3px var(--ink);transition:transform .12s cubic-bezier(.23,1,.32,1)}
-.seg button.on{background:var(--gold);color:var(--ink)}.seg button:active{transform:translateY(2px)}
+.seg button.on{background:var(--gold);color:var(--ink)}.seg-txt button{font-size:17px;line-height:1.1}.seg button:active{transform:translateY(2px)}
 .pr-rs.more{display:none}#pr-results.all .pr-rs.more{display:grid}.prog button.pr-re{width:auto;cursor:pointer}
 .prog .pr-more{width:100%;margin-top:8px;padding:6px;font:18px/1 var(--mono);background:none;color:var(--pt);box-shadow:none;text-decoration:underline;text-underline-offset:3px}
 .pr-stack{display:flex;flex-direction:column;gap:16px;min-width:0}
@@ -435,7 +435,8 @@ window.ucSplash=new Promise(res=>{const t0=performance.now(),sp=document.getElem
   <h2 id="h-title" class="nv">CHALLENGE A MATE</h2>
   <label for="nm">Your name<input id="nm" maxlength="16" autocomplete="nickname" placeholder="e.g. Pepo"></label>
   <div class="rules"><span class="rl-lbl">Questions per round</span><div class="seg" id="r-per" role="radiogroup" aria-label="Questions per round"><button type="button" data-v="3">3</button><button type="button" data-v="5">5</button><button type="button" data-v="15">All 15</button></div>
-   <span class="rl-lbl">Seconds per question</span><div class="seg" id="r-secs" role="radiogroup" aria-label="Seconds per question"><button type="button" data-v="10">10</button><button type="button" data-v="15">15</button><button type="button" data-v="20">20</button><button type="button" data-v="30">30</button></div></div>
+   <span class="rl-lbl">Seconds per question</span><div class="seg" id="r-secs" role="radiogroup" aria-label="Seconds per question"><button type="button" data-v="10">10</button><button type="button" data-v="15">15</button><button type="button" data-v="20">20</button><button type="button" data-v="30">30</button></div>
+   <span class="rl-lbl">Damage</span><div class="seg seg-txt" id="r-dmg" role="radiogroup" aria-label="Damage"><button type="button" data-v="full">Both answers hit</button><button type="button" data-v="diff">Only the gap</button></div></div>
   <div class="find" id="find" hidden>
    <label for="find-q" class="find-l">Send it to a player</label>
    <div class="find-box"><span aria-hidden="true">⌕</span><input id="find-q" type="search" autocomplete="off" spellcheck="false" maxlength="16" placeholder="Search a nickname" aria-controls="find-res"></div>
@@ -563,7 +564,7 @@ window.ucSplash=new Promise(res=>{const t0=performance.now(),sp=document.getElem
 <script src="duel/battle.js"></script>
 <script>
 const SB_URL="https://yujhjepukzdahsppntua.supabase.co",SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl1amhqZXB1a3pkYWhzcHBudHVhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk2NDMzNDcsImV4cCI6MjEwNTIxOTM0N30.YIOdtL7tJnNLPFPy19QuXe6w3Dcnz6Xedw0tFGdV_CE";
-const $=id=>document.getElementById(id);let SECS=15,PER=5; // per-duel rules (duel_rules); old duels and a missing RPC fall back to 5 a round, 15 seconds
+const $=id=>document.getElementById(id);let SECS=15,PER=5,DMG='full'; // per-duel rules (duel_rules); old duels and a missing RPC fall back to 5 a round, 15 seconds, full damage
 const PTS=[10,30,60,85,100],FAME_V1={6:10,5:10,4:30,3:60,2:85,1:100},FAME_V2={6:10,5:30,4:60,3:60,2:85,1:100};
 const TIER={10:'TAP-IN',30:'HEADER',60:'VOLLEY',85:'BICYCLE KICK',100:'SCREAMER'},TCOL={10:'#cfd8e6',30:'#7fe0a8',60:'#b48cff',85:'#ff7ac8',100:'#ffd23f'};
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
@@ -649,11 +650,12 @@ async function pickQs(vs){let ids=Object.keys(await bank());for(let i=ids.length
 // rounds: PER questions (3, 5 or all 15) while under 15, then sudden death one at a time. Same rules as duel_submit/duel_over in the SQL.
 const roundSize=n=>n<15?PER:1,roundNo=n=>n<15?Math.floor(n/PER)+1:15/PER+1+(n-15);
 const roundStart=n=>n<=15?n-PER:n-1; // first question of the round that ends at n
-async function loadRules(){try{const r=await rpc('duel_rules',{p_code:code});if(r){PER=[3,5,15].includes(r.per)?r.per:5;SECS=[10,15,20,30].includes(r.secs)?r.secs:15;if(PER!==5||SECS!==15)sides()}}catch{}}
-const rulesTxt=(p,s)=>`${p===15?'all 15 questions in one go':'rounds of '+p+' questions'}, ${s} seconds each`
+async function loadRules(){try{const r=await rpc('duel_rules',{p_code:code});if(r){PER=[3,5,15].includes(r.per)?r.per:5;SECS=[10,15,20,30].includes(r.secs)?r.secs:15;DMG=r.dmg==='diff'?'diff':'full';if(PER!==5||SECS!==15||DMG!=='full')sides()}}catch{}}
+const rulesTxt=(p,s,d)=>`${p===15?'all 15 questions in one go':'rounds of '+p+' questions'}, ${s} seconds each${d==='diff'?', only the gap between your answers hits':''}`
 // extra time (sudden death, question 16 on): both right and still level after it (same answer or same points)? the faster answer wins: the slower one loses 1 HP
 const xt=(x,y)=>x[1]>0&&y[1]>0&&x[2]>0&&y[2]>0&&x[2]!==y[2]?(x[2]>y[2]?[1,0]:[0,1]):[0,0];
-function hpAfter(a,b,n){let h=[300,300];for(let i=0;i<n&&h[0]&&h[1];i++){const x=a[i]||[null,0],y=b[i]||[null,0];const same=x[0]&&x[0]===y[0];if(!same)h=[Math.max(0,h[0]-y[1]),Math.max(0,h[1]-x[1])];if(i>=15&&h[0]&&h[1]&&h[0]===h[1]&&(same||x[1]===y[1])){const[p,q]=xt(x,y);h=[h[0]-p,h[1]-q]}}return h}
+// damage 'diff' (only the gap): the better answer hits the other by the difference, 80 v 60 = 20; picks of such duels carry a "d" (supabase/duel_damage.sql)
+function hpAfter(a,b,n){let h=[300,300];for(let i=0;i<n&&h[0]&&h[1];i++){const x=a[i]||[null,0],y=b[i]||[null,0];const same=x[0]&&x[0]===y[0],gap=DMG==='diff'||x[3]==='d'||y[3]==='d';if(!same)h=gap?[Math.max(0,h[0]-Math.max(0,y[1]-x[1])),Math.max(0,h[1]-Math.max(0,x[1]-y[1]))]:[Math.max(0,h[0]-y[1]),Math.max(0,h[1]-x[1])];if(i>=15&&h[0]&&h[1]&&h[0]===h[1]&&(same||x[1]===y[1])){const[p,q]=xt(x,y);h=[h[0]-p,h[1]-q]}}return h}
 const roundName=n=>n<15?(PER===15?'THE 15':'ROUND '+roundNo(n)):'EXTRA TIME';
 // ── flow ──
 const QS=new URLSearchParams(location.search),code=QS.get('d'),DBG=(()=>{const c=QS.get('d');let k;if(c){let h=0;for(const ch of c)h=h*31+ch.charCodeAt(0)|0;k=Math.abs(h)%5}else k=Math.floor(Math.random()*5);const l='abcde'[k],r=document.documentElement.style;r.setProperty('--dbg-t',`url(/bg/duel-${l}-tall.webp)`);r.setProperty('--dbg-w',`url(/bg/duel-${l}-wide.webp)`);return l})(),VSN=QS.get('vs'),INBOX=QS.has('inbox'),LINK=QS.has('link');
@@ -728,7 +730,7 @@ async function boot(){if(!INBOX&&!VSN&&!code&&!LINK&&playedToday()&&hasSession()
  ready()}
 function ready(){if(isBot(code)&&QS.get('go')&&!D.players[0].picks.length)return play();const me=D.players.find(p=>p.slot===D.me),n=me.picks.length;clock($('r-clock'),true);$('r-link').textContent=link(code);
  $('r-title').textContent=n?(n<15?roundName(n)+' · NO KO YET':'LEVEL AFTER 15 · EXTRA TIME'):me.slot===1?'YOUR DUEL IS READY':'READY WHEN YOU ARE';
- $('go').textContent=n<15?(PER===15?'Play all 15':'Play round '+roundNo(n)):'Extra time: 1 question';$('r-rules').textContent=rulesTxt(PER,SECS).replace(/^./,c=>c.toUpperCase());
+ $('go').textContent=n<15?(PER===15?'Play all 15':'Play round '+roundNo(n)):'Extra time: 1 question';$('r-rules').textContent=rulesTxt(PER,SECS,DMG).replace(/^./,c=>c.toUpperCase());
  if(isBot(code)){const b=botOf(botGet(code).bot);$('r-title').textContent=n?'VS '+b[1].toUpperCase():'YOUR DUEL IS READY';$('r-link').hidden=$('copy').hidden=true;$('r-link').previousElementSibling.textContent=`Practice vs ${b[1]} (${b[2]}). Doesn't count for your rating.`;show('s-ready');return}
  const qk=QS.get('quick');if(qk&&me.slot===1&&!D.players.find(p=>p.slot===2)){$('r-title').textContent=n?'LOOKING FOR A RIVAL':'POSTED: QUICK MATCH';$('r-link').hidden=$('copy').hidden=true;$('r-link').previousElementSibling.textContent=`We'll pair you with a player near ${qk}. Play your round now; your rival turns up in My duels. Come back in a bit.`;show('s-ready');return}
  const ch=D.challenge&&me.slot===1&&!D.players.find(p=>p.slot===2);$('r-link').hidden=$('copy').hidden=!!ch;$('r-link').previousElementSibling.textContent=ch?`Challenge sent to ${D.for_nick}. It's in their duel inbox; play your round now.`:'Send this link to your mate:';if(ch&&!n)$('r-title').textContent='CHALLENGE SENT';show('s-ready')}
@@ -844,15 +846,17 @@ $('ib-new').onclick=()=>lbSheet(true);$('to-inbox').onclick=()=>{location.href='
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 $('create').onclick=async e=>{const n=$('nm').value.trim();if(!n)return $('nm').focus();ls('uc-duel-name',n);e.target.disabled=true;e.target.textContent='Creating…';
  try{const vs=e.target.dataset.vs;const qset=await pickQs(vs);const c=vs?await rpc('duel_challenge',{p_token:TOKEN,p_name:n,p_kit:KIT,p_qset:qset,p_nick:vs}):await rpc('duel_create',{p_token:TOKEN,p_name:n,p_kit:KIT,p_qset:qset});
-  const[rp,rs]=myRules();if(rp!==5||rs!==15)await rpc('duel_set_rules',{p_code:c,p_token:TOKEN,p_per:rp,p_secs:rs}).catch(err=>track('duel_rules_fail',{err:String(err.message).slice(0,120)}));if(vs)await duelPush(c);track(vs?'duel_challenge':'duel_create',{code:c});location.href='duel.html?d='+c}catch(err){e.target.disabled=false;e.target.textContent='Create duel';fail('Could not create the duel: '+err.message)}};
+  await setRules(c,myRules()).catch(err=>track('duel_rules_fail',{err:String(err.message).slice(0,120)}));if(vs)await duelPush(c);track(vs?'duel_challenge':'duel_create',{code:c});location.href='duel.html?d='+c}catch(err){e.target.disabled=false;e.target.textContent='Create duel';fail('Could not create the duel: '+err.message)}};
 $('join').onclick=async e=>{const n=$('nm2').value.trim();if(!n)return $('nm2').focus();ls('uc-duel-name',n);e.target.disabled=true;
  try{await rpc('duel_join',{p_code:code,p_token:TOKEN,p_name:n,p_kit:KIT});ls('uc-duel-pending','');track('duel_join',{code});play()}catch(err){fail(/someone else|declined|expired/.test(err.message)?'Could not join: '+err.message+'.':/duel yourself/.test(err.message)?"That's your own duel. Send the link to a mate.":err.message==='duel is full'?'This duel already has two players.':'Could not join: '+err.message)}};
 $('copy').onclick=async e=>{await copy(code);e.target.textContent='Copied ✓'};$('copy2').onclick=async e=>{await copy(code);e.target.textContent='Copied ✓'};
 // duel settings on the create screen, remembered for next time
-const myRules=()=>{let p=5,s=15;try{p=+localStorage.getItem('uc-duel-per')||5;s=+localStorage.getItem('uc-duel-secs')||15}catch{}return[[3,5,15].includes(p)?p:5,[10,15,20,30].includes(s)?s:15]};
-function homeRules(){const[p,s]=myRules(),vs=$('home-rules').dataset.vs;for(const[id,v]of[['r-per',p],['r-secs',s]])for(const b of $(id).children){b.classList.toggle('on',+b.dataset.v===v);b.setAttribute('aria-checked',+b.dataset.v===v)}
- $('home-rules').textContent=(vs?`${vs} gets it in their duel inbox. `:'You get a link to send. ')+`You both start on 300 HP and play ${rulesTxt(p,s)}, then watch the battle. Keep going until someone is KO'd.`}
-for(const[id,key]of[['r-per','uc-duel-per'],['r-secs','uc-duel-secs']])$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;try{localStorage.setItem(key,b.dataset.v)}catch{}homeRules()};
+const myRules=()=>{let p=5,s=15,d='full';try{p=+localStorage.getItem('uc-duel-per')||5;s=+localStorage.getItem('uc-duel-secs')||15;d=localStorage.getItem('uc-duel-dmg')==='diff'?'diff':'full'}catch{}return[[3,5,15].includes(p)?p:5,[10,15,20,30].includes(s)?s:15,d]};
+// rules other than the defaults go to the server; the damage setting needs supabase/duel_damage.sql (5 arguments)
+const setRules=(c,[p,s,d])=>p===5&&s===15&&d==='full'?Promise.resolve():rpc('duel_set_rules',d==='diff'?{p_code:c,p_token:TOKEN,p_per:p,p_secs:s,p_dmg:d}:{p_code:c,p_token:TOKEN,p_per:p,p_secs:s});
+function homeRules(){const[p,s,d]=myRules(),vs=$('home-rules').dataset.vs;for(const[id,v]of[['r-per',p],['r-secs',s],['r-dmg',d]])for(const b of $(id).children){const on=b.dataset.v===String(v);b.classList.toggle('on',on);b.setAttribute('aria-checked',on)}
+ $('home-rules').textContent=(vs?`${vs} gets it in their duel inbox. `:'You get a link to send. ')+`You both start on 300 HP and play ${rulesTxt(p,s)}, then watch the battle. ${d==='diff'?'Only the better answer hits, by the gap: 80 v 60 is 20 damage to the 60.':'Both answers hit: you lose their points, they lose yours.'} Keep going until someone is KO'd.`}
+for(const[id,key]of[['r-per','uc-duel-per'],['r-secs','uc-duel-secs'],['r-dmg','uc-duel-dmg']])$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;try{localStorage.setItem(key,b.dataset.v)}catch{}homeRules()};
 homeRules();
 // quick match: join a waiting duel near my rating, or post mine and play my round while a rival turns up
 async function quick(b){const t=b.textContent;b.disabled=true;b.textContent='Finding a rival…';
@@ -866,8 +870,8 @@ $('h-mate').onclick=()=>{$('h-card').scrollIntoView({behavior:'smooth',block:'st
 $('h-signq').onclick=()=>{try{localStorage.setItem('uc-return','/duel.html')}catch{}};
 // rematch from results: send the challenge right away (same rules as last time) and play round 1
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-re]');if(!b)return;b.disabled=true;b.textContent='Sending…';
- try{const[p,sx]=myRules(),qset=await pickQs(b.dataset.re),c=await rpc('duel_challenge',{p_token:TOKEN,p_name:(ls('uc-nick')||'Player').slice(0,16),p_kit:KIT,p_qset:qset,p_nick:b.dataset.re});
-  if(p!==5||sx!==15)await rpc('duel_set_rules',{p_code:c,p_token:TOKEN,p_per:p,p_secs:sx}).catch(()=>{});await duelPush(c);track('duel_challenge',{code:c,from:'rematch'});location.href='duel.html?d='+c}
+ try{const rl=myRules(),qset=await pickQs(b.dataset.re),c=await rpc('duel_challenge',{p_token:TOKEN,p_name:(ls('uc-nick')||'Player').slice(0,16),p_kit:KIT,p_qset:qset,p_nick:b.dataset.re});
+  await setRules(c,rl).catch(()=>{});await duelPush(c);track('duel_challenge',{code:c,from:'rematch'});location.href='duel.html?d='+c}
  catch(err){b.disabled=false;b.textContent='Rematch';alert(/already have a duel/.test(err.message)?'You already have a duel going with this player.':'Could not send the rematch: '+err.message)}});
 $('go').onclick=()=>play();$('refresh').onclick=()=>location.reload();
 $('rematch').onclick=()=>{if(isBot(code))return botStart(botGet(code).bot);location.href='duel.html'};
@@ -912,7 +916,7 @@ async function battle(){const slot=D.me||1,me=D.players.find(p=>p.slot===slot),r
  $('next').hidden=true;$('rematch').hidden=!over;let rec=null,elo=null;try{elo=await rpc('duel_elo_duel',{p_code:code})}catch{}
  const dl=elo&&elo.delta,myE=elo&&(dl?{r:dl['b'+slot],g:Math.max(0,dl['g'+slot]-1)}:elo['p'+slot]),rvE=elo&&(dl?{r:dl['b'+(3-slot)],g:Math.max(0,dl['g'+(3-slot)]-1)}:elo['p'+(3-slot)]);if(over&&D.me)try{const r=await rpc('duel_record',{p_token:TOKEN});if(r)rec=[r.w,r.d,r.l]}catch{}
  $('fb').hidden=true;if(over&&D.me){const res=hp[0]===hp[1]?'draw':hp[slot-1]>hp[2-slot]?'win':'loss';if(!ls('uc-duel-end-'+code)){ls('uc-duel-end-'+code,'1');track('duel_end',{code,result:res,questions:n})}fbFor=code}
- const opts={hp:hpAfter(A,B,s0),q0:s0,title:roundName(s0),final:over,rec,intro:s0===0?'vs':s0===15?'sd':null,next:n<15?'NO KO YET':'STILL LEVEL',elo:over&&D.me&&dl?{b:dl['b'+slot],a:dl['a'+slot],g:dl['g'+slot],x:!!dl['x'+slot]}:null};
+ const opts={hp:hpAfter(A,B,s0),q0:s0,dmg:DMG==='diff'||(A[0]||[])[3]==='d'?'diff':'full',title:roundName(s0),final:over,rec,intro:s0===0?'vs':s0===15?'sd':null,next:n<15?'NO KO YET':'STILL LEVEL',elo:over&&D.me&&dl?{b:dl['b'+slot],a:dl['a'+slot],g:dl['g'+slot],x:!!dl['x'+slot]}:null};
  $('ans-all').hidden=true;$('ans-list').hidden=true;$('ans-list').innerHTML='';$('ans-tog').setAttribute('aria-expanded','false');$('ans-tog').textContent='See your answers';
  const go=()=>{show('s-battle');$('next').hidden=true;batAd(true);startBattle($('bc'),R,{name:D.me?'YOU':me.name,kit:me.kit,rec:me.rec,elo:myE},{name:rv.name,kit:rv.kit,rec:rv.rec,elo:rvE},()=>{if(!over&&D.me){$('next').hidden=false;$('next').textContent=n<15?'Play round '+roundNo(n):'Extra time'}batAd(false);if(over)ansAll(A,B,n,me,rv);if(over&&D.me&&!ls('uc-duel-fb-'+code)&&!isBot(code))$('fb').hidden=false;$('bot-note').hidden=!(over&&isBot(code))},opts)};$('v-title').textContent=over?'THE DUEL IS OVER':roundName(s0)+' IS IN';$('v-msg').textContent=over?'Full time. See who won.':"You've both played. See how it went.";$('v-go').onclick=go;$('replay').onclick=go;if(isBot(code))return go();show('s-view')}
 $('next').onclick=()=>play();
