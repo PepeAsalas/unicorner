@@ -18,6 +18,8 @@
     inout: [L('In or Out', 'Dentro o Fuera', 'Dentro ou Fora'), L('a past In or Out', 'un Dentro o Fuera anterior', 'um Dentro ou Fora anterior')],
   };
 const INF = `<svg viewBox="0 0 9 5" width="30" height="17" shape-rendering="crispEdges" aria-hidden="true"><path fill="#f2c230" d="M1 0h2v1H1zM6 0h2v1H6zM0 1h1v3H0zM3 1h1v1H3zM5 1h1v1H5zM8 1h1v3H8zM4 2h1v1H4zM3 3h1v1H3zM5 3h1v1H5zM1 4h2v1H1zM6 4h2v1H6z"/></svg>`;
+  // each game's Archive teaser: one fixed past day, the best rated by players (feedback ratings, Nov-Dec 2026)
+  const TEASER = { rosco: '2026-12-01', millon: '2026-11-24', stablehand: '2026-11-15', inout: '2026-12-26' };
   const CSS = `.uc-arch{display:block}.uc-arch:empty{display:none}
 .uc-more a.r.ar .i{background:#2a2350}.uc-more a.r.ar .i svg{display:block;filter:drop-shadow(1px 1px 0 #000)}
 .uc-archbar{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:8px 12px;background:#0b0728;border:3px solid #5ef0ff;box-shadow:0 0 12px rgba(94,240,255,.45),4px 4px 0 #000;color:#fbf6e8;text-decoration:none;box-sizing:border-box;width:100%}
@@ -40,15 +42,15 @@ const INF = `<svg viewBox="0 0 9 5" width="30" height="17" shape-rendering="cris
     const KEY = { rosco: d => 'uc-rosco-v3-' + d, millon: d => 'millon-' + d + (d === '2026-11-03' ? '-r1' : ''), stablehand: d => 'uc-rb-' + d, inout: d => 'uc-inout-' + d }[g];
     const played = d => [KEY(d), KEY(d) + '-prev'].some(k => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return !!(v && v.done) } catch { return false } });
     let yest = prev(today); for (let i = 0; i < 90 && yest >= first && played(yest); i++) yest = prev(yest);
-    const before = prev(cur);
+    const before = prev(cur), T = TEASER[g];
     let h;
     const row = (state, href, text, d) => `<a class="r ar" data-arch="${state}"${d ? ` data-d="${d}"` : ''} href="${href}"><span class="i" aria-hidden="true">${INF}</span><b class="n">${text}</b><em aria-hidden="true">▶</em></a>`;
     if (member) h = before < first ? row('member', `${HOME}?inf=open`, L('The Archive', 'El Archivo', 'O Arquivo'))
       : row('member', `${page}?day=${before}`, L('The day before', 'El día anterior', 'O dia anterior'));
     // not a member (freemium): the first time it opens a past game straight away; once the taste is used, the paywall
-    else if (!taste && yest >= first) h = row('free', `${page}?day=${yest}`, L('Past day archive', 'Archivo de días anteriores', 'Arquivo de dias anteriores'), yest);
-    // the free day was picked but never finished: it's still yours, open it again
-    else if (taste && !played(taste) && taste !== cur) h = row('free', `${page}?day=${taste}`, L('Past day archive', 'Archivo de días anteriores', 'Arquivo de dias anteriores'), taste);
+    // not a member: the game's teaser, always the same past day (like the Daily 5's 5 teaser questions), once a day;
+    // played today -> the paywall
+    else if (T && T < today && !(ls('uc-taste-' + g + '-on') === today && played(T))) h = row('free', `${page}?day=${T}`, L('Past day archive', 'Archivo de días anteriores', 'Arquivo de dias anteriores'), T);
     else h = row('wall', `${HOME}?inf=wall`, L('Past day archive', 'Archivo de días anteriores', 'Arquivo de dias anteriores'));
     el.innerHTML = h;
     // the end of the taste: take it away and offer it back (loss aversion), right under the result
@@ -61,7 +63,10 @@ const INF = `<svg viewBox="0 0 9 5" width="30" height="17" shape-rendering="cris
     if (h) track('archive_endcard', { game: g, state: member ? 'member' : taste ? 'wall' : 'free' });
     el.addEventListener('click', e => {
       const a = e.target.closest('a[data-arch]'); if (!a) return;
-      if (a.dataset.arch === 'free') { try { if (!localStorage.getItem('uc-taste-' + g)) localStorage.setItem('uc-taste-' + g, a.dataset.d) } catch {} }
+      // the teaser: let the game page through, and a fresh game once a day (yesterday's result is cleared)
+      // decided on the tap (the row is drawn before the game is played): teaser already played today -> the paywall
+      if (a.dataset.arch === 'free' && ls('uc-taste-' + g + '-on') === today && played(a.dataset.d)) { e.preventDefault(); track('archive_endcard_click', { game: g, state: 'wall' }); location.href = `${HOME}?inf=wall`; return }
+      if (a.dataset.arch === 'free') { try { localStorage.setItem('uc-taste-' + g, a.dataset.d); if (ls('uc-taste-' + g + '-on') !== today) { localStorage.removeItem(KEY(a.dataset.d)); localStorage.removeItem(KEY(a.dataset.d) + '-prev'); localStorage.setItem('uc-taste-' + g + '-on', today) } } catch {} }
       track('archive_endcard_click', { game: g, state: a.dataset.arch });
     });
   }
