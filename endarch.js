@@ -47,6 +47,8 @@ const INF = `<svg viewBox="0 0 9 5" width="30" height="17" shape-rendering="cris
       : row('member', `${page}?day=${before}`, L('The day before', 'El día anterior', 'O dia anterior'));
     // not a member (freemium): the first time it opens a past game straight away; once the taste is used, the paywall
     else if (!taste && yest >= first) h = row('free', `${page}?day=${yest}`, L('Past day archive', 'Archivo de días anteriores', 'Arquivo de dias anteriores'), yest);
+    // the free day was picked but never finished: it's still yours, open it again
+    else if (taste && !played(taste) && taste !== cur) h = row('free', `${page}?day=${taste}`, L('Past day archive', 'Archivo de días anteriores', 'Arquivo de dias anteriores'), taste);
     else h = row('wall', `${HOME}?inf=wall`, L('Past day archive', 'Archivo de días anteriores', 'Arquivo de dias anteriores'));
     el.innerHTML = h;
     // the end of the taste: take it away and offer it back (loss aversion), right under the result

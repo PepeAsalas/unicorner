@@ -36,8 +36,8 @@ def main():
     zoom()
 
 
-# the whole site 5% smaller (the owner's call, 11 Dec 2026): one style right after <head> on every page
-ZOOM = '<style id="uc-zoom">html{zoom:.95}</style>'
+# the whole site 10% smaller (the owner's call, 11 Dec 2026): one style right after <head> on every page
+ZOOM = '<style id="uc-zoom">html{zoom:.9}</style>'
 
 
 def zoom():
@@ -47,7 +47,15 @@ def zoom():
         if rel.startswith(SKIP) or os.path.basename(path).startswith('google'):
             continue
         s = open(path, encoding='utf-8').read()
-        if 'id="uc-zoom"' in s or '<head' not in s:
+        if '<head' not in s:
+            continue
+        if 'id="uc-zoom"' in s:
+            if ZOOM in s:
+                continue
+            import re
+            s = re.sub(r'<style id="uc-zoom">[^<]*</style>', ZOOM, s)
+            open(path, 'w', encoding='utf-8').write(s)
+            n += 1
             continue
         i = s.index('>', s.index('<head')) + 1
         s = s[:i] + ZOOM + s[i:]
