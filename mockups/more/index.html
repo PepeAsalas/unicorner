@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>More from Horacio: card mock-ups</title>
+<style>
+@font-face{font-family:'Jersey 10';src:url(/fonts/jersey10.woff2)}
+@font-face{font-family:'VT323';src:url(/fonts/vt323.woff2)}
+@font-face{font-family:'Bar';src:url(/fonts/barlow-600.woff2);font-weight:600}
+@font-face{font-family:'Bar';src:url(/fonts/barlow-500.woff2);font-weight:500}
+@font-face{font-family:'Bar';src:url(/fonts/barlow-800.woff2);font-weight:800}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#1d1a2b;padding:28px;display:flex;gap:26px;font-family:Bar,sans-serif;color:#fbf6e8}
+.col h1{font:400 30px/1 'Jersey 10';color:#f2c230;margin-bottom:4px}.col p.d{font:500 14px/1.3 Bar;color:#c9c2dd;margin-bottom:12px;height:36px;width:390px}
+.phone{width:390px;height:620px;overflow:hidden;border:4px solid #000;border-radius:26px;background:#2f6b33 url(/blackjack/art/table-tall.webp) center/cover;padding:18px 16px;display:flex;flex-direction:column;gap:16px}
+.px{font-family:'Jersey 10',monospace;font-weight:400}
+/* context stubs: the archive card above, the feedback box below */
+.arch{background:#14102a;border:3px solid #000;box-shadow:0 0 0 3px #f2c230,5px 5px 0 3px #000;padding:12px 14px;text-align:center}
+.arch b{display:block;font:400 24px/1 'Jersey 10';color:#f2c230}.arch span{display:block;margin-top:9px;background:#f2c230;color:#1d1a2b;border:3px solid #000;box-shadow:0 4px 0 #000;font:400 22px/1 'Jersey 10';padding:9px 0 7px}
+.fb{background:#fbf6e8;color:#1d1a2b;border:3px solid #000;padding:12px;opacity:.9}.fb b{font:600 15px Bar}.fb .r{display:flex;gap:4px;margin-top:8px}.fb .r i{flex:1;height:30px;border:2px solid #000;background:#fff;font:400 18px/26px 'VT323';text-align:center;font-style:normal}
+.lbl{font:400 24px/1 'Jersey 10';color:#f2c230;text-shadow:2px 2px 0 #000;text-align:center}
+
+/* 1 · Posters */
+.v1{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.v1 a{position:relative;display:block;aspect-ratio:4/5;border:3px solid #000;box-shadow:4px 4px 0 #000;background:center/cover;overflow:hidden}
+.v1 a span{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 9px;background:linear-gradient(transparent,rgba(10,8,26,.92) 45%);font:400 26px/1 'Jersey 10';text-align:center}
+
+/* 2 · Channel list */
+.v2{display:flex;flex-direction:column;gap:8px}
+.v2 a{display:flex;align-items:center;gap:12px;background:#14102a;border:3px solid #000;box-shadow:3px 3px 0 #000;padding:6px 12px 6px 6px}
+.v2 img{width:54px;height:54px;border:2px solid #000;object-fit:cover}
+.v2 b{flex:1;font:400 24px/1 'Jersey 10'}.v2 em{font:400 20px/1 'Jersey 10';font-style:normal;color:#f2c230}
+.v2 a.done b{opacity:.55}.v2 a.done em{color:#7ee08a}
+
+/* 3 · Horacio says */
+.v3{position:relative;display:flex;align-items:flex-end;gap:2px}
+.v3 img.h{width:128px;flex:none;margin-bottom:-6px;filter:drop-shadow(3px 3px 0 rgba(0,0,0,.4))}
+.v3 .bub{position:relative;flex:1;background:#fbf6e8;color:#1d1a2b;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:12px;margin-bottom:22px}
+.v3 .bub:after{content:'';position:absolute;left:-14px;bottom:18px;border:7px solid transparent;border-right:7px solid #000;border-bottom:7px solid #000}
+.v3 .bub p{font:400 19px/1.1 'VT323';margin-bottom:9px}
+.v3 .bub a{display:flex;align-items:center;gap:8px;margin-top:6px;background:#1d1a2b;color:#fbf6e8;border:2px solid #000;padding:5px 8px 4px 5px;font:400 21px/1 'Jersey 10'}
+.v3 .bub a img{width:28px;height:28px;border:1px solid #000}.v3 .bub a i{margin-left:auto;color:#f2c230;font-style:normal}
+
+/* 4 · Up next (one game at a time) */
+.v4{position:relative;border:3px solid #000;box-shadow:0 0 0 3px #fbf6e8,6px 6px 0 3px #000;overflow:hidden}
+.v4 .art{aspect-ratio:16/9;background:center/cover}
+.v4 .bar{display:flex;align-items:center;justify-content:space-between;background:#14102a;padding:10px 12px}
+.v4 small{display:block;font:400 17px/1 'VT323';color:#c9c2dd;letter-spacing:.05em}.v4 b{font:400 28px/1 'Jersey 10'}
+.v4 span.go{background:#f2c230;color:#1d1a2b;border:3px solid #000;box-shadow:0 3px 0 #000;font:400 22px/1 'Jersey 10';padding:8px 12px 6px}
+.v4n{text-align:center;font:500 14px Bar;color:#e9dfc2}.v4n u{color:#f2c230}
+
+/* 5 · Cartridges */
+.v5{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0 6px}
+.v5 a{display:block;background:#4b4560;border:3px solid #000;border-radius:6px 6px 2px 2px;box-shadow:4px 4px 0 #000;padding:10px 10px 0;position:relative}
+.v5 a:before{content:'';position:absolute;top:-3px;left:30%;right:30%;height:8px;background:#1d1a2b;border:3px solid #000;border-top:0}
+.v5 .lab{aspect-ratio:1;border:3px solid #000;background:center/cover}
+.v5 b{display:block;text-align:center;font:400 22px/1 'Jersey 10';padding:8px 0 10px}
+.v5 .ridge{height:10px;margin:0 -10px;background:repeating-linear-gradient(90deg,#3a3550 0 6px,#2b2740 6px 12px);border-top:3px solid #000}
+
+/* 6 · Logo buttons */
+.v6{display:flex;flex-direction:column;gap:12px}
+.v6 a{display:block;height:92px;border:3px solid #000;box-shadow:0 5px 0 #000,0 0 0 3px #f2c230;background:center/cover;position:relative}
+.v6 a.done{box-shadow:0 5px 0 #000,0 0 0 3px #7ee08a}.v6 a.done:after{content:'✓ PLAYED';position:absolute;right:8px;top:8px;background:#7ee08a;color:#1d1a2b;border:2px solid #000;font:400 16px/1 'Jersey 10';padding:3px 6px 1px}
+</style></head><body>
+
+<div class="col"><h1>1 · Posters</h1><p class="d">Two big pictures, just the name. Tap the picture.</p>
+<div class="phone"><div class="arch"><b>Want to play other days?</b><span>Play a past Stable Hand free ▶</span></div>
+<div class="lbl">More from Horacio</div>
+<div class="v1"><a style="background-image:url(/bg/more-rosco.webp);background-position:40% 50%"><span>Rosco</span></a><a style="background-image:url(/bg/more-millon.webp);background-position:45% 50%"><span>Millions</span></a></div>
+<div class="fb"><b>How was today's table?</b><div class="r"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i></div></div></div></div>
+
+<div class="col"><h1>2 · Channel list</h1><p class="d">Small and tidy: one line per game, played ones ticked.</p>
+<div class="phone"><div class="arch"><b>Want to play other days?</b><span>Play a past Stable Hand free ▶</span></div>
+<div class="lbl">More from Horacio</div>
+<div class="v2"><a><img src="sq-rosco.webp"><b>Rosco</b><em>▶</em></a><a class="done"><img src="sq-millon.webp"><b>Millions</b><em>✓</em></a></div>
+<div class="fb"><b>How was today's table?</b><div class="r"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i></div></div></div></div>
+
+<div class="col"><h1>3 · Horacio says</h1><p class="d">Horacio himself invites you to his other shows.</p>
+<div class="phone"><div class="arch"><b>Want to play other days?</b><span>Play a past Stable Hand free ▶</span></div>
+<div class="v3"><img class="h" src="/blackjack/art/horacio-wink.png"><div class="bub"><p>Fancy another, amigo?</p><a><img src="sq-rosco.webp">Rosco<i>▶</i></a><a><img src="sq-millon.webp">Millions<i>▶</i></a></div></div>
+<div class="fb"><b>How was today's table?</b><div class="r"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i></div></div></div></div>
+
+<div class="col"><h1>4 · Up next</h1><p class="d">One game at a time: the next one you haven't played.</p>
+<div class="phone"><div class="arch"><b>Want to play other days?</b><span>Play a past Stable Hand free ▶</span></div>
+<div class="v4"><div class="art" style="background-image:url(/bg/more-rosco.webp)"></div><div class="bar"><span><small>UP NEXT</small><b>Rosco</b></span><span class="go">Play ▶</span></div></div>
+<p class="v4n">or <u>Millions</u></p>
+<div class="fb"><b>How was today's table?</b><div class="r"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i></div></div></div></div>
+
+<div class="col"><h1>5 · Cartridges</h1><p class="d">Each game as a retro game cartridge.</p>
+<div class="phone"><div class="arch"><b>Want to play other days?</b><span>Play a past Stable Hand free ▶</span></div>
+<div class="lbl">More from Horacio</div>
+<div class="v5"><a><div class="lab" style="background-image:url(sq-rosco.webp)"></div><b>Rosco</b><div class="ridge"></div></a><a><div class="lab" style="background-image:url(sq-millon.webp)"></div><b>Millions</b><div class="ridge"></div></a></div>
+<div class="fb"><b>How was today's table?</b><div class="r"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i></div></div></div></div>
+
+<div class="col"><h1>6 · Show banners</h1><p class="d">Wide banners, no words: the art is the name.</p>
+<div class="phone"><div class="arch"><b>Want to play other days?</b><span>Play a past Stable Hand free ▶</span></div>
+<div class="lbl">More from Horacio</div>
+<div class="v6"><a style="background-image:url(/bg/more-rosco.webp);background-position:50% 38%"></a><a class="done" style="background-image:url(/bg/more-millon.webp);background-position:50% 24%"></a></div>
+<div class="fb"><b>How was today's table?</b><div class="r"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i></div></div></div></div>
+
+</body></html>
