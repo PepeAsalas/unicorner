@@ -1,8 +1,8 @@
 /* End-of-game Archive row for the daily games (rosco, millon, stablehand, inout).
    Fills any <div class="uc-arch" data-g="rosco" data-first="2026-10-30"> with one row; moregames.js moves it to the top
    of the "Next" list, under the result:
-   - not a member, free past day still unused: "A past day, free" -> claims yesterday as the free day and opens it
-   - not a member, free day already used: "Unlock all past days" -> the Archive hub on the home page
+   - not a member, free past day still unused: "Past day archive" -> claims yesterday as the free day and opens it
+   - not a member, free day already used: "Past day archive" -> the Archive hub on the home page (where it unlocks)
    - member: "The day before" -> the previous day of this game
    The game pages let a past day through when you're a member or it's your free day (localStorage uc-taste-<game>). */
 (() => {
@@ -32,9 +32,9 @@
     const row = (state, href, text, d) => `<a class="r ar" data-arch="${state}"${d ? ` data-d="${d}"` : ''} href="${href}"><span class="i" aria-hidden="true"><span class="t">∞</span></span><b class="n">${text}</b><em aria-hidden="true">▶</em></a>`;
     if (member) h = before < first ? row('member', `${HOME}?inf=open`, L('The Archive', 'El Archivo', 'O Arquivo'))
       : row('member', `${page}?day=${before}`, L('The day before', 'El día anterior', 'O dia anterior'));
-    else if (!taste && yest >= first) h = row('free', `${page}?day=${yest}`, L('A past day, free', 'Un día anterior, gratis', 'Um dia anterior, grátis'), yest);
+    else if (!taste && yest >= first) h = row('free', `${page}?day=${yest}`, L('Past day archive', 'Archivo de días anteriores', 'Arquivo de dias anteriores'), yest);
     else if (!taste) h = '';
-    else h = row('unlock', `${HOME}?inf=open`, L('Unlock all past days', 'Desbloquea todos los días', 'Desbloqueie todos os dias'));
+    else h = row('unlock', `${HOME}?inf=open`, L('Past day archive', 'Archivo de días anteriores', 'Arquivo de dias anteriores'));
     el.innerHTML = h;
     if (h) track('archive_endcard', { game: g, state: member ? 'member' : taste ? 'unlock' : 'free' });
     el.addEventListener('click', e => {

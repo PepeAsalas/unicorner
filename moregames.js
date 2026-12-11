@@ -42,12 +42,17 @@
 #fb #fb-send{width:100%!important;justify-self:stretch!important}
 .uc-more{background:rgba(10,8,26,.55);border:3px solid #000;padding:12px;margin-top:16px}
 .uc-more h3{text-align:left!important;font-size:22px!important;margin-bottom:9px!important}
-.uc-tidy .ek,.uc-tidy .ek-links,.uc-tidy .uc-ch small{display:none!important}
+.uc-tidy .ek:not(.uc-open),.uc-tidy .ek-links,.uc-tidy .uc-ch small,.uc-tidy .uc-ch-go:not(.uc-sc){display:none!important}
+.uc-tidy .uc-sc{margin-top:2px}.uc-tidy .uc-sc[aria-expanded="true"]{box-shadow:0 1px 0 #000;transform:translateY(3px)}
+.ek-t[hidden]{display:none!important}
+.ek-tiles .ek-ch{grid-column:1/-1;flex-direction:row;min-height:62px;--ic:#f2c230}
+.ek-ch::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%231d1a2b' d='M0 3h4V1h1v1h1v1h1v2H6v1H5v1H4V5H0z'/%3E%3C/svg%3E")}
 .uc-tidy #lb:not(.uc-open),.uc-tidy #recap:not(.uc-open){display:none!important}
 .uc-tidy-page p.rules{display:none!important}
 .uc-links{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 20px;margin:12px 0 4px}
-.uc-links button{background:none;border:0;padding:4px 2px;color:#f2c230;font:600 15px/1.2 Barlow,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;box-shadow:none;width:auto;min-height:0}
-.uc-links button[aria-expanded="true"]{color:#fbf6e8}`;
+.uc-links button{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:6px 4px;color:#fbf6e8;font:400 22px/1 "Jersey 10",monospace!important;text-decoration:underline;text-decoration-color:rgba(242,194,48,.7);text-underline-offset:4px;cursor:pointer;box-shadow:none;width:auto;min-height:0}
+.uc-links button::before{content:'';width:20px;height:20px;flex:none;background-repeat:no-repeat;background-size:20px 20px;image-rendering:pixelated}
+.uc-links button[aria-expanded="true"]{color:#f2c230}`;
   const track = (n, d) => { try { if (typeof window.track === 'function') window.track(n, d) } catch {} };
   function fill(el) {
     if (el.dataset.done) return; el.dataset.done = '1';
@@ -69,16 +74,30 @@
     const q = s => box.querySelector(s), links = q('.ek-links'), lb = q('#lb'), recap = q('#recap'), ans = q('#ans'), show = q('#show'), rk = q('#rklink'), img = q('#shareimg');
     if (!links) return;
     const row = document.createElement('div'); row.className = 'uc-links';
-    const add = (text, fn, open) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; if (open) b.setAttribute('aria-expanded', 'false'); b.onclick = () => fn(b); row.appendChild(b) };
+    const add = (text, fn, open, cls) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; if (cls) b.className = cls; if (open) b.setAttribute('aria-expanded', 'false'); b.onclick = () => fn(b); row.appendChild(b) };
     const toggle = (el, b, name) => { const on = !el.classList.contains('uc-open'); el.classList.toggle('uc-open', on); b.setAttribute('aria-expanded', on); if (on) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); track('end_link', { game: here, link: name, open: on }) };
     const past = /[?&]day=\d/.test(location.search); // a past day: today's ranking doesn't apply
     if (past) {}
-    else if (lb) add(L('Ranking', 'Ranking', 'Ranking'), b => toggle(lb, b, 'ranking'), 1);
-    else if (rk) add(L('Ranking', 'Ranking', 'Ranking'), () => { track('end_link', { game: here, link: 'ranking' }); location.href = rk.href });
-    if (recap) add(L('Your answers', 'Tus respuestas', 'Suas respostas'), b => toggle(recap, b, 'answers'), 1);
-    else if (ans && show) add(L('Answers', 'Respuestas', 'Respostas'), b => { show.click(); b.setAttribute('aria-expanded', !ans.hidden); track('end_link', { game: here, link: 'answers', open: !ans.hidden }) }, 1);
-    if (img) add(L('Share image', 'Compartir imagen', 'Compartilhar imagem'), () => { track('end_link', { game: here, link: 'image' }); img.click() });
+    else if (lb) add(L('Ranking', 'Ranking', 'Ranking'), b => toggle(lb, b, 'ranking'), 1, 'ek-rk');
+    else if (rk) add(L('Ranking', 'Ranking', 'Ranking'), () => { track('end_link', { game: here, link: 'ranking' }); location.href = rk.href }, 0, 'ek-rk');
+    if (recap) add(L('Your answers', 'Tus respuestas', 'Suas respostas'), b => toggle(recap, b, 'answers'), 1, 'ek-ans');
+    else if (ans && show) add(L('Your answers', 'Tus respuestas', 'Suas respostas'), b => { show.click(); b.setAttribute('aria-expanded', !ans.hidden); track('end_link', { game: here, link: 'answers', open: !ans.hidden }) }, 1, 'ek-ans');
     links.after(row);
+    // "Share & challenge" opens the share cards (image, save, copy) with the challenge link as the first card
+    const ek = q('.ek'), chal = q('#chal2');
+    if (ek) {
+      const go = document.createElement('button'); go.type = 'button'; go.className = 'uc-ch-go uc-sc'; go.setAttribute('aria-expanded', 'false');
+      go.innerHTML = `<span>${L('Share & challenge', 'Compartir y retar', 'Compartilhar e desafiar')} ▶</span>`;
+      go.onclick = () => { const on = !ek.classList.contains('uc-open'); ek.classList.toggle('uc-open', on); go.setAttribute('aria-expanded', on); track('end_link', { game: here, link: 'share', open: on }) };
+      (chal || ek).after(go); go.after(ek);
+      const tiles = ek.querySelector('.ek-tiles');
+      if (tiles && chal) {
+        const t = document.createElement('button'); t.type = 'button'; t.className = 'ek-t ek-ch'; t.textContent = L('Challenge a mate', 'Reta a un amigo', 'Desafie um amigo');
+        t.onclick = () => { const o = chal.querySelector('.uc-ch-go:not(.uc-sc)'); if (!o) return; o.click(); const nm = chal.querySelector('.uc-ch-name:not([hidden])'); if (nm) nm.scrollIntoView({ behavior: 'smooth', block: 'center' }) };
+        tiles.prepend(t);
+        go.addEventListener('click', () => { t.hidden = !chal.querySelector('.uc-ch-go:not(.uc-sc)') });
+      }
+    }
     // what opens from the links sits right under them
     [lb, recap].forEach(x => { if (x) row.after(x) });
   }
