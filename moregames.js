@@ -26,7 +26,7 @@
 .uc-more .i .t{font:400 31px/1 "Jersey 10",monospace!important;color:#f2c230;text-shadow:2px 2px 0 #000}
 .uc-more .i img{width:64%;image-rendering:pixelated}
 .uc-more .rosco{--a:#2246a8}.uc-more .millon{--a:#c2401f}.uc-more .stablehand{--a:#2c8a3e}.uc-more .inout{--a:#6b2a7a}
-.uc-more b.n{flex:1;font:400 25px/1 "Jersey 10",monospace!important;color:#fbf6e8}
+.uc-more b.n{flex:1;text-align:left;font:400 25px/1 "Jersey 10",monospace!important;color:#fbf6e8}
 .uc-more em{font:400 20px/1 "Jersey 10",monospace!important;font-style:normal;color:#f2c230}
 .uc-more a.d .i{filter:saturate(.35) brightness(.75)}.uc-more a.d b.n{opacity:.6}.uc-more a.d em{color:#7ee08a}
 #fb:not(.uc-rated) #fb-t,#fb:not(.uc-rated) #fb-send,#fb:not(.uc-rated) .uc-fbc{display:none!important}
@@ -39,16 +39,48 @@
 #fb .uc-fbc{margin:2px 0 -3px;font:600 15px/1.2 Barlow,system-ui,sans-serif;color:#1d1a2b}
 #fb textarea{border:3px solid #000!important;background:#fff!important;color:#1d1a2b!important}
 #fb .fb-ok{color:#2c8a3e!important}
-#fb #fb-send{width:100%!important;justify-self:stretch!important}`;
+#fb #fb-send{width:100%!important;justify-self:stretch!important}
+.uc-more{background:rgba(10,8,26,.55);border:3px solid #000;padding:12px;margin-top:16px}
+.uc-more h3{text-align:left!important;font-size:22px!important;margin-bottom:9px!important}
+.uc-tidy .ek,.uc-tidy .ek-links,.uc-tidy .uc-ch small{display:none!important}
+.uc-tidy #lb:not(.uc-open),.uc-tidy #recap:not(.uc-open){display:none!important}
+.uc-tidy-page p.rules{display:none!important}
+.uc-links{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 20px;margin:12px 0 4px}
+.uc-links button{background:none;border:0;padding:4px 2px;color:#f2c230;font:600 15px/1.2 Barlow,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;box-shadow:none;width:auto;min-height:0}
+.uc-links button[aria-expanded="true"]{color:#fbf6e8}`;
   const track = (n, d) => { try { if (typeof window.track === 'function') window.track(n, d) } catch {} };
   function fill(el) {
     if (el.dataset.done) return; el.dataset.done = '1';
     const here = el.dataset.g, list = GAMES.filter(x => x.g !== here && (!x.from || today >= x.from));
-    el.innerHTML = `<h3>${L('More from Horacio', 'Más de Horacio', 'Mais do Horacio')}</h3><div class="ml">${list.map(x => {
+    el.innerHTML = `<h3>${L('Next', 'Lo siguiente', 'A seguir')}</h3><div class="ml">${list.map(x => {
       const d = done(x.key);
       return `<a class="r ${x.g}${d ? ' d' : ''}" href="${HOME}${x.g}.html" data-more="${x.g}" aria-label="${x.name}${d ? ': ' + L('played today', 'jugado hoy', 'jogado hoje') : ''}"><span class="i" aria-hidden="true">${x.icon}</span><b class="n">${x.name}</b><em aria-hidden="true">${d ? '✓' : '▶'}</em></a>`
     }).join('')}</div>`;
     el.addEventListener('click', e => { const a = e.target.closest('a[data-more]'); if (a) track('more_games_click', { from: here, to: a.dataset.more }) });
+    // the Archive row (endarch.js) goes first in the list
+    const box = el.closest('#s-end,#panel,section') || document, arch = box.querySelector('.uc-arch');
+    if (arch) el.querySelector('.ml').prepend(arch);
+    tidy(box, here);
+  }
+  // one share button (the challenge link) and a row of small links under the result; ranking and answers open from there
+  function tidy(box, here) {
+    if (box === document || box.dataset.tidy) return; box.dataset.tidy = '1'; box.classList.add('uc-tidy');
+    if (here === 'stablehand') document.body.classList.add('uc-tidy-page');
+    const q = s => box.querySelector(s), links = q('.ek-links'), lb = q('#lb'), recap = q('#recap'), ans = q('#ans'), show = q('#show'), rk = q('#rklink'), img = q('#shareimg');
+    if (!links) return;
+    const row = document.createElement('div'); row.className = 'uc-links';
+    const add = (text, fn, open) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; if (open) b.setAttribute('aria-expanded', 'false'); b.onclick = () => fn(b); row.appendChild(b) };
+    const toggle = (el, b, name) => { const on = !el.classList.contains('uc-open'); el.classList.toggle('uc-open', on); b.setAttribute('aria-expanded', on); if (on) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); track('end_link', { game: here, link: name, open: on }) };
+    const past = /[?&]day=\d/.test(location.search); // a past day: today's ranking doesn't apply
+    if (past) {}
+    else if (lb) add(L('Ranking', 'Ranking', 'Ranking'), b => toggle(lb, b, 'ranking'), 1);
+    else if (rk) add(L('Ranking', 'Ranking', 'Ranking'), () => { track('end_link', { game: here, link: 'ranking' }); location.href = rk.href });
+    if (recap) add(L('Your answers', 'Tus respuestas', 'Suas respostas'), b => toggle(recap, b, 'answers'), 1);
+    else if (ans && show) add(L('Answers', 'Respuestas', 'Respostas'), b => { show.click(); b.setAttribute('aria-expanded', !ans.hidden); track('end_link', { game: here, link: 'answers', open: !ans.hidden }) }, 1);
+    if (img) add(L('Share image', 'Compartir imagen', 'Compartilhar imagem'), () => { track('end_link', { game: here, link: 'image' }); img.click() });
+    links.after(row);
+    // what opens from the links sits right under them
+    [lb, recap].forEach(x => { if (x) row.after(x) });
   }
   const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
   const scan = () => document.querySelectorAll('.uc-more:not([data-done])').forEach(fill);
