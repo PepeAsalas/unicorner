@@ -250,7 +250,6 @@ h1{font-size:52px}.sub{margin-bottom:8px}
 .g-body details p{margin:0;padding:0 12px 12px;color:#3d3750}.g-body details b{color:#1d1a2b}.g-body details a{color:#7a4f00}
 .guide .more{margin:16px 0 0}
 </style>
-<div class="uc-more" data-g="stablehand"></div><script src="/moregames.js" defer></script>
 <details class="g-fold">
 <summary data-es="Cómo se juega, consejos y preguntas" data-pt="Como jogar, dicas e perguntas">Como jogar, dicas e perguntas</summary>
 <div class="g-body">
@@ -576,7 +575,7 @@ function finish(t,live){stopClock();drawDealer(true);drawHand(false);
   <p class="hint" id="avg2"></p><div id="chal2"></div>
   <div class="ek"><p class="ek-h">${L('Share your result','Comparte tu resultado',"Compartilhe seu resultado")}</p><div class="ek-tiles"><button class="ek-t ek-img" id="shareimg">${L('Share image','Compartir imagen',"Compartilhar imagem")}</button><button class="ek-t ek-dl" id="dlimg">${L('Save image','Guardar imagen',"Salvar imagem")}</button><button class="ek-t ek-cp" id="copy">${L('Copy text','Copiar texto',"Copiar texto")}</button></div></div>
   <div class="ek-links">${ARCH?`<button type="button" class="ek-l" id="again" onclick="try{localStorage.setItem('${KEY}-prev',localStorage.getItem('${KEY}'));localStorage.removeItem('${KEY}')}catch{}location.reload()">${L('↻ Play again','↻ Jugar otra vez','↻ Jogar de novo')}</button>`:`<a class="ek-l ek-rk" href="${PT?'/pt/':ES?'/es/':'/'}#ranking-stablehand">${L("Today's ranking",'Ranking de hoy',"Ranking de hoje")}</a>`}<button class="ek-l ek-ans" id="show">${L('See answers','Ver respuestas',"Ver respostas")}</button></div>
-  <div class="uc-arch" data-g="stablehand" data-first="${FIRST}"></div><div class="lb" id="lb" hidden></div><div class="recap" id="recap"></div><div class="fb" id="fb" hidden></div><p class="hint">${L('A new table tomorrow at midnight.','Mesa nueva mañana a medianoche.',"Mesa nova amanhã à meia-noite.")}</p></div>`;
+  <div class="uc-arch" data-g="stablehand" data-first="${FIRST}"></div><div class="lb" id="lb" hidden></div><div class="recap" id="recap"></div><div class="uc-more" data-g="stablehand"></div><div class="fb" id="fb" hidden></div><p class="hint">${L('A new table tomorrow at midnight.','Mesa nueva mañana a medianoche.',"Mesa nova amanhã à meia-noite.")}</p></div>`;
  // what else you could have played, by rarity: you learn something every hand
  $('recap').innerHTML=S.hand.map(c=>{const q=BANK.find(x=>x.id===c.q);if(!q)return'';const by=TIERS.map(tt=>{const ex=q.answers.filter(a=>(FAME[a.fame]||10)===tt.p).slice(0,3).map(shortName);return ex.length?`<p><i style="background:${tt.c}"></i>${tt.n}: ${esc(ex.join(', '))}</p>`:''}).join('');
   return`<details><summary>${esc(qText(q))} · ${L('you','tú',"você")}: ${esc(c.a||'—')} ${c.p?'+'+c.p:L('(foul)','(falta)',"(falta)")}</summary>${by}</details>`}).join('');
@@ -735,6 +734,6 @@ start();
 <script src="/chat.js" defer></script>
 <script src="/kb.js" data-input="#a" data-top="#panel .qhead" defer></script>
 <script src="/pixicons.js" defer></script>
-<script src="/lecture.js" defer></script><script src="/endarch.js" defer></script>
+<script src="/lecture.js" defer></script><script src="/endarch.js" defer></script><script src="/moregames.js" defer></script>
 </body>
 </html>

@@ -249,7 +249,7 @@ function end(fresh){$('game').hidden=true;const r=rule(),sc=S.score;
     <div class="rulebox"><span class="rule"></span><span class="ex"></span></div>
     ${S.gaveUp?'':`<span class="big">${sc}</span><span class="muted">${(n=>L(`${n} ${n===1?'player':'players'} + ${S.wrong.length} wrong ${S.wrong.length===1?'guess':'guesses'} × 3. Lower is better.`,`${n} ${n===1?'jugador':'jugadores'} + ${S.wrong.length} ${S.wrong.length===1?'fallo':'fallos'} × 3. Cuanto menos, mejor.`,`${n} ${n===1?'jogador':'jogadores'} + ${S.wrong.length} ${S.wrong.length===1?'erro':'erros'} × 3. Quanto menos, melhor.`))(S.tried.length)}</span>`}
     <div class="trail">${trail}</div>${ARCH?'':'<div class="board" id="board"></div>'}
-    <div class="row2"><button class="btn go" id="share" type="button">${L('Share','Compartir','Compartilhar')}</button>${ARCH?`<button class="btn" id="again" type="button">${L('↻ Play again','↻ Jugar otra vez','↻ Jogar de novo')}</button>`:''}<a class="btn quiet" href="${ES?'/es/':PT?'/pt/':'/'}">${L('More games','Más juegos','Mais jogos')}</a></div><div class="uc-arch" data-g="inout" data-first="${FIRST}"></div></section>`;
+    <div class="row2"><button class="btn go" id="share" type="button">${L('Share','Compartir','Compartilhar')}</button>${ARCH?`<button class="btn" id="again" type="button">${L('↻ Play again','↻ Jugar otra vez','↻ Jogar de novo')}</button>`:''}<a class="btn quiet" href="${ES?'/es/':PT?'/pt/':'/'}">${L('More games','Más juegos','Mais jogos')}</a></div><div class="uc-arch" data-g="inout" data-first="${FIRST}"></div><div class="uc-more" data-g="inout"></div></section>`;
   $('result').querySelector('.rule').textContent=label(r);$('result').querySelector('.ex').textContent=L('For example: ','Por ejemplo: ','Por exemplo: ')+ex;
   $('share').onclick=async()=>{const n=Math.round((Date.parse(DAY)-Date.parse(FIRST))/864e5)+1;
     const t=`${L('In or Out','Dentro o Fuera','Dentro ou Fora')} #${n} ${S.gaveUp?'🏳️':'· '+sc}\n${S.tried.map(nm=>rule().test(P.find(p=>p.n===nm)?.r||[])?'🟩':'🟥').join('')}${'⬛'.repeat(S.wrong.length)}\nunicornergame.lol/${ES?'es/':PT?'pt/':''}inout.html`;
@@ -271,5 +271,5 @@ function end(fresh){$('game').hidden=true;const r=rule(),sc=S.score;
   D.free.forEach(n=>{const p=P.find(x=>x.n===n);if(p)place(p,true,false)});S.tried.forEach(n=>{const p=P.find(x=>x.n===n);if(p)place(p,false,false)});counts();
   if(S.done)end(false);else H('idle',L("I'm on the door tonight. Only players who fit my rule get in. Two freebies to start.",'Hoy estoy en la puerta. Solo entran los que cumplen mi regla. Dos gratis para empezar.','Hoje estou na porta. Só entra quem cumpre a minha regra. Dois de graça para começar.'));
  }catch{$('load').textContent=L("Today's rule isn't ready yet. Try again later.",'La regla de hoy aún no está lista. Vuelve luego.','A regra de hoje ainda não está pronta. Volte mais tarde.')}})();
-</script><script src="/endarch.js" defer></script>
+</script><script src="/endarch.js" defer></script><script src="/moregames.js" defer></script>
 </body></html>

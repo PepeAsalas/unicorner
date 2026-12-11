@@ -32,8 +32,8 @@ def t(tag, en, es, pt, cls=''):
 
 def section(g, gid):
     # folded away like a footer: the game stays the focus, and the text is still on the page for search engines
-    # the other Horacio games as picture tiles (moregames.js), then the guide folded away
-    o = ['<section class="about guide">', CSS, f'<div class="uc-more" data-g="{gid}"></div><script src="/moregames.js" defer></script>', '<details class="g-fold">', t('summary', 'How to play, tips and FAQ', 'Cómo se juega, consejos y preguntas', 'Como jogar, dicas e perguntas'),
+    # the guide folded away like a footer (the other games are listed above the feedback box: moregames.js)
+    o = ['<section class="about guide">', CSS, '<details class="g-fold">', t('summary', 'How to play, tips and FAQ', 'Cómo se juega, consejos y preguntas', 'Como jogar, dicas e perguntas'),
          '<div class="g-body">', t('h2', *g['title']), t('p', *g['lede'], cls='lede'),
          t('h3', 'How to play', 'Cómo se juega', 'Como jogar'), '<ol>']
     o += ['<li>' + t('span', *s) + '</li>' for s in g['steps']] + ['</ol>', t('h3', 'Tips', 'Consejos', 'Dicas'), '<ul>']

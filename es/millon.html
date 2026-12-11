@@ -164,6 +164,7 @@ return function(n){return xm?'/rosco/host/xmas/'+n+'.png':'/rosco/host/'+n+'.png
  <div class="ek-links"><a class="ek-l ek-rk" id="rklink" href="/#ranking-millon" data-es="Ranking de hoy" data-pt="Ranking de hoje">Ranking de hoy</a></div>
  <div class="uc-arch" data-g="millon" data-first="2026-11-03"></div>
  <a class="btn gold" id="archback" href="/?inf=open" hidden data-es="Volver al archivo" data-pt="Voltar ao arquivo">Back to the archive</a>
+ <div class="uc-more" data-g="millon"></div>
  <div class="card fb" id="fb" hidden><p class="fb-q" data-es="<b>¿Qué tal Millones hoy?</b> Es nuevo, así que cuéntanos." data-pt="<b>O que achou do Milhões hoje?</b> É novo, então conte pra gente."><b>¿Qué tal Millones hoy?</b> Es nuevo, así que cuéntanos.</p>
   <div class="r10" id="r10"></div>
   <textarea id="fb-t" maxlength="500" rows="2" placeholder="Too hard? Too easy? A wrong answer? (optional)" data-es-ph="¿Muy difícil? ¿Muy fácil? ¿Alguna respuesta mal? (opcional)" data-pt-ph="Difícil demais? Fácil demais? Alguma resposta errada? (opcional)"></textarea>
@@ -191,7 +192,6 @@ return function(n){return xm?'/rosco/host/xmas/'+n+'.png':'/rosco/host/'+n+'.png
 .g-body details p{margin:0;padding:0 12px 12px;color:#3d3750}.g-body details b{color:#1d1a2b}.g-body details a{color:#7a4f00}
 .guide .more{margin:16px 0 0}
 </style>
-<div class="uc-more" data-g="millon"></div><script src="/moregames.js" defer></script>
 <details class="g-fold">
 <summary data-es="Cómo se juega, consejos y preguntas" data-pt="Como jogar, dicas e perguntas">Cómo se juega, consejos y preguntas</summary>
 <div class="g-body">
@@ -376,5 +376,5 @@ $('copy').onclick=()=>{navigator.clipboard.writeText(resultText()).then(()=>{$('
  say(ARCH?L(`From the archive: the game of ${new Date(DAY+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',timeZone:'UTC'})}. Here is a million. Let's see how much of it you keep.`,`Del archivo: el juego del ${new Date(DAY+'T12:00:00Z').toLocaleDateString('es-ES',{day:'numeric',month:'long',timeZone:'UTC'})}. Aquí tienes un millón. A ver cuánto te llevas.`,`Do arquivo: o jogo de ${new Date(DAY+'T12:00:00Z').toLocaleDateString('pt-BR',{day:'numeric',month:'long',timeZone:'UTC'})}. Aqui está um milhão. Vamos ver com quanto você fica.`):L('Welcome! Here is a million. Let\'s see how much of it you keep.','¡Bienvenido! Aquí tienes un millón. A ver cuánto te llevas.',"Bem-vindo! Aqui está um milhão. Vamos ver com quanto você fica."),'happy-talk');show('intro')})();
 </script><script src="/chat.js" defer></script>
 <script src="/pixicons.js" defer></script>
-<script src="/lecture.js" defer></script><script src="/endarch.js" defer></script>
+<script src="/lecture.js" defer></script><script src="/endarch.js" defer></script><script src="/moregames.js" defer></script>
 </body></html>
