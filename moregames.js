@@ -29,7 +29,17 @@
 .uc-more b.n{flex:1;font:400 25px/1 "Jersey 10",monospace!important;color:#fbf6e8}
 .uc-more em{font:400 20px/1 "Jersey 10",monospace!important;font-style:normal;color:#f2c230}
 .uc-more a.d .i{filter:saturate(.35) brightness(.75)}.uc-more a.d b.n{opacity:.6}.uc-more a.d em{color:#7ee08a}
-#fb:not(.uc-rated) #fb-t,#fb:not(.uc-rated) #fb-send{display:none!important}`;
+#fb:not(.uc-rated) #fb-t,#fb:not(.uc-rated) #fb-send,#fb:not(.uc-rated) .uc-fbc{display:none!important}
+#fb{background:#fbf6e8!important;color:#1d1a2b!important;border:3px solid #000!important;box-shadow:4px 4px 0 #000!important;padding:12px!important;display:grid!important;gap:9px!important;text-align:left;max-width:460px;margin-left:auto;margin-right:auto;box-sizing:border-box;width:100%}
+#fb .fb-q{margin:0!important;font:600 16px/1.25 Barlow,system-ui,sans-serif!important;color:#1d1a2b!important}
+#fb .fb-q b{display:inline!important;font:inherit!important;color:inherit!important;margin:0!important}
+#fb .r10-l{display:none!important}
+#fb #r10 button{height:36px!important;background:#fff!important;color:#1d1a2b!important;border:2px solid #000!important;font:400 20px/1 "Jersey 10",monospace!important;padding:0!important;border-radius:0}
+#fb #r10 button.on{background:#f2c230!important}
+#fb .uc-fbc{margin:2px 0 -3px;font:600 15px/1.2 Barlow,system-ui,sans-serif;color:#1d1a2b}
+#fb textarea{border:3px solid #000!important;background:#fff!important;color:#1d1a2b!important}
+#fb .fb-ok{color:#2c8a3e!important}
+#fb #fb-send{width:100%!important;justify-self:stretch!important}`;
   const track = (n, d) => { try { if (typeof window.track === 'function') window.track(n, d) } catch {} };
   function fill(el) {
     if (el.dataset.done) return; el.dataset.done = '1';
@@ -45,5 +55,10 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', scan); else scan();
   new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
   // feedback: the comment box opens once a rating is picked
-  document.addEventListener('click', e => { const b = e.target.closest('#r10 [data-r]'); if (b) { const f = b.closest('#fb'); if (f) f.classList.add('uc-rated') } }, true);
+  document.addEventListener('click', e => {
+    const b = e.target.closest('#r10 [data-r]'); if (!b) return; const f = b.closest('#fb'); if (!f) return;
+    f.classList.add('uc-rated');
+    const t = f.querySelector('#fb-t');
+    if (t && !f.querySelector('.uc-fbc')) t.insertAdjacentHTML('beforebegin', `<p class="uc-fbc">${L('Add a comment?', '¿Añades un comentario?', 'Quer deixar um comentário?')}</p>`);
+  }, true);
 })();

@@ -601,7 +601,7 @@ const sc=t<=TARGET?t:0;CH&&CH.end($('chal2'),sc,live);board();dayAvg();
   else{SFX.lose();shake(v,7)}},240)}
 // ── feedback after the game: 1-10 and an optional note, once per day (event stablehand_feedback, read by the weekly feedback digest) ──
 function feedback(res,t){if(ARCH)return;const k='uc-sh-fb-'+DAY,box=$('fb');if(!box||ls(k))return;let rating=0;box.hidden=false;
- box.innerHTML=`<p class="fb-q"><b>${L('How was Stable Hand?','¿Qué tal Mano de Cuadra?',"O que achou do Stable Hand?")}</b>${L("It's brand new, so tell Horacio what you think.",'Es nuevo, así que cuéntale a Horacio qué te parece.',"É novinho, então conte ao Horacio o que você acha.")}</p>
+ box.innerHTML=`<p class="fb-q"><b>${L("How was today's table?",'¿Qué tal la mesa de hoy?',"O que achou da mesa de hoje?")}</b></p>
   <div class="r10" id="r10" role="group" aria-label="${L('Rating from 1 to 10','Nota del 1 al 10',"Nota de 1 a 10")}">${Array.from({length:10},(_,n)=>`<button type="button" data-r="${n+1}" aria-label="${n+1}">${n+1}</button>`).join('')}</div>
   <div class="r10-l"><span>${L('Not for me','No es para mí',"Não é pra mim")}</span><span>${L('Loved it','Me encanta',"Adorei")}</span></div>
   <textarea id="fb-t" maxlength="500" rows="2" placeholder="${L('Too hard? Too easy? A wrong answer? An idea? (optional)','¿Muy difícil? ¿Muy fácil? ¿Una respuesta mal? ¿Una idea? (opcional)',"Difícil demais? Fácil demais? Uma resposta errada? Uma ideia? (opcional)")}"></textarea>
