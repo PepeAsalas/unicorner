@@ -45,6 +45,8 @@
 .uc-tidy .ek:not(.uc-open),.uc-tidy .ek-links,.uc-tidy .uc-ch small,.uc-tidy .uc-ch-go:not(.uc-sc){display:none!important}
 .uc-tidy .uc-sc{margin-top:2px}.uc-tidy .uc-sc[aria-expanded="true"]{box-shadow:0 1px 0 #000;transform:translateY(3px)}
 .ek-t[hidden]{display:none!important}
+.ek-h{font:400 22px/1 "Jersey 10",monospace!important;letter-spacing:.04em!important;color:#f2c230!important}
+.ek-t{font-family:"Jersey 10",monospace!important;font-size:20px!important}
 .ek-tiles .ek-ch{grid-column:1/-1;flex-direction:row;min-height:62px;--ic:#f2c230}
 .ek-ch::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%231d1a2b' d='M0 3h4V1h1v1h1v1h1v2H6v1H5v1H4V5H0z'/%3E%3C/svg%3E")}
 .uc-tidy #lb:not(.uc-open),.uc-tidy #recap:not(.uc-open){display:none!important}
