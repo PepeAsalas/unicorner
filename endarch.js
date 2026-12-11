@@ -31,8 +31,8 @@ const INF = `<svg viewBox="0 0 9 5" width="30" height="17" shape-rendering="cris
 .uc-taste-over a{display:block;background:#f2c230;color:#1d1a2b;border:3px solid #000;box-shadow:0 4px 0 #000;padding:11px 0 9px;font:400 24px/1 "Jersey 10",monospace;text-decoration:none}
 .uc-galaxy{position:fixed;inset:0;z-index:5;pointer-events:none;
  background:radial-gradient(1.4px 1.4px at 12% 18%,#fff 60%,transparent),radial-gradient(1px 1px at 68% 9%,#cfe9ff 60%,transparent),radial-gradient(1.6px 1.6px at 86% 34%,#fff 60%,transparent),radial-gradient(1px 1px at 33% 52%,#5ef0ff 60%,transparent),radial-gradient(1.3px 1.3px at 6% 74%,#fff 60%,transparent),radial-gradient(1px 1px at 54% 81%,#d9c2ff 60%,transparent),radial-gradient(1.5px 1.5px at 92% 88%,#fff 60%,transparent),radial-gradient(1px 1px at 44% 26%,#fff 60%,transparent),
-  radial-gradient(ellipse at 50% 45%,transparent 50%,rgba(52,18,110,.55) 100%),linear-gradient(rgba(44,16,100,.16),rgba(44,16,100,.16));
- box-shadow:inset 0 0 0 3px rgba(94,240,255,.45),inset 0 0 46px rgba(94,240,255,.22);animation:ucTw 4s ease-in-out infinite alternate}
+  radial-gradient(ellipse at 50% 45%,transparent 66%,rgba(52,18,110,.24) 100%),linear-gradient(rgba(44,16,100,.05),rgba(44,16,100,.05));
+ box-shadow:inset 0 0 0 2px rgba(94,240,255,.35),inset 0 0 28px rgba(94,240,255,.1);animation:ucTw 4s ease-in-out infinite alternate}
 @keyframes ucTw{from{opacity:.85}to{opacity:1}}@media (prefers-reduced-motion:reduce){.uc-galaxy{animation:none}}
 .uc-archbar em{margin-left:auto;font:400 18px/1 "Jersey 10",monospace;font-style:normal;color:#f2c230;white-space:nowrap}`;
   const track = (n, d) => { try { if (typeof window.track === 'function') window.track(n, d) } catch {} };
