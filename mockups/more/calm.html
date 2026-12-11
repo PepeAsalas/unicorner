@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>Calmer end screens: mock-ups</title>
+<style>
+@font-face{font-family:'Jersey 10';src:url(/fonts/jersey10.woff2)}
+@font-face{font-family:'VT323';src:url(/fonts/vt323.woff2)}
+@font-face{font-family:'Bar';src:url(/fonts/barlow-500.woff2);font-weight:500}
+@font-face{font-family:'Bar';src:url(/fonts/barlow-600.woff2);font-weight:600}
+@font-face{font-family:'Bar';src:url(/fonts/barlow-700.woff2);font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#1d1a2b;padding:28px;display:flex;gap:24px;align-items:flex-start;font-family:Bar,sans-serif;color:#fbf6e8}
+.col h1{font:400 30px/1 'Jersey 10';color:#f2c230;margin-bottom:4px}.col p.d{font:500 14px/1.3 Bar;color:#c9c2dd;margin-bottom:12px;height:54px;width:390px}
+.phone{width:390px;border:4px solid #000;border-radius:26px;overflow:hidden;background:#24582c url(/blackjack/art/table-tall.webp) top center/100% auto;padding:20px 16px 26px;display:flex;flex-direction:column;gap:14px}
+.now{width:390px;border:4px solid #000;border-radius:26px;overflow:hidden;display:block}
+.px{font-family:'Jersey 10'}
+/* result */
+.res{text-align:center;padding-top:6px}
+.verdict{display:inline-block;background:#f2c230;color:#1d1a2b;border:3px solid #000;box-shadow:4px 4px 0 #000;font:400 34px/1 'Jersey 10';padding:8px 16px 5px;transform:rotate(-2deg)}
+.vs{display:flex;justify-content:center;gap:22px;margin-top:14px}.vs span{font:400 17px/1 'VT323';color:#e9dfc2;letter-spacing:.05em}.vs b{display:block;font:400 36px/1 'Jersey 10';color:#fbf6e8;margin-top:2px}.vs b.g{color:#f2c230}
+.meta{text-align:center;font:400 18px/1.2 'VT323';color:#e9dfc2}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;background:#f2c230;color:#1d1a2b;border:3px solid #000;box-shadow:0 5px 0 #000;font:400 25px/1 'Jersey 10';padding:12px 10px 9px}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.chip{display:flex;align-items:center;justify-content:center;gap:6px;background:rgba(10,8,26,.55);border:2px solid #000;color:#fbf6e8;font:600 14px Bar;padding:10px 4px}
+.chip i{font-style:normal;color:#f2c230}
+.arch{background:#14102a;border:3px solid #000;box-shadow:0 0 0 3px #f2c230,5px 5px 0 3px #000;padding:12px 14px;text-align:center}
+.arch b{display:block;font:400 24px/1 'Jersey 10';color:#f2c230}.arch span{display:block;margin-top:9px;background:#f2c230;color:#1d1a2b;border:3px solid #000;box-shadow:0 4px 0 #000;font:400 22px/1 'Jersey 10';padding:9px 0 7px}
+.lbl{font:400 23px/1 'Jersey 10';color:#f2c230;text-shadow:2px 2px 0 #000;text-align:center}
+.row{display:flex;align-items:center;gap:12px;background:#14102a;border:3px solid #000;box-shadow:3px 3px 0 #000;padding:5px 14px 5px 5px}
+.row b{flex:1;font:400 24px/1 'Jersey 10'}.row em{font:400 20px/1 'Jersey 10';font-style:normal;color:#f2c230}.row.d b{opacity:.6}.row.d em{color:#7ee08a}.row.d .i{filter:saturate(.35) brightness(.75)}
+.i{width:50px;height:50px;flex:none;display:grid;place-items:center;clip-path:polygon(0 6px,3px 6px,3px 3px,6px 3px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 3px) calc(100% - 6px),calc(100% - 3px) calc(100% - 3px),calc(100% - 6px) calc(100% - 3px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 6px),0 calc(100% - 6px));box-shadow:inset 0 0 0 3px #000,inset 6px 6px 0 rgba(255,255,255,.22),inset -6px -6px 0 rgba(0,0,0,.3)}
+.i span{font:400 29px/1 'Jersey 10';color:#f2c230;text-shadow:2px 2px 0 #000}.i img{width:64%;image-rendering:pixelated}
+.ro{background:#2246a8}.mi{background:#c2401f}.ar{background:#14102a}
+.fb{background:#fbf6e8;color:#1d1a2b;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:11px 12px}.fb b{font:600 15px Bar}.fb .r{display:flex;gap:4px;margin-top:8px}.fb .r i{flex:1;height:32px;border:2px solid #000;background:#fff;font:400 19px/28px 'Jersey 10';text-align:center;font-style:normal}
+.foot{text-align:center;font:500 13px Bar;color:rgba(251,246,232,.55);text-decoration:underline;margin-top:6px}
+.links{display:flex;justify-content:center;gap:18px;font:600 15px Bar}.links a{color:#f2c230;text-decoration:underline;text-underline-offset:3px}
+/* 2 · the result card holds everything about today */
+.card{background:#14102a;border:3px solid #000;box-shadow:5px 5px 0 #000;padding:16px 14px 14px;display:flex;flex-direction:column;gap:12px}
+.next{background:rgba(10,8,26,.6);border:3px solid #000;padding:12px;display:flex;flex-direction:column;gap:8px}
+.next .lbl{text-align:left;font-size:21px;margin-bottom:2px}
+/* 3 · tabs */
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);border:3px solid #000}
+.tabs span{text-align:center;font:400 21px/1 'Jersey 10';padding:9px 0 7px;background:#14102a;color:#c9c2dd}.tabs span+span{border-left:3px solid #000}.tabs span.on{background:#f2c230;color:#1d1a2b}
+.panel{background:#14102a;border:3px solid #000;border-top:0;margin-top:-14px;padding:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.panel div{background:#fbf6e8;color:#1d1a2b;border:2px solid #000;text-align:center;font:600 13px Bar;padding:10px 2px 8px}.panel div i{display:block;font-style:normal;font-size:20px;margin-bottom:3px}
+.panel div.wide{grid-column:1/-1;background:#f2c230;font:400 21px/1 'Jersey 10';padding:10px 0 8px}
+/* 4 · Horacio hosts */
+.host{display:flex;align-items:flex-end;gap:4px}.host img{width:118px;flex:none;margin-bottom:-4px}
+.bub{flex:1;position:relative;background:#fbf6e8;color:#1d1a2b;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:10px 12px;margin-bottom:24px}
+.bub:after{content:'';position:absolute;left:-14px;bottom:16px;border:7px solid transparent;border-right:7px solid #000;border-bottom:7px solid #000}
+.bub small{display:block;font:400 15px/1 'VT323';color:#6b6478;letter-spacing:.05em}.bub p{font:400 20px/1.1 'VT323';margin-top:4px}.bub b{font:400 30px/1 'Jersey 10';display:block;margin-top:6px}
+.more{text-align:center;font:600 15px Bar;color:#e9dfc2}.more u{color:#f2c230}
+</style></head><body>
+
+<div class="col"><h1>Now</h1><p class="d">Today's Stable Hand end screen, from the result down: about 10 blocks and a lot of small print.</p>
+<img class="now" src="now-stablehand.png"></div>
+
+<div class="col"><h1>1 · One share button</h1><p class="d">The challenge link, image and text become one Share button (your phone's share menu). Ranking, answers and save become three small buttons. No explanations.</p>
+<div class="phone">
+ <div class="res"><span class="verdict">YOU BEAT THE HOUSE</span><div class="vs"><span>YOU<b>0</b></span><span>TARGET<b class="g">180</b></span><span>HOUSE<b>200</b></span></div></div>
+ <p class="meta">373 played today · new table in 5h 46m</p>
+ <div class="btn">Share &amp; challenge a mate ▶</div>
+ <div class="chips"><span class="chip"><i>🏆</i>Ranking</span><span class="chip"><i>👁</i>Answers</span><span class="chip"><i>⬇</i>Save image</span></div>
+ <div class="arch"><b>All past days are here</b><span>Play a past Stable Hand free ▶</span></div>
+ <div class="lbl">More from Horacio</div>
+ <div class="row d"><span class="i ro"><span>A</span></span><b>Rosco</b><em>✓</em></div>
+ <div class="row"><span class="i mi"><span>1M</span></span><b>Millions</b><em>▶</em></div>
+ <div class="fb"><b>How was today's table?</b><div class="r"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i></div></div>
+ <p class="foot">How to play, tips and FAQ</p>
+</div></div>
+
+<div class="col"><h1>2 · Today / Next</h1><p class="d">Two boxes only. "Today" holds your result and sharing; "Next" holds the Archive and Horacio's other games. Ranking and answers are plain links.</p>
+<div class="phone">
+ <div class="card">
+  <div class="res"><span class="verdict">YOU BEAT THE HOUSE</span><div class="vs"><span>YOU<b>0</b></span><span>TARGET<b class="g">180</b></span><span>HOUSE<b>200</b></span></div></div>
+  <div class="btn">Share &amp; challenge ▶</div>
+  <div class="links"><a>Ranking</a><a>Your answers</a></div>
+ </div>
+ <div class="next"><div class="lbl">Next</div>
+  <div class="row"><span class="i ar"><span>∞</span></span><b>A past day, free</b><em>▶</em></div>
+  <div class="row d"><span class="i ro"><span>A</span></span><b>Rosco</b><em>✓</em></div>
+  <div class="row"><span class="i mi"><span>1M</span></span><b>Millions</b><em>▶</em></div>
+ </div>
+ <div class="fb"><b>How was today's table?</b><div class="r"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i></div></div>
+ <p class="meta">New table in 5h 46m</p>
+ <p class="foot">How to play, tips and FAQ</p>
+</div></div>
+
+<div class="col"><h1>3 · Tabs</h1><p class="d">Share, Ranking and Answers live in one box with tabs, so only one shows at a time. Everything else stays as it is now.</p>
+<div class="phone">
+ <div class="res"><span class="verdict">YOU BEAT THE HOUSE</span><div class="vs"><span>YOU<b>0</b></span><span>TARGET<b class="g">180</b></span><span>HOUSE<b>200</b></span></div></div>
+ <p class="meta">373 played today · 95% beat the house</p>
+ <div class="tabs"><span class="on">Share</span><span>Ranking</span><span>Answers</span></div>
+ <div class="panel"><div class="wide">Challenge a mate ▶</div><div><i>🖼</i>Image</div><div><i>⬇</i>Save</div><div><i>📋</i>Copy text</div></div>
+ <div class="arch"><b>All past days are here</b><span>Play a past Stable Hand free ▶</span></div>
+ <div class="lbl">More from Horacio</div>
+ <div class="row d"><span class="i ro"><span>A</span></span><b>Rosco</b><em>✓</em></div>
+ <div class="row"><span class="i mi"><span>1M</span></span><b>Millions</b><em>▶</em></div>
+ <div class="fb"><b>How was today's table?</b><div class="r"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i></div></div>
+ <p class="foot">How to play, tips and FAQ</p>
+</div></div>
+
+<div class="col"><h1>4 · Horacio hosts it</h1><p class="d">Horacio announces the result, then one Share button and one "up next" game. The rest sits behind a single "More" link.</p>
+<div class="phone">
+ <div class="host"><img src="/blackjack/art/horacio-laugh.png"><div class="bub"><small>HORACIO HERRADURA</small><p>I bust! You win, amigo.</p><b>0 · 180 · 200</b></div></div>
+ <div class="btn">Share &amp; challenge a mate ▶</div>
+ <div class="lbl">Up next</div>
+ <div class="row"><span class="i mi"><span>1M</span></span><b>Millions</b><em>▶</em></div>
+ <div class="arch"><b>All past days are here</b><span>Play a past Stable Hand free ▶</span></div>
+ <div class="fb"><b>How was today's table?</b><div class="r"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i></div></div>
+ <p class="more"><u>Ranking</u> · <u>Your answers</u> · <u>Save image</u></p>
+ <p class="foot">How to play, tips and FAQ</p>
+</div></div>
+
+</body></html>
