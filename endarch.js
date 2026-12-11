@@ -22,6 +22,11 @@ const INF = `<svg viewBox="0 0 9 5" width="30" height="17" shape-rendering="cris
 .uc-more a.r.ar .i{background:#2a2350}.uc-more a.r.ar .i svg{display:block;filter:drop-shadow(1px 1px 0 #000)}
 .uc-archbar{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:8px 12px;background:#0b0728;border:3px solid #5ef0ff;box-shadow:0 0 12px rgba(94,240,255,.45),4px 4px 0 #000;color:#fbf6e8;text-decoration:none;box-sizing:border-box;width:100%}
 .uc-archbar b{font:400 22px/1 "Jersey 10",monospace;color:#5ef0ff;letter-spacing:.04em}.uc-archbar span{font:400 18px/1 "VT323",monospace;color:#e9dfc2}
+.uc-taste-over{margin:14px 0 4px;padding:14px 14px 16px;text-align:center;background:#0b0728;border:3px solid #5ef0ff;box-shadow:0 0 14px rgba(94,240,255,.45),5px 5px 0 #000;color:#fbf6e8}
+.uc-taste-over .e{display:block;font:400 16px/1.1 "VT323",monospace;letter-spacing:.08em;color:#5ef0ff}
+.uc-taste-over b{display:block;margin:6px 0 4px;font:400 30px/1 "Jersey 10",monospace;color:#fbf6e8}
+.uc-taste-over p{margin:0 0 12px;font:500 15px/1.3 Barlow,system-ui,sans-serif;color:rgba(251,246,232,.8)}
+.uc-taste-over a{display:block;background:#f2c230;color:#1d1a2b;border:3px solid #000;box-shadow:0 4px 0 #000;padding:11px 0 9px;font:400 24px/1 "Jersey 10",monospace;text-decoration:none}
 .uc-archbar em{margin-left:auto;font:400 18px/1 "Jersey 10",monospace;font-style:normal;color:#f2c230;white-space:nowrap}`;
   const track = (n, d) => { try { if (typeof window.track === 'function') window.track(n, d) } catch {} };
 
@@ -40,10 +45,18 @@ const INF = `<svg viewBox="0 0 9 5" width="30" height="17" shape-rendering="cris
     const row = (state, href, text, d) => `<a class="r ar" data-arch="${state}"${d ? ` data-d="${d}"` : ''} href="${href}"><span class="i" aria-hidden="true">${INF}</span><b class="n">${text}</b><em aria-hidden="true">▶</em></a>`;
     if (member) h = before < first ? row('member', `${HOME}?inf=open`, L('The Archive', 'El Archivo', 'O Arquivo'))
       : row('member', `${page}?day=${before}`, L('The day before', 'El día anterior', 'O dia anterior'));
-    // not a member: into the Archive itself, where you pick the past game (and where the paywall is)
-    else h = row('hub', `${HOME}?inf=open`, L('Past day archive', 'Archivo de días anteriores', 'Arquivo de dias anteriores'));
+    // not a member (freemium): the first time it opens a past game straight away; once the taste is used, the paywall
+    else if (!taste && yest >= first) h = row('free', `${page}?day=${yest}`, L('Past day archive', 'Archivo de días anteriores', 'Arquivo de dias anteriores'), yest);
+    else h = row('wall', `${HOME}?inf=wall`, L('Past day archive', 'Archivo de días anteriores', 'Arquivo de dias anteriores'));
     el.innerHTML = h;
-    if (h) track('archive_endcard', { game: g, state: member ? 'member' : taste ? 'unlock' : 'free' });
+    // the end of the taste: take it away and offer it back (loss aversion), right under the result
+    if (!member && cur !== today && !document.querySelector('.uc-taste-over')) {
+      const box = el.closest('#s-end,#panel,section') || document, anchor = box.querySelector('#chal2');
+      const card = `<div class="uc-taste-over"><span class="e">${L('THAT WAS YOUR TASTE OF THE ARCHIVE', 'ESA ERA TU PRUEBA DEL ARCHIVO', 'ESSA FOI SUA AMOSTRA DO ARQUIVO')}</span><b>${L(`Keep every past ${name}`, `Quédate con todos los ${name} anteriores`, `Fique com todos os ${name} anteriores`)}</b><p>${L('And every past day of every other game.', 'Y todos los días anteriores de los demás juegos.', 'E todos os dias anteriores dos outros jogos.')}</p><a href="${HOME}?inf=wall" data-arch="tasteover">${L('Keep playing', 'Seguir jugando', 'Continuar jogando')} ▶</a></div>`;
+      const cols = box.querySelector('.uc-cols');
+      if (cols) cols.insertAdjacentHTML('beforebegin', card); else if (anchor) anchor.insertAdjacentHTML('afterend', card);
+    }
+    if (h) track('archive_endcard', { game: g, state: member ? 'member' : taste ? 'wall' : 'free' });
     el.addEventListener('click', e => {
       const a = e.target.closest('a[data-arch]'); if (!a) return;
       if (a.dataset.arch === 'free') { try { if (!localStorage.getItem('uc-taste-' + g)) localStorage.setItem('uc-taste-' + g, a.dataset.d) } catch {} }

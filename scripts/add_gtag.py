@@ -33,6 +33,28 @@ def main():
         open(path, 'w', encoding='utf-8').write(s)
         n += 1
     print(f'Google tag added to {n} page(s)')
+    zoom()
+
+
+# the whole site 5% smaller (the owner's call, 11 Dec 2026): one style right after <head> on every page
+ZOOM = '<style id="uc-zoom">html{zoom:.95}</style>'
+
+
+def zoom():
+    n = 0
+    for path in glob.glob(os.path.join(ROOT, '**', '*.html'), recursive=True):
+        rel = os.path.relpath(path, ROOT)
+        if rel.startswith(SKIP) or os.path.basename(path).startswith('google'):
+            continue
+        s = open(path, encoding='utf-8').read()
+        if 'id="uc-zoom"' in s or '<head' not in s:
+            continue
+        i = s.index('>', s.index('<head')) + 1
+        s = s[:i] + ZOOM + s[i:]
+        open(path, 'w', encoding='utf-8').write(s)
+        n += 1
+    if n:
+        print(f'zoom added to {n} page(s)')
 
 
 if __name__ == '__main__':

@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Generated from index.html by scripts/build_pt.py — edit index.html, not this file. -->
-<html lang="pt-BR"><head><base href="/">
+<html lang="pt-BR"><head><style id="uc-zoom">html{zoom:.95}</style><base href="/">
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PPT4FJC4"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -2816,8 +2816,9 @@ async function infSub(force){if(!window.ucSignedIn?.())return{active:false,signe
  try{INF_SUB.active?localStorage.setItem('uc-inf-sub','1'):localStorage.removeItem('uc-inf-sub')}catch{}window.infMemberCls?.();return INF_SUB}
 async function startInfinity(o={}){if(INF)return;INF={Q,qi,score,results};document.body.classList.add('inf-mode');document.body.classList.remove('landing');window.scrollTo({top:0});
  swap(`<div class="card inf-load"><div class="inf-big">∞</div><p>${L('Opening the Archive…','Abriendo el Archivo…',"Abrindo o Arquivo…")}</p></div>`);
- const sub=await infSub(o.fresh);if(sub.active)return infEndless();if(o.buy)return infBuy();if(o.wall)return infWall(true);
- infHub()}
+ const sub=await infSub(o.fresh);if(sub.active)return infEndless();if(o.buy)return infBuy();if(o.wall)return infWall(false);
+ // freemium: the taste starts right away; when it's over, the paywall ("that was the free taster")
+ if(!infDone())return infTaste5();return infWall(true)}
 // ── the Archive taster, for players who haven't unlocked it: 5 past questions a day, then one past day of each game
 //    (Rosco, Millions, Stable Hand, In or Out), then the paywall. The free day of a game is the newest one you haven't
 //    played; once picked it stays your free one (uc-taste-<game>), and the game pages let that day through.
@@ -2973,7 +2974,7 @@ async function infPaid(){if(INF)return;INF={Q,qi,score,results};document.body.cl
   <button type="button" class="cta" id="inf-retry">${L('Try again','Reintentar',"Tentar de novo")}</button><div class="row"><button type="button" class="ghost" data-inf-exit>${L('Back to home','Volver al inicio',"Voltar ao início")}</button></div></div>`,()=>{document.getElementById('inf-retry').onclick=()=>{INF=null;document.body.classList.remove('inf-mode');infPaid()}})}
 window.ucInfResume=()=>{if(INF){INF=null}try{const p=localStorage.getItem('uc-inf-plan');if(p==='once'||p==='month')infPlan=p;localStorage.removeItem('uc-inf-plan')}catch{}startInfinity({buy:true})};
 (window.ucSplash||Promise.resolve()).then(()=>{const q=new URLSearchParams(location.search);
- if(q.get('inf')==='open'){q.delete('inf');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash);return startInfinity()}
+ if(q.get('inf')==='open'||q.get('inf')==='wall'){const w=q.get('inf')==='wall';q.delete('inf');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash);return startInfinity(w?{wall:true}:{})}
  if(q.get('inf')){const ok=q.get('inf')==='ok';q.delete('inf');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash);if(ok)return infPaid()}
  if(window.ucSignedIn?.())infSub()});
 const infMember=()=>{try{return localStorage.getItem('uc-inf-sub')==='1'}catch{return false}};
@@ -2985,7 +2986,7 @@ function infNudge(){if(INF)return'';const m=infMember();return`<button type="but
 document.addEventListener('click',e=>{const x=e.target.closest('[data-inf-exit]');if(!x||!INF)return;if(INF.endless&&!x.dataset.final&&results.filter(Boolean).length){e.preventDefault();return infSummary()}track('infinity_exit',{at:document.body.classList.contains('playing')?'question '+(qi+1):'intro'});window.scrollTo({top:0});start()});
 function infEnd(){if(INF&&INF.endless){track('infinity_all_done',{score});document.body.classList.remove('playing');return swap(`<div class="card inf-wall"><div class="inf-big">∞</div><h2>${L('You played them all!','¡Las has jugado todas!',"Você jogou todas!")}</h2><p class="inf-run">${L('Your run','Tu partida',"Sua partida")}: <b>${score}</b></p><p>${L('That was every question from every past day. Five more join tomorrow, and the queue starts again from the top.','Eran todas las preguntas de todos los días anteriores. Mañana se suman cinco más y la cola vuelve a empezar.',"Essas eram todas as perguntas de todos os dias anteriores. Amanhã chegam mais cinco, e a fila recomeça do início.")}</p><div class="row"><button type="button" class="ghost" data-inf-exit>${L('Back to home','Volver al inicio',"Voltar ao início")}</button></div></div>`)}
  try{localStorage.setItem(infKey(),String(score))}catch{}track('infinity_finish',{score});
- swap(`<div class="card inf-load"><div class="inf-big">∞</div><p>${L('Nice! Opening the Archive…','¡Bien! Abriendo el Archivo…',"Boa! Abrindo o Arquivo…")}</p></div>`,()=>setTimeout(()=>infHub({after:'q5'}),900))}
+ swap(`<div class="card inf-load"><div class="inf-big">∞</div><p>${L('Nice! Opening the Archive…','¡Bien! Abriendo el Archivo…',"Boa! Abrindo o Arquivo…")}</p></div>`,()=>setTimeout(()=>infWall(false),900))}
 function infWall(again){document.body.classList.remove('playing');const signed=!!window.ucSignedIn?.(),ready=!!INF_PAY.link,k=KITS.find(x=>x.id==='shadow');
  swap(`<div class="card inf-wall inf-pay"><div class="ip-hero"><i class="ip-uni" style="background-image:${spriteDraw('wow',0,false,k).replace(/"/g,"'")}"></i><span class="ip-orbit" aria-hidden="true">∞</span></div>
   <span class="ip-eye">${again?L("TODAY'S FREE TASTER IS DONE",'YA HAS JUGADO LA PRUEBA DE HOY',"A AMOSTRA GRÁTIS DE HOJE ACABOU"):L('THAT WAS THE FREE TASTER','ESA ERA LA PRUEBA GRATIS',"ESSA FOI A AMOSTRA GRÁTIS")}${again||!score?'':` · ${L('YOUR RUN','TU PARTIDA',"SUA PARTIDA")} ${score}`}</span>

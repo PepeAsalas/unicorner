@@ -114,6 +114,7 @@
     const first = q('.uc-sc') || row, fb = q('#fb');
     const cols = document.createElement('div'); cols.className = 'uc-cols'; const ca = document.createElement('div'), cb = document.createElement('div'); cols.append(ca, cb);
     first.before(cols);
+    const over = q('.uc-taste-over'); if (over) cols.before(over); // the end of an Archive taste stays right under the result
     [q('.uc-sc'), ek, row, lb, recap, ans].forEach(x => { if (x) ca.appendChild(x) });
     [more, fb].forEach(x => { if (x) cb.appendChild(x) });
     // what opens from the links sits right under them
