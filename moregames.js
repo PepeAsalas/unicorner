@@ -21,7 +21,7 @@
 .uc-more .ml{display:flex;flex-direction:column;gap:8px}
 .uc-more a.r{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fbf6e8;background:#14102a;border:3px solid #000;box-shadow:3px 3px 0 #000;padding:5px 14px 5px 5px;transition:transform .14s cubic-bezier(.23,1,.32,1),box-shadow .14s cubic-bezier(.23,1,.32,1)}
 .uc-more a.r:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
-@media (hover:hover){.uc-more a.r:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #000,0 0 0 2px #f2c230}}
+@media (hover:hover){.uc-more a.r:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #000;background:#1c1638}}
 .uc-more .i{width:54px;height:54px;flex:none;display:grid;place-items:center;background:var(--a);clip-path:${STEP};box-shadow:inset 0 0 0 3px #000,inset 6px 6px 0 rgba(255,255,255,.22),inset -6px -6px 0 rgba(0,0,0,.3)}
 .uc-more .i .t{font:400 31px/1 "Jersey 10",monospace!important;color:#f2c230;text-shadow:2px 2px 0 #000}
 .uc-more .i img{width:64%;image-rendering:pixelated}

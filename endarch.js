@@ -17,8 +17,12 @@
     stablehand: [L('Stable Hand', 'Mano de Cuadra', 'Stable Hand'), L('a past Stable Hand', 'una Mano de Cuadra anterior', 'um Stable Hand anterior')],
     inout: [L('In or Out', 'Dentro o Fuera', 'Dentro ou Fora'), L('a past In or Out', 'un Dentro o Fuera anterior', 'um Dentro ou Fora anterior')],
   };
+const INF = `<svg viewBox="0 0 9 5" width="30" height="17" shape-rendering="crispEdges" aria-hidden="true"><path fill="#f2c230" d="M1 0h2v1H1zM6 0h2v1H6zM0 1h1v3H0zM3 1h1v1H3zM5 1h1v1H5zM8 1h1v3H8zM4 2h1v1H4zM3 3h1v1H3zM5 3h1v1H5zM1 4h2v1H1zM6 4h2v1H6z"/></svg>`;
   const CSS = `.uc-arch{display:block}.uc-arch:empty{display:none}
-.uc-more a.r.ar .i{background:#2a2350}.uc-more a.r.ar .i .t{font:700 30px/1 Barlow,system-ui,sans-serif!important;color:#f2c230}`;
+.uc-more a.r.ar .i{background:#2a2350}.uc-more a.r.ar .i svg{display:block;filter:drop-shadow(1px 1px 0 #000)}
+.uc-archbar{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:8px 12px;background:#0b0728;border:3px solid #5ef0ff;box-shadow:0 0 12px rgba(94,240,255,.45),4px 4px 0 #000;color:#fbf6e8;text-decoration:none;box-sizing:border-box;width:100%}
+.uc-archbar b{font:400 22px/1 "Jersey 10",monospace;color:#5ef0ff;letter-spacing:.04em}.uc-archbar span{font:400 18px/1 "VT323",monospace;color:#e9dfc2}
+.uc-archbar em{margin-left:auto;font:400 18px/1 "Jersey 10",monospace;font-style:normal;color:#f2c230;white-space:nowrap}`;
   const track = (n, d) => { try { if (typeof window.track === 'function') window.track(n, d) } catch {} };
 
   function fill(el) {
@@ -33,12 +37,11 @@
     let yest = prev(today); for (let i = 0; i < 90 && yest >= first && played(yest); i++) yest = prev(yest);
     const before = prev(cur);
     let h;
-    const row = (state, href, text, d) => `<a class="r ar" data-arch="${state}"${d ? ` data-d="${d}"` : ''} href="${href}"><span class="i" aria-hidden="true"><span class="t">∞</span></span><b class="n">${text}</b><em aria-hidden="true">▶</em></a>`;
+    const row = (state, href, text, d) => `<a class="r ar" data-arch="${state}"${d ? ` data-d="${d}"` : ''} href="${href}"><span class="i" aria-hidden="true">${INF}</span><b class="n">${text}</b><em aria-hidden="true">▶</em></a>`;
     if (member) h = before < first ? row('member', `${HOME}?inf=open`, L('The Archive', 'El Archivo', 'O Arquivo'))
       : row('member', `${page}?day=${before}`, L('The day before', 'El día anterior', 'O dia anterior'));
-    else if (!taste && yest >= first) h = row('free', `${page}?day=${yest}`, L('Past day archive', 'Archivo de días anteriores', 'Arquivo de dias anteriores'), yest);
-    else if (!taste) h = '';
-    else h = row('unlock', `${HOME}?inf=open`, L('Past day archive', 'Archivo de días anteriores', 'Arquivo de dias anteriores'));
+    // not a member: into the Archive itself, where you pick the past game (and where the paywall is)
+    else h = row('hub', `${HOME}?inf=open`, L('Past day archive', 'Archivo de días anteriores', 'Arquivo de dias anteriores'));
     el.innerHTML = h;
     if (h) track('archive_endcard', { game: g, state: member ? 'member' : taste ? 'unlock' : 'free' });
     el.addEventListener('click', e => {
@@ -49,5 +52,15 @@
   }
   const scan = () => document.querySelectorAll('.uc-arch:not([data-done])').forEach(fill);
   const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+  // a past day: a clear Archive bar at the top, with the way back
+  const pd = new URLSearchParams(location.search).get('day');
+  if (/^\d{4}-\d{2}-\d{2}$/.test(pd || '') && pd < today) {
+    const bar = () => {
+      const host = document.querySelector('main') || document.querySelector('.wrap'); if (!host || document.querySelector('.uc-archbar')) return;
+      const d = new Date(pd + 'T12:00:00Z').toLocaleDateString(PT ? 'pt-BR' : ES ? 'es-ES' : 'en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+      host.insertAdjacentHTML('afterbegin', `<a class="uc-archbar" href="${HOME}?inf=open">${INF}<b>${L('THE ARCHIVE', 'EL ARCHIVO', 'O ARQUIVO')}</b><span>${d}</span><em>◀ ${L('Archive', 'Archivo', 'Arquivo')}</em></a>`);
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bar); else bar();
+  }
   scan(); new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
 })();
