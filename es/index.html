@@ -2950,8 +2950,9 @@ async function infBuy(){const msg=document.getElementById('inf-msg');if(IN_APP)r
   if(email)window.ucJoinWaitlist?.(email,'infinity_buy','Tried to buy the Archive while checkout was paused');
   const f=document.getElementById('ip-notify');if(f)f.onsubmit=e=>{e.preventDefault();const v=f.querySelector('input').value.trim();window.ucJoinWaitlist?.(v,'infinity_buy','Tried to buy the Archive while checkout was paused');f.outerHTML=`<p class="ip-ok">✓ ${L("Done! We'll email you the moment it is up.",'¡Hecho! Te avisaremos en cuanto esté listo.',"Pronto! Vamos te mandar um email assim que estiver no ar.")}</p>`};
   return}
- // not signed in: pay first (Stripe asks for the email), sign in after with that email to unlock on any device
- if(!window.ucSignedIn?.()){const monthly=INF_PAY.monthly&&infPlan==='month';track('infinity_checkout',{plan:monthly?'month':'once',guest:true});try{localStorage.setItem('uc-inf-guest','1')}catch{}location.href=monthly?INF_PAY.monthly:INF_PAY.link;return}
+ // not signed in: sign in first, then straight on to checkout (ucInfResume), so the purchase lands on the account.
+ // Paying signed out used to work only if they later signed in with the same email; one buyer didn't and lost access.
+ if(!window.ucSignedIn?.()){track('infinity_signin_first',{plan:infPlan});try{localStorage.setItem('uc-inf-plan',infPlan)}catch{}if(window.ucInfLogin)window.ucInfLogin();else if(msg)msg.textContent=L('Sign in first, then unlock the Archive.','Primero inicia sesión y luego desbloquea el Archivo.',"Entre primeiro e depois desbloqueie o Arquivo.");return}
  const sub=await infSub(true);if(sub.active)return infEndless();
  const uid=await window.ucUserId?.();if(!uid||!INF_PAY.link){if(msg)msg.textContent=L('Something went wrong. Sign out and in again, then try once more.','Algo ha fallado. Cierra sesión, vuelve a entrar e inténtalo otra vez.',"Algo deu errado. Saia e entre de novo, depois tente mais uma vez.");else infWall(true);return}
  const monthly=INF_PAY.monthly&&infPlan==='month';track('infinity_checkout',{plan:monthly?'month':'once'});const u=new URL(monthly?INF_PAY.monthly:INF_PAY.link);u.searchParams.set('client_reference_id',uid);const em=window.ucSignedEmail?.();if(em)u.searchParams.set('prefilled_email',em);location.href=u.toString()}
@@ -2963,7 +2964,7 @@ async function infPaid(){if(INF)return;INF={Q,qi,score,results};document.body.cl
  for(let i=0;i<10;i++){const sub=await infSub(true);if(sub.active){track('infinity_unlocked',{});return infEndless()}await new Promise(r=>setTimeout(r,1500))}
  swap(`<div class="card inf-wall"><div class="inf-big">∞</div><h2>${L('Almost there','Ya casi',"Quase lá")}</h2><p>${L("Your payment went through, but we haven't heard back from the bank yet. Give it a minute and try again.",'Tu pago ha ido bien, pero el banco aún no nos ha respondido. Espera un minuto y vuelve a intentarlo.',"Seu pagamento foi aprovado, mas o banco ainda não respondeu. Espere um minuto e tente de novo.")}</p>
   <button type="button" class="cta" id="inf-retry">${L('Try again','Reintentar',"Tentar de novo")}</button><div class="row"><button type="button" class="ghost" data-inf-exit>${L('Back to home','Volver al inicio',"Voltar ao início")}</button></div></div>`,()=>{document.getElementById('inf-retry').onclick=()=>{INF=null;document.body.classList.remove('inf-mode');infPaid()}})}
-window.ucInfResume=()=>{if(INF){INF=null}startInfinity({buy:true})};
+window.ucInfResume=()=>{if(INF){INF=null}try{const p=localStorage.getItem('uc-inf-plan');if(p==='once'||p==='month')infPlan=p;localStorage.removeItem('uc-inf-plan')}catch{}startInfinity({buy:true})};
 (window.ucSplash||Promise.resolve()).then(()=>{const q=new URLSearchParams(location.search);
  if(q.get('inf')==='open'){q.delete('inf');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash);return startInfinity()}
  if(q.get('inf')){const ok=q.get('inf')==='ok';q.delete('inf');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash);if(ok)return infPaid()}
