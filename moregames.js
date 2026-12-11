@@ -45,6 +45,16 @@
 .uc-tidy .ek:not(.uc-open),.uc-tidy .ek-links,.uc-tidy .uc-ch small,.uc-tidy .uc-ch-go:not(.uc-sc){display:none!important}
 .uc-tidy .uc-sc{margin-top:2px}.uc-tidy .uc-sc[aria-expanded="true"]{box-shadow:0 1px 0 #000;transform:translateY(3px)}
 .ek-t[hidden]{display:none!important}
+.uc-cols>div{display:flex;flex-direction:column;gap:12px;min-width:0}.uc-cols .uc-more{margin-top:0!important}.uc-cols{display:flex;flex-direction:column;gap:12px;width:100%}
+/* desktop: the game across the full width on top, then two columns: result + sharing | Next + feedback */
+@media (min-width:1100px){
+.uc-cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.uc-tidy-page .wrap{grid-template-columns:1fr!important;grid-template-rows:none!important}.uc-tidy-page .wrap>*{grid-column:1/-1!important;grid-row:auto!important}
+.uc-tidy-page .wrap>.panel{max-width:1100px;width:100%;justify-self:center;margin-top:18px}.uc-tidy-page .wrap>.hand{max-width:1100px;justify-self:center;width:100%}
+#s-end.uc-tidy:not([hidden]){padding-left:0!important;align-items:center;max-width:1100px!important;width:100%!important;box-sizing:border-box;margin-left:auto;margin-right:auto}
+#s-end.uc-tidy #ring2{position:relative!important;left:auto!important;top:auto!important;width:min(470px,58vh)!important;margin:0 auto}
+#s-end.uc-tidy>*:not(#ring2){width:100%!important;max-width:1100px!important;align-self:center}
+}
 .ek-h{font:400 22px/1 "Jersey 10",monospace!important;letter-spacing:.04em!important;color:#f2c230!important}
 .ek-t{font-family:"Jersey 10",monospace!important;font-size:20px!important}
 .ek-tiles .ek-ch{grid-column:1/-1;flex-direction:row;min-height:62px;--ic:#f2c230}
@@ -67,10 +77,10 @@
     // the Archive row (endarch.js) goes first in the list
     const box = el.closest('#s-end,#panel,section') || document, arch = box.querySelector('.uc-arch');
     if (arch) el.querySelector('.ml').prepend(arch);
-    tidy(box, here);
+    tidy(box, here, el);
   }
   // one share button (the challenge link) and a row of small links under the result; ranking and answers open from there
-  function tidy(box, here) {
+  function tidy(box, here, more) {
     if (box === document || box.dataset.tidy) return; box.dataset.tidy = '1'; box.classList.add('uc-tidy');
     if (here === 'stablehand') document.body.classList.add('uc-tidy-page');
     const q = s => box.querySelector(s), links = q('.ek-links'), lb = q('#lb'), recap = q('#recap'), ans = q('#ans'), show = q('#show'), rk = q('#rklink'), img = q('#shareimg');
@@ -100,6 +110,12 @@
         go.addEventListener('click', () => { t.hidden = !chal.querySelector('.uc-ch-go:not(.uc-sc)') });
       }
     }
+    // two groups: result + sharing (left on desktop), Next + feedback (right); on phones they simply stack
+    const first = q('.uc-sc') || row, fb = q('#fb');
+    const cols = document.createElement('div'); cols.className = 'uc-cols'; const ca = document.createElement('div'), cb = document.createElement('div'); cols.append(ca, cb);
+    first.before(cols);
+    [q('.uc-sc'), ek, row, lb, recap, ans].forEach(x => { if (x) ca.appendChild(x) });
+    [more, fb].forEach(x => { if (x) cb.appendChild(x) });
     // what opens from the links sits right under them
     [lb, recap].forEach(x => { if (x) row.after(x) });
   }
