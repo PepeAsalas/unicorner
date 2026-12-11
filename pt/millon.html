@@ -162,6 +162,7 @@ return function(n){return xm?'/rosco/host/xmas/'+n+'.png':'/rosco/host/'+n+'.png
  <div class="card lb" id="lb" hidden></div>
  <div class="ek"><p class="ek-h" data-es="Comparte tu resultado" data-pt="Compartilhe seu resultado">Compartilhe seu resultado</p><div class="ek-tiles"><button class="ek-t ek-img" id="shareimg" data-es="Compartir imagen" data-pt="Compartilhar imagem">Compartilhar imagem</button><button class="ek-t ek-dl" id="dlimg" data-es="Guardar imagen" data-pt="Salvar imagem">Salvar imagem</button><button class="ek-t ek-cp" id="copy" data-es="Copiar texto" data-pt="Copiar texto">Copiar texto</button></div></div>
  <div class="ek-links"><a class="ek-l ek-rk" id="rklink" href="/#ranking-millon" data-es="Ranking de hoy" data-pt="Ranking de hoje">Ranking de hoje</a></div>
+ <div class="uc-arch" data-g="millon" data-first="2026-11-03"></div>
  <a class="btn gold" id="archback" href="/?inf=open" hidden data-es="Volver al archivo" data-pt="Voltar ao arquivo">Back to the archive</a>
  <div class="card fb" id="fb" hidden><p class="fb-q" data-es="<b>¿Qué tal Millones hoy?</b> Es nuevo, así que cuéntanos." data-pt="<b>O que achou do Milhões hoje?</b> É novo, então conte pra gente."><b>O que achou do Milhões hoje?</b> É novo, então conte pra gente.</p>
   <div class="r10" id="r10"></div>
@@ -170,7 +171,10 @@ return function(n){return xm?'/rosco/host/xmas/'+n+'.png':'/rosco/host/'+n+'.png
 <p class="msg-note" id="msg" hidden></p>
 <section class="about guide">
 <style>
-.guide{max-width:640px;margin:28px auto 0;width:100%;box-sizing:border-box;padding:20px 16px;background:#1d1a2b;border:3px solid #000;box-shadow:4px 4px 0 rgba(0,0,0,.5);color:rgba(251,246,232,.85);font:16px/1.5 Barlow,system-ui,sans-serif;text-align:left}
+.guide{max-width:640px;margin:64px auto 0;width:100%;box-sizing:border-box;padding:0;color:rgba(251,246,232,.85);font:16px/1.5 Barlow,system-ui,sans-serif;text-align:left}
+.guide .g-fold>summary{list-style:none;cursor:pointer;text-align:center;font:600 14px/1.3 Barlow,system-ui,sans-serif;color:rgba(251,246,232,.55);padding:12px 8px;text-decoration:underline;text-underline-offset:3px}
+.guide .g-fold>summary::-webkit-details-marker{display:none}.guide .g-fold>summary:hover{color:#f2c230}.guide .g-fold[open]>summary{color:#f2c230;text-decoration:none}
+.guide .g-body{padding:20px 16px;background:#1d1a2b;border:3px solid #000;box-shadow:4px 4px 0 rgba(0,0,0,.5)}
 .guide h2{font:400 30px/1 "Jersey 10",monospace;color:#f2c230;margin:0 0 6px;text-shadow:2px 2px 0 #000}
 .guide .lede{margin:0 0 16px}
 .guide h3{font:400 22px/1 "Jersey 10",monospace;color:#e9dfc2;margin:22px 0 8px}
@@ -180,13 +184,16 @@ return function(n){return xm?'/rosco/host/xmas/'+n+'.png':'/rosco/host/'+n+'.png
 .guide ul{margin:0;padding-left:18px}.guide ul li{margin:0 0 6px}
 .guide ol li>span{display:block!important}.guide b,.guide a{display:inline!important;font:inherit;font-weight:700}
 .guide b{color:#fbf6e8}.guide a{color:#f2c230}
-.guide details{background:#fbf6e8;color:#1d1a2b;border:3px solid #000;box-shadow:3px 3px 0 rgba(0,0,0,.45);margin:0 0 8px}
-.guide summary{cursor:pointer;padding:10px 12px;font:700 15px/1.3 Barlow,system-ui,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:10px}
-.guide summary::-webkit-details-marker{display:none}.guide summary::after{content:"+";font:400 22px/1 "Jersey 10",monospace}
-.guide details[open] summary::after{content:"–"}
-.guide details p{margin:0;padding:0 12px 12px;color:#3d3750}.guide details b{color:#1d1a2b}.guide details a{color:#7a4f00}
+.g-body details{background:#fbf6e8;color:#1d1a2b;border:3px solid #000;box-shadow:3px 3px 0 rgba(0,0,0,.45);margin:0 0 8px}
+.g-body summary{cursor:pointer;padding:10px 12px;font:700 15px/1.3 Barlow,system-ui,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.g-body summary::-webkit-details-marker{display:none}.g-body summary::after{content:"+";font:400 22px/1 "Jersey 10",monospace}
+.g-body details[open] summary::after{content:"–"}
+.g-body details p{margin:0;padding:0 12px 12px;color:#3d3750}.g-body details b{color:#1d1a2b}.g-body details a{color:#7a4f00}
 .guide .more{margin:16px 0 0}
 </style>
+<details class="g-fold">
+<summary data-es="Cómo se juega, consejos y preguntas" data-pt="Como jogar, dicas e perguntas">Como jogar, dicas e perguntas</summary>
+<div class="g-body">
 <h2 data-es="Cómo jugar a Millones" data-pt="Como jogar o Milhões">Como jogar o Milhões</h2>
 <p class="lede" data-es="Millones es un quiz diario de fútbol presentado por Horacio Herradura. Empiezas con 1.000.000 y te esperan 8 preguntas. Reparte el dinero entre las respuestas: solo te llevas lo que esté en la correcta." data-pt="Milhões é um quiz diário de futebol apresentado por Horacio Herradura. Você começa com 1.000.000 e encara 8 perguntas. Distribua o dinheiro entre as respostas: só fica com o que estiver na certa.">Milhões é um quiz diário de futebol apresentado por Horacio Herradura. Você começa com 1.000.000 e encara 8 perguntas. Distribua o dinheiro entre as respostas: só fica com o que estiver na certa.</p>
 <h3 data-es="Cómo se juega" data-pt="Como jogar">Como jogar</h3>
@@ -209,6 +216,7 @@ return function(n){return xm?'/rosco/host/xmas/'+n+'.png':'/rosco/host/'+n+'.png
 <details><summary data-es="Lo he perdido todo. ¿Se acabó?" data-pt="Perdi tudo. Acabou?">Perdi tudo. Acabou?</summary><p data-es="Sí: sin dinero no hay nada que apostar. Vuelve mañana o juega partidas antiguas en el Archivo." data-pt="Sim: sem dinheiro não há o que apostar. Volte amanhã ou jogue partidas antigas no Arquivo.">Sim: sem dinheiro não há o que apostar. Volte amanhã ou jogue partidas antigas no Arquivo.</p></details>
 <details><summary data-es="¿Puedo jugar partidas antiguas?" data-pt="Posso jogar partidas antigas?">Posso jogar partidas antigas?</summary><p data-es="Sí, todas las partidas de Millones están en el Archivo. La primera es gratis." data-pt="Sim, todas as partidas do Milhões estão no Arquivo. A primeira é grátis.">Sim, todas as partidas do Milhões estão no Arquivo. A primeira é grátis.</p></details>
 <p class="more" data-es="Más juegos diarios de fútbol: &lt;a href=&quot;/es/&quot;&gt;el Diario 5&lt;/a&gt;, &lt;a href=&quot;/es/rosco.html&quot;&gt;el Rosco&lt;/a&gt; y &lt;a href=&quot;/es/stablehand.html&quot;&gt;Mano de Cuadra&lt;/a&gt;." data-pt="Mais jogos diários de futebol: &lt;a href=&quot;/pt/&quot;&gt;o Diário 5&lt;/a&gt;, &lt;a href=&quot;/pt/rosco.html&quot;&gt;o Rosco&lt;/a&gt; e &lt;a href=&quot;/pt/stablehand.html&quot;&gt;Stable Hand&lt;/a&gt;.">Mais jogos diários de futebol: <a href="/pt/">o Diário 5</a>, <a href="/pt/rosco.html">o Rosco</a> e <a href="/pt/stablehand.html">Stable Hand</a>.</p>
+</div></details>
 </section>
 </main>
 <script src="/challenge.js"></script>
@@ -367,4 +375,5 @@ $('copy').onclick=()=>{navigator.clipboard.writeText(resultText()).then(()=>{$('
  say(ARCH?L(`From the archive: the game of ${new Date(DAY+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',timeZone:'UTC'})}. Here is a million. Let's see how much of it you keep.`,`Del archivo: el juego del ${new Date(DAY+'T12:00:00Z').toLocaleDateString('es-ES',{day:'numeric',month:'long',timeZone:'UTC'})}. Aquí tienes un millón. A ver cuánto te llevas.`,`Do arquivo: o jogo de ${new Date(DAY+'T12:00:00Z').toLocaleDateString('pt-BR',{day:'numeric',month:'long',timeZone:'UTC'})}. Aqui está um milhão. Vamos ver com quanto você fica.`):L('Welcome! Here is a million. Let\'s see how much of it you keep.','¡Bienvenido! Aquí tienes un millón. A ver cuánto te llevas.',"Bem-vindo! Aqui está um milhão. Vamos ver com quanto você fica."),'happy-talk');show('intro')})();
 </script><script src="/chat.js" defer></script>
 <script src="/pixicons.js" defer></script>
-<script src="/lecture.js" defer></script></body></html>
+<script src="/lecture.js" defer></script><script src="/endarch.js" defer></script>
+</body></html>

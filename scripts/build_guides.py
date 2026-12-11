@@ -5,7 +5,10 @@ import html, re, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 CSS = '''<style>
-.guide{max-width:640px;margin:28px auto 0;width:100%;box-sizing:border-box;padding:20px 16px;background:#1d1a2b;border:3px solid #000;box-shadow:4px 4px 0 rgba(0,0,0,.5);color:rgba(251,246,232,.85);font:16px/1.5 Barlow,system-ui,sans-serif;text-align:left}
+.guide{max-width:640px;margin:64px auto 0;width:100%;box-sizing:border-box;padding:0;color:rgba(251,246,232,.85);font:16px/1.5 Barlow,system-ui,sans-serif;text-align:left}
+.guide .g-fold>summary{list-style:none;cursor:pointer;text-align:center;font:600 14px/1.3 Barlow,system-ui,sans-serif;color:rgba(251,246,232,.55);padding:12px 8px;text-decoration:underline;text-underline-offset:3px}
+.guide .g-fold>summary::-webkit-details-marker{display:none}.guide .g-fold>summary:hover{color:#f2c230}.guide .g-fold[open]>summary{color:#f2c230;text-decoration:none}
+.guide .g-body{padding:20px 16px;background:#1d1a2b;border:3px solid #000;box-shadow:4px 4px 0 rgba(0,0,0,.5)}
 .guide h2{font:400 30px/1 "Jersey 10",monospace;color:#f2c230;margin:0 0 6px;text-shadow:2px 2px 0 #000}
 .guide .lede{margin:0 0 16px}
 .guide h3{font:400 22px/1 "Jersey 10",monospace;color:#e9dfc2;margin:22px 0 8px}
@@ -15,11 +18,11 @@ CSS = '''<style>
 .guide ul{margin:0;padding-left:18px}.guide ul li{margin:0 0 6px}
 .guide ol li>span{display:block!important}.guide b,.guide a{display:inline!important;font:inherit;font-weight:700}
 .guide b{color:#fbf6e8}.guide a{color:#f2c230}
-.guide details{background:#fbf6e8;color:#1d1a2b;border:3px solid #000;box-shadow:3px 3px 0 rgba(0,0,0,.45);margin:0 0 8px}
-.guide summary{cursor:pointer;padding:10px 12px;font:700 15px/1.3 Barlow,system-ui,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:10px}
-.guide summary::-webkit-details-marker{display:none}.guide summary::after{content:"+";font:400 22px/1 "Jersey 10",monospace}
-.guide details[open] summary::after{content:"–"}
-.guide details p{margin:0;padding:0 12px 12px;color:#3d3750}.guide details b{color:#1d1a2b}.guide details a{color:#7a4f00}
+.g-body details{background:#fbf6e8;color:#1d1a2b;border:3px solid #000;box-shadow:3px 3px 0 rgba(0,0,0,.45);margin:0 0 8px}
+.g-body summary{cursor:pointer;padding:10px 12px;font:700 15px/1.3 Barlow,system-ui,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.g-body summary::-webkit-details-marker{display:none}.g-body summary::after{content:"+";font:400 22px/1 "Jersey 10",monospace}
+.g-body details[open] summary::after{content:"–"}
+.g-body details p{margin:0;padding:0 12px 12px;color:#3d3750}.g-body details b{color:#1d1a2b}.g-body details a{color:#7a4f00}
 .guide .more{margin:16px 0 0}
 </style>'''
 
@@ -28,13 +31,15 @@ def t(tag, en, es, pt, cls=''):
     return f'<{tag}{c} data-es="{html.escape(es, quote=True)}" data-pt="{html.escape(pt, quote=True)}">{en}</{tag}>'
 
 def section(g):
-    o = ['<section class="about guide">', CSS, t('h2', *g['title']), t('p', *g['lede'], cls='lede'),
+    # folded away like a footer: the game stays the focus, and the text is still on the page for search engines
+    o = ['<section class="about guide">', CSS, '<details class="g-fold">', t('summary', 'How to play, tips and FAQ', 'Cómo se juega, consejos y preguntas', 'Como jogar, dicas e perguntas'),
+         '<div class="g-body">', t('h2', *g['title']), t('p', *g['lede'], cls='lede'),
          t('h3', 'How to play', 'Cómo se juega', 'Como jogar'), '<ol>']
     o += ['<li>' + t('span', *s) + '</li>' for s in g['steps']] + ['</ol>', t('h3', 'Tips', 'Consejos', 'Dicas'), '<ul>']
     o += [t('li', *s) for s in g['tips']] + ['</ul>', t('h3', 'FAQ', 'Preguntas frecuentes', 'Perguntas frequentes')]
     for q, a in g['faq']:
         o.append(f'<details>{t("summary", *q)}{t("p", *a)}</details>')
-    o += [t('p', *g['more'], cls='more'), '</section>']
+    o += [t('p', *g['more'], cls='more'), '</div></details>', '</section>']
     return '\n'.join(o)
 
 R = dict(
