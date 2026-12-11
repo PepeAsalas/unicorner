@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>Archive paywall: mock-ups</title>
+<style>
+@font-face{font-family:'Jersey 10';src:url(/fonts/jersey10.woff2)}
+@font-face{font-family:'VT323';src:url(/fonts/vt323.woff2)}
+@font-face{font-family:'Bar';src:url(/fonts/barlow-500.woff2);font-weight:500}
+@font-face{font-family:'Bar';src:url(/fonts/barlow-600.woff2);font-weight:600}
+@font-face{font-family:'Bar';src:url(/fonts/barlow-700.woff2);font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#1d1a2b;padding:28px;display:flex;gap:24px;align-items:flex-start;font-family:Bar,sans-serif;color:#fbf6e8}
+.col h1{font:400 30px/1 'Jersey 10';color:#f2c230;margin-bottom:4px}.col p.d{font:500 14px/1.3 Bar;color:#c9c2dd;margin-bottom:12px;height:54px;width:390px}
+.now{width:390px;border:4px solid #000;border-radius:26px;display:block}
+.phone{position:relative;width:390px;height:844px;border:4px solid #000;border-radius:26px;overflow:hidden;padding:22px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;
+ background:radial-gradient(1.4px 1.4px at 12% 18%,#fff 60%,transparent),radial-gradient(1px 1px at 68% 9%,#cfe9ff 60%,transparent),radial-gradient(1.6px 1.6px at 86% 34%,#fff 60%,transparent),radial-gradient(1px 1px at 33% 52%,#5ef0ff 60%,transparent),radial-gradient(1.3px 1.3px at 6% 74%,#fff 60%,transparent),radial-gradient(1px 1px at 54% 81%,#d9c2ff 60%,transparent),radial-gradient(1.5px 1.5px at 92% 88%,#fff 60%,transparent),radial-gradient(1px 1px at 44% 26%,#fff 60%,transparent),radial-gradient(ellipse at 50% 30%,#2a1d63 0%,#140f33 55%,#0b0820 100%)}
+.x{position:absolute;right:16px;top:16px;width:38px;height:38px;border:2px solid #5ef0ff;display:grid;place-items:center;font:400 26px/1 'Jersey 10';color:#fff}
+.eye{font:400 16px/1 'VT323';letter-spacing:.1em;color:#5ef0ff}
+.h{font:400 42px/.95 'Jersey 10';color:#fff;text-shadow:0 0 18px rgba(94,240,255,.35);margin:8px 0}
+.sub{font:500 16px/1.35 Bar;color:rgba(251,246,232,.82);max-width:320px}
+.cta{display:block;width:100%;background:#f2c230;color:#1d1a2b;border:3px solid #000;box-shadow:0 5px 0 #000;font:400 27px/1 'Jersey 10';padding:15px 0 12px;margin-top:auto}
+.alt{font:600 14px Bar;color:#c9c2f5;text-decoration:underline;margin-top:14px}
+.fine{font:500 12px/1.4 Bar;color:rgba(251,246,232,.5);margin-top:10px}
+.uni{width:150px;image-rendering:pixelated;filter:drop-shadow(0 0 14px rgba(94,240,255,.5))}
+.price{display:flex;align-items:baseline;gap:8px;justify-content:center;margin:14px 0 4px}.price b{font:400 56px/1 'Jersey 10';color:#fff;text-shadow:0 0 14px rgba(255,255,255,.4)}.price span{font:400 18px 'VT323';color:#e9dfc2}
+/* game icons (the same pixel-bevel tiles as the end screens) */
+.i{width:48px;height:48px;flex:none;display:grid;place-items:center;clip-path:polygon(0 6px,3px 6px,3px 3px,6px 3px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 3px) calc(100% - 6px),calc(100% - 3px) calc(100% - 3px),calc(100% - 6px) calc(100% - 3px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 6px),0 calc(100% - 6px));box-shadow:inset 0 0 0 3px #000,inset 6px 6px 0 rgba(255,255,255,.22),inset -6px -6px 0 rgba(0,0,0,.3)}
+.i span{font:400 27px/1 'Jersey 10';color:#f2c230;text-shadow:2px 2px 0 #000}.i img{width:64%;image-rendering:pixelated}
+.d5{background:#1f6b5a}.ro{background:#2246a8}.mi{background:#c2401f}.sh{background:#2c8a3e}
+/* 1 calendar */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;width:100%;margin:16px 0 6px}
+.cal i{aspect-ratio:1;border:2px solid #3d3478;background:#1a1440;display:grid;place-items:center;font:400 13px/1 'VT323';color:#6f66a8;font-style:normal}
+.cal i.lk:after{content:'';width:9px;height:9px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 8' shape-rendering='crispEdges'%3E%3Cpath fill='%236f66a8' d='M2 0h3v1H2zM1 1h1v2H1zM5 1h1v2H5zM0 3h7v5H0z'/%3E%3C/svg%3E") center/contain no-repeat}
+.cal i.ok{border-color:#5ef0ff;background:#123a4a;color:#5ef0ff}
+.cal i.lk{color:transparent}
+.score{display:flex;align-items:center;gap:10px;background:rgba(94,240,255,.08);border:2px solid #5ef0ff;padding:8px 12px;width:100%;text-align:left;margin-top:10px}.score b{font:400 22px/1 'Jersey 10'}.score small{display:block;font:500 13px Bar;color:#c9c2dd}
+/* 2 counts */
+.counts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;margin:18px 0 6px}
+.counts div{display:flex;flex-direction:column;align-items:center;gap:6px}.counts b{font:400 26px/1 'Jersey 10';color:#fff}.counts small{font:500 12px/1.1 Bar;color:#c9c2dd}
+/* 3 plans */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin:16px 0 4px}
+.plan{position:relative;border:3px solid #3d3478;background:#18123a;padding:16px 8px 12px}
+.plan.on{border-color:#f2c230;box-shadow:0 0 16px rgba(242,194,48,.35)}
+.plan .tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#f2c230;color:#1d1a2b;font:400 15px/1 'Jersey 10';padding:4px 8px 2px;white-space:nowrap;border:2px solid #000}
+.plan b{display:block;font:400 40px/1 'Jersey 10';color:#fff}.plan span{display:block;font:500 13px/1.25 Bar;color:#c9c2dd;margin-top:4px}
+.ticks{width:100%;text-align:left;display:grid;gap:9px;margin-top:14px}.ticks p{display:flex;gap:10px;font:600 15px/1.25 Bar}.ticks p:before{content:'✓';color:#5ef0ff;font-weight:700}
+/* 4 Horacio */
+.host{display:flex;align-items:flex-end;gap:2px;width:100%;margin-top:6px}.host img{width:132px;flex:none;margin-bottom:-6px}
+.bub{flex:1;position:relative;background:#fbf6e8;color:#1d1a2b;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:10px 12px;margin-bottom:26px;text-align:left}
+.bub:after{content:'';position:absolute;left:-14px;bottom:16px;border:7px solid transparent;border-right:7px solid #000;border-bottom:7px solid #000}
+.bub small{display:block;font:400 14px/1 'VT323';color:#6b6478;letter-spacing:.05em}.bub p{font:400 20px/1.15 'VT323';margin-top:4px}
+.games{width:100%;display:grid;gap:8px;margin-top:16px}
+.games div{display:flex;align-items:center;gap:12px;background:#14102a;border:3px solid #000;box-shadow:3px 3px 0 #000;padding:5px 12px 5px 5px;text-align:left}
+.games b{flex:1;font:400 22px/1 'Jersey 10'}.games em{font:400 18px/1 'VT323';font-style:normal;color:#5ef0ff}
+</style></head><body>
+
+<div class="col"><h1>Now</h1><p class="d">Today's paywall: a long heading, 3 stat boxes, 4 bullet points, the price, the button, a monthly link and small print.</p><img class="now" src="now.png"></div>
+
+<div class="col"><h1>1 · What you're missing</h1><p class="d">Loss aversion: your taster score, then every past day shown as a locked square. The one you played is the only one open.</p>
+<div class="phone"><span class="x">×</span>
+ <span class="eye">THAT WAS YOUR TASTE</span><p class="h">117 more days are waiting</p>
+ <div class="score"><span class="i ro"><span>A</span></span><span><b>Rosco · 1 Dec</b><small>You got 14 right. Every other day is locked.</small></span></div>
+ <div class="cal"><i class="lk"></i><i class="lk"></i><i class="lk"></i><i class="lk"></i><i class="lk"></i><i class="lk"></i><i class="lk"></i><i class="lk"></i><i class="lk"></i><i class="lk"></i><i class="lk"></i><i class="ok">1</i><i class="lk"></i><i class="lk"></i><i class="lk"></i><i class="lk"></i><i class="lk"></i><i class="lk"></i><i class="lk"></i><i class="lk"></i><i class="lk"></i><i class="lk"></i><i class="lk"></i><i class="lk"></i><i class="lk"></i><i class="lk"></i><i class="lk"></i><i class="lk"></i></div>
+ <p class="sub">Every past Daily 5, Rosco, Millions and Stable Hand. Missed a day? Play it any time.</p>
+ <div class="price"><b>$4.99</b><span>once · yours forever</span></div>
+ <span class="cta">Unlock every day ▶</span><span class="alt">or $2.99/month, cancel any time</span><p class="fine">Secure checkout by Stripe · Your daily games stay free</p>
+</div></div>
+
+<div class="col"><h1>2 · Short &amp; punchy</h1><p class="d">The Archive unicorn, one line, what's inside as four counts (with the game icons), the price and the button. Nothing else.</p>
+<div class="phone"><span class="x">×</span>
+ <img class="uni" src="uni-shadow.png"><p class="h">Keep playing</p><p class="sub">Every past day of every game, whenever you like.</p>
+ <div class="counts"><div><span class="i d5"><span>5</span></span><b>420</b><small>Daily 5 questions</small></div><div><span class="i ro"><span>A</span></span><b>42</b><small>Roscos</small></div><div><span class="i mi"><span>1M</span></span><b>38</b><small>Millions</small></div><div><span class="i sh"><img src="/blackjack/art/chip.png"></span><b>31</b><small>Stable Hands</small></div></div>
+ <p class="fine" style="margin-top:2px">and more every day</p>
+ <div class="price"><b>$4.99</b><span>once · yours forever</span></div>
+ <span class="cta">Unlock the Archive ▶</span><span class="alt">or $2.99/month</span>
+</div></div>
+
+<div class="col"><h1>3 · Two plans</h1><p class="d">Forever and monthly side by side, "Best value" on forever, and three short ticks. Clear choice, like an app store.</p>
+<div class="phone"><span class="x">×</span>
+ <img class="uni" src="uni-shadow.png" style="width:120px"><span class="eye" style="margin-top:6px">THE ARCHIVE</span><p class="h">Every past day, unlocked</p>
+ <div class="plans"><div class="plan on"><span class="tag">BEST VALUE</span><b>$4.99</b><span>once<br>yours forever</span></div><div class="plan"><b>$2.99</b><span>a month<br>cancel any time</span></div></div>
+ <div class="ticks"><p>420 past Daily 5 questions, 42 Roscos, 38 Millions, 31 Stable Hands</p><p>The Archive kit on every leaderboard</p><p>Your daily games stay free</p></div>
+ <span class="cta">Unlock forever ▶</span><p class="fine">Secure checkout by Stripe · Terms &amp; refunds</p>
+</div></div>
+
+<div class="col"><h1>4 · Horacio sells it</h1><p class="d">Horacio tells you that was just a taste, then his games with how many past days each has, and one button.</p>
+<div class="phone"><span class="x">×</span>
+ <span class="eye">THAT WAS YOUR TASTE</span>
+ <div class="host"><img src="/blackjack/art/horacio-wink.png"><div class="bub"><small>HORACIO HERRADURA</small><p>That was just a taste, amigo. The whole Archive is waiting.</p></div></div>
+ <div class="games"><div><span class="i d5"><span>5</span></span><b>Daily 5</b><em>420 questions</em></div><div><span class="i ro"><span>A</span></span><b>Rosco</b><em>42 days</em></div><div><span class="i mi"><span>1M</span></span><b>Millions</b><em>38 days</em></div><div><span class="i sh"><img src="/blackjack/art/chip.png"></span><b>Stable Hand</b><em>31 days</em></div></div>
+ <div class="price" style="margin-top:16px"><b>$4.99</b><span>once · yours forever</span></div>
+ <span class="cta">Keep playing ▶</span><span class="alt">or $2.99/month</span>
+</div></div>
+
+</body></html>
