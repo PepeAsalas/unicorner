@@ -1,7 +1,7 @@
 /* End-of-game Archive row for the daily games (rosco, millon, stablehand, inout).
    Fills any <div class="uc-arch" data-g="rosco" data-first="2026-10-30"> with one row; moregames.js moves it to the top
    of the "Next" list, under the result:
-   - not a member, free past day still unused: "Past day archive" -> claims yesterday as the free day and opens it
+   - not a member, free past day still unused: "Past day archive" -> claims the latest past day you haven't played as the free day and opens it
    - not a member, free day already used: "Past day archive" -> the Archive hub on the home page (where it unlocks)
    - member: "The day before" -> the previous day of this game
    The game pages let a past day through when you're a member or it's your free day (localStorage uc-taste-<game>). */
@@ -27,7 +27,11 @@
     if (!NAME[g]) return;
     const q = new URLSearchParams(location.search).get('day'), cur = /^\d{4}-\d{2}-\d{2}$/.test(q || '') && q < today ? q : today;
     const member = ls('uc-inf-sub') === '1', taste = ls('uc-taste-' + g), [name, aPast] = NAME[g];
-    const yest = prev(today), before = prev(cur);
+    // the free day: the latest past day you haven't finished (yesterday is often one you played as the daily)
+    const KEY = { rosco: d => 'uc-rosco-v3-' + d, millon: d => 'millon-' + d + (d === '2026-11-03' ? '-r1' : ''), stablehand: d => 'uc-rb-' + d, inout: d => 'uc-inout-' + d }[g];
+    const played = d => [KEY(d), KEY(d) + '-prev'].some(k => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return !!(v && v.done) } catch { return false } });
+    let yest = prev(today); for (let i = 0; i < 90 && yest >= first && played(yest); i++) yest = prev(yest);
+    const before = prev(cur);
     let h;
     const row = (state, href, text, d) => `<a class="r ar" data-arch="${state}"${d ? ` data-d="${d}"` : ''} href="${href}"><span class="i" aria-hidden="true"><span class="t">∞</span></span><b class="n">${text}</b><em aria-hidden="true">▶</em></a>`;
     if (member) h = before < first ? row('member', `${HOME}?inf=open`, L('The Archive', 'El Archivo', 'O Arquivo'))
