@@ -16,7 +16,7 @@
   ];
   // stepped pixel corners for the icon tiles
   const STEP = 'polygon(0 6px,3px 6px,3px 3px,6px 3px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 3px) calc(100% - 6px),calc(100% - 3px) calc(100% - 3px),calc(100% - 6px) calc(100% - 3px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 6px),0 calc(100% - 6px))';
-  const CSS = `.uc-more{max-width:460px;margin:18px auto 0;width:100%;box-sizing:border-box}.uc-more:empty{display:none}
+  const CSS = `.uc-more{max-width:none;margin:18px 0 0;width:100%;box-sizing:border-box}.uc-more:empty{display:none}
 .uc-more h3{margin:0 0 10px;text-align:center;font:400 24px/1 "Jersey 10",monospace!important;color:#f2c230;letter-spacing:.02em;text-shadow:2px 2px 0 #000}
 .uc-more .ml{display:flex;flex-direction:column;gap:8px}
 .uc-more a.r{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fbf6e8;background:#14102a;border:3px solid #000;box-shadow:3px 3px 0 #000;padding:5px 14px 5px 5px;transition:transform .14s cubic-bezier(.23,1,.32,1),box-shadow .14s cubic-bezier(.23,1,.32,1)}
@@ -30,7 +30,7 @@
 .uc-more em{font:400 20px/1 "Jersey 10",monospace!important;font-style:normal;color:#f2c230}
 .uc-more a.d .i{filter:saturate(.35) brightness(.75)}.uc-more a.d b.n{opacity:.6}.uc-more a.d em{color:#7ee08a}
 #fb:not(.uc-rated) #fb-t,#fb:not(.uc-rated) #fb-send,#fb:not(.uc-rated) .uc-fbc{display:none!important}
-#fb{background:#fbf6e8!important;color:#1d1a2b!important;border:3px solid #000!important;box-shadow:4px 4px 0 #000!important;padding:12px!important;display:grid!important;gap:9px!important;text-align:left;max-width:460px;margin-left:auto;margin-right:auto;box-sizing:border-box;width:100%}
+#fb{background:#fbf6e8!important;color:#1d1a2b!important;border:3px solid #000!important;box-shadow:4px 4px 0 #000!important;padding:12px!important;display:grid!important;gap:9px!important;text-align:left;max-width:none!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box;width:100%!important}
 #fb .fb-q{margin:0!important;font:600 16px/1.25 Barlow,system-ui,sans-serif!important;color:#1d1a2b!important}
 #fb .fb-q b{display:inline!important;font:inherit!important;color:inherit!important;margin:0!important}
 #fb .r10-l{display:none!important}
