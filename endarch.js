@@ -34,6 +34,9 @@ const INF = `<svg viewBox="0 0 9 5" width="30" height="17" shape-rendering="cris
   radial-gradient(ellipse at 50% 45%,transparent 66%,rgba(52,18,110,.24) 100%),linear-gradient(rgba(44,16,100,.05),rgba(44,16,100,.05));
  box-shadow:inset 0 0 0 2px rgba(94,240,255,.35),inset 0 0 28px rgba(94,240,255,.1);animation:ucTw 4s ease-in-out infinite alternate}
 @keyframes ucTw{from{opacity:.85}to{opacity:1}}@media (prefers-reduced-motion:reduce){.uc-galaxy{animation:none}}
+.uc-lock{box-sizing:border-box;width:100%;max-width:420px;margin:14px auto;padding:16px 16px 14px;text-align:center;background:#0b0728;border:3px solid #5ef0ff;box-shadow:0 0 14px rgba(94,240,255,.4),4px 4px 0 #000;color:#fbf6e8}
+.uc-lock .e{display:block;font:400 15px/1 "VT323",monospace;letter-spacing:.14em;color:#5ef0ff}.uc-lock b{display:block;margin:6px 0 12px;font:400 26px/1.05 "Jersey 10",monospace;color:#fff}
+.uc-lock a{display:block;background:#f2c230;color:#1d1a2b;border:3px solid #000;box-shadow:0 4px 0 #000;padding:11px 0 9px;font:400 24px/1 "Jersey 10",monospace;text-decoration:none;transition:transform .12s}.uc-lock a:active{transform:translateY(2px)}
 .uc-archbar em{margin-left:auto;font:400 18px/1 "Jersey 10",monospace;font-style:normal;color:#f2c230;white-space:nowrap}`;
   const track = (n, d) => { try { if (typeof window.track === 'function') window.track(n, d) } catch {} };
 
@@ -84,7 +87,14 @@ const INF = `<svg viewBox="0 0 9 5" width="30" height="17" shape-rendering="cris
       const host = document.querySelector('main') || document.querySelector('.wrap'); if (!host || document.querySelector('.uc-archbar')) return;
       const d = new Date(pd + 'T12:00:00Z').toLocaleDateString(PT ? 'pt-BR' : ES ? 'es-ES' : 'en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
       document.body.insertAdjacentHTML('beforeend', '<div class="uc-galaxy" aria-hidden="true"></div>'); document.body.classList.add('uc-archive');
-      host.insertAdjacentHTML('afterbegin', `<a class="uc-archbar" href="${HOME}?inf=open">${INF}<b>${L('THE ARCHIVE', 'EL ARCHIVO', 'O ARQUIVO')}</b><span>${d}</span><em>◀ ${L('Archive', 'Archivo', 'Arquivo')}</em></a>`);
+      const html = `<a class="uc-archbar" href="${HOME}?inf=open">${INF}<b>${L('THE ARCHIVE', 'EL ARCHIVO', 'O ARQUIVO')}</b><span>${d}</span><em>◀ ${L('Archive', 'Archivo', 'Arquivo')}</em></a>`;
+      // a grid page (Stable Hand on desktop) places its blocks on numbered rows: a bar inside it would shift every row,
+      // so there it sits just above the page instead, lined up with it
+      if (/grid/.test(getComputedStyle(host).display)) {
+        host.insertAdjacentHTML('beforebegin', html);
+        const b = host.previousElementSibling, fit = () => { const r = host.getBoundingClientRect(), cs = getComputedStyle(host); b.style.width = (r.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) + 'px'; b.style.marginLeft = (r.left + parseFloat(cs.paddingLeft) + scrollX) + 'px'; b.style.marginTop = '12px'; b.style.position = 'relative'; b.style.zIndex = '6' };
+        fit(); addEventListener('resize', fit);
+      } else host.insertAdjacentHTML('afterbegin', html);
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bar); else bar();
   }
