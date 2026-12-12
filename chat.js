@@ -106,14 +106,21 @@ function compose(){const box=$('ucc-c');if(!box)return;const me=C.me;
   catch(err){$('ucc-err').textContent=err.message;$('ucc-err').hidden=false}finally{$('ucc-send').disabled=false;$('ucc-in').focus()}}}
 let toastT;function toast(t){const p=$('ucc');if(!p)return;let e=p.querySelector('.ucc-toast');if(!e){e=document.createElement('div');e.className='ucc-toast';e.setAttribute('role','status');p.appendChild(e)}e.textContent=t;clearTimeout(toastT);toastT=setTimeout(()=>e.remove(),2400)}
 function badge(){const t=$('ucc-tab');if(!t)return;let i=t.querySelector('i');const n=C.isOpen?0:C.unread;if(!n){i?.remove();return}if(!i){i=document.createElement('i');t.appendChild(i)}i.textContent=n>9?'9+':n}
-async function load(){try{const j=await call('chat_recent',{});C.rows=j?.rows||[];C.me=j?.me||null;C.last=C.rows.reduce((a,m)=>Math.max(a,m.id),0);C.loaded=true;
+async function load(){C.who=signedKey();try{const j=await call('chat_recent',{});C.rows=j?.rows||[];C.me=j?.me||null;C.last=C.rows.reduce((a,m)=>Math.max(a,m.id),0);C.loaded=true;
  C.unread=C.rows.filter(m=>m.id>C.seen&&!m.mine).length;draw();compose();badge()}catch{C.loaded=true;draw()}}
 async function poll(){if(C.busy||!C.loaded||document.hidden)return;C.busy=true;
  try{const j=await call('chat_since',{p_after:C.last});const gone=new Set(j?.gone||[]),add=(j?.rows||[]).filter(m=>!C.rows.some(r=>r.id===m.id));const n0=C.rows.length;
   C.rows=C.rows.filter(r=>!gone.has(r.id)).concat(add).slice(-200);C.last=C.rows.reduce((a,m)=>Math.max(a,m.id),C.last);
   if(!C.isOpen)C.unread+=add.filter(m=>!m.mine).length;else markSeen();badge();if(add.length||C.rows.length!==n0)draw(true)}catch{}finally{C.busy=false}}
 function markSeen(){C.seen=C.last;ls('uc-chat-seen',String(C.seen));C.unread=0}
-function setOpen(on,how){C.isOpen=on;if(matchMedia('(max-width:700px)').matches)document.documentElement.style.overflow=on?'hidden':'';const p=$('ucc');p.dataset.open=on?'1':'0';p.inert=!on;ls('uc-chat-open',on?'1':null);$('ucc-tab').hidden=on;$('ucc-tab').setAttribute('aria-expanded',String(on));
+// signing in happens without a page reload (in the app too): whenever the chat opens or the session changes, it asks
+// again who you are, so it never keeps saying "Sign in" after you have
+const signedKey=()=>{const x=sess();return x?String(x.refresh_token||x.access_token||'1').slice(-12):''};
+function recheck(){const k=signedKey();if(k!==C.who){C.who=k;load()}}
+addEventListener('storage',e=>{if(e.key==='uc-player-session')recheck()});
+setInterval(()=>{if(!document.hidden)recheck()},4000);
+window.ucChatRefresh=()=>{C.who=null;recheck()};
+function setOpen(on,how){if(on)recheck();C.isOpen=on;if(matchMedia('(max-width:700px)').matches)document.documentElement.style.overflow=on?'hidden':'';const p=$('ucc');p.dataset.open=on?'1':'0';p.inert=!on;ls('uc-chat-open',on?'1':null);$('ucc-tab').hidden=on;$('ucc-tab').setAttribute('aria-expanded',String(on));
  if(on){markSeen();draw();if(how)track('chat_open',{how})}badge()}
 function playerOpen(nick,kit){if(typeof window.ucPlayerCard==='function'){if(matchMedia('(max-width:700px)').matches)setOpen(false);window.ucPlayerCard(nick,kit);return}location.href=HOME+'squad.html#player='+encodeURIComponent(nick)}
 function build(){const host=document.createElement('div');host.id='ucc-host';document.body.appendChild(host);ROOT=host.attachShadow({mode:'open'});const st=document.createElement('style');st.textContent=CSS;ROOT.appendChild(st);

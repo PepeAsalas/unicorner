@@ -35,6 +35,7 @@ def main():
     print(f'Google tag added to {n} page(s)')
     zoom()
     preload_fonts()
+    ios_script()
 
 
 # the whole site 10% smaller (the owner's call, 11 Dec 2026): one style right after <head> on every page
@@ -91,6 +92,30 @@ def preload_fonts():
         n += 1
     if n:
         print(f'font preload added to {n} page(s)')
+
+
+
+# the iPhone app's App Store rules (no third-party trademarks, terms agreed before signing in): /ios-app.js, which
+# does nothing outside the app
+IOS = '<script src="/ios-app.js" defer></script>'
+
+
+def ios_script():
+    n = 0
+    for path in glob.glob(os.path.join(ROOT, '**', '*.html'), recursive=True):
+        rel = os.path.relpath(path, ROOT)
+        if rel.startswith(SKIP) or os.path.basename(path).startswith('google'):
+            continue
+        s = open(path, encoding='utf-8').read()
+        if '<head' not in s or 'src="/ios-app.js"' in s:
+            continue
+        z = s.find('id="uc-zoom"')
+        i = s.index('</style>', z) + len('</style>') if z >= 0 else s.index('>', s.index('<head')) + 1
+        s = s[:i] + IOS + s[i:]
+        open(path, 'w', encoding='utf-8').write(s)
+        n += 1
+    if n:
+        print(f'ios-app.js added to {n} page(s)')
 
 
 if __name__ == '__main__':
