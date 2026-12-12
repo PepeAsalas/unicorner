@@ -29,7 +29,7 @@ select cron.schedule('birthday-replies', '*/10 * * * *', $$
     url := 'https://yujhjepukzdahsppntua.supabase.co/functions/v1/birthday-replies',
     headers := '{"Content-Type": "application/json", "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl1amhqZXB1a3pkYWhzcHBudHVhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk2NDMzNDcsImV4cCI6MjEwNTIxOTM0N30.YIOdtL7tJnNLPFPy19QuXe6w3Dcnz6Xedw0tFGdV_CE"}'::jsonb,
     body := '{}'::jsonb,
-    timeout_milliseconds := 60000)
+    timeout_milliseconds := 150000)
 $$);
 
 -- To see what the bot did (or would do, in test mode):
