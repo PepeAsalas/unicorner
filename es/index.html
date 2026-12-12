@@ -2076,6 +2076,25 @@ body.playing .topbar .tb-split .sound-toggle+.sound-toggle{border-left:0!importa
 /* home headline: Jersey 15 pixel font with a blocky outline (picked from the font mock-ups) */
 .lp-title{font-family:"Jersey 15","Jersey 10",monospace!important;font-weight:400!important;letter-spacing:.02em;-webkit-text-stroke:0!important;text-shadow:3px 0 0 #000,-3px 0 0 #000,0 3px 0 #000,0 -3px 0 #000,6px 6px 0 #000!important;-webkit-font-smoothing:none}
 .lp-title .uni-word{-webkit-text-stroke:0!important}
+
+/* end screen layout A (see rsLayoutA) */
+.rsA-l{display:grid;gap:14px;align-content:start}.rsA-l>*{margin-top:0!important;margin-bottom:0!important}
+.rsA-r{margin-top:18px}
+.rsA-tabs{display:flex;border:3px solid #1d1a2b;box-shadow:0 4px 0 #1d1a2b;margin-bottom:12px}
+.rsA-tabs button{flex:1;all:unset;flex:1;text-align:center;padding:11px 6px 9px;font:400 22px/1 var(--px);font-family:var(--px)!important;text-transform:none!important;letter-spacing:0!important;color:#fbf6e8!important;background:#162c63!important;box-shadow:none!important;border-radius:0!important;cursor:pointer;transition:background-color .15s}
+.rsA-tabs button+button{border-left:3px solid #1d1a2b}.rsA-tabs button.on{background:var(--gold)!important;color:#1d1a2b!important}.rsA-tabs button:not(.on):hover{background:#1f3a7c!important}.rsA-tabs button:active{transform:none}
+.rsA-tabs button:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+.rsA-p>*:first-child{margin-top:0!important}
+/* fewer words: the challenge explainer and the spicy sub-line go (the button and the chili say it) */
+.rsA .chal-box>small,.rsA .spicy small{display:none}
+.rsA .spicy{margin:0!important}.rsA .spicy-h{font-size:28px}
+.rsA .remind{padding:8px 12px!important}.rsA .remind span{font-size:13px}
+.rsA .result-share-row{margin:0!important}
+@media (min-width:1100px){
+ body.results-view.rs-a .wrap{max-width:1240px!important}
+ .rsA{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:26px;align-items:start}
+ .rsA-r{margin-top:0;padding-top:54px}
+}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9034426912596924" crossorigin="anonymous"></script>
 <style id="horacio-games">/* Horacio's games: Rosco + Millions in one panel beside the daily game; Horacio stands in the left strip */
 .hg{background:#fbf6e8;color:#1d1a2b;border:3px solid #1d1a2b;box-shadow:0 4px 0 #1d1a2b;min-width:0;display:flex;flex-direction:column}
@@ -3258,6 +3277,7 @@ www.unicornergame.lol`};
   <div class="row result-home-row"><button class="ghost" id="home">${L('Back to home','Volver al inicio',"Voltar ao início")}</button></div>
   <div class="relay-rail" id="relay-rail"></div>
  </div></div>`,()=>{
+  rsLayoutA();
   relayRail(document.getElementById('relay-rail'));
   window.ucCrowdShare?.();
   window.scrollTo({top:0,left:0,behavior:'auto'});
@@ -3327,6 +3347,24 @@ function firstGameAB(){if(!firstGame()||document.body.classList.contains('inf-mo
  try{v=localStorage.getItem('uc-ab-tmrw');if(v!=='A'&&v!=='B'){v=Math.random()<.5?'A':'B';localStorage.setItem('uc-ab-tmrw',v)}
   if(!localStorage.getItem('uc-ab-tmrw-seen')){localStorage.setItem('uc-ab-tmrw-seen','1');track('ab_tomorrow',{variant:v})}}catch{}
  return v}
+// End screen, layout A: your result on the left (score, streak, spicy, ranking chart, challenge, Archive, copy),
+// the league and your answers as two tabs on the right. Phones get the same order in one column.
+function rsLayoutA(){const rs=document.querySelector('.result-screen');if(!rs||rs.querySelector('.rsA'))return;
+ const q=s=>rs.querySelector(':scope>'+s),lb=q('#compete-results');if(!lb)return;
+ const L1=document.createElement('div'),R=document.createElement('div'),G=document.createElement('div');G.className='rsA';L1.className='rsA-l';R.className='rsA-r';
+ const ans=[q('.result-section'),q('.result-nearly')].filter(Boolean);
+ // everything above the league is "your result", in this order
+ const order=['.hero','.pts','.tmrw','.tk-streak','.remind','.spicy','#dist','.chal-vs','.chal-box','.inf-nudge','.result-share-row'];
+ const left=[...rs.children].slice(0,[...rs.children].indexOf(lb)).filter(e=>!e.matches('.quick-home-x'));
+ left.sort((a,b)=>{const i=x=>{const k=order.findIndex(s=>x.matches(s));return k<0?order.length:k};return i(a)-i(b)});
+ left.forEach(e=>L1.appendChild(e));
+ const nAns=rs.querySelectorAll('.result-section .result-item, .result-nearly .result-item').length;
+ R.innerHTML=`<div class="rsA-tabs" role="tablist"><button type="button" role="tab" class="on" data-t="lb" aria-selected="true">${L('League','Clasificación',"Classificação")}</button>${ans.length?`<button type="button" role="tab" data-t="ans" aria-selected="false">${L('Your answers','Tus respuestas',"Suas respostas")}</button>`:''}</div><div class="rsA-p" data-p="lb"></div><div class="rsA-p" data-p="ans" hidden></div>`;
+ R.querySelector('[data-p=lb]').appendChild(lb);ans.forEach(e=>R.querySelector('[data-p=ans]').appendChild(e));
+ G.append(L1,R);rs.insertBefore(G,q('.result-home-row')||null);
+ R.querySelectorAll('.rsA-tabs button').forEach(b=>b.onclick=()=>{R.querySelectorAll('.rsA-tabs button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});R.querySelectorAll('.rsA-p').forEach(p=>p.hidden=p.dataset.p!==b.dataset.t);
+  R.querySelectorAll('.off-view').forEach(x=>x.classList.remove('off-view'));track('result_tab',{tab:b.dataset.t})});
+ document.body.classList.add('rs-a')}
 function tomorrowCard(){
  const push=pushOK()&&Notification.permission!=='denied'&&!(pushEP()&&Notification.permission==='granted');
  const home=!push&&typeof iosSafari==='function'&&iosSafari()&&!matchMedia('(display-mode: standalone)').matches;
