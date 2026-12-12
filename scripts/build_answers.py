@@ -79,7 +79,7 @@ def build(days, es):
                         '<link rel="alternate" hreflang="es" href="https://unicornergame.lol/es/respuestas/"><link rel="alternate" hreflang="pt-BR" href="https://unicornergame.lol/pt/respostas/">')
     if PT:
         for a, b in PT_TEXT:
-            if a not in page:
+            if a not in page and a not in OPTIONAL_PT:
                 raise SystemExit(f'build_answers: Portuguese text not found: {a[:60]}')
             page = page.replace(a, b)
     out = os.path.join(ROOT, 'pt', 'respostas') if PT else os.path.join(ROOT, 'es', 'respuestas') if es else os.path.join(ROOT, 'answers')
@@ -89,11 +89,20 @@ def build(days, es):
 
 
 
+
+def clip(t, n=155):
+    """Search results cut descriptions at about 155 characters: end on a whole word instead."""
+    t = ' '.join(t.split())
+    if len(t) <= n:
+        return t
+    t = t[:n - 1].rsplit(' ', 1)[0].rstrip(' ,;:.?')
+    return t + '…'
+
 def en_page(latest, topics, prompts, days, body, nav):
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Unicorner answers {latest.strftime("%-d %B %Y")}: {e(topics)}</title>
-<meta name="description" content="All answers to Unicorner, {latest.strftime("%-d %B")}: {e(prompts)} Every valid answer from the last {len(days)} days of the daily football trivia game.">
+<title>Unicorner answers, {latest.strftime("%-d %B %Y")}: every valid answer</title>
+<meta name="description" content="{e(clip(f'All answers to Unicorner, {latest.strftime("%-d %B")}: {prompts} Every valid answer from the last {len(days)} days.'))}">
 <link rel="canonical" href="https://unicornergame.lol/answers/">
 <link rel="alternate" hreflang="en" href="https://unicornergame.lol/answers/"><link rel="alternate" hreflang="es" href="https://unicornergame.lol/es/respuestas/">
 <link rel="icon" href="/favicon-32.png" sizes="32x32">
@@ -124,12 +133,16 @@ footer{{margin-top:30px;color:#e9dfc2;font-size:14px}}
 '''
 
 
+# bits of the description that the 155-character clip may cut off
+OPTIONAL_PT = {'Cada respuesta válida de los últimos', 'días del juego diario de preguntas de fútbol.">', ' días.">'}
 PT_TEXT = [
     ('<html lang="es">', '<html lang="pt-BR">'),
     ('<title>Respuestas de Unicorner', '<title>Respostas do Unicorner'),
     ('content="Todas las respuestas de Unicorner del', 'content="Todas as respostas do Unicorner de'),
     ('Cada respuesta válida de los últimos', 'Cada resposta válida dos últimos'),
     ('días del juego diario de preguntas de fútbol.">', 'dias do quiz diário de futebol.">'),
+    (' días.">', ' dias.">'),
+    ('<title>Respostas do Unicorner del ', '<title>Respostas do Unicorner de '),
     ('<link rel="canonical" href="https://unicornergame.lol/es/respuestas/">', '<link rel="canonical" href="https://unicornergame.lol/pt/respostas/">'),
     ('href="/es/">', 'href="/pt/">'),
     ('trivia de fútbol diaria y gratis ▶ juega ya', 'quiz diário e grátis de futebol ▶ jogue agora'),
@@ -149,8 +162,8 @@ PT_TEXT = [
 def es_page(latest, topics, prompts, days, body, nav):
     return f'''<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Respuestas de Unicorner {fecha(latest, False)}: {e(topics)}</title>
-<meta name="description" content="Todas las respuestas de Unicorner del {fecha(latest, False, False)}: {e(prompts)} Cada respuesta válida de los últimos {len(days)} días del juego diario de preguntas de fútbol.">
+<title>Respuestas de Unicorner del {fecha(latest, False)}</title>
+<meta name="description" content="{e(clip(f'Todas las respuestas de Unicorner del {fecha(latest, False, False)}: {prompts} Cada respuesta válida de los últimos {len(days)} días.'))}">
 <link rel="canonical" href="https://unicornergame.lol/es/respuestas/">
 <link rel="alternate" hreflang="en" href="https://unicornergame.lol/answers/"><link rel="alternate" hreflang="es" href="https://unicornergame.lol/es/respuestas/">
 <link rel="icon" href="/favicon-32.png" sizes="32x32">

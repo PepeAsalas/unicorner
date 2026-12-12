@@ -34,6 +34,7 @@ def main():
         n += 1
     print(f'Google tag added to {n} page(s)')
     zoom()
+    preload_fonts()
 
 
 # the whole site 10% smaller (the owner's call, 11 Dec 2026): one style right after <head> on every page
@@ -63,6 +64,33 @@ def zoom():
         n += 1
     if n:
         print(f'zoom added to {n} page(s)')
+
+
+
+# the two pixel fonts start loading with the page, so text doesn't re-flow when they arrive late (layout shift, a
+# Core Web Vitals signal). Only on pages that use them (fonts.css or their own @font-face).
+PRELOAD = ('<link rel="preload" href="/fonts/jersey10.woff2" as="font" type="font/woff2" crossorigin>'
+           '<link rel="preload" href="/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>')
+
+
+def preload_fonts():
+    n = 0
+    for path in glob.glob(os.path.join(ROOT, '**', '*.html'), recursive=True):
+        rel = os.path.relpath(path, ROOT)
+        if rel.startswith(SKIP) or os.path.basename(path).startswith('google'):
+            continue
+        s = open(path, encoding='utf-8').read()
+        if '<head' not in s or 'rel="preload" href="/fonts/jersey10.woff2"' in s:
+            continue
+        if not ('/fonts/fonts.css' in s or '/fonts/jersey10.woff2' in s or '/fonts/vt323.woff2' in s):
+            continue
+        z = s.find('id="uc-zoom"')
+        i = s.index('</style>', z) + len('</style>') if z >= 0 else s.index('>', s.index('<head')) + 1
+        s = s[:i] + PRELOAD + s[i:]
+        open(path, 'w', encoding='utf-8').write(s)
+        n += 1
+    if n:
+        print(f'font preload added to {n} page(s)')
 
 
 if __name__ == '__main__':

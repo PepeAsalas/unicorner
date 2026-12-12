@@ -126,13 +126,13 @@ def build():
 SEO = {
     'stablehand': {
         'en': ('Stable Hand – Daily Football Blackjack Quiz | Unicorner',
-               "Horacio's daily football blackjack. Every answer is a card worth its rarity: obvious answers 10, deep cuts 100. Get close to the target, beat the house, don't bust. Free, new every day.",
+               "Horacio's daily football blackjack: every answer is a card worth its rarity, from 10 to 100. Beat the house without going bust. Free, new every day.",
                'Stable Hand'),
         'es': ('Mano de Cuadra – El blackjack diario de fútbol | Unicorner',
-               'El blackjack futbolero diario de Horacio. Cada respuesta es una carta que vale según su rareza: las obvias 10, las rebuscadas 100. Acércate al objetivo, gánale a la casa y no te pases. Gratis y nuevo cada día.',
+               'El blackjack futbolero diario de Horacio: cada respuesta es una carta que vale según su rareza, de 10 a 100. Gánale a la casa sin pasarte. Gratis cada día.',
                'Mano de Cuadra'),
         'pt': ('Stable Hand – O vinte-e-um diário do futebol | Unicorner',
-               'O vinte-e-um diário de futebol do Horacio. Cada resposta é uma carta que vale pela raridade: as óbvias 10, as raras 100. Chegue perto do alvo, vença a banca e não estoure. Grátis e novo todo dia.',
+               'O vinte-e-um diário de futebol do Horacio: cada resposta é uma carta que vale pela raridade, de 10 a 100. Vença a banca sem estourar. Grátis todo dia.',
                'Stable Hand')},
     'rosco': {
         'en': ('Football Rosco – Daily A–Z Football Quiz | Unicorner',
@@ -148,10 +148,10 @@ SEO = {
         'en': ('Millions – Daily Football Money Drop Quiz | Unicorner',
                'Start with 1,000,000 and spread it over the answers to 8 football questions. You keep only what lands on the right one. A free football quiz, new every day.',
                'Millions'),
-        'es': ('Millones – El quiz diario de fútbol con un millón en juego | Unicorner',
+        'es': ('Millones: el quiz de fútbol con un millón en juego | Unicorner',
                'Empiezas con 1.000.000 y lo repartes entre las respuestas de 8 preguntas de fútbol. Solo te llevas lo que caiga en la correcta. Gratis y nuevo cada día.',
                'Millones'),
-        'pt': ('Milhões – O quiz diário de futebol com um milhão em jogo | Unicorner',
+        'pt': ('Milhões: o quiz de futebol com um milhão em jogo | Unicorner',
                'Você começa com 1.000.000 e divide entre as respostas de 8 perguntas de futebol. Só fica com o que cair na certa. Grátis e novo todo dia.',
                'Milhões')}}
 

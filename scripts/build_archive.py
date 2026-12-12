@@ -36,7 +36,7 @@ L = {
    all_answers='All answers', mistakes='Answers that did not count', related='More questions like this',
    day_link='All five questions from {d}', play='Play today\'s game ▶', bar='Think you know ball? Five new questions every day.',
    q_title='{p}: all {n} answers | Unicorner', q_desc='{p}. All {n} valid answers{sub}, from the rarest Screamers to the obvious Tap-ins, plus the near misses that don\'t count.',
-   d_title='Unicorner answers, {d}: all five questions', d_desc='Every valid answer to the five Unicorner questions of {d}: {ps}',
+   d_title='Unicorner answers, {d}', d_desc='Every valid answer to the five Unicorner questions of {d}: {ps}',
    d_h1='Unicorner answers · {d}', d_lead='The five questions of the daily football trivia game on {d}, with every valid answer.',
    idx_title='Football trivia questions with every answer | Unicorner archive', idx_h1='Question archive',
    idx_desc='{n} football trivia questions from Unicorner\'s daily game, each with its complete list of valid answers: squads, clubs, managers, stadiums and countries.',
@@ -53,7 +53,7 @@ L = {
    all_answers='Todas las respuestas', mistakes='Respuestas que no contaban', related='Más preguntas como esta',
    day_link='Las cinco preguntas del {d}', play='Juega el partido de hoy ▶', bar='¿Sabes de fútbol? Cinco preguntas nuevas cada día.',
    q_title='{p}: las {n} respuestas | Unicorner', q_desc='{p}. Las {n} respuestas válidas{sub}, de los chicharros más raros a las más obvias, y los fallos típicos que no cuentan.',
-   d_title='Respuestas de Unicorner, {d}: las cinco preguntas', d_desc='Todas las respuestas válidas de las cinco preguntas de Unicorner del {d}: {ps}',
+   d_title='Respuestas de Unicorner: {d}', d_desc='Todas las respuestas válidas de las cinco preguntas de Unicorner del {d}: {ps}',
    d_h1='Respuestas de Unicorner · {d}', d_lead='Las cinco preguntas del juego diario de fútbol del {d}, con todas las respuestas válidas.',
    idx_title='Preguntas de fútbol con todas las respuestas | Archivo de Unicorner', idx_h1='Archivo de preguntas',
    idx_desc='{n} preguntas de fútbol del juego diario de Unicorner, cada una con su lista completa de respuestas válidas: plantillas, clubes, entrenadores, estadios y selecciones.',
@@ -70,7 +70,7 @@ L = {
    all_answers='Todas as respostas', mistakes='Respostas que não contavam', related='Mais perguntas como esta',
    day_link='As cinco perguntas de {d}', play='Jogar o jogo de hoje ▶', bar='Entende de bola? Cinco perguntas novas todo dia.',
    q_title='{p}: todas as {n} respostas | Unicorner', q_desc='{p}. Todas as {n} respostas válidas{sub}, dos golaços mais raros às mais óbvias, e os quase-acertos que não contam.',
-   d_title='Respostas do Unicorner, {d}: as cinco perguntas', d_desc='Todas as respostas válidas das cinco perguntas do Unicorner de {d}: {ps}',
+   d_title='Respostas do Unicorner: {d}', d_desc='Todas as respostas válidas das cinco perguntas do Unicorner de {d}: {ps}',
    d_h1='Respostas do Unicorner · {d}', d_lead='As cinco perguntas do quiz diário de futebol de {d}, com todas as respostas válidas.',
    idx_title='Perguntas de futebol com todas as respostas | Arquivo do Unicorner', idx_h1='Arquivo de perguntas',
    idx_desc='{n} perguntas de futebol do jogo diário do Unicorner, cada uma com a lista completa de respostas válidas: elencos, clubes, técnicos, estádios e seleções.',
@@ -116,6 +116,15 @@ def why(t, lang):
     return t.get('why' + SUFFIX[lang]) or t.get('why') or ''
 
 
+
+def clip(t, n=155):
+    """Search results cut descriptions at about 155 characters: end on a whole word instead."""
+    t = ' '.join(t.split())
+    if len(t) <= n:
+        return t
+    t = t[:n - 1].rsplit(' ', 1)[0].rstrip(' ,;:.?')
+    return t + '…'
+
 def page(lang, path, title, desc, body, alts, ld=None, noindex=False):
     c = L[lang]
     alt = ''.join(f'<link rel="alternate" hreflang="{L[k]["html"]}" href="{BASE}/{p}">' for k, p in alts.items())
@@ -124,7 +133,7 @@ def page(lang, path, title, desc, body, alts, ld=None, noindex=False):
     return f'''<!doctype html>
 <html lang="{c["html"]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title>{'<meta name="robots" content="noindex,follow">' if noindex else ''}
-<meta name="description" content="{e(desc)}">
+<meta name="description" content="{e(clip(desc))}">
 <link rel="canonical" href="{BASE}/{path}">
 {alt}
 <meta property="og:type" content="article"><meta property="og:site_name" content="Unicorner"><meta property="og:url" content="{BASE}/{path}">
@@ -233,7 +242,7 @@ def main():
             out = os.path.join(ROOT, path)
             os.makedirs(out, exist_ok=True)
             open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(
-                page(lang, path, c['d_title'].format(d=nice(d)), c['d_desc'].format(d=nice(d), ps=ps)[:300], body, dalts(d)))
+                page(lang, path, c['d_title'].format(d=nice(d)), c['d_desc'].format(d=nice(d), ps=ps), body, dalts(d)))
             urls.append((path, d))
         # index
         n = sum(len(qs) for _, qs in days)

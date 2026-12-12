@@ -53,9 +53,9 @@ ROUNDS_PT = {'Premier League & England': 'Premier League e Inglaterra', 'La Liga
 # the Spanish page, turned into Brazilian Portuguese (same layout; the questions come from the _pt fields)
 PT_TEXT = [
     ('<html lang="es">', '<html lang="pt-BR">'),
-    ('preguntas de fútbol con respuestas para un quiz con amigos', 'perguntas de futebol com respostas para um quiz com amigos'),
+    ('preguntas de fútbol con respuestas | Unicorner', 'perguntas de futebol com respostas | Unicorner'),
     ('preguntas de fútbol con todas las respuestas válidas, en', 'perguntas de futebol com todas as respostas válidas, em'),
-    ('rondas: LaLiga, Premier League, Mundiales, Champions y más. Pon a prueba a tus amigos en una fiesta, en el bar o en el coche.', 'rodadas: Premier League, LaLiga, Copas do Mundo, Champions e mais. Teste seus amigos numa festa, no bar ou no carro.'),
+    ('rondas: LaLiga, Premier League, Mundiales, Champions y más. Para un quiz con amigos.', 'rodadas: Premier League, LaLiga, Copas do Mundo, Champions e mais. Para um quiz com amigos.'),
     ('https://unicornergame.lol/es/preguntas-futbol/">\n', 'https://unicornergame.lol/pt/perguntas-futebol/">\n'),
     ('href="/es/">', 'href="/pt/">'),
     ('trivia de fútbol diaria y gratis ▶ juega ya', 'quiz diário e grátis de futebol ▶ jogue agora'),
@@ -117,8 +117,8 @@ def build(lang):
     if es:
         page = f'''<!doctype html>
     <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>{n} preguntas de fútbol con respuestas para un quiz con amigos | Unicorner</title>
-    <meta name="description" content="{n} preguntas de fútbol con todas las respuestas válidas, en {len(rounds)} rondas: LaLiga, Premier League, Mundiales, Champions y más. Pon a prueba a tus amigos en una fiesta, en el bar o en el coche.">
+    <title>{n} preguntas de fútbol con respuestas | Unicorner</title>
+    <meta name="description" content="{n} preguntas de fútbol con todas las respuestas válidas, en {len(rounds)} rondas: LaLiga, Premier League, Mundiales, Champions y más. Para un quiz con amigos.">
     <link rel="canonical" href="https://unicornergame.lol/es/preguntas-futbol/">
     <link rel="alternate" hreflang="en" href="https://unicornergame.lol/football-trivia-questions/"><link rel="alternate" hreflang="es" href="https://unicornergame.lol/es/preguntas-futbol/">
     <link rel="icon" href="/favicon-32.png" sizes="32x32">
@@ -153,8 +153,8 @@ def build(lang):
     else:
         page = f'''<!doctype html>
     <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>{n} football trivia questions and answers for a quiz night | Unicorner</title>
-    <meta name="description" content="{n} football quiz questions with every valid answer, in {len(rounds)} rounds: Premier League, La Liga, World Cup, Champions League and more. Test your mates' ball knowledge at a party or in the pub.">
+    <title>{n} football trivia questions and answers | Unicorner</title>
+    <meta name="description" content="{n} football quiz questions with every valid answer, in {len(rounds)} rounds: Premier League, La Liga, World Cup, Champions League and more. Perfect for a pub quiz.">
     <link rel="canonical" href="https://unicornergame.lol/football-trivia-questions/">
     <link rel="alternate" hreflang="en" href="https://unicornergame.lol/football-trivia-questions/"><link rel="alternate" hreflang="es" href="https://unicornergame.lol/es/preguntas-futbol/">
     <link rel="icon" href="/favicon-32.png" sizes="32x32">

@@ -75,17 +75,17 @@ def page(lang, items, today):
            '<link rel="alternate" hreflang="es" href="https://unicornergame.lol/es/errores-futbol/">'
            '<link rel="alternate" hreflang="pt-BR" href="https://unicornergame.lol/pt/erros-futebol/">')
     if pt:
-        title = f'Erros de futebol: {n_t} respostas que a gente acha certas e não são | Unicorner'
+        title = f'Erros de futebol: {n_t} respostas que parecem certas | Unicorner'
         desc = f'{n_t} respostas de futebol que muita gente jura que estão certas e estão erradas, com a explicação de cada uma. Tiradas de {n_q} perguntas do Unicorner.'
         h1, lead = 'Erros de futebol que quase todo mundo comete', f'No Unicorner cada pergunta tem muitas respostas válidas, e algumas armadilhas. Aqui estão {n_t} respostas que a gente dá com toda a certeza e que estão erradas, com o porquê de cada uma. As respostas certas não estão aqui: para isso, jogue.'
         play, bar, foot = 'Jogar o jogo de hoje ▶', 'Entende de bola? Cinco perguntas novas todo dia.', 'Novos erros são adicionados conforme mais jogos acontecem.'
     elif es:
-        title = f'Errores de fútbol: {n_t} respuestas que la gente cree correctas y no lo son | Unicorner'
+        title = f'Errores de fútbol: {n_t} respuestas que parecen buenas | Unicorner'
         desc = f'{n_t} respuestas de fútbol que mucha gente da por buenas y son falsas, con la explicación de cada una. Sacadas de {n_q} preguntas de Unicorner.'
         h1, lead = 'Errores de fútbol que casi todo el mundo comete', f'En Unicorner cada pregunta tiene muchas respuestas válidas, y algunas trampas. Aquí tienes {n_t} respuestas que la gente da muy convencida y no son correctas, con el porqué de cada una. No te damos las respuestas buenas: para eso, juega.'
         play, bar, foot = 'Juega el partido de hoy ▶', '¿Sabes de fútbol? Cinco preguntas nuevas cada día.', 'Se añaden errores nuevos a medida que se juegan partidos.'
     else:
-        title = f'Football trivia mistakes: {n_t} answers people think are right (but aren\'t) | Unicorner'
+        title = f'Football trivia mistakes: {n_t} answers people get wrong | Unicorner'
         desc = f'{n_t} football answers that lots of people are sure about and get wrong, each with the reason. Taken from {n_q} Unicorner quiz questions.'
         h1, lead = 'Football trivia mistakes almost everyone makes', f'Every Unicorner question has many right answers, and a few traps. These are {n_t} answers people give with total confidence that are wrong, with the reason for each. We don\'t list the right answers here: for those, you have to play.'
         play, bar, foot = 'Play today\'s game ▶', 'Think you know ball? Five new questions every day.', 'New mistakes are added as more games are played.'

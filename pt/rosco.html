@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><style id="uc-zoom">html{zoom:.9}</style>
+<!doctype html><html lang="pt-BR"><head><style id="uc-zoom">html{zoom:.9}</style><link rel="preload" href="/fonts/jersey10.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PPT4FJC4"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -136,7 +136,9 @@ window.ucHost=(function(){var d=new Intl.DateTimeFormat('en-CA',{timeZone:'Europ
 var M={'talk-1':'talking','talk-2':'talking','talk-3':'talking','happy-talk':'talking','sad-talk':'talking',laugh:'laughing','happy-1':'laughing',celebrate:'clap',excited:'clap',wink:'winking',point:'point',pasapalabra:'point',think:'thinking',nervous:'nervous',surprised:'shock',annoyed:'shock',facepalm:'sad',sad:'sad'};
 if(xm)document.documentElement.classList.add('xm-host');
 return function(n){return xm?'/rosco/host/xmas/'+n+'.png':'/rosco/host/'+n+'.png'}})();</script>
-<style>html.xm-host img[src*="/blackjack/art/xmas/"]{image-rendering:auto}</style></head><body><main>
+<style>html.xm-host img[src*="/blackjack/art/xmas/"]{image-rendering:auto}
+/* the game keeps its space while it loads, so the guide link below never jumps (layout shift) */
+#s-load{min-height:calc(100svh - 140px)}</style></head><body><main>
 <div class="top"><a class="logo" href="/">UNICORNER</a><span class="top-r"><span class="tag" id="tag">ROSCO</span><button type="button" class="exit snd" id="snd" aria-label="Sound" title="Sound"></button><a class="exit" id="exit" href="/" aria-label="Back to Unicorner" title="Back to Unicorner">✕</a></span></div>
 
 <section id="s-load"><p class="note" data-es="Cargando el Rosco de hoy…" data-pt="Carregando o Rosco de hoje…">Carregando o Rosco de hoje…</p></section>
