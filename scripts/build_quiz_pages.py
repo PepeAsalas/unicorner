@@ -213,7 +213,8 @@ def build(lang):
         write(lang, slug, page(lang, slug, title, desc, h1, lead, body, alts))
         made.append(url(lang, slug))
     # the hub
-    games = ''.join(f'<a class="g" href="{PRE[lang]}/{p}"><b>{e(nm)}</b><span>{e(line)}</span></a>' for p, nm, line in GAMES[lang])
+    # Duels has one page for every language (it reads the language itself): no /es/ or /pt/ copy exists
+    games = ''.join(f'<a class="g" href="{"" if p == "duel.html" else PRE[lang]}/{p}"><b>{e(nm)}</b><span>{e(line)}</span></a>' for p, nm, line in GAMES[lang])
     samples = ''.join(qcard(q, i, lang) for i, q in enumerate(qs[:5], 1))
     faq = FAQ[lang]
     body = (f'<h2>{t["games"]}</h2><div class="gs">{games}</div>'
