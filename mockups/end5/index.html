@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily 5 end screen options</title>
+<style>
+@font-face{font-family:'VT323';src:url(/fonts/vt323.woff2) format('woff2')}
+@font-face{font-family:'Jersey 10';src:url(/fonts/jersey10.woff2) format('woff2')}
+:root{--px:"Jersey 10",monospace;--lab:"VT323",monospace;--gold:#f2c230;--blue:#1f448f;--navy:#141a3a;--ink:#0d1130;--cream:#fbf6e8;--cyan:#5ef0ff;--red:#ff3b30}
+*{box-sizing:border-box}
+body{margin:0;background:#0e0e14;color:#fff;font-family:var(--lab);padding:30px}
+h1{font:400 44px/1 var(--px);margin:0 0 6px;color:var(--gold)}
+.lead{font-size:20px;color:#c9c2f5;margin:0 0 30px;max-width:900px}
+.opt{margin:0 0 70px}
+.opt>h2{font:400 34px/1 var(--px);margin:0 0 4px}.opt>p{font-size:19px;color:#c9c2f5;margin:0 0 16px;max-width:1100px}
+.row{display:flex;gap:30px;align-items:flex-start}
+.frame{background:url(/bg/pat-mowed-stripes-tall.webp) center/360px auto #2b6b33;image-rendering:pixelated;border:3px solid #333;flex:none;overflow:hidden;position:relative}
+.frame.d{width:1280px;padding:28px 40px 40px}.frame.m{width:390px;padding:14px 12px 30px}
+.tag{position:absolute;top:6px;right:8px;font:400 14px/1 var(--lab);background:#000;color:#fff;padding:3px 6px;z-index:3}
+/* shared pieces */
+.card{background:var(--blue);border:3px solid #000;box-shadow:6px 6px 0 rgba(0,0,0,.45);padding:18px;image-rendering:auto}
+.dark{background:var(--navy);border:3px solid #000;padding:14px}
+.score{display:flex;align-items:center;gap:14px}
+.uni{width:96px;height:96px;background:url(/mockups/archive/uni-plain.png) center/contain no-repeat;image-rendering:pixelated;flex:none}
+.digits{display:flex;gap:6px}.digits b{width:54px;height:72px;display:grid;place-items:center;background:var(--ink);border:3px solid #000;font:400 58px/1 var(--px);color:var(--gold)}
+.sm .digits b{width:40px;height:54px;font-size:42px}
+.zone{font:400 30px/1 var(--px);margin-top:8px}
+.mute{color:#c9d6f0;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px 5px;background:var(--ink);border:2px solid #000;font:400 19px/1 var(--lab);white-space:nowrap}
+.chip.fire{color:#ffb347}.chip.spicy{color:#fff;background:#b3261e}.chip.pct{color:var(--gold)}
+.chip i{font-style:normal}
+.hist{display:flex;align-items:flex-end;gap:3px;height:90px}
+.hist span{flex:1;background:#4c4a63;position:relative}.hist span.me{background:#ffd23f}
+.hist span.me::after{content:'YOU';position:absolute;top:-18px;left:50%;transform:translateX(-50%);font:400 14px/1 var(--px);color:#ffd23f}
+.axis{display:flex;justify-content:space-between;font-size:14px;color:#9aa;margin-top:4px}
+.big{font:400 30px/1 var(--px)}.big em{font-style:normal;color:var(--gold)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 14px 10px;border:3px solid #000;box-shadow:0 4px 0 #000;font:400 22px/1 var(--px);color:#1d1a2b;background:var(--gold);text-align:center}
+.btn.ghost{background:var(--cream)}.btn.arc{background:#1a1140;color:var(--cyan);border-color:#000;box-shadow:0 4px 0 #000,inset 0 0 0 2px rgba(94,240,255,.5)}
+.btn.icon{flex:none;width:52px;padding:10px 0}
+.acts{display:flex;gap:10px}.acts .btn{flex:1}
+.tabs{display:flex;border-bottom:3px solid #000}.tabs span{flex:1;text-align:center;padding:10px 0 8px;font:400 22px/1 var(--px);background:#162c63;color:#aab}.tabs span.on{background:var(--gold);color:#1d1a2b}
+.lb{width:100%;border-collapse:collapse;font-size:19px}.lb td{padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.08)}.lb td:last-child{text-align:right;color:var(--gold)}
+.lb tr.me td{background:rgba(242,194,48,.14);color:#fff}.lb .pos{width:34px;color:#9aa}
+.ans{display:grid;gap:6px}
+.a{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:var(--ink);border:2px solid #000;padding:7px 10px}
+.a .t{font:400 15px/1 var(--px);padding:4px 6px 3px;color:#1d1a2b;width:70px;text-align:center}
+.a b{font:400 20px/1.1 var(--lab);color:#fff;display:block}.a small{font-size:15px;color:#98a}
+.a .p{font:400 22px/1 var(--px);color:var(--gold)}.a.miss .p{color:#ff8b80}.a.miss b{color:#ff8b80}
+.t10{background:#c9cde0}.t30{background:#6fe0b0}.t60{background:#a98bff}.t85{background:#ff7ac8}.t100{background:#f2c230}.t0{background:#ff6b5e}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 10px;font:400 24px/1 var(--px)}.sec-h small{font:400 17px/1 var(--lab);color:#9ab}
+.claim{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#0b0728;border:2px dashed var(--gold);font-size:18px;color:var(--cream)}.claim b{color:var(--gold);font:400 22px/1 var(--px);margin-left:auto}
+.note{font:400 16px/1.3 var(--lab);color:#ffd;background:#fff3;border-left:4px solid var(--gold);padding:8px 10px;color:#fff}
+.ann{background:#fff7d6;color:#3a2a00;font:400 17px/1.3 var(--lab);padding:10px 14px;border:2px solid #000;margin-top:14px;max-width:1700px}
+.ann b{font-family:var(--px);font-size:19px}
+.pod{display:flex;align-items:flex-end;gap:6px;justify-content:center}.pod div{width:74px;text-align:center;font-size:15px}
+.pod i{display:block;background:#2a5bd0;border:2px solid #000;font:400 22px/1 var(--px);font-style:normal;padding:8px 0 4px;margin-top:4px}
+.pod div:nth-child(2) i{background:var(--gold);color:#1d1a2b;padding:18px 0 4px}.pod div:nth-child(3) i{background:#e08a3c}
+/* scoreboard strip (C) */
+.strip{display:flex;align-items:stretch;background:var(--ink);border:3px solid #000;box-shadow:6px 6px 0 rgba(0,0,0,.45)}
+.strip>div{padding:10px 16px;border-right:3px solid #000;display:flex;flex-direction:column;justify-content:center}
+.strip>div:last-child{border-right:0}
+.strip .lbl{font:400 15px/1 var(--lab);color:#99a;letter-spacing:.08em}.strip .v{font:400 34px/1 var(--px);margin-top:4px}
+.pill{display:inline-block;font:400 15px/1 var(--px);background:#b3261e;color:#fff;padding:4px 7px 2px;border:2px solid #000;transform:rotate(-4deg)}
+</style></head><body>
+<h1>Daily 5 end screen · 3 options</h1>
+<p class="lead">Everything on today's screen is kept: score, level, streak + reminder, spicy day, where you rank, challenge, copy result, Archive, the league + claiming your spot, your answers and the ones you missed. What changes is how much space and how many words each takes.</p>
+
+<!-- ========== OPTION A ========== -->
+<section class="opt" id="A"><h2>A · Two columns</h2>
+<p>Left: your result in one card (score, chips, chart, actions). Right: one panel with two tabs, League and Your answers. On phone the same card, then the tabs.</p>
+<div class="row">
+<div class="frame d"><span class="tag">DESKTOP</span>
+ <div style="display:grid;grid-template-columns:520px 1fr;gap:26px;align-items:start">
+  <div class="card" style="display:grid;gap:16px">
+   <div class="score"><div class="uni"></div><div><div class="digits"><b>2</b><b>1</b><b>0</b></div><div class="zone">Top flight</div></div></div>
+   <div class="chips"><span class="chip fire">🔥 87 days <i>· 🔔</i></span><span class="chip spicy">🌶 Spicy Saturday</span></div>
+   <div class="dark"><div class="big">Better than <em>68%</em></div><div class="mute" style="margin:4px 0 22px">1,373 players · avg 178</div><div class="hist" data-me="9"></div><div class="axis"><span>0</span><span>250</span><span>500</span></div></div>
+   <div class="acts"><div class="btn">➤ Challenge a mate</div><div class="btn ghost icon" title="Copy result">⧉</div></div>
+   <div class="btn arc">∞ Play the Archive ▶</div>
+  </div>
+  <div class="card" style="padding:0">
+   <div class="tabs"><span class="on">League</span><span>Your answers</span></div>
+   <div style="padding:16px;display:grid;gap:14px">
+    <div class="chips"><span class="chip" style="background:var(--gold);color:#1d1a2b">Daily 5</span><span class="chip">Rosco</span><span class="chip">Millions</span><span class="chip">Stable Hand</span><span class="chip" style="margin-left:auto">Today · Week</span></div>
+    <div style="display:grid;grid-template-columns:260px 1fr;gap:18px;align-items:end">
+     <div class="pod"><div>kaka<i>2</i>460</div><div>brf_1871<i>1</i>470</div><div>jenne<i>3</i>460</div></div>
+     <table class="lb" id="lbA"></table>
+    </div>
+    <div class="claim">Put your 210 on the board <b>Claim my spot ▶</b></div>
+   </div>
+  </div>
+ </div>
+</div>
+<div class="frame m"><span class="tag">PHONE</span>
+ <div class="card sm" style="display:grid;gap:12px;padding:14px">
+  <div class="score"><div class="uni" style="width:74px;height:74px"></div><div><div class="digits"><b>2</b><b>1</b><b>0</b></div><div class="zone" style="font-size:24px">Top flight</div></div></div>
+  <div class="chips"><span class="chip fire">🔥 87 days <i>· 🔔</i></span><span class="chip spicy">🌶 Spicy Saturday</span></div>
+  <div class="dark"><div class="big" style="font-size:26px">Better than <em>68%</em></div><div class="mute" style="margin:2px 0 20px">1,373 players · avg 178</div><div class="hist" data-me="9" style="height:64px"></div></div>
+  <div class="acts"><div class="btn">➤ Challenge</div><div class="btn ghost icon">⧉</div></div>
+  <div class="btn arc">∞ Play the Archive ▶</div>
+ </div>
+ <div class="card" style="padding:0;margin-top:14px"><div class="tabs"><span class="on">League</span><span>Answers</span></div>
+  <div style="padding:12px;display:grid;gap:10px"><table class="lb lbS"></table><div class="claim" style="font-size:16px">Your 210 on the board <b>Claim ▶</b></div></div></div>
+</div>
+</div>
+<div class="ann"><b>What goes:</b> the challenge explanation line, the separate "Copy result" bar (now an icon), the streak sentence and its dashed reminder box (the 🔔 on the streak chip turns reminders on), the spicy paragraph (a red chip says it). <b>Desktop:</b> nothing below the fold except the answers tab.</div>
+</section>
+
+<!-- ========== OPTION B ========== -->
+<section class="opt" id="B"><h2>B · Tiles</h2>
+<p>Everything is a tile on one board, like a match dashboard. Desktop shows all of it at once with no scrolling. On phone the small tiles pair up two by two.</p>
+<div class="row">
+<div class="frame d"><span class="tag">DESKTOP</span>
+ <div style="display:grid;grid-template-columns:330px 1fr 1fr;grid-template-rows:auto auto auto;gap:16px">
+  <div class="card" style="grid-row:1/3;display:grid;gap:12px;align-content:start;text-align:center;justify-items:center">
+   <div class="uni" style="width:110px;height:110px"></div><div class="digits"><b>2</b><b>1</b><b>0</b></div><div class="zone">Top flight</div>
+   <span class="pill" style="margin-top:4px">🌶 SPICY SATURDAY</span>
+   <div class="btn" style="width:100%;margin-top:8px">➤ Challenge a mate</div>
+   <div class="acts" style="width:100%"><div class="btn ghost">⧉ Copy</div><div class="btn arc">∞ Archive</div></div>
+  </div>
+  <div class="card"><div class="big">Better than <em>68%</em></div><div class="mute" style="margin:4px 0 22px">1,373 players · avg 178</div><div class="hist" data-me="9" style="height:80px"></div></div>
+  <div class="card" style="display:grid;gap:10px;align-content:start"><div class="sec-h" style="margin:0">Streak <small>🔔 remind me</small></div><div class="big" style="color:#ffb347">🔥 87 days</div><div class="mute">Back tomorrow for 88</div></div>
+  <div class="card" style="padding:14px"><div class="sec-h">League <small>Daily 5 · today</small></div><table class="lb" id="lbB"></table><div class="claim" style="margin-top:10px">Your 210 on the board <b>Claim ▶</b></div></div>
+  <div class="card" style="padding:14px"><div class="sec-h">Your 5 <small>best first</small></div><div class="ans" id="ansB"></div></div>
+ </div>
+</div>
+<div class="frame m"><span class="tag">PHONE</span>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+  <div class="card sm" style="grid-column:1/-1;display:flex;gap:12px;align-items:center;padding:12px"><div class="uni" style="width:70px;height:70px"></div><div><div class="digits"><b>2</b><b>1</b><b>0</b></div><div class="zone" style="font-size:22px">Top flight</div></div><span class="pill" style="margin-left:auto;align-self:flex-start">🌶 SPICY</span></div>
+  <div class="card" style="padding:10px;text-align:center"><div class="mute" style="font-size:15px">Better than</div><div class="big" style="color:var(--gold);font-size:36px">68%</div><div class="mute" style="font-size:14px">of 1,373</div></div>
+  <div class="card" style="padding:10px;text-align:center"><div class="mute" style="font-size:15px">Streak 🔔</div><div class="big" style="color:#ffb347;font-size:36px">🔥87</div><div class="mute" style="font-size:14px">days</div></div>
+  <div class="card" style="grid-column:1/-1;padding:12px"><div class="hist" data-me="9" style="height:56px;margin-top:14px"></div></div>
+  <div class="btn" style="grid-column:1/-1">➤ Challenge a mate</div>
+  <div class="btn ghost">⧉ Copy</div><div class="btn arc">∞ Archive</div>
+  <div class="card" style="grid-column:1/-1;padding:12px"><div class="sec-h">League <small>today</small></div><table class="lb lbS"></table></div>
+ </div>
+</div>
+</div>
+<div class="ann"><b>What goes:</b> the same as A, plus "Nearly had it" and "Match highlights" become one list, <b>Your 5</b>: hits in their tier colour, misses in red with the answer you could have given. <b>Desktop:</b> fits in one screen at 1280×800.</div>
+</section>
+
+<!-- ========== OPTION C ========== -->
+<section class="opt" id="C"><h2>C · Scoreboard</h2>
+<p>A TV-style scoreboard strip carries the numbers in one line. Under it, the story of your 5 answers, then one row of actions. The league sits behind a single line with your place.</p>
+<div class="row">
+<div class="frame d"><span class="tag">DESKTOP</span>
+ <div style="display:grid;gap:18px;max-width:1100px;margin:0 auto">
+  <div class="strip">
+   <div style="flex-direction:row;align-items:center;gap:12px;padding:6px 16px"><div class="uni" style="width:70px;height:70px"></div><div><div class="lbl">FINAL WHISTLE</div><div class="v" style="font-size:46px;color:var(--gold)">210</div></div></div>
+   <div><div class="lbl">LEVEL</div><div class="v">Top flight</div></div>
+   <div><div class="lbl">BETTER THAN</div><div class="v" style="color:var(--gold)">68%</div></div>
+   <div><div class="lbl">STREAK 🔔</div><div class="v" style="color:#ffb347">🔥 87</div></div>
+   <div style="flex:1;align-items:flex-end"><span class="pill">🌶 SPICY SATURDAY</span><div class="mute" style="margin-top:6px">avg 178 · 1,373 players</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:18px">
+   <div class="card" style="padding:14px"><div class="sec-h">Your 5 <small>best first · misses to learn</small></div><div class="ans" id="ansC"></div></div>
+   <div style="display:grid;gap:14px;align-content:start">
+    <div class="card" style="padding:14px"><div class="hist" data-me="9" style="height:90px;margin-top:16px"></div><div class="axis"><span>0</span><span>250</span><span>500</span></div></div>
+    <div class="btn">➤ Challenge a mate · beat my 210</div>
+    <div class="acts"><div class="btn ghost">⧉ Copy result</div><div class="btn arc">∞ Archive ▶</div></div>
+    <div class="card" style="padding:12px;display:flex;align-items:center;gap:12px"><span class="big" style="font-size:24px">🏆 League</span><span class="mute">brf_1871 leads on 470</span><b style="margin-left:auto;color:var(--gold);font:400 22px var(--px)">Open ▸</b></div>
+    <div class="claim">Put your 210 on the board <b>Claim my spot ▶</b></div>
+   </div>
+  </div>
+ </div>
+</div>
+<div class="frame m"><span class="tag">PHONE</span>
+ <div style="display:grid;gap:12px">
+  <div class="strip" style="flex-wrap:wrap">
+   <div style="flex-direction:row;align-items:center;gap:8px;padding:6px 10px;flex:1 0 100%;border-right:0;border-bottom:3px solid #000"><div class="uni" style="width:52px;height:52px"></div><div><div class="lbl">FULL TIME</div><div class="v" style="font-size:38px;color:var(--gold)">210</div></div><span class="pill" style="margin-left:auto">🌶 SPICY</span></div>
+   <div style="flex:1;padding:8px 10px"><div class="lbl">LEVEL</div><div class="v" style="font-size:22px">Top flight</div></div>
+   <div style="flex:1;padding:8px 10px"><div class="lbl">TOP</div><div class="v" style="font-size:22px;color:var(--gold)">32%</div></div>
+   <div style="flex:1;padding:8px 10px"><div class="lbl">STREAK</div><div class="v" style="font-size:22px;color:#ffb347">🔥87</div></div>
+  </div>
+  <div class="btn">➤ Challenge a mate</div>
+  <div class="acts"><div class="btn ghost">⧉ Copy</div><div class="btn arc">∞ Archive</div></div>
+  <div class="card" style="padding:12px"><div class="sec-h">Your 5</div><div class="ans" id="ansCm"></div></div>
+  <div class="card" style="padding:12px;display:flex;align-items:center;gap:10px"><span class="big" style="font-size:22px">🏆 League</span><b style="margin-left:auto;color:var(--gold);font:400 20px var(--px)">Open ▸</b></div>
+ </div>
+</div>
+</div>
+<div class="ann"><b>What goes:</b> the most of the three. The chart moves to desktop only (phone keeps the "top 32%" number), the league is one line until opened, and there's a single list of your 5 answers. <b>Phone:</b> score, rank, streak and the main button all fit in the first screen.</div>
+</section>
+
+<script>
+const H=[2,3,8,7,15,16,21,19,23,10,8,5,3,2,1,1,1,1,1,1];
+document.querySelectorAll('.hist').forEach(h=>{const me=+h.dataset.me,mx=Math.max(...H);h.innerHTML=H.map((v,i)=>`<span class="${i===me?'me':''}" style="height:${Math.max(4,v/mx*100)}%"></span>`).join('')});
+const LB=[[4,'ipang',445],[5,'jenne.vandewalle',420],[6,'lanata',415],[7,'schw2',415],[8,'jbcoots',415]];
+const lb=(rows,me=true)=>rows.map(r=>`<tr><td class="pos">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')+(me?`<tr class="me"><td class="pos">–</td><td>YOU · ???</td><td>210</td></tr>`:'');
+document.getElementById('lbA').innerHTML=lb(LB);document.getElementById('lbB').innerHTML=lb(LB.slice(0,4));
+document.querySelectorAll('.lbS').forEach(t=>t.innerHTML=lb([[1,'brf_1871',470],[2,'kaka',460],[3,'jenne',460]]));
+const A=[['t100','SCREAMER','Ivan Rakitić','Scored in a Clásico',100],['t60','VOLLEY','Jules Koundé','Sevilla to Barça',60],['t30','HEADER','Rodri','Man City in the 2010s',30],['t10','TAP-IN','Cristiano Ronaldo','FIFA Player of the Year',10],['t0','MISS','No answer','Trapattoni managed · try Inter',0]];
+const ans=n=>A.slice(0,n).map(([c,t,b,s,p])=>`<div class="a${p?'':' miss'}"><span class="t ${c}">${t}</span><div><b>${b}</b><small>${s}</small></div><span class="p">${p?'+'+p:'+0'}</span></div>`).join('');
+['ansB','ansC','ansCm'].forEach(id=>document.getElementById(id).innerHTML=ans(5));
+</script>
+</body></html>
