@@ -3433,6 +3433,8 @@ async function renderDist(mine){const el=document.getElementById('dist');if(!el)
  const n=scores.length,below=scores.filter(v=>v<mine).length,eq=scores.filter(v=>v===mine).length;
  const others=n-(eq?1:0);const tied=Math.max(0,eq-1);const pct=others>0?Math.max(0,Math.min(99,Math.round((below+tied/2)/others*100))):100;
  const mean=scores.reduce((a,b)=>a+b,0)/n;
+ // a hard day shows itself: once 20+ players are in and they average under 183, it's a spicy day (same note as a hand-flagged one)
+ if(!DAILY_SPICY&&n>=20&&mean<183){DAILY_SPICY=true;el.insertAdjacentHTML('beforebegin',spicyResult())}
  // pixel crowd: one bar per 25-point band, rising left to right; yours lands in gold with YOU on top
  const NB=20,bin=v=>Math.max(0,Math.min(NB-1,Math.floor(v/MAX*NB))),cnt=Array(NB).fill(0);for(const v of scores)cnt[bin(v)]++;
  const mx=Math.max(...cnt),me=bin(mine),you=L('YOU','TÚ','VOCÊ');
