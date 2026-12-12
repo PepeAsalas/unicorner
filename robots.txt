@@ -6,6 +6,11 @@ Disallow: /emails/
 Disallow: /guides/
 Disallow: /docs/
 Disallow: /*.md$
+Disallow: /reels/
+Disallow: /video/
+# API addresses written in the site's code (they live on the database server, not here)
+Disallow: /rest/
+Disallow: /functions/
 
 # AI assistants and AI search are welcome to read and cite Unicorner
 User-agent: GPTBot
@@ -40,5 +45,3 @@ Allow: /
 
 Sitemap: https://unicornergame.lol/sitemap.xml
 Sitemap: https://unicornergame.lol/sitemap-archive.xml
-Disallow: /reels/
-Disallow: /video/
