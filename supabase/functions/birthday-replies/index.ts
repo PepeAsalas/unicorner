@@ -270,16 +270,26 @@ Deno.serve(async (req: Request) => {
 
     const media = await ig(`/${ME}/media?fields=id,caption,timestamp&limit=25`, tk);
     const posts = (media.data || []).filter((p: any) => ((p.caption || "").toLowerCase().includes(KEYWORD) || quizOf(p)) && Date.now() - Date.parse(p.timestamp) < 30 * 864e5);
-    posts.sort((x: any, y: any) => (quizOf(y) ? 1 : 0) - (quizOf(x) ? 1 : 0));   // question videos first
+    // question videos first, and among them the newest video first: today's post is where people are commenting right now
+    posts.sort((x: any, y: any) => ((quizOf(y) ? 1 : 0) - (quizOf(x) ? 1 : 0)) || (Date.parse(y.timestamp) - Date.parse(x.timestamp)));
     for (const post of posts) {
       const kind = quizOf(post) ? "quiz" : "bday";
+      // read the post's comments first (up to 6 pages), then answer the newest ones first, so a fresh comment
+      // never waits behind an old backlog
+      const all: any[] = [];
       let url = `/${post.id}/comments?fields=id,text,username,timestamp,replies{username}&limit=50`;
-      while (url && budget[kind] > 0) {
+      for (let pg = 0; url && pg < 6; pg++) {
         const page = await ig(url, tk);
+        all.push(...(page.data || []));
+        url = page.paging?.next ? page.paging.next.replace(/^https:\/\/graph\.(instagram|facebook)\.com\/v[\d.]+/, "").replace(/([?&])access_token=[^&]+&?/, "$1") : "";
+      }
+      all.sort((a: any, b: any) => Date.parse(b.timestamp || 0) - Date.parse(a.timestamp || 0));
+      for (let at = 0; at < all.length && budget[kind] > 0; at += 50) {
+        const page = { data: all.slice(at, at + 50) };
         // skip our own comments, and comments we already answered by hand (a reply from our account under them)
         const ours = (c: any) => (c.replies?.data || []).some((x: any) => x.username === me.username);
         const list = (page.data || []).filter((c: any) => c.username !== me.username && !ours(c));
-        if (!list.length) break;
+        if (!list.length) continue;
         // answered comments are never read again; a skipped one saved before the current matching rules is read once more
         const { data: seen } = await db.from("ig_replies").select("comment_id,reply,created_at").eq("dry", DRY).in("comment_id", list.map((c: any) => c.id));
         const skip = new Set((seen || []).filter((s: any) => s.reply || s.created_at >= RULES_FROM).map((s: any) => s.comment_id));
@@ -309,7 +319,6 @@ Deno.serve(async (req: Request) => {
           if (text) await db.from("ig_replies").update({ reply: text }).eq("comment_id", c.id).eq("dry", DRY);
           if (text) { budget[kind]--; done.push({ comment: c.text, reply: text }) }
         }
-        url = page.paging?.next ? page.paging.next.replace(/^https:\/\/graph\.(instagram|facebook)\.com\/v[\d.]+/, "").replace(/([?&])access_token=[^&]+&?/, "$1") : "";
       }
     }
     return Response.json({ dry: DRY, posts: posts.length, replied: done.length, left: budget, done });
