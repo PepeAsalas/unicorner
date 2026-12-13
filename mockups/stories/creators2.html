@@ -50,6 +50,28 @@
  <div class="reply" style="margin-top:50px">Reply "IN" to join</div>
 </div>
 
+<!-- B2 · split screen, new character -->
+<div class="s" id="b2">
+ <div class="box">Want to make videos<br>for Unicorner?</div>
+ <div style="position:relative;margin-top:70px">
+  <div class="split"><div class="top" style="background:linear-gradient(#4a7cc0,#3463a5)"><div class="face2" data-g="guy" data-px="12"></div><div class="rec" style="left:20px;top:20px">REC</div></div><div class="bot"><img src="shot-q.png" alt=""></div></div>
+  <div class="say" style="right:-150px;top:60px">Peñarol!</div>
+ </div>
+ <div class="lines" style="margin-top:70px"><div>Film yourself playing</div><div>Post it, tag @unicornergame.lol</div><div>Get the Archive free, for life</div></div>
+ <div class="reply" style="margin-top:50px">Reply "IN" to join</div>
+</div>
+
+<!-- B3 · split screen, new character -->
+<div class="s" id="b3">
+ <div class="box">Want to make videos<br>for Unicorner?</div>
+ <div style="position:relative;margin-top:70px">
+  <div class="split"><div class="top" style="background:linear-gradient(#4a7cc0,#3463a5)"><div class="face2" data-g="girl" data-px="12"></div><div class="rec" style="left:20px;top:20px">REC</div></div><div class="bot"><img src="shot-q.png" alt=""></div></div>
+  <div class="say" style="right:-150px;top:60px">Peñarol!</div>
+ </div>
+ <div class="lines" style="margin-top:70px"><div>Film yourself playing</div><div>Post it, tag @unicornergame.lol</div><div>Get the Archive free, for life</div></div>
+ <div class="reply" style="margin-top:50px">Reply "IN" to join</div>
+</div>
+
 <script>
 // a pixel creator: head and shoulders, drawn from a grid (H hair, S skin, E eyes, M mouth, T shirt)
 const G=["....HHHHHH....","...HHHHHHHH...","..HHSSSSSSHH..","..HSSSSSSSSH..","..SSEESSEESS..","..SSSSSSSSSS..","..SSSSSSSSSS..","..SSSMMMMSSS..","...SSSMMSSS...","....SSSSSS....",".....SSSS.....","..TTTTTTTTTT..",".TTTTTTTTTTTT.","TTTTTTTTTTTTTT"];
@@ -57,5 +79,11 @@ const C={H:'#3a2414',S:'#e0a878',E:'#1d1a2b',M:'#8a2e22',T:'#f2c230'};
 document.querySelectorAll('.face').forEach(f=>{const px=parseInt(getComputedStyle(f).getPropertyValue('--px'))||12;f.style.cssText+=`;position:relative;width:${14*px}px;height:${G.length*px}px`;
  G.forEach((row,y)=>[...row].forEach((ch,x)=>{if(!C[ch])return;const d=document.createElement('i');d.style.cssText=`position:absolute;left:${x*px}px;top:${y*px}px;width:${px}px;height:${px}px;background:${C[ch]}`;f.appendChild(d)}))});
 document.querySelectorAll('.say').forEach(s=>{s.style.setProperty('--x','30px')});
+
+const CH={guy:["........KKKKKKKK........","......KKHHHHHHHHKK......",".....KHHHhhHHHHHHHK.....","....KHHHhHHHHHHHHHHK....","....KHHHHHHHHHHHHHHK....","...KHHHHSSSSSSSSHHHHK...","...KHHSSSSSSSSSSSSHHK...","...KHSSBBBSSSSBBBSSHK...","..KsSSSSSSSSSSSSSSSSsK..","..KsSSWWESSSSSSWWESSsK..","..KsSSWWESSSSSSWWESSsK..","...KSSSSSSSsSSSSSSSSK...","...KSSSSSSSssSSSSSSSK...","...KSSSSSSSSSSSSSSSSK...","...KSSSSKMMMMMMKSSSSK...","...KsSSSKMTTTTMKSSSsK...","....KsSSSKMMMMKSSSsK....",".....KssSSKKKKSSssK.....","......KKssssssssKK......","........KsssssssK.......",".....KKKJJCCCCJJKKK.....","...KKJJJJJCCCCJJJJJKK...","..KJJJJJJJJCCJJJJJJJJK..",".KJJjJJJJJJJJJJJJJjJJJK.","KJJJjJJJJJJJJJJJJJjJJJJK","KJJJjJJJJJJJJJJJJJjJJJJK"],
+girl:["........KKKKKKKK........","......KKGGGGGGGGKK......",".....KGGGGGggGGGGGK.....","....KGGGGGGGGgGGGGGK....","...KGGGGGGGGGGGGGGGGK...","...KGGGGGGGGGGGGGGGGK...","...KGGSSSGGGGGGSSSSGK...","...KGSSBBBSSSSBBBSSGK...","..KGGSSSSSSSSSSSSSSGGK..","..KGGSWWESSSSSSWWESGGK..","..KGGSWWESSSSSSWWESGGK..","..KGGSSSSSSsSSSSSSSGGK..","..KGGSSRSSSssSSSSRSGGK..","..KGGSSSSSSSSSSSSSSGGK..","..KGGSSSSKMMMMKSSSSGGK..","..KGGsSSSKMTTMKSSSsGGK..","..KGGGsSSSKKKKSSSsGGGK..","..KGGGKssssssssssKGGGK..","..KGGG.KKssssssKK.GGGK..","..KGGG...KssssK...GGGK..",".KGGGKKKVVCCCCVVKKKGGGK.","..KKVVVVVCCCCVVVVVKK....","..KVVVVVVVVCCVVVVVVVVK..",".KVVvVVVVVVVVVVVVVvVVVK.","KVVVvVVVVVVVVVVVVVvVVVVK","KVVVvVVVVVVVVVVVVVvVVVVK"]};
+const CC={K:'#24160f',H:'#3a2414',h:'#6a4426',G:'#2b1a10',g:'#5c3a22',S:'#ecb98f',s:'#c98d66',B:'#2a1a14',W:'#ffffff',E:'#1d1a2b',M:'#6a1e1a',T:'#ffffff',R:'#e58a7a',J:'#f2c230',j:'#c99a1f',V:'#d8432f',v:'#a8301f',C:'#1f448f'};
+document.querySelectorAll('.face2').forEach(f=>{const G=CH[f.dataset.g],px=+f.dataset.px||12;f.style.cssText+=`;position:relative;width:${24*px}px;height:${G.length*px}px`;
+ G.forEach((row,y)=>[...row.padEnd(24,'.')].forEach((ch,x)=>{if(!CC[ch])return;const d=document.createElement('i');d.style.cssText=`position:absolute;left:${x*px}px;top:${y*px}px;width:${px}px;height:${px}px;background:${CC[ch]}`;f.appendChild(d)}))});
 </script>
 </body></html>
