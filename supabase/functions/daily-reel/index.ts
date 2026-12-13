@@ -1,7 +1,8 @@
-// Daily Reel: posts the day's video from unicornergame.lol/reels/queue.json to Instagram at 14:30 Amsterdam time.
-// Runs every 10 minutes (supabase/daily_reel.sql). Once it's 14:30 or later and today's entry hasn't gone out, it asks
+// Daily Reel: posts the day's videos from unicornergame.lol/reels/queue.json to Instagram (Amsterdam time).
+// An entry posts at its "time" ("17:00"), or at 14:30 when it has none, so a day can have more than one video.
+// Runs every 10 minutes (supabase/daily_reel.sql). Once an entry's time has come and it hasn't gone out, it asks
 // Instagram to fetch the video, waits until Instagram has processed it (over one or more runs), then publishes it.
-// Each day posts at most once (public.ig_state keeps 'reel:<date>').
+// Each entry posts at most once (public.ig_state keeps 'reel:<date>' for 14:30 and 'reel:<date>@<time>' for the others).
 // Uses the same secrets as birthday-replies: IG_TOKEN (needs instagram_content_publish) and IG_USER_ID.
 // DRY_RUN_REELS = "1" makes it only say what it would post.
 // Deploy with "Verify JWT" ON.
@@ -27,12 +28,16 @@ Deno.serve(async () => {
   try {
     const now = new Date(), parts = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Amsterdam", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(now).map((p) => [p.type, p.value]));
     const day = `${parts.year}-${parts.month}-${parts.day}`, hm = `${parts.hour}:${parts.minute}`;
-    if (hm < "14:30") return Response.json({ day, wait: "before 14:30" });
-    const key = "reel:" + day, st = await getState(key);
-    if (st === "posted") return Response.json({ day, done: "already posted today" });
-    const queue: { date: string; file: string; caption: string }[] = await (await fetch(SITE + "queue.json", { cache: "no-store" })).json();
-    const item = queue.find((x) => x.date === day);
-    if (!item) return Response.json({ day, note: "nothing in the queue for today" });
+    const queue: { date: string; time?: string; file: string; caption: string }[] = await (await fetch(SITE + "queue.json", { cache: "no-store" })).json();
+    const due = queue.filter((x) => x.date === day && (x.time || "14:30") <= hm).sort((x, y) => (x.time || "14:30").localeCompare(y.time || "14:30"));
+    if (!due.length) return Response.json({ day, wait: "nothing due yet" });
+    // the first of today's due entries that hasn't been posted (one at a time: a video can take more than one run)
+    let item = null as null | (typeof due)[number], key = "", st: string | undefined;
+    for (const x of due) {
+      const k = "reel:" + day + ((x.time || "14:30") === "14:30" ? "" : "@" + x.time), v = await getState(k);
+      if (v !== "posted") { item = x; key = k; st = v; break }
+    }
+    if (!item) return Response.json({ day, done: "everything due today is posted" });
     if (DRY) return Response.json({ day, dry: true, would_post: item });
     if (!TOKEN || (FB && !USER)) throw new Error("IG_TOKEN / IG_USER_ID secrets missing");
 
