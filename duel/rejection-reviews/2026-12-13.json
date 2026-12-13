@@ -1,0 +1,4340 @@
+{
+  "date": "2026-12-13",
+  "run_started_at": "2026-12-13T07:42:36Z",
+  "raw_scan_cutoff_berlin": "2026-12-13T08:46:49+01:00",
+  "aggregate_snapshot_berlin": "2026-12-13T08:46:49+01:00",
+  "baseline_commit": "60fcd37beaf8a06a3fec6eb5b9a6c11e9916c2cd",
+  "correction_commit": "1b2c443b5d1a871e38790606f74a8fb73c903a55",
+  "previous_checkpoint": 3205822,
+  "last_scanned_event_id": 3205822,
+  "scanned_raw_events": 0,
+  "scan_pages": [
+    0
+  ],
+  "raw_query_scope": "public.events: name='rejected' AND data->>'page'='duel' AND id>3205822 ORDER BY id ASC LIMIT 1000",
+  "prior_pending_count": 89269,
+  "pending_count": 90636,
+  "aggregation_transition": {
+    "source": "public.upkeep_rejections",
+    "source_outcome": "duel",
+    "floor_day": "2026-12-07",
+    "previous_captured_at": "2026-12-12T07:33:44Z",
+    "current_events_trigger": "Current events_tally_rejects tallies before events_zskip_rejects suppresses rejected rows; trigger definitions inspected. Supplement the required raw scan rather than interpreting missing raw rows as no rejections. No database changes.",
+    "snapshot_day_input_question_rows": 29891,
+    "snapshot_pages": [
+      4000,
+      4000,
+      4000,
+      4000,
+      4000,
+      4000,
+      4000,
+      1891
+    ],
+    "pagination": "Ascending bounded keyset pages by day, question_id, input. Cumulative source counters are rescanned in later runs, including keys inserted before a prior cursor.",
+    "cumulative_attempts_in_snapshot": 36964,
+    "new_counter_increments": 3809,
+    "increased_or_new_counter_rows": 3147,
+    "decreasing_counter_rows": 0,
+    "nonadditive_counts": true,
+    "method": "Compare cumulative exact day/question/input counters to saved counters, resolving redacted text by SHA256 digest. Retry every prior pending candidate and new normalized question/input combination with the current matcher. Keep aggregate_counts separate from historical raw event_count; never add overlapping counts or interpret attempts as unique people. Preserve all unresolved candidates; raw checkpoint unchanged.",
+    "limitations": "Aggregate input is truncated to 120 characters and lacks per-attempt timing, identity and duplicate/ambiguity outcomes. Day values include untrusted future dates and are preserved only as source keys. No inferred missing-attempt subtraction."
+  },
+  "corrections": [
+    {
+      "question_id": "d4-name-a-player-who-won-the-primeira-liga-with-porto-since-2000",
+      "submitted_texts": [
+        "janko"
+      ],
+      "decision": "add_verified_player",
+      "correction": {
+        "name": "Marc Janko",
+        "aliases": [
+          "Janko"
+        ],
+        "fame": 2
+      },
+      "fame_rationale": "2: short Porto spell and niche title-winning contribution, below established regulars; existing scale retained.",
+      "evidence": [
+        {
+          "url": "https://pt.uefa.com/news-media/news/01fa-0f87f5c0a99e-873c5cd8d030-1000--fc-porto-dominador-ganha-no-bonfim/",
+          "supports": "19 February 2012: Marc Janko scores for Porto in their Portuguese league win at Vitoria Setubal, establishing competitive first-team participation in 2011-12."
+        },
+        {
+          "url": "https://www.uefa.com/news-media/news/01fc-0f8807728ca2-26daf051f4aa-1000--porto-celebrate-winning-26th-portuguese-title/",
+          "supports": "30 April 2012: Porto confirmed Portuguese league champions for that campaign, within the fixed cutoff."
+        },
+        {
+          "url": "https://www.uefa.com/uefaeuropaleague/news/0255-0e99ed49b0f7-a2655f060387-1000--porto-v-young-boys-facts/",
+          "supports": "Distinguishes Saidy Janko: UEFA states he had not played an official Porto game, so no competing eligible Janko identity was established."
+        }
+      ],
+      "prompt": "Name a player who won the Primeira Liga with Porto between 2000-01 and 2025-26",
+      "commit": "1b2c443b5d1a871e38790606f74a8fb73c903a55"
+    },
+    {
+      "question_id": "d8-name-a-goalkeeper-who-played-in-serie-a-since-2000",
+      "submitted_texts": [
+        "gabriel"
+      ],
+      "decision": "add_unambiguous_alias",
+      "correction": {
+        "name": "Gabriel Vasconcelos",
+        "added_aliases": [
+          "Gabriel"
+        ],
+        "fame_preserved": 1
+      },
+      "evidence": [
+        {
+          "url": "https://www.acmilan.com/en/roster-archive/men-first-team-archive/acmilan-2013-roster",
+          "supports": "Official Milan 2013-14 first-team archive uses the playing name Gabriel for the existing accepted player."
+        },
+        {
+          "url": "https://www.skysports.com/football/ac-milan-vs-udinese/teams/302894",
+          "supports": "Completed Serie A match lineup, 19 October 2013: Gabriel starts for Milan, inside 2000-01 through 2025-26."
+        },
+        {
+          "url": "https://football-italia.net/line-ups-milan-udinese-2/",
+          "supports": "Contemporaneous match report explicitly calls Gabriel the debutant goalkeeper."
+        }
+      ],
+      "prompt": "Name a goalkeeper who played in Serie A between 2000-01 and 2025-26",
+      "commit": "1b2c443b5d1a871e38790606f74a8fb73c903a55"
+    },
+    {
+      "question_id": "d9-name-a-player-who-scored-20-serie-a-goals-in-a-single-season-since-2000",
+      "submitted_texts": [
+        "pipita"
+      ],
+      "decision": "add_unambiguous_alias",
+      "correction": {
+        "name": "Gonzalo Higuaín",
+        "added_aliases": [
+          "Pipita"
+        ],
+        "fame_preserved": 4
+      },
+      "evidence": [
+        {
+          "url": "https://www.juventus.com/en/news/articles/higuain-joins-juventus",
+          "supports": "Official club announcement dated 26 July 2016 uses Pipita for Gonzalo Higuain and explicitly records 36 Serie A goals in 35 matches in the preceding season, meeting the 20-goal criterion within cutoff."
+        }
+      ],
+      "prompt": "Name a player who scored 20+ Serie A goals in a single season between 2000-01 and 2025-26",
+      "commit": "1b2c443b5d1a871e38790606f74a8fb73c903a55"
+    }
+  ],
+  "unresolved_cases": [
+    {
+      "question_id": "d11-name-an-argentine-midfielder-who-played-in-serie-a",
+      "submitted_text": "maradona",
+      "decision": "pending_identity_and_ambiguity",
+      "reason": "Diego Armando Maradona meets the stated criteria, but adding only him would make the bare surname resolve to one person while Hugo Maradona is a second plausible eligible identity. AFA confirms Hugo Ascoli affiliation in 1987-88; explicit primary evidence for his position and competitive Serie A appearances remains required before publishing the paired correction. Keep bank unchanged for this case.",
+      "evidence": [
+        {
+          "url": "https://www.figc.it/it/full-html?path=%2Fmuseo-del-calcio%2Fhall-of-fame%2Fle-stelle%2Fdiego-armando-maradona",
+          "supports": "Diego: Argentine international, attacking midfielder (trequartista), 188 Serie A appearances and Napoli tenure 1984-91."
+        },
+        {
+          "url": "https://www.afa.com.ar/4374/posts/profundo-dolor-por-el-fallecimiento-de-hugo-maradona",
+          "supports": "Hugo: AFA confirms Ascoli affiliation in 1987-88; insufficient alone to establish every question criterion."
+        }
+      ]
+    },
+    {
+      "question_id": "d8-name-a-right-back-who-played-in-la-liga-since-2005",
+      "submitted_text": "miguel",
+      "decision": "pending_playing_name_and_ambiguity",
+      "reason": "Unresolved short playing name: Miguel Brito is already accepted, but Miguel Torres and Miguel Layun also occur in this question. Verify authoritative playing-name usage and ambiguity before adding bare Miguel; fuller names remain accepted."
+    }
+  ],
+  "validation": {
+    "questions": 580,
+    "baseline_errors": 0,
+    "final_errors": 0,
+    "baseline_warnings": 611,
+    "final_warnings": 611,
+    "warning_multiset_unchanged": true,
+    "existing_answers_fame_scope_preserved": true,
+    "json_valid": true,
+    "rejection_logging_tests": "passed",
+    "inline_javascript_syntax": "passed",
+    "diff_scope": [
+      "duel/bank.json",
+      "duel/rejection-reviews/state.json",
+      "duel/rejection-reviews/2026-12-13.json"
+    ],
+    "real_matcher_comparisons": 29289,
+    "regressions_or_collisions": []
+  },
+  "state_format": {
+    "version": 3,
+    "question_catalog_entries": 580,
+    "validation": "Expanded compact candidates deep-equal the full pending list; exact question identity, reasons and all counts preserved."
+  },
+  "decision_counts": {
+    "already_accepted": 43,
+    "ignore_explicit_trap": 125,
+    "ignore_genuine_ambiguity": 54,
+    "corrected_now_accepted": 3
+  },
+  "decisions": [
+    {
+      "input": "abidal",
+      "event_count": 18,
+      "aggregate_counts": [
+        [
+          "2026-12-10",
+          1
+        ]
+      ],
+      "question_id": "d2-name-a-centre-back-who-played-for-barcelona-since-",
+      "reason": "Verify the named position and competitive club appearances.",
+      "decision": "already_accepted"
+    },
+    {
+      "input": "eric abidal",
+      "event_count": 7,
+      "question_id": "d2-name-a-centre-back-who-played-for-barcelona-since-",
+      "reason": "Verify the named position and competitive club appearances.",
+      "decision": "already_accepted"
+    },
+    {
+      "input": "gerad martin",
+      "event_count": 4,
+      "question_id": "d2-name-a-centre-back-who-played-for-barcelona-since-",
+      "reason": "Verify the named position and competitive club appearances.",
+      "decision": "already_accepted"
+    },
+    {
+      "input": "Gerard Martin",
+      "event_count": 4,
+      "aggregate_counts": [
+        [
+          "2026-12-08",
+          1
+        ],
+        [
+          "2026-12-11",
+          3
+        ]
+      ],
+      "question_id": "d2-name-a-centre-back-who-played-for-barcelona-since-",
+      "reason": "Verify the named position and competitive club appearances.",
+      "decision": "already_accepted"
+    },
+    {
+      "input": "nazario",
+      "event_count": 6,
+      "aggregate_counts": [
+        [
+          "2026-12-07",
+          1
+        ]
+      ],
+      "question_id": "d3-name-a-player-who-played-for-both-real-madrid-and-barcelona",
+      "reason": "Verify competitive first-team appearances at both named clubs.",
+      "decision": "already_accepted"
+    },
+    {
+      "input": "gerald martin",
+      "event_count": 1,
+      "question_id": "d2-name-a-centre-back-who-played-for-barcelona-since-",
+      "reason": "Verify the named position and a competitive first-team appearance.",
+      "decision": "already_accepted"
+    },
+    {
+      "input": "gerar martin",
+      "event_count": 1,
+      "question_id": "d2-name-a-centre-back-who-played-for-barcelona-since-",
+      "reason": "Verify the named position and a competitive first-team appearance.",
+      "decision": "already_accepted"
+    },
+    {
+      "input": "gerrard martin",
+      "event_count": 3,
+      "question_id": "d2-name-a-centre-back-who-played-for-barcelona-since-",
+      "reason": "Verify the named position and competitive club appearances.",
+      "decision": "already_accepted"
+    },
+    {
+      "question_id": "d10-name-a-left-footed-brazilian-player",
+      "input": "kaka",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a left-footed Brazilian player",
+      "aggregate_counts": [
+        [
+          "2026-12-07",
+          1
+        ],
+        [
+          "2026-12-10",
+          1
+        ],
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d10-name-a-left-footed-brazilian-player",
+      "input": "neymar",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a left-footed Brazilian player",
+      "aggregate_counts": [
+        [
+          "2026-12-07",
+          2
+        ],
+        [
+          "2026-12-08",
+          6
+        ],
+        [
+          "2026-12-09",
+          1
+        ],
+        [
+          "2026-12-10",
+          4
+        ],
+        [
+          "2026-12-11",
+          1
+        ],
+        [
+          "2026-12-12",
+          3
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d11-name-a-dutch-midfielder-who-played-in-the-premier-league",
+      "input": "de jong",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a Dutch midfielder who played in the Premier League up to 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-07",
+          1
+        ],
+        [
+          "2026-12-09",
+          3
+        ],
+        [
+          "2026-12-10",
+          1
+        ],
+        [
+          "2026-12-12",
+          1
+        ],
+        [
+          "2026-12-13",
+          2
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d12-name-a-senior-ecuador-international-who-played-in-the-premier-league-up-to-2025-26",
+      "input": "valencia",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a senior Ecuador international who played in the Premier League up to 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-07",
+          4
+        ],
+        [
+          "2026-12-08",
+          3
+        ],
+        [
+          "2026-12-09",
+          1
+        ],
+        [
+          "2026-12-10",
+          1
+        ],
+        [
+          "2026-12-11",
+          3
+        ],
+        [
+          "2026-12-12",
+          1
+        ],
+        [
+          "2026-12-13",
+          4
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d12-name-a-senior-ghana-international-who-played-in-the-premier-league-up-to-2025-26",
+      "input": "ayew",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a senior Ghana international who played in the Premier League up to 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-07",
+          3
+        ],
+        [
+          "2026-12-08",
+          2
+        ],
+        [
+          "2026-12-09",
+          1
+        ],
+        [
+          "2026-12-10",
+          1
+        ],
+        [
+          "2026-12-11",
+          1
+        ],
+        [
+          "2026-12-12",
+          3
+        ],
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d12-name-a-senior-morocco-international-who-played-in-the-premier-league-up-to-2025-26",
+      "input": "amrabat",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a senior Morocco international who played in the Premier League up to 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-07",
+          2
+        ],
+        [
+          "2026-12-08",
+          1
+        ],
+        [
+          "2026-12-09",
+          1
+        ],
+        [
+          "2026-12-10",
+          1
+        ],
+        [
+          "2026-12-11",
+          1
+        ],
+        [
+          "2026-12-12",
+          1
+        ],
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-la-liga-between-2020-21-and-2025-26",
+      "input": "deportivo la coruna",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a club that played in La Liga between 2020-21 and 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-07",
+          1
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-la-liga-between-2020-21-and-2025-26",
+      "input": "malaga",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a club that played in La Liga between 2020-21 and 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-07",
+          2
+        ],
+        [
+          "2026-12-08",
+          1
+        ],
+        [
+          "2026-12-09",
+          3
+        ],
+        [
+          "2026-12-10",
+          3
+        ],
+        [
+          "2026-12-12",
+          2
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-the-premier-league-in-2025-26",
+      "input": "southampton",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a club that played in the Premier League in 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-07",
+          1
+        ],
+        [
+          "2026-12-11",
+          1
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-the-scottish-premiership-in-2015-16",
+      "input": "rangers",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a club that played in the Scottish Premiership in 2015-16",
+      "aggregate_counts": [
+        [
+          "2026-12-07",
+          4
+        ],
+        [
+          "2026-12-08",
+          2
+        ],
+        [
+          "2026-12-09",
+          2
+        ],
+        [
+          "2026-12-10",
+          1
+        ],
+        [
+          "2026-12-11",
+          2
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-club-that-won-serie-a-between-1929-30-and-2025-26",
+      "input": "parma",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a club that won Serie A between 1929-30 and 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-07",
+          1
+        ],
+        [
+          "2026-12-08",
+          4
+        ],
+        [
+          "2026-12-09",
+          2
+        ],
+        [
+          "2026-12-10",
+          2
+        ],
+        [
+          "2026-12-11",
+          1
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-french-club-that-won-the-coupe-de-france-between-2000-01-and-2024-25",
+      "input": "lens",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a French club that won the Coupe de France between 2000-01 and 2024-25",
+      "aggregate_counts": [
+        [
+          "2026-12-07",
+          1
+        ],
+        [
+          "2026-12-08",
+          2
+        ],
+        [
+          "2026-12-09",
+          1
+        ],
+        [
+          "2026-12-10",
+          2
+        ],
+        [
+          "2026-12-11",
+          2
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-french-club-that-won-the-coupe-de-france-between-2000-01-and-2024-25",
+      "input": "monaco",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a French club that won the Coupe de France between 2000-01 and 2024-25",
+      "aggregate_counts": [
+        [
+          "2026-12-07",
+          1
+        ],
+        [
+          "2026-12-08",
+          1
+        ],
+        [
+          "2026-12-09",
+          3
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d18-name-an-italian-club-that-played-in-the-champions-league-group-or-league-phase-between-2001-02-and-2025-26",
+      "input": "parma",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name an Italian club that played in the Champions League group or league phase between 2001-02 and 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-07",
+          1
+        ],
+        [
+          "2026-12-09",
+          2
+        ],
+        [
+          "2026-12-10",
+          5
+        ],
+        [
+          "2026-12-11",
+          1
+        ],
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d19-name-a-club-from-andalusia-that-played-in-la-liga-between-2000-01-and-2025-26",
+      "input": "valencia",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a club from Andalusia that played in La Liga between 2000-01 and 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-07",
+          1
+        ],
+        [
+          "2026-12-08",
+          2
+        ],
+        [
+          "2026-12-10",
+          1
+        ],
+        [
+          "2026-12-12",
+          1
+        ],
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d21-name-a-club-promoted-to-la-liga-in-the-summers-of-2011-to-2025-automatic-promotion-or-play-offs",
+      "input": "malaga",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a club promoted to La Liga in the summers of 2011 to 2025 (automatic promotion or play-offs)",
+      "aggregate_counts": [
+        [
+          "2026-12-07",
+          7
+        ],
+        [
+          "2026-12-08",
+          5
+        ],
+        [
+          "2026-12-10",
+          4
+        ],
+        [
+          "2026-12-11",
+          2
+        ],
+        [
+          "2026-12-12",
+          2
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d21-name-a-club-relegated-from-ligue-1-between-2004-05-and-2013-14",
+      "input": "marseille",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a club relegated from Ligue 1 between 2004-05 and 2013-14",
+      "aggregate_counts": [
+        [
+          "2026-12-07",
+          3
+        ],
+        [
+          "2026-12-08",
+          3
+        ],
+        [
+          "2026-12-09",
+          1
+        ],
+        [
+          "2026-12-11",
+          1
+        ],
+        [
+          "2026-12-13",
+          2
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-hosted-matches-at-a-european-championship-finals-tournament-1960-to-2024",
+      "input": "greece",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that hosted matches at a European Championship finals tournament (1960 to 2024)",
+      "aggregate_counts": [
+        [
+          "2026-12-07",
+          1
+        ],
+        [
+          "2026-12-08",
+          1
+        ],
+        [
+          "2026-12-12",
+          3
+        ],
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-hosted-matches-at-a-european-championship-finals-tournament-1960-to-2024",
+      "input": "wales",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that hosted matches at a European Championship finals tournament (1960 to 2024)",
+      "aggregate_counts": [
+        [
+          "2026-12-07",
+          1
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-euro-1992",
+      "input": "yugoslavia",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at Euro 1992",
+      "aggregate_counts": [
+        [
+          "2026-12-07",
+          1
+        ],
+        [
+          "2026-12-08",
+          2
+        ],
+        [
+          "2026-12-09",
+          4
+        ],
+        [
+          "2026-12-12",
+          1
+        ],
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-euro-2004",
+      "input": "norway",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at Euro 2004",
+      "aggregate_counts": [
+        [
+          "2026-12-07",
+          1
+        ],
+        [
+          "2026-12-11",
+          1
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-euro-2008",
+      "input": "serbia",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at Euro 2008",
+      "aggregate_counts": [
+        [
+          "2026-12-07",
+          1
+        ],
+        [
+          "2026-12-08",
+          4
+        ],
+        [
+          "2026-12-10",
+          1
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1934-world-cup",
+      "input": "uruguay",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at the 1934 World Cup",
+      "aggregate_counts": [
+        [
+          "2026-12-07",
+          2
+        ],
+        [
+          "2026-12-08",
+          3
+        ],
+        [
+          "2026-12-09",
+          7
+        ],
+        [
+          "2026-12-10",
+          2
+        ],
+        [
+          "2026-12-11",
+          7
+        ],
+        [
+          "2026-12-12",
+          2
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1974-world-cup",
+      "input": "hungary",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at the 1974 World Cup",
+      "aggregate_counts": [
+        [
+          "2026-12-07",
+          1
+        ],
+        [
+          "2026-12-11",
+          1
+        ],
+        [
+          "2026-12-12",
+          1
+        ],
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1978-world-cup",
+      "input": "soviet union",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at the 1978 World Cup",
+      "aggregate_counts": [
+        [
+          "2026-12-07",
+          1
+        ],
+        [
+          "2026-12-08",
+          1
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2003-fifa-confederations-cup",
+      "input": "argentina",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at the 2003 FIFA Confederations Cup",
+      "aggregate_counts": [
+        [
+          "2026-12-07",
+          1
+        ],
+        [
+          "2026-12-09",
+          1
+        ],
+        [
+          "2026-12-11",
+          2
+        ],
+        [
+          "2026-12-13",
+          2
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2003-fifa-confederations-cup",
+      "input": "mexico",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at the 2003 FIFA Confederations Cup",
+      "aggregate_counts": [
+        [
+          "2026-12-07",
+          2
+        ],
+        [
+          "2026-12-08",
+          2
+        ],
+        [
+          "2026-12-09",
+          3
+        ],
+        [
+          "2026-12-10",
+          1
+        ],
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2011-afc-asian-cup",
+      "input": "vietnam",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at the 2011 AFC Asian Cup",
+      "aggregate_counts": [
+        [
+          "2026-12-07",
+          2
+        ],
+        [
+          "2026-12-10",
+          1
+        ],
+        [
+          "2026-12-11",
+          1
+        ],
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2013-africa-cup-of-nations",
+      "input": "senegal",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at the 2013 Africa Cup of Nations",
+      "aggregate_counts": [
+        [
+          "2026-12-07",
+          2
+        ],
+        [
+          "2026-12-08",
+          1
+        ],
+        [
+          "2026-12-09",
+          2
+        ],
+        [
+          "2026-12-10",
+          1
+        ],
+        [
+          "2026-12-11",
+          1
+        ],
+        [
+          "2026-12-12",
+          3
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2017-africa-cup-of-nations",
+      "input": "zambia",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at the 2017 Africa Cup of Nations",
+      "aggregate_counts": [
+        [
+          "2026-12-07",
+          2
+        ],
+        [
+          "2026-12-08",
+          2
+        ],
+        [
+          "2026-12-09",
+          2
+        ],
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-euro-2016",
+      "input": "denmark",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at the Euro 2016",
+      "aggregate_counts": [
+        [
+          "2026-12-07",
+          2
+        ],
+        [
+          "2026-12-09",
+          1
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-euro-2024",
+      "input": "norway",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at the Euro 2024",
+      "aggregate_counts": [
+        [
+          "2026-12-07",
+          7
+        ],
+        [
+          "2026-12-12",
+          2
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-in-a-copa-america-final-between-1993-and-2024",
+      "input": "ecuador",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played in a Copa América final between 1993 and 2024",
+      "aggregate_counts": [
+        [
+          "2026-12-07",
+          2
+        ],
+        [
+          "2026-12-09",
+          3
+        ],
+        [
+          "2026-12-10",
+          1
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-reached-the-euro-semi-finals-between-1996-and-2024",
+      "input": "sweden",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that reached the Euro semi-finals between 1996 and 2024",
+      "aggregate_counts": [
+        [
+          "2026-12-07",
+          1
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d25-name-a-player-jose-mourinho-managed-at-inter-2008-09-to-2009-10-competitive-first-team-matches",
+      "input": "ronaldo",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player José Mourinho managed at Inter (2008-09 to 2009-10, competitive first-team matches)",
+      "aggregate_counts": [
+        [
+          "2026-12-07",
+          1
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d25-name-a-player-who-played-in-a-champions-league-final-under-luis-enrique-barcelona-2015-psg-2025-starter-or-substitute-who-came-on",
+      "input": "rafinha",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player who played in a Champions League final under Luis Enrique (Barcelona 2015, PSG 2025; starter or substitute who came on)",
+      "aggregate_counts": [
+        [
+          "2026-12-07",
+          1
+        ],
+        [
+          "2026-12-10",
+          1
+        ],
+        [
+          "2026-12-12",
+          2
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d27-name-a-player-roberto-martinez-named-in-belgium-s-final-squad-at-world-cup-2018-euro-2020-or-world-cup-2022",
+      "input": "hazard",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player Roberto Martínez named in Belgium's final squad at World Cup 2018, Euro 2020 or World Cup 2022",
+      "aggregate_counts": [
+        [
+          "2026-12-07",
+          2
+        ],
+        [
+          "2026-12-09",
+          2
+        ],
+        [
+          "2026-12-11",
+          2
+        ],
+        [
+          "2026-12-12",
+          2
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d5-name-a-serbian-who-played-in-serie-a-since-2000",
+      "input": "milinkovic savic",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a Serbian who played in Serie A between 2000-01 and 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-07",
+          2
+        ],
+        [
+          "2026-12-08",
+          2
+        ],
+        [
+          "2026-12-11",
+          1
+        ],
+        [
+          "2026-12-12",
+          2
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d5-name-a-serbian-who-played-in-serie-a-since-2000",
+      "input": "savic",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a Serbian who played in Serie A between 2000-01 and 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-07",
+          1
+        ],
+        [
+          "2026-12-08",
+          3
+        ],
+        [
+          "2026-12-10",
+          1
+        ],
+        [
+          "2026-12-12",
+          2
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d6-name-a-player-who-played-for-france-at-a-world-cup-since-2006",
+      "input": "thuram",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player who played for France at a World Cup from 2006 to 2022",
+      "aggregate_counts": [
+        [
+          "2026-12-07",
+          1
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d10-name-an-italian-goalkeeper",
+      "input": "donnaruma",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name an Italian goalkeeper",
+      "aggregate_counts": [
+        [
+          "2026-12-08",
+          3
+        ],
+        [
+          "2026-12-10",
+          1
+        ],
+        [
+          "2026-12-11",
+          4
+        ],
+        [
+          "2026-12-12",
+          2
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d10-name-an-italian-goalkeeper",
+      "input": "donnarumma",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name an Italian goalkeeper",
+      "aggregate_counts": [
+        [
+          "2026-12-08",
+          4
+        ],
+        [
+          "2026-12-09",
+          2
+        ],
+        [
+          "2026-12-11",
+          2
+        ],
+        [
+          "2026-12-12",
+          3
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d12-name-a-senior-iceland-international-who-played-in-the-premier-league-up-to-2025-26",
+      "input": "sigurdson",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a senior Iceland international who played in the Premier League up to 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-08",
+          1
+        ],
+        [
+          "2026-12-09",
+          2
+        ],
+        [
+          "2026-12-11",
+          10
+        ],
+        [
+          "2026-12-12",
+          1
+        ],
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d12-name-a-senior-norway-international-who-played-in-the-premier-league-up-to-2025-26",
+      "input": "haaland",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a senior Norway international who played in the Premier League up to 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-08",
+          2
+        ],
+        [
+          "2026-12-10",
+          4
+        ],
+        [
+          "2026-12-11",
+          5
+        ],
+        [
+          "2026-12-12",
+          2
+        ],
+        [
+          "2026-12-13",
+          2
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d16-name-a-brazilian-player-who-played-for-the-winning-team-in-a-champions-league-final-between-1992-93-and-2025-26-starter-or-substitute-who-came-on",
+      "input": "cafu",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a Brazilian player who played for the winning team in a Champions League final between 1992-93 and 2025-26 (starter or substitute who came on)",
+      "aggregate_counts": [
+        [
+          "2026-12-08",
+          1
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-la-liga-in-2025-26",
+      "input": "leganes",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a club that played in La Liga in 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-08",
+          1
+        ],
+        [
+          "2026-12-09",
+          1
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-serie-a-in-2015-16",
+      "input": "parma",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a club that played in Serie A in 2015-16",
+      "aggregate_counts": [
+        [
+          "2026-12-08",
+          1
+        ],
+        [
+          "2026-12-09",
+          2
+        ],
+        [
+          "2026-12-10",
+          4
+        ],
+        [
+          "2026-12-11",
+          1
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-the-scottish-premiership-in-2015-16",
+      "input": "st mirren",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a club that played in the Scottish Premiership in 2015-16",
+      "aggregate_counts": [
+        [
+          "2026-12-08",
+          1
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-an-english-club-that-won-the-fa-cup-between-1990-91-and-2024-25",
+      "input": "aston villa",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name an English club that won the FA Cup between 1990-91 and 2024-25",
+      "aggregate_counts": [
+        [
+          "2026-12-08",
+          2
+        ],
+        [
+          "2026-12-10",
+          1
+        ],
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d18-name-a-club-that-played-in-a-european-cup-winners-cup-final-1960-61-to-1998-99",
+      "input": "celtic",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a club that played in a European Cup Winners' Cup final (1960-61 to 1998-99)",
+      "aggregate_counts": [
+        [
+          "2026-12-08",
+          1
+        ],
+        [
+          "2026-12-09",
+          1
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d18-name-a-club-that-reached-the-champions-league-semi-finals-between-1993-94-and-1999-2000",
+      "input": "marseille",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a club that reached the Champions League semi-finals between 1993-94 and 1999-2000",
+      "aggregate_counts": [
+        [
+          "2026-12-08",
+          2
+        ],
+        [
+          "2026-12-11",
+          2
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d18-name-a-club-that-won-the-european-cup-winners-cup-1960-61-to-1998-99",
+      "input": "liverpool",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a club that won the European Cup Winners' Cup (1960-61 to 1998-99)",
+      "aggregate_counts": [
+        [
+          "2026-12-08",
+          1
+        ],
+        [
+          "2026-12-09",
+          1
+        ],
+        [
+          "2026-12-10",
+          2
+        ],
+        [
+          "2026-12-11",
+          1
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-has-played-in-a-world-cup-final-up-to-2022",
+      "input": "belgium",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that has played in a World Cup final (up to 2022)",
+      "aggregate_counts": [
+        [
+          "2026-12-08",
+          1
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-has-won-the-afc-asian-cup-up-to-2023",
+      "input": "china",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that has won the AFC Asian Cup up to 2023",
+      "aggregate_counts": [
+        [
+          "2026-12-08",
+          1
+        ],
+        [
+          "2026-12-09",
+          2
+        ],
+        [
+          "2026-12-10",
+          1
+        ],
+        [
+          "2026-12-11",
+          6
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-has-won-the-afc-asian-cup-up-to-2023",
+      "input": "jordan",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that has won the AFC Asian Cup up to 2023",
+      "aggregate_counts": [
+        [
+          "2026-12-08",
+          1
+        ],
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-has-won-the-world-cup-up-to-2022",
+      "input": "hungary",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that has won the World Cup (up to 2022)",
+      "aggregate_counts": [
+        [
+          "2026-12-08",
+          1
+        ],
+        [
+          "2026-12-11",
+          2
+        ],
+        [
+          "2026-12-13",
+          2
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-euro-1984",
+      "input": "italy",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at Euro 1984",
+      "aggregate_counts": [
+        [
+          "2026-12-08",
+          3
+        ],
+        [
+          "2026-12-10",
+          1
+        ],
+        [
+          "2026-12-11",
+          1
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-euro-1988",
+      "input": "france",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at Euro 1988",
+      "aggregate_counts": [
+        [
+          "2026-12-08",
+          1
+        ],
+        [
+          "2026-12-10",
+          2
+        ],
+        [
+          "2026-12-11",
+          4
+        ],
+        [
+          "2026-12-12",
+          6
+        ],
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-euro-1992",
+      "input": "spain",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at Euro 1992",
+      "aggregate_counts": [
+        [
+          "2026-12-08",
+          1
+        ],
+        [
+          "2026-12-09",
+          2
+        ],
+        [
+          "2026-12-11",
+          1
+        ],
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-euro-2008",
+      "input": "denmark",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at Euro 2008",
+      "aggregate_counts": [
+        [
+          "2026-12-08",
+          2
+        ],
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1930-world-cup",
+      "input": "england",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at the 1930 World Cup",
+      "aggregate_counts": [
+        [
+          "2026-12-08",
+          2
+        ],
+        [
+          "2026-12-09",
+          3
+        ],
+        [
+          "2026-12-11",
+          1
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1970-world-cup",
+      "input": "argentina",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at the 1970 World Cup",
+      "aggregate_counts": [
+        [
+          "2026-12-08",
+          1
+        ],
+        [
+          "2026-12-11",
+          1
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1978-world-cup",
+      "input": "yugoslavia",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at the 1978 World Cup",
+      "aggregate_counts": [
+        [
+          "2026-12-08",
+          2
+        ],
+        [
+          "2026-12-09",
+          2
+        ],
+        [
+          "2026-12-10",
+          3
+        ],
+        [
+          "2026-12-12",
+          3
+        ],
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2009-fifa-confederations-cup",
+      "input": "australia",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at the 2009 FIFA Confederations Cup",
+      "aggregate_counts": [
+        [
+          "2026-12-08",
+          2
+        ],
+        [
+          "2026-12-10",
+          1
+        ],
+        [
+          "2026-12-11",
+          1
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2011-afc-asian-cup",
+      "input": "thailand",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at the 2011 AFC Asian Cup",
+      "aggregate_counts": [
+        [
+          "2026-12-08",
+          1
+        ],
+        [
+          "2026-12-09",
+          2
+        ],
+        [
+          "2026-12-10",
+          4
+        ],
+        [
+          "2026-12-11",
+          2
+        ],
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2015-afc-asian-cup",
+      "input": "thailand",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at the 2015 AFC Asian Cup",
+      "aggregate_counts": [
+        [
+          "2026-12-08",
+          3
+        ],
+        [
+          "2026-12-11",
+          2
+        ],
+        [
+          "2026-12-12",
+          2
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2015-africa-cup-of-nations",
+      "input": "morocco",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at the 2015 Africa Cup of Nations",
+      "aggregate_counts": [
+        [
+          "2026-12-08",
+          1
+        ],
+        [
+          "2026-12-12",
+          3
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2019-afc-asian-cup",
+      "input": "indonesia",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at the 2019 AFC Asian Cup",
+      "aggregate_counts": [
+        [
+          "2026-12-08",
+          1
+        ],
+        [
+          "2026-12-11",
+          2
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2019-afc-asian-cup",
+      "input": "malaysia",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at the 2019 AFC Asian Cup",
+      "aggregate_counts": [
+        [
+          "2026-12-08",
+          1
+        ],
+        [
+          "2026-12-11",
+          2
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2019-copa-america",
+      "input": "mexico",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at the 2019 Copa América",
+      "aggregate_counts": [
+        [
+          "2026-12-08",
+          1
+        ],
+        [
+          "2026-12-11",
+          1
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-euro-2016",
+      "input": "greece",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at the Euro 2016",
+      "aggregate_counts": [
+        [
+          "2026-12-08",
+          4
+        ],
+        [
+          "2026-12-09",
+          1
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-in-a-european-championship-final-1960-to-2024",
+      "input": "sweden",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played in a European Championship final (1960 to 2024)",
+      "aggregate_counts": [
+        [
+          "2026-12-08",
+          1
+        ],
+        [
+          "2026-12-10",
+          2
+        ],
+        [
+          "2026-12-11",
+          1
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-won-the-afc-asian-cup-1956-to-2023",
+      "input": "china",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that won the AFC Asian Cup (1956 to 2023)",
+      "aggregate_counts": [
+        [
+          "2026-12-08",
+          4
+        ],
+        [
+          "2026-12-09",
+          6
+        ],
+        [
+          "2026-12-10",
+          7
+        ],
+        [
+          "2026-12-11",
+          1
+        ],
+        [
+          "2026-12-12",
+          3
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d23-name-a-country-outside-the-uk-that-had-a-player-in-the-premier-league-for-everton-up-to-2025-26-his-national-team-or-country-of-birth-if-uncapped",
+      "input": "northern ireland",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country outside the UK that had a player in the Premier League for Everton up to 2025-26 (his national team, or country of birth if uncapped)",
+      "aggregate_counts": [
+        [
+          "2026-12-08",
+          1
+        ],
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d25-name-a-player-luis-enrique-managed-at-barcelona-2014-15-to-2016-17-competitive-first-team-matches",
+      "input": "suarez",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player Luis Enrique managed at Barcelona (2014-15 to 2016-17, competitive first-team matches)",
+      "aggregate_counts": [
+        [
+          "2026-12-08",
+          1
+        ],
+        [
+          "2026-12-09",
+          4
+        ],
+        [
+          "2026-12-12",
+          2
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d4-name-a-player-who-won-the-primeira-liga-with-porto-since-2000",
+      "input": "pepe",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player who won the Primeira Liga with Porto between 2000-01 and 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-08",
+          3
+        ],
+        [
+          "2026-12-09",
+          7
+        ],
+        [
+          "2026-12-10",
+          3
+        ],
+        [
+          "2026-12-11",
+          2
+        ],
+        [
+          "2026-12-12",
+          11
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d5-name-a-spanish-player-who-played-in-the-bundesliga-since-2000",
+      "input": "martinez",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a Spanish player who played in the Bundesliga between 2000-01 and 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-08",
+          1
+        ],
+        [
+          "2026-12-10",
+          2
+        ],
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d5-name-a-swedish-player-who-played-in-serie-a-since-2000",
+      "input": "larsson",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a Swedish player who played in Serie A between 2000-01 and 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-08",
+          2
+        ],
+        [
+          "2026-12-09",
+          1
+        ],
+        [
+          "2026-12-10",
+          3
+        ],
+        [
+          "2026-12-11",
+          1
+        ],
+        [
+          "2026-12-12",
+          1
+        ],
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d6-name-a-player-who-played-for-argentina-at-a-copa-america-since-2015",
+      "input": "martinez",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player who played for Argentina at a Copa América between 2015-16 and 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-08",
+          2
+        ],
+        [
+          "2026-12-09",
+          1
+        ],
+        [
+          "2026-12-10",
+          2
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d9-name-a-player-with-100-bundesliga-goals",
+      "input": "muller",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player with 100+ Bundesliga goals up to 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-08",
+          8
+        ],
+        [
+          "2026-12-09",
+          3
+        ],
+        [
+          "2026-12-10",
+          4
+        ],
+        [
+          "2026-12-11",
+          4
+        ],
+        [
+          "2026-12-12",
+          3
+        ],
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d12-name-a-senior-iceland-international-who-played-in-the-premier-league-up-to-2025-26",
+      "input": "sigurdsson",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a senior Iceland international who played in the Premier League up to 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-09",
+          3
+        ],
+        [
+          "2026-12-11",
+          2
+        ],
+        [
+          "2026-12-12",
+          3
+        ],
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-ligue-1-in-2015-16",
+      "input": "lens",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a club that played in Ligue 1 in 2015-16",
+      "aggregate_counts": [
+        [
+          "2026-12-09",
+          1
+        ],
+        [
+          "2026-12-10",
+          1
+        ],
+        [
+          "2026-12-11",
+          1
+        ],
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-spanish-club-that-won-the-copa-del-rey-between-2000-01-and-2024-25",
+      "input": "celta vigo",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a Spanish club that won the Copa del Rey between 2000-01 and 2024-25",
+      "aggregate_counts": [
+        [
+          "2026-12-09",
+          1
+        ],
+        [
+          "2026-12-12",
+          2
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d18-name-a-club-that-won-the-european-cup-or-champions-league-up-to-2024-25",
+      "input": "sevilla",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a club that won the European Cup or Champions League up to 2024-25",
+      "aggregate_counts": [
+        [
+          "2026-12-09",
+          1
+        ],
+        [
+          "2026-12-12",
+          2
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d18-name-a-club-that-won-the-european-cup-winners-cup-1960-61-to-1998-99",
+      "input": "real madrid",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a club that won the European Cup Winners' Cup (1960-61 to 1998-99)",
+      "aggregate_counts": [
+        [
+          "2026-12-09",
+          1
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-has-won-the-world-cup-up-to-2022",
+      "input": "netherlands",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that has won the World Cup (up to 2022)",
+      "aggregate_counts": [
+        [
+          "2026-12-09",
+          1
+        ],
+        [
+          "2026-12-11",
+          1
+        ],
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-euro-1980",
+      "input": "portugal",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at Euro 1980",
+      "aggregate_counts": [
+        [
+          "2026-12-09",
+          1
+        ],
+        [
+          "2026-12-11",
+          3
+        ],
+        [
+          "2026-12-12",
+          2
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1938-world-cup",
+      "input": "argentina",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at the 1938 World Cup",
+      "aggregate_counts": [
+        [
+          "2026-12-09",
+          1
+        ],
+        [
+          "2026-12-10",
+          1
+        ],
+        [
+          "2026-12-11",
+          2
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1938-world-cup",
+      "input": "uruguay",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at the 1938 World Cup",
+      "aggregate_counts": [
+        [
+          "2026-12-09",
+          2
+        ],
+        [
+          "2026-12-10",
+          6
+        ],
+        [
+          "2026-12-11",
+          7
+        ],
+        [
+          "2026-12-12",
+          18
+        ],
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1962-world-cup",
+      "input": "netherlands",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at the 1962 World Cup",
+      "aggregate_counts": [
+        [
+          "2026-12-09",
+          1
+        ],
+        [
+          "2026-12-13",
+          2
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1993-copa-america",
+      "input": "costa rica",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at the 1993 Copa América",
+      "aggregate_counts": [
+        [
+          "2026-12-09",
+          2
+        ],
+        [
+          "2026-12-10",
+          5
+        ],
+        [
+          "2026-12-12",
+          2
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2015-africa-cup-of-nations",
+      "input": "egypt",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at the 2015 Africa Cup of Nations",
+      "aggregate_counts": [
+        [
+          "2026-12-09",
+          2
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2019-africa-cup-of-nations",
+      "input": "gabon",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at the 2019 Africa Cup of Nations",
+      "aggregate_counts": [
+        [
+          "2026-12-09",
+          1
+        ],
+        [
+          "2026-12-10",
+          1
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2019-africa-cup-of-nations",
+      "input": "zambia",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at the 2019 Africa Cup of Nations",
+      "aggregate_counts": [
+        [
+          "2026-12-09",
+          1
+        ],
+        [
+          "2026-12-11",
+          3
+        ],
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-in-a-european-championship-final-1960-to-2024",
+      "input": "russia",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played in a European Championship final (1960 to 2024)",
+      "aggregate_counts": [
+        [
+          "2026-12-09",
+          1
+        ],
+        [
+          "2026-12-12",
+          1
+        ],
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d25-name-a-player-luis-enrique-managed-at-barcelona-2014-15-to-2016-17-competitive-first-team-matches",
+      "input": "suares",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player Luis Enrique managed at Barcelona (2014-15 to 2016-17, competitive first-team matches)",
+      "aggregate_counts": [
+        [
+          "2026-12-09",
+          1
+        ],
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d4-name-a-player-who-won-la-liga-with-real-madrid-since-2000",
+      "input": "ronaldo",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player who won La Liga with Real Madrid between 2000-01 and 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-09",
+          6
+        ],
+        [
+          "2026-12-10",
+          1
+        ],
+        [
+          "2026-12-11",
+          1
+        ],
+        [
+          "2026-12-12",
+          2
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d5-name-a-mexican-who-played-in-la-liga-since-2000",
+      "input": "dos santos",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a Mexican who played in La Liga between 2000-01 and 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-09",
+          2
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d9-name-a-player-who-scored-10-goals-for-brazil-since-2000",
+      "input": "willian",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player who scored 10+ goals for Brazil between 2000-01 and 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-09",
+          1
+        ],
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d9-name-a-player-who-scored-10-goals-for-spain-since-2000",
+      "input": "torres",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player who scored 10+ goals for Spain between 2000-01 and 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-09",
+          1
+        ],
+        [
+          "2026-12-11",
+          4
+        ],
+        [
+          "2026-12-12",
+          1
+        ],
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d9-name-a-player-who-won-the-golden-silver-or-bronze-ball-at-a-world-cup-1982-to-2026",
+      "input": "pele",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player who won the Golden, Silver or Bronze Ball at a World Cup (1982 to 2026)",
+      "aggregate_counts": [
+        [
+          "2026-12-09",
+          1
+        ],
+        [
+          "2026-12-10",
+          1
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d10-name-a-portuguese-winger",
+      "input": "conceicao",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a Portuguese winger",
+      "aggregate_counts": [
+        [
+          "2026-12-10",
+          1
+        ],
+        [
+          "2026-12-11",
+          1
+        ],
+        [
+          "2026-12-13",
+          2
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-serie-a-in-2015-16",
+      "input": "cagliari",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a club that played in Serie A in 2015-16",
+      "aggregate_counts": [
+        [
+          "2026-12-10",
+          3
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-the-premier-league-in-2015-16",
+      "input": "burnley",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a club that played in the Premier League in 2015-16",
+      "aggregate_counts": [
+        [
+          "2026-12-10",
+          2
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-spanish-club-that-won-the-copa-del-rey-between-2000-01-and-2024-25",
+      "input": "getafe",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a Spanish club that won the Copa del Rey between 2000-01 and 2024-25",
+      "aggregate_counts": [
+        [
+          "2026-12-10",
+          1
+        ],
+        [
+          "2026-12-11",
+          2
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d18-name-an-italian-club-that-played-in-the-champions-league-group-or-league-phase-between-2001-02-and-2025-26",
+      "input": "sampdoria",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name an Italian club that played in the Champions League group or league phase between 2001-02 and 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-10",
+          1
+        ],
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d19-name-a-london-club-that-played-in-the-english-top-flight-first-division-or-premier-league-up-to-2025-26",
+      "input": "watford",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a London club that played in the English top flight (First Division or Premier League) up to 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-10",
+          1
+        ],
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-euro-1980",
+      "input": "france",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at Euro 1980",
+      "aggregate_counts": [
+        [
+          "2026-12-10",
+          2
+        ],
+        [
+          "2026-12-11",
+          1
+        ],
+        [
+          "2026-12-12",
+          2
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1958-world-cup",
+      "input": "italy",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at the 1958 World Cup",
+      "aggregate_counts": [
+        [
+          "2026-12-10",
+          1
+        ],
+        [
+          "2026-12-11",
+          2
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1994-world-cup",
+      "input": "france",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at the 1994 World Cup",
+      "aggregate_counts": [
+        [
+          "2026-12-10",
+          1
+        ],
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1998-world-cup",
+      "input": "russia",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at the 1998 World Cup",
+      "aggregate_counts": [
+        [
+          "2026-12-10",
+          1
+        ],
+        [
+          "2026-12-11",
+          1
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d23-name-a-country-outside-the-uk-that-had-a-player-in-the-premier-league-for-liverpool-up-to-2025-26-his-national-team-or-country-of-birth-if-uncapped",
+      "input": "northern ireland",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country outside the UK that had a player in the Premier League for Liverpool up to 2025-26 (his national team, or country of birth if uncapped)",
+      "aggregate_counts": [
+        [
+          "2026-12-10",
+          1
+        ],
+        [
+          "2026-12-12",
+          2
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d26-name-a-player-who-was-a-teammate-of-cristiano-ronaldo-at-real-madrid-2009-10-to-2017-18-both-played-a-competitive-game-for-the-club-in-the-same-season",
+      "input": "zidane",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player who was a teammate of Cristiano Ronaldo at Real Madrid (2009-10 to 2017-18; both played a competitive game for the club in the same season)",
+      "aggregate_counts": [
+        [
+          "2026-12-10",
+          1
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d4-name-a-player-who-won-the-premier-league-with-chelsea-since-2000",
+      "input": "cole",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player who won the Premier League with Chelsea between 2000-01 and 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-10",
+          1
+        ],
+        [
+          "2026-12-11",
+          1
+        ],
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d6-name-a-player-who-played-for-argentina-at-a-copa-america-since-2015",
+      "input": "martines",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player who played for Argentina at a Copa América between 2015-16 and 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-10",
+          1
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d6-name-a-player-who-played-for-portugal-at-a-world-cup-since-2006",
+      "input": "jose sa",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player who played for Portugal at a World Cup from 2006 to 2022",
+      "aggregate_counts": [
+        [
+          "2026-12-10",
+          1
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d9-name-a-player-with-100-la-liga-goals",
+      "input": "ronaldo",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player with 100+ La Liga goals up to 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-10",
+          1
+        ],
+        [
+          "2026-12-11",
+          6
+        ],
+        [
+          "2026-12-12",
+          3
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d10-name-a-brazilian-left-back",
+      "input": "santos",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a Brazilian left-back",
+      "aggregate_counts": [
+        [
+          "2026-12-11",
+          2
+        ],
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d2-name-a-goalkeeper-who-played-for-milan",
+      "input": "donnarumma",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a goalkeeper who played for Milan up to 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-11",
+          1
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-euro-1988",
+      "input": "portugal",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at Euro 1988",
+      "aggregate_counts": [
+        [
+          "2026-12-11",
+          4
+        ],
+        [
+          "2026-12-12",
+          1
+        ],
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1995-copa-america",
+      "input": "bolivia",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at the 1995 Copa América",
+      "aggregate_counts": [
+        [
+          "2026-12-11",
+          7
+        ],
+        [
+          "2026-12-12",
+          3
+        ]
+      ],
+      "decision": "already_accepted"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2006-world-cup",
+      "input": "denmark",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at the 2006 World Cup",
+      "aggregate_counts": [
+        [
+          "2026-12-11",
+          1
+        ],
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2015-copa-america",
+      "input": "costa rica",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at the 2015 Copa América",
+      "aggregate_counts": [
+        [
+          "2026-12-11",
+          2
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d3-name-a-player-who-played-for-both-real-madrid-and-barcelona",
+      "input": "garcia",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player who played for both Real Madrid and Barcelona up to 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-11",
+          1
+        ],
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d9-name-a-player-with-50-premier-league-assists",
+      "input": "silva",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player with 50+ Premier League assists up to 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-11",
+          1
+        ],
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d10-name-a-left-footed-english-player",
+      "input": "hall",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a left-footed English player",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d10-name-a-portuguese-winger",
+      "input": "rui costa",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a Portuguese winger",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d10-name-an-english-goalkeeper",
+      "input": "green",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name an English goalkeeper",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          3
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d10-name-an-italian-striker",
+      "input": "pio espisito",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name an Italian striker",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          2
+        ]
+      ],
+      "decision": "already_accepted"
+    },
+    {
+      "question_id": "d10-name-an-italian-striker",
+      "input": "pio esposito",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name an Italian striker",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          2
+        ]
+      ],
+      "decision": "already_accepted"
+    },
+    {
+      "question_id": "d11-name-a-brazilian-striker-who-played-in-serie-a",
+      "input": "kaka",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a Brazilian striker who played in Serie A up to 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          1
+        ],
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d11-name-a-french-midfielder-who-played-in-the-premier-league",
+      "input": "diarra",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a French midfielder who played in the Premier League up to 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d12-name-a-senior-iceland-international-who-played-in-the-premier-league-up-to-2025-26",
+      "input": "sigudsson",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a senior Iceland international who played in the Premier League up to 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d12-name-a-senior-iceland-international-who-played-in-the-premier-league-up-to-2025-26",
+      "input": "sson",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a senior Iceland international who played in the Premier League up to 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d16-name-a-croatian-player-who-played-for-the-winning-team-in-a-champions-league-final-between-1992-93-and-2025-26-starter-or-substitute-who-came-on",
+      "input": "dejan lovren",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a Croatian player who played for the winning team in a Champions League final between 1992-93 and 2025-26 (starter or substitute who came on)",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-la-liga-in-2015-16",
+      "input": "ateletic",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a club that played in La Liga in 2015-16",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-la-liga-in-2015-16",
+      "input": "atletic",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a club that played in La Liga in 2015-16",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-serie-a-in-2025-26",
+      "input": "como",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a club that played in Serie A in 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          2
+        ]
+      ],
+      "decision": "already_accepted"
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-the-bundesliga-in-2025-26",
+      "input": "koln",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a club that played in the Bundesliga in 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          2
+        ]
+      ],
+      "decision": "already_accepted"
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-the-premier-league-in-2025-26",
+      "input": "ipswich town",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a club that played in the Premier League in 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-the-primeira-liga-in-2025-26",
+      "input": "boavista",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a club that played in the Primeira Liga in 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d17-name-a-club-that-played-in-the-scottish-premiership-in-2015-16",
+      "input": "hibernian",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a club that played in the Scottish Premiership in 2015-16",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          2
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d18-name-a-club-that-reached-the-europa-league-semi-finals-between-2009-10-and-2025-26",
+      "input": "barcelona",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a club that reached the Europa League semi-finals between 2009-10 and 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d18-name-a-club-that-won-the-european-cup-or-champions-league-up-to-2024-25",
+      "input": "valencia",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a club that won the European Cup or Champions League up to 2024-25",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d18-name-a-club-that-won-the-uefa-cup-or-europa-league-between-2000-01-and-2024-25",
+      "input": "ajax",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a club that won the UEFA Cup or Europa League between 2000-01 and 2024-25",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          1
+        ],
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d18-name-a-club-that-won-the-uefa-cup-or-europa-league-between-2000-01-and-2024-25",
+      "input": "frankfurrt",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a club that won the UEFA Cup or Europa League between 2000-01 and 2024-25",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "already_accepted"
+    },
+    {
+      "question_id": "d18-name-a-club-that-won-the-uefa-cup-or-europa-league-between-2000-01-and-2024-25",
+      "input": "frankfurt",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a club that won the UEFA Cup or Europa League between 2000-01 and 2024-25",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          9
+        ]
+      ],
+      "decision": "already_accepted"
+    },
+    {
+      "question_id": "d18-name-a-club-that-won-the-uefa-cup-or-europa-league-between-2000-01-and-2024-25",
+      "input": "shakthar donetsk",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a club that won the UEFA Cup or Europa League between 2000-01 and 2024-25",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          4
+        ]
+      ],
+      "decision": "already_accepted"
+    },
+    {
+      "question_id": "d2-name-a-goalkeeper-who-played-for-milan",
+      "input": "donaruma",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a goalkeeper who played for Milan up to 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          3
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d2-name-a-striker-who-played-for-atl-tico-madrid-sinc",
+      "input": "forlan",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a striker who played for Atlético Madrid between 2000-01 and 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          2
+        ]
+      ],
+      "decision": "already_accepted"
+    },
+    {
+      "question_id": "d2-name-a-striker-who-played-for-atl-tico-madrid-sinc",
+      "input": "forlen",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a striker who played for Atlético Madrid between 2000-01 and 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "already_accepted"
+    },
+    {
+      "question_id": "d21-name-a-club-promoted-to-la-liga-in-the-summers-of-2011-to-2025-automatic-promotion-or-play-offs",
+      "input": "villareal",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a club promoted to La Liga in the summers of 2011 to 2025 (automatic promotion or play-offs)",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          6
+        ]
+      ],
+      "decision": "already_accepted"
+    },
+    {
+      "question_id": "d21-name-a-club-promoted-to-serie-a-in-the-summers-of-2011-to-2025-automatic-promotion-or-play-offs",
+      "input": "bari",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a club promoted to Serie A in the summers of 2011 to 2025 (automatic promotion or play-offs)",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          3
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d21-name-a-club-relegated-from-la-liga-between-2014-15-and-2024-25",
+      "input": "real betis",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a club relegated from La Liga between 2014-15 and 2024-25",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d21-name-a-club-relegated-from-ligue-1-between-2004-05-and-2013-14",
+      "input": "saint etienne",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a club relegated from Ligue 1 between 2004-05 and 2013-14",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-has-won-the-africa-cup-of-nations-up-to-2023",
+      "input": "guinea",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that has won the Africa Cup of Nations up to 2023",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-has-won-the-africa-cup-of-nations-up-to-2023",
+      "input": "mali",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that has won the Africa Cup of Nations up to 2023",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-has-won-the-africa-cup-of-nations-up-to-2023",
+      "input": "togo",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that has won the Africa Cup of Nations up to 2023",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-has-won-the-copa-america-up-to-2024",
+      "input": "chile",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that has won the Copa América up to 2024",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          2
+        ]
+      ],
+      "decision": "already_accepted"
+    },
+    {
+      "question_id": "d22-name-a-country-that-has-won-the-world-cup-up-to-2022",
+      "input": "croatia",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that has won the World Cup (up to 2022)",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-hosted-a-world-cup-up-to-2022",
+      "input": "canada",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that hosted a World Cup up to 2022",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-euro-1988",
+      "input": "italy",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at Euro 1988",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          6
+        ]
+      ],
+      "decision": "already_accepted"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-euro-2000",
+      "input": "switzerland",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at Euro 2000",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1986-world-cup",
+      "input": "netherlands",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at the 1986 World Cup",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1998-world-cup",
+      "input": "egypt",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at the 1998 World Cup",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2008-africa-cup-of-nations",
+      "input": "tunisia",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at the 2008 Africa Cup of Nations",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          2
+        ]
+      ],
+      "decision": "already_accepted"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2018-world-cup",
+      "input": "costa rica",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at the 2018 World Cup",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          5
+        ]
+      ],
+      "decision": "already_accepted"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2021-copa-america",
+      "input": "bolivia",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at the 2021 Copa América",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          6
+        ]
+      ],
+      "decision": "already_accepted"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-euro-2024",
+      "input": "slovania",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at the Euro 2024",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-euro-2024",
+      "input": "wales",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at the Euro 2024",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-in-a-european-championship-final-1960-to-2024",
+      "input": "wales",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played in a European Championship final (1960 to 2024)",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-reached-a-world-cup-quarter-final-between-1998-and-2022",
+      "input": "nigeria",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that reached a World Cup quarter-final between 1998 and 2022",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-won-the-afc-asian-cup-1956-to-2023",
+      "input": "jordan",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that won the AFC Asian Cup (1956 to 2023)",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d23-name-a-country-outside-the-uk-that-had-a-player-in-the-premier-league-for-arsenal-up-to-2025-26-his-national-team-or-country-of-birth-if-uncapped",
+      "input": "northern ireland",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country outside the UK that had a player in the Premier League for Arsenal up to 2025-26 (his national team, or country of birth if uncapped)",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d23-name-a-country-outside-the-uk-that-had-a-player-in-the-premier-league-for-newcastle-up-to-2025-26-his-national-team-or-country-of-birth-if-uncapped",
+      "input": "brazil",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country outside the UK that had a player in the Premier League for Newcastle up to 2025-26 (his national team, or country of birth if uncapped)",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          6
+        ]
+      ],
+      "decision": "already_accepted"
+    },
+    {
+      "question_id": "d25-name-a-player-jose-mourinho-managed-at-real-madrid-2010-11-to-2012-13-competitive-first-team-matches",
+      "input": "diarra",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player José Mourinho managed at Real Madrid (2010-11 to 2012-13, competitive first-team matches)",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d26-name-a-player-who-was-a-teammate-of-cristiano-ronaldo-at-real-madrid-2009-10-to-2017-18-both-played-a-competitive-game-for-the-club-in-the-same-season",
+      "input": "diarra",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player who was a teammate of Cristiano Ronaldo at Real Madrid (2009-10 to 2017-18; both played a competitive game for the club in the same season)",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d3-name-a-player-who-played-for-both-real-madrid-and-bayern",
+      "input": "kroos",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player who played for both Real Madrid and Bayern up to 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          2
+        ]
+      ],
+      "decision": "already_accepted"
+    },
+    {
+      "question_id": "d3-name-a-player-who-played-for-both-real-madrid-and-juventus",
+      "input": "higuain",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player who played for both Real Madrid and Juventus up to 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          2
+        ]
+      ],
+      "decision": "already_accepted"
+    },
+    {
+      "question_id": "d3-name-a-player-who-played-for-both-real-madrid-and-psg",
+      "input": "neymar",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player who played for both Real Madrid and PSG up to 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d3-name-a-player-who-played-for-both-valencia-and-barcelona",
+      "input": "hugo duro",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player who played for both Valencia and Barcelona up to 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d4-name-a-player-who-won-la-liga-with-barcelona-since-2000",
+      "input": "suarez",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player who won La Liga with Barcelona between 2000-01 and 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d4-name-a-player-who-won-the-premier-league-with-man-city-since-2000",
+      "input": "robinho",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player who won the Premier League with Man City between 2000-01 and 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d4-name-a-player-who-won-the-premier-league-with-man-united-since-2000",
+      "input": "rooney",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player who won the Premier League with Man United between 2000-01 and 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "already_accepted"
+    },
+    {
+      "question_id": "d4-name-a-player-who-won-the-primeira-liga-with-porto-since-2000",
+      "input": "paciencia",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player who won the Primeira Liga with Porto between 2000-01 and 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          15
+        ]
+      ],
+      "decision": "already_accepted"
+    },
+    {
+      "question_id": "d5-name-an-american-who-played-in-the-bundesliga-since-2000",
+      "input": "pulisic",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name an American who played in the Bundesliga between 2000-01 and 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          5
+        ]
+      ],
+      "decision": "already_accepted"
+    },
+    {
+      "question_id": "d6-name-a-player-who-played-for-brazil-at-a-world-cup-since-2006",
+      "input": "kleberso",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player who played for Brazil at a World Cup from 2006 to 2022",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "already_accepted"
+    },
+    {
+      "question_id": "d6-name-a-player-who-played-for-brazil-at-a-world-cup-since-2006",
+      "input": "kleberson",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player who played for Brazil at a World Cup from 2006 to 2022",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          4
+        ]
+      ],
+      "decision": "already_accepted"
+    },
+    {
+      "question_id": "d6-name-a-player-who-played-for-portugal-at-a-euro-since-2012",
+      "input": "pereira",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player who played for Portugal at a Euro from 2012 to 2024",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d6-name-a-player-who-played-for-portugal-at-a-world-cup-since-2006",
+      "input": "carvalho",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player who played for Portugal at a World Cup from 2006 to 2022",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          2
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d6-name-a-player-who-played-for-portugal-at-a-world-cup-since-2006",
+      "input": "varvalho",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player who played for Portugal at a World Cup from 2006 to 2022",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d7-name-a-player-who-played-for-barcelona-in-the-2010s",
+      "input": "ronaldinho",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player who played for Barcelona in the 2010s",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d7-name-a-player-who-played-for-real-madrid-in-the-2010s",
+      "input": "diaz",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player who played for Real Madrid in the 2010s",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d8-name-a-centre-back-who-played-in-the-premier-league-since-2010",
+      "input": "richards",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a centre-back who played in the Premier League between 2010-11 and 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          1
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d9-name-a-player-who-scored-10-goals-for-france-since-2000",
+      "input": "mbappe",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player who scored 10+ goals for France between 2000-01 and 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          5
+        ]
+      ],
+      "decision": "already_accepted"
+    },
+    {
+      "question_id": "d9-name-a-player-who-scored-20-serie-a-goals-in-a-single-season-since-2000",
+      "input": "kaka",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player who scored 20+ Serie A goals in a single season between 2000-01 and 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          2
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d9-name-a-player-with-100-bundesliga-goals",
+      "input": "klose",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player with 100+ Bundesliga goals up to 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          2
+        ]
+      ],
+      "decision": "already_accepted"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-euro-1992",
+      "input": "denmark",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at Euro 1992",
+      "aggregate_counts": [
+        [
+          "2026-12-13",
+          3
+        ]
+      ],
+      "decision": "already_accepted"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-euro-2012",
+      "input": "austria",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at Euro 2012",
+      "aggregate_counts": [
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1954-world-cup",
+      "input": "korea",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at the 1954 World Cup",
+      "aggregate_counts": [
+        [
+          "2026-12-13",
+          2
+        ]
+      ],
+      "decision": "already_accepted"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-1974-world-cup",
+      "input": "brazil",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at the 1974 World Cup",
+      "aggregate_counts": [
+        [
+          "2026-12-13",
+          17
+        ]
+      ],
+      "decision": "already_accepted"
+    },
+    {
+      "question_id": "d22-name-a-country-that-played-at-the-2019-afc-asian-cup",
+      "input": "china",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country that played at the 2019 AFC Asian Cup",
+      "aggregate_counts": [
+        [
+          "2026-12-13",
+          2
+        ]
+      ],
+      "decision": "already_accepted"
+    },
+    {
+      "question_id": "d23-name-a-country-outside-the-uk-that-had-a-player-in-the-premier-league-for-arsenal-up-to-2025-26-his-national-team-or-country-of-birth-if-uncapped",
+      "input": "china",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country outside the UK that had a player in the Premier League for Arsenal up to 2025-26 (his national team, or country of birth if uncapped)",
+      "aggregate_counts": [
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "already_accepted"
+    },
+    {
+      "question_id": "d23-name-a-country-outside-the-uk-that-had-a-player-in-the-premier-league-for-arsenal-up-to-2025-26-his-national-team-or-country-of-birth-if-uncapped",
+      "input": "scotland",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a country outside the UK that had a player in the Premier League for Arsenal up to 2025-26 (his national team, or country of birth if uncapped)",
+      "aggregate_counts": [
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d24-name-a-portuguese-who-was-a-permanent-premier-league-manager-up-to-2025-26",
+      "input": "jorge jesus",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a Portuguese who was a permanent Premier League manager up to 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "question_id": "d26-name-a-player-who-was-a-teammate-of-cristiano-ronaldo-at-real-madrid-2009-10-to-2017-18-both-played-a-competitive-game-for-the-club-in-the-same-season",
+      "input": "coentrao",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player who was a teammate of Cristiano Ronaldo at Real Madrid (2009-10 to 2017-18; both played a competitive game for the club in the same season)",
+      "aggregate_counts": [
+        [
+          "2026-12-13",
+          5
+        ]
+      ],
+      "decision": "already_accepted"
+    },
+    {
+      "question_id": "d27-name-a-player-fernando-santos-named-in-portugal-s-final-squad-at-euro-2016-world-cup-2018-euro-2020-or-world-cup-2022",
+      "input": "pereira",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player Fernando Santos named in Portugal's final squad at Euro 2016, World Cup 2018, Euro 2020 or World Cup 2022",
+      "aggregate_counts": [
+        [
+          "2026-12-13",
+          2
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d27-name-a-player-in-france-s-final-2006-world-cup-squad-under-raymond-domenech",
+      "input": "viera",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player in France's final 2006 World Cup squad under Raymond Domenech",
+      "aggregate_counts": [
+        [
+          "2026-12-13",
+          4
+        ]
+      ],
+      "decision": "already_accepted"
+    },
+    {
+      "question_id": "d4-name-a-player-who-won-la-liga-with-barcelona-since-2000",
+      "input": "garcia",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player who won La Liga with Barcelona between 2000-01 and 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d6-name-a-player-who-played-for-spain-at-a-euro-since-2008",
+      "input": "capdevilla",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player who played for Spain at a Euro from 2008 to 2024",
+      "aggregate_counts": [
+        [
+          "2026-12-13",
+          2
+        ]
+      ],
+      "decision": "already_accepted"
+    },
+    {
+      "question_id": "d7-name-a-player-who-played-for-arsenal-in-the-2020s",
+      "input": "havertz",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player who played for Arsenal between 2020-21 and 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-13",
+          3
+        ]
+      ],
+      "decision": "already_accepted"
+    },
+    {
+      "question_id": "d7-name-a-player-who-played-for-valencia-in-the-2000s",
+      "input": "fernandez",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player who played for Valencia in the 2000s",
+      "aggregate_counts": [
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d8-name-a-defensive-midfielder-who-played-in-serie-a-since-2005",
+      "input": "zanetti",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a defensive midfielder who played in Serie A between 2005-06 and 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d9-name-a-player-with-100-bundesliga-goals",
+      "input": "mullet",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player with 100+ Bundesliga goals up to 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "ignore_genuine_ambiguity"
+    },
+    {
+      "question_id": "d4-name-a-player-who-won-the-primeira-liga-with-porto-since-2000",
+      "input": "janko",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player who won the Primeira Liga with Porto between 2000-01 and 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-12",
+          5
+        ]
+      ],
+      "decision": "corrected_now_accepted",
+      "accepted_name": "Marc Janko"
+    },
+    {
+      "question_id": "d8-name-a-goalkeeper-who-played-in-serie-a-since-2000",
+      "input": "gabriel",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a goalkeeper who played in Serie A between 2000-01 and 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-13",
+          7
+        ]
+      ],
+      "decision": "corrected_now_accepted",
+      "accepted_name": "Gabriel Vasconcelos"
+    },
+    {
+      "question_id": "d9-name-a-player-who-scored-20-serie-a-goals-in-a-single-season-since-2000",
+      "input": "pipita",
+      "event_count": 0,
+      "reason": "Requires primary-source verification of identity and every exact question criterion: Name a player who scored 20+ Serie A goals in a single season between 2000-01 and 2025-26",
+      "aggregate_counts": [
+        [
+          "2026-12-13",
+          1
+        ]
+      ],
+      "decision": "corrected_now_accepted",
+      "accepted_name": "Gonzalo Higuaín"
+    }
+  ],
+  "review_limit": "Every prior pending/new normalized combination was retried against the current matcher. Only selected plausible omissions were individually researched. The 90k-plus unresolved backlog is not fully fact-checked. Source cumulative counters may grow during pagination; the next run rescans all retained keys. Raw counts and tally counts overlap and must never be added. No gameplay, daily bank, question IDs/prompts, existing fame or season cutoffs changed. Maradona remains unchanged; renewed primary-source searches did not close the Hugo position/appearance evidence gap.",
+  "timestamp_note": "Clock reading after both scans completed; conservative scan completion bound, not a transactional snapshot timestamp."
+}
