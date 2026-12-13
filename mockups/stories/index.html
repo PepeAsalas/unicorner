@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Instagram highlight stories</title>
+<style>
+@font-face{font-family:'Jersey 10';src:url(/fonts/jersey10.woff2) format('woff2')}
+@font-face{font-family:'VT323';src:url(/fonts/vt323.woff2) format('woff2')}
+:root{--gold:#f2c230;--cream:#fbf6e8;--ink:#1d1a2b;--navy:#141433;--red:#e5483b}
+*{box-sizing:border-box}body{margin:0;background:#111;display:flex;flex-wrap:wrap;gap:40px;padding:40px;font-family:'Jersey 10',monospace}
+.s{width:1080px;height:1920px;position:relative;overflow:hidden;color:#fff;display:flex;flex-direction:column;align-items:center;background:#0e1230 center/cover no-repeat;image-rendering:pixelated}
+.s::before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(8,10,30,.55),rgba(8,10,30,.25) 45%,rgba(8,10,30,.7))}
+.s>*{position:relative;z-index:1}
+.h{font:400 150px/.9 'Jersey 10';text-align:center;text-transform:uppercase;color:#f3efe2;text-shadow:0 8px 0 #8d856a,0 14px 0 rgba(0,0,0,.5);margin:0}
+.h em{font-style:normal;color:var(--gold);text-shadow:0 8px 0 #8a6a10,0 14px 0 rgba(0,0,0,.5);display:block}
+.tag{font:400 44px/1 'Jersey 10';background:var(--gold);color:var(--ink);padding:16px 26px 12px;border:5px solid #000;box-shadow:6px 6px 0 #000;transform:rotate(-2deg)}
+.chipd{font:400 42px/1 'Jersey 10';background:rgba(20,20,40,.85);padding:18px 28px 14px;display:inline-flex;gap:14px;align-items:center}
+.cta{font:400 56px/1 'Jersey 10';background:var(--red);color:#fff;padding:22px 34px 18px;border:5px solid #000;box-shadow:8px 8px 0 #000;transform:rotate(-2deg);text-transform:uppercase}
+.url{display:flex;align-items:center;gap:20px;font:400 74px/1 'Jersey 10';background:#fff;color:#111;padding:24px 44px;border-radius:26px;border:6px dashed rgba(255,255,255,.0);outline:6px dashed rgba(255,255,255,.75);outline-offset:26px}
+.dots{display:flex;gap:16px;align-items:center;font:400 40px/1 'Jersey 10';color:var(--gold)}.dots i{width:30px;height:30px;border:5px solid #fff}.dots i.on{background:var(--gold);border-color:var(--gold)}
+.list{display:grid;gap:22px;width:900px}
+.row{display:grid;grid-template-columns:170px 1fr;background:var(--cream);color:var(--ink);border:6px solid #000;box-shadow:10px 10px 0 rgba(0,0,0,.5);align-items:center}
+.row .ic{height:150px;margin:10px;display:grid;place-items:center;font:400 84px/1 'Jersey 10';color:var(--gold);text-shadow:4px 4px 0 #000;clip-path:polygon(0 10px,6px 10px,6px 6px,10px 6px,10px 0,calc(100% - 10px) 0,calc(100% - 10px) 6px,calc(100% - 6px) 6px,calc(100% - 6px) 10px,100% 10px,100% calc(100% - 10px),calc(100% - 6px) calc(100% - 10px),calc(100% - 6px) calc(100% - 6px),calc(100% - 10px) calc(100% - 6px),calc(100% - 10px) 100%,10px 100%,10px calc(100% - 6px),6px calc(100% - 6px),6px calc(100% - 10px),0 calc(100% - 10px));box-shadow:inset 0 0 0 6px #000,inset 10px 10px 0 rgba(255,255,255,.22),inset -10px -10px 0 rgba(0,0,0,.3)}
+.row .ic img{width:62%;image-rendering:pixelated}
+.row b{display:block;font:400 64px/1 'Jersey 10';text-transform:uppercase}.row span{display:block;font:600 36px/1.2 'Jersey 10';color:#5a5466;margin-top:8px;letter-spacing:.5px}
+.ro{background:#2246a8}.mi{background:#c2401f}.sh{background:#2c8a3e}.du{background:#6b2a7a}.ar{background:#1a1140}.io{background:#6b2a7a}
+.bul{display:grid;gap:30px;font:400 60px/1.05 'Jersey 10'}.bul div{display:flex;gap:22px}.bul div::before{content:'';flex:none;width:26px;height:26px;margin-top:16px;background:var(--gold);border:4px solid #000}
+.uni{width:430px;height:430px;background:url(/mockups/archive/uni-plain.png) center/contain no-repeat;image-rendering:pixelated}
+.phone{width:440px;border:14px solid #111;border-radius:46px;overflow:hidden;box-shadow:16px 16px 0 rgba(0,0,0,.45);transform:rotate(-5deg);background:#111}.phone img{display:block;width:100%}
+.lb{width:900px;background:#e9e4d6;color:var(--ink);border:6px solid #000;box-shadow:12px 12px 0 rgba(0,0,0,.5);font:400 50px/1 'Jersey 10'}
+.lb .hd{display:flex;justify-content:space-between;padding:18px 22px 10px;font:400 34px/1 'VT323',monospace;letter-spacing:3px;color:#4a4458}
+.lb .r{display:grid;grid-template-columns:70px 110px 1fr auto;align-items:center;padding:14px 22px;border-top:3px solid #cfc8b6}.lb .r.me{background:var(--gold);border:5px solid #000;margin:0 6px}
+.lb .r i{width:84px;height:84px;background:center/contain no-repeat;image-rendering:pixelated}
+.tabs{display:flex;gap:12px;font:400 40px/1 'Jersey 10'}.tabs span{padding:14px 22px 10px;background:rgba(20,20,40,.85);border:4px solid #000}.tabs span.on{background:var(--gold);color:var(--ink)}
+.tiers{display:grid;gap:22px;width:900px}.tiers div{display:grid;grid-template-columns:420px 1fr;align-items:center;gap:30px;font:400 64px/1 'Jersey 10'}
+.tiers b{display:block;text-align:center;padding:22px 0 16px;font:400 46px/1 'Jersey 10';color:#111;border-bottom:8px solid rgba(0,0,0,.35)}
+.q{font:400 62px/1 'Jersey 10';background:var(--cream);color:#111;padding:22px 34px 16px;border:6px solid #000}
+.lbl{position:absolute;top:-34px;left:0;font:400 28px/1 monospace;color:#888}
+</style></head><body>
+
+<!-- NEW PLAYER 1 -->
+<div class="s" id="new-1" style="background-image:url(/bg/floodlit-tall.webp)">
+ <div style="height:260px"></div>
+ <div class="chipd">⚽ THE DAILY FOOTBALL QUIZ</div>
+ <div style="height:60px"></div>
+ <h1 class="h">New to<em>Unicorner?</em></h1>
+ <div style="height:80px"></div><div class="uni"></div>
+ <div style="height:40px"></div><div class="cta">Tap to see how it works →</div>
+ <div style="height:110px"></div><div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
+</div>
+
+<!-- NEW PLAYER 2 / DAILY 5 -->
+<div class="s" id="new-2" style="background:repeating-conic-gradient(from 0deg at 50% 45%,#2c7a3c 0 6deg,#256b34 6deg 12deg)">
+ <div style="height:230px"></div>
+ <h1 class="h" style="font-size:170px;color:var(--gold);text-shadow:0 8px 0 #8a6a10,0 14px 0 rgba(0,0,0,.5)">The Daily 5</h1>
+ <div style="display:flex;gap:22px;margin-top:40px">${'12345'}</div>
+ <div style="display:flex;gap:40px;align-items:center;margin-top:70px;padding:0 50px">
+  <div class="phone"><img src="shot-q.png" alt=""></div>
+  <div class="bul" style="font-size:58px"><div>5 football questions a day</div><div>30 seconds each</div><div>Rarer answers score more</div><div>Same 5 for everyone</div><div>No sign-up</div></div>
+ </div>
+ <div style="height:110px"></div><div class="tag" style="font-size:52px">👇 PLAY TODAY'S 5</div>
+ <div style="height:60px"></div><div class="url">🔗 UNICORNERGAME.LOL</div>
+ <div style="height:90px"></div><div class="dots"><i></i><i class="on"></i><i></i><i></i><span style="margin-left:24px">TAP →</span></div>
+</div>
+
+<!-- NEW PLAYER 3 -->
+<div class="s" id="new-3" style="background-image:url(/bg/retro-tall.webp)">
+ <div style="height:240px"></div>
+ <h1 class="h" style="font-size:140px">Rarer answer<em>bigger score</em></h1>
+ <div style="height:70px"></div><div class="q">Name a Ballon d'Or winner</div>
+ <div style="height:60px"></div>
+ <div class="tiers">
+  <div><b style="background:#d7dbe8">TAP-IN +10</b>Messi</div>
+  <div><b style="background:#6fe0b0">HEADER +30</b>Modrić</div>
+  <div><b style="background:#a98bff">VOLLEY +60</b>Kaká</div>
+  <div><b style="background:#ff7ac8">BICYCLE KICK +85</b>Nedvěd</div>
+  <div><b style="background:var(--gold)">SCREAMER! +100</b>Igor Belanov</div>
+ </div>
+ <div style="height:110px"></div>
+ <div style="font:400 62px/1.15 'Jersey 10';text-align:center;padding:0 90px">Everyone says Messi. <span style="color:var(--gold)">Find the answer nobody else does.</span></div>
+ <div style="height:110px"></div><div class="dots"><i></i><i></i><i class="on"></i><i></i><span style="margin-left:24px">TAP →</span></div>
+</div>
+
+<!-- NEW PLAYER 4 -->
+<div class="s" id="new-4" style="background-image:url(/bg/golden-tall.webp)">
+ <div style="height:190px"></div>
+ <div class="tag">DONE YOUR DAILY 5?</div>
+ <div style="height:50px"></div>
+ <h1 class="h">More ways<em>to play</em></h1>
+ <div style="height:70px"></div>
+ <div class="list">
+  <div class="row"><div class="ic ro">A</div><div><b>Rosco</b><span>A to Z of football in 5 minutes.</span></div></div>
+  <div class="row"><div class="ic mi">1M</div><div><b>Millions</b><span>Bet a million. Keep what you can.</span></div></div>
+  <div class="row"><div class="ic sh"><img src="/blackjack/art/chip.png" alt=""></div><div><b>Stable Hand</b><span>Football blackjack. Don't bust.</span></div></div>
+  <div class="row"><div class="ic du">VS</div><div><b>Duels</b><span>1v1 your mates. Rare answers hit harder.</span></div></div>
+  <div class="row"><div class="ic ar" style="color:#5ef0ff">∞</div><div><b>The Archive</b><span>Every past day of every game.</span></div></div>
+ </div>
+ <div style="height:56px"></div><div style="display:flex;gap:20px;align-items:center"><div class="tag" style="transform:none">unicornergame.lol</div><span style="font:400 40px/1 'Jersey 10'">LINK IN BIO</span></div>
+ <div style="height:44px"></div><div class="dots"><i></i><i></i><i></i><i class="on"></i></div>
+</div>
+
+<!-- LEAGUES -->
+<div class="s" id="leagues-1" style="background-image:url(/bg/rooftop-tall.webp)">
+ <div style="height:240px"></div>
+ <h1 class="h">Climb the<em>league</em></h1>
+ <div style="height:60px"></div>
+ <div class="tabs"><span class="on">DAILY 5</span><span>ROSCO</span><span>MILLIONS</span><span>STABLE HAND</span></div>
+ <div style="height:40px"></div>
+ <div class="lb"><div class="hd"><span>UNICORNER LEAGUE</span><span>TODAY · WEEK</span></div>
+  <div class="r me"><span>1</span><i style="background-image:url(/mockups/kit-uni.png)"></i><span>YOU</span><span>455</span></div>
+  <div class="r"><span>2</span><i style="background-image:url(/mockups/kit-leopard.png)"></i><span>PITCHPERFECT</span><span>430</span></div>
+  <div class="r"><span>3</span><i style="background-image:url(/mockups/kit-zebra.png)"></i><span>NUTMEG_NINA</span><span>412</span></div>
+  <div class="r"><span>4</span><i style="background-image:url(/mockups/kit-uni.png)"></i><span>VAR_VICTIM</span><span>395</span></div>
+ </div>
+ <div style="height:80px"></div>
+ <div class="bul" style="font-size:58px;width:900px"><div>A daily and a weekly table for every game</div><div>Weekly trophies for the top players</div><div>Make a private league with your mates</div><div>Sign in with your email to get ranked</div></div>
+</div>
+
+<!-- ARCHIVE (new highlight) -->
+<div class="s" id="archive-1" style="background:radial-gradient(2px 2px at 12% 18%,#fff,transparent),radial-gradient(2px 2px at 68% 9%,#cfe9ff,transparent),radial-gradient(3px 3px at 86% 34%,#fff,transparent),radial-gradient(2px 2px at 33% 52%,#5ef0ff,transparent),radial-gradient(2px 2px at 6% 74%,#fff,transparent),radial-gradient(2px 2px at 54% 81%,#d9c2ff,transparent),radial-gradient(3px 3px at 92% 88%,#fff,transparent),radial-gradient(ellipse at 50% 40%,#2a1670,#0b0728 70%);box-shadow:inset 0 0 0 10px rgba(94,240,255,.5)">
+ <div style="height:240px"></div>
+ <div class="chipd" style="color:#5ef0ff">∞ THE ARCHIVE</div>
+ <div style="height:50px"></div>
+ <h1 class="h" style="font-size:136px">Missed a day?<em>Play it now</em></h1>
+ <div style="height:80px"></div>
+ <div class="list">
+  <div class="row"><div class="ic" style="background:#1f6b5a">5</div><div><b>420+ questions</b><span>Every past Daily 5</span></div></div>
+  <div class="row"><div class="ic ro">A</div><div><b>Every Rosco</b><span>All the past alphabets</span></div></div>
+  <div class="row"><div class="ic mi">1M</div><div><b>Every Millions</b><span>All the past games</span></div></div>
+  <div class="row"><div class="ic sh"><img src="/blackjack/art/chip.png" alt=""></div><div><b>Every Stable Hand</b><span>All the past tables</span></div></div>
+ </div>
+ <div style="height:80px"></div>
+ <div class="tag">TRY 5 PAST QUESTIONS ON US</div>
+ <div style="height:50px"></div><div class="url">🔗 UNICORNERGAME.LOL</div>
+</div>
+<script>
+document.querySelectorAll('[id^=new-2] div').forEach(d=>{if(d.textContent==='${\'12345\'}')d.innerHTML=[1,2,3,4,5].map(n=>`<b style="width:120px;height:120px;display:grid;place-items:center;background:var(--gold);color:var(--ink);font:400 96px/1 'Jersey 10';border:6px solid #000;box-shadow:8px 8px 0 #000">${n}</b>`).join('')});
+</script>
+</body></html>
