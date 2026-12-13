@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Unicorner stories v2</title>
+<style>
+@font-face{font-family:'Jersey 10';src:url(/fonts/jersey10.woff2) format('woff2')}
+@font-face{font-family:'VT323';src:url(/fonts/vt323.woff2) format('woff2')}
+:root{--pitch:#2f7d3b;--navy:#10163a;--gold:#f2c230;--cream:#fbf6e8;--ink:#1d1a2b;--red:#d8432f}
+*{box-sizing:border-box}
+body{margin:0;background:#222;display:flex;flex-wrap:wrap;gap:40px;padding:40px}
+.s{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:'Jersey 10',monospace;color:var(--ink)}
+.px{image-rendering:pixelated}
+.uni{background:url(/mockups/archive/uni-plain.png) center/contain no-repeat;image-rendering:pixelated}
+.logo{display:inline-block;font:400 92px/1 'Jersey 10';letter-spacing:2px;background:var(--cream);color:var(--ink);padding:14px 30px 8px;border:8px solid var(--ink);box-shadow:10px 10px 0 var(--ink)}
+.vt{font-family:'VT323',monospace}
+
+/* ============ A · MATCHDAY PROGRAMME ============ */
+.a1{background:var(--cream);background-image:radial-gradient(rgba(29,26,43,.09) 2px,transparent 2.6px);background-size:18px 18px}
+.a1 .mast{position:absolute;left:0;right:0;top:0;height:330px;background:var(--navy);display:flex;align-items:flex-end;justify-content:space-between;padding:0 64px 46px}
+.a1 .mast .logo{transform:rotate(-2deg)}
+.a1 .issue{color:var(--cream);text-align:right;font:400 44px/1.05 'VT323'}
+.a1 .issue b{display:block;font:400 92px/.9 'Jersey 10';color:var(--gold)}
+.a1 .photo{position:absolute;left:64px;right:64px;top:400px;height:860px;border:10px solid var(--ink);background:url(/bg/pat-mowed-stripes-tall.webp) center 70%/cover;overflow:hidden}
+.a1 .photo::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 50% 0%,rgba(255,250,215,.55),transparent 70%),linear-gradient(transparent 55%,rgba(0,0,0,.35))}
+.a1 .photo .circle{position:absolute;left:50%;bottom:110px;width:640px;height:200px;margin-left:-320px;border:8px solid rgba(255,255,255,.75);border-radius:50%}
+.a1 .photo .uni{position:absolute;left:50%;bottom:150px;width:780px;height:650px;margin-left:-390px;filter:drop-shadow(24px 18px 0 rgba(0,0,0,.28))}
+.a1 .photo .cap{position:absolute;left:0;bottom:0;background:var(--gold);padding:16px 26px 10px;font:400 40px/1 'Jersey 10';border-top:8px solid var(--ink);border-right:8px solid var(--ink)}
+.a1 .price{position:absolute;right:40px;top:350px;width:200px;height:200px;border-radius:50%;background:var(--red);color:var(--cream);display:grid;place-items:center;text-align:center;font:400 84px/.8 'Jersey 10';border:8px solid var(--ink);transform:rotate(12deg);z-index:2}
+.a1 .price small{display:block;font:400 34px/1 'VT323'}
+.a1 h1{position:absolute;left:64px;right:64px;top:1300px;margin:0;font:400 178px/.82 'Jersey 10';letter-spacing:-2px;color:var(--ink)}
+.a1 .fix{position:absolute;left:64px;right:64px;top:1610px;font:400 50px/1.15 'VT323';color:#3d3850}
+.a1 .foot{position:absolute;left:0;right:0;bottom:0;height:120px;background:var(--gold);border-top:8px solid var(--ink);display:flex;align-items:center;justify-content:space-between;padding:0 64px;font:400 60px/1 'Jersey 10'}
+
+.a2{background:#1d5a2a url(/bg/pat-tactics-board-tall.webp) center/cover}
+.a2::before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(16,22,58,.15),rgba(16,22,58,.35))}
+.a2 .top{position:absolute;left:64px;right:64px;top:210px;display:flex;justify-content:space-between;align-items:flex-end;color:var(--cream)}
+.a2 h2{margin:0;font:400 190px/.8 'Jersey 10';color:var(--cream);text-shadow:8px 8px 0 var(--ink)}
+.a2 .top .vt{font-size:46px;text-align:right;line-height:1.05}
+.a2 .lines{position:absolute;left:80px;right:80px;top:520px;bottom:250px;border:6px solid rgba(255,255,255,.55)}
+.a2 .lines::before{content:'';position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-150px;border:6px solid rgba(255,255,255,.45);border-radius:50%}
+.a2 .lines::after{content:'';position:absolute;left:0;right:0;top:50%;border-top:6px solid rgba(255,255,255,.45)}
+.pl{position:absolute;width:300px;text-align:center;transform:translateX(-50%)}
+.shirt{width:124px;height:124px;margin:0 auto;display:grid;place-items:center;font:400 64px/1 'Jersey 10';color:var(--cream);text-shadow:4px 4px 0 var(--ink);
+ clip-path:polygon(22% 0,38% 0,42% 8%,58% 8%,62% 0,78% 0,100% 20%,88% 40%,80% 34%,80% 100%,20% 100%,20% 34%,12% 40%,0 20%);filter:drop-shadow(0 0 0 #000)}
+.shirtw{display:inline-block;filter:drop-shadow(6px 0 0 var(--ink)) drop-shadow(-6px 0 0 var(--ink)) drop-shadow(0 6px 0 var(--ink)) drop-shadow(0 -6px 0 var(--ink)) drop-shadow(10px 10px 0 rgba(0,0,0,.4))}
+.pl b{display:inline-block;margin-top:12px;background:var(--cream);padding:10px 18px 6px;font:400 50px/1 'Jersey 10';border:6px solid var(--ink)}
+.pl span{display:block;margin-top:10px;font:400 36px/1.05 'VT323';color:var(--cream);text-shadow:3px 3px 0 var(--ink)}
+.a2 .foot{position:absolute;left:0;right:0;bottom:0;height:150px;background:var(--navy);display:flex;align-items:center;justify-content:center;gap:24px;color:var(--cream);font:400 58px/1 'Jersey 10'}
+.a2 .foot em{font-style:normal;background:var(--gold);color:var(--ink);padding:12px 22px 6px}
+
+/* ============ B · FLOODLIT POSTER ============ */
+.b1{background:#05071a}
+.b1 .sky{position:absolute;inset:0;background:url(/bg/floodlit-tall.webp) center bottom/cover;filter:brightness(.42) saturate(.85)}
+.b1 .rays{position:absolute;inset:-200px;background:conic-gradient(from 168deg at 50% 6%,transparent 0deg,rgba(255,244,200,.0) 4deg,rgba(255,244,200,.22) 9deg,transparent 15deg,rgba(255,244,200,.16) 20deg,transparent 27deg);mix-blend-mode:screen;filter:blur(6px)}
+.b1 .glow{position:absolute;left:50%;bottom:330px;width:1100px;height:420px;margin-left:-550px;background:radial-gradient(ellipse,rgba(255,236,170,.55),transparent 65%)}
+.b1 .uni{position:absolute;left:50%;bottom:430px;width:1020px;height:850px;margin-left:-490px;filter:drop-shadow(0 0 40px rgba(255,236,170,.45)) drop-shadow(30px 30px 0 rgba(0,0,0,.45))}
+.b1 h1{position:absolute;left:70px;right:70px;top:210px;margin:0;font:400 196px/.78 'Jersey 10';color:var(--cream);letter-spacing:-3px;text-shadow:0 0 50px rgba(255,236,170,.35)}
+.b1 h1 span{color:var(--gold)}
+.b1 .credits{position:absolute;left:70px;right:70px;bottom:120px;text-align:center;color:rgba(251,246,232,.82);font:400 40px/1.08 'VT323';letter-spacing:1px}
+.b1 .credits b{display:block;font:400 96px/.9 'Jersey 10';color:var(--cream);letter-spacing:6px;margin:10px 0 14px}
+.b1 .credits i{font-style:normal;color:var(--gold)}
+
+.b2{background:var(--navy)}
+.b2::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 90% 50% at 50% 100%,rgba(242,194,48,.28),transparent 70%)}
+.b2 .q{position:absolute;left:70px;top:220px;font:400 52px/1.1 'VT323';color:rgba(251,246,232,.75)}
+.b2 .q b{display:block;font:400 92px/.95 'Jersey 10';color:var(--cream)}
+.b2 .messi{position:absolute;left:70px;top:520px;font:400 300px/.8 'Jersey 10';color:rgba(251,246,232,.16);letter-spacing:-4px}
+.b2 .messi::after{content:'';position:absolute;left:-10px;right:-10px;top:48%;height:22px;background:var(--red);transform:rotate(-4deg)}
+.b2 .tag10{position:absolute;right:70px;top:610px;font:400 90px/1 'Jersey 10';color:rgba(251,246,232,.35)}
+.b2 .says{position:absolute;left:70px;right:70px;top:860px;font:400 70px/1 'Jersey 10';color:var(--cream)}
+.b2 .bel{position:absolute;left:62px;top:1010px;font:400 236px/.8 'Jersey 10';color:var(--gold);letter-spacing:-3px;text-shadow:10px 10px 0 #000}
+.b2 .tag100{position:absolute;left:70px;top:1240px;display:flex;align-items:center;gap:26px}
+.b2 .tag100 b{background:var(--gold);color:var(--ink);font:400 84px/1 'Jersey 10';padding:16px 28px 8px;border:8px solid #000;box-shadow:10px 10px 0 #000}
+.b2 .tag100 span{font:400 54px/1 'Jersey 10';color:var(--cream)}
+.b2 .line{position:absolute;left:70px;right:70px;top:1400px;font:400 58px/1.1 'VT323';color:rgba(251,246,232,.85)}
+.b2 .uni{position:absolute;right:50px;bottom:110px;width:330px;height:276px;transform:scaleX(-1)}
+.b2 .url{position:absolute;left:70px;bottom:150px;font:400 56px/1 'Jersey 10';color:var(--cream);border-bottom:6px solid var(--gold);padding-bottom:8px}
+
+/* ============ C · STICKER ALBUM ============ */
+.c1{background:var(--pitch) url(/bg/pat-mowed-stripes-tall.webp) center/cover}
+.c1::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 30%,rgba(0,0,0,.45))}
+.c1 .head{position:absolute;left:0;right:0;top:200px;text-align:center}
+.c1 .head .vt{display:block;margin-top:26px;font-size:48px;color:var(--cream);text-shadow:3px 3px 0 var(--ink)}
+.card{position:absolute;left:50%;top:520px;width:760px;height:1040px;margin-left:-380px;transform:rotate(-4deg);border-radius:28px;padding:22px;
+ background:conic-gradient(from 210deg at 30% 30%,#f7e7a0,#ffd1f0,#b7f0ff,#c8ffd0,#fff1a8,#ffc9a8,#f7e7a0);box-shadow:0 0 0 8px var(--ink),24px 28px 0 rgba(0,0,0,.45)}
+.card::after{content:'';position:absolute;inset:0;border-radius:28px;background:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 40px,rgba(255,255,255,.45) 60px,rgba(255,255,255,0) 80px);mix-blend-mode:soft-light;pointer-events:none}
+.card .in{position:relative;height:100%;border-radius:16px;background:linear-gradient(#2f7d3b 0 62%,var(--navy) 62%);border:6px solid var(--ink);overflow:hidden}
+.card .in::before{content:'';position:absolute;left:0;right:0;top:0;height:62%;background:radial-gradient(ellipse at 50% 20%,rgba(255,250,215,.6),transparent 60%)}
+.card .num{position:absolute;left:26px;top:22px;font:400 120px/.8 'Jersey 10';color:var(--cream);text-shadow:6px 6px 0 var(--ink)}
+.card .pos{position:absolute;right:26px;top:30px;font:400 52px/1 'Jersey 10';background:var(--gold);padding:10px 16px 4px;border:5px solid var(--ink)}
+.card .uni{position:absolute;left:50%;top:120px;width:560px;height:468px;margin-left:-280px;filter:drop-shadow(14px 14px 0 rgba(0,0,0,.3))}
+.card .nm{position:absolute;left:0;right:0;top:62%;margin-top:-46px;text-align:center;z-index:2}
+.card .nm b{display:inline-block;font:400 92px/1 'Jersey 10';background:var(--cream);padding:12px 30px 4px;border:7px solid var(--ink)}
+.card .st{position:absolute;left:30px;right:30px;bottom:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:center;color:var(--cream)}
+.card .st b{display:block;font:400 96px/.9 'Jersey 10';color:var(--gold)}
+.card .st span{font:400 36px/1 'VT323'}
+.peel{position:absolute;right:-6px;bottom:-6px;width:150px;height:150px;background:linear-gradient(135deg,transparent 50%,#e9e4d6 50%);border-bottom-right-radius:28px;filter:drop-shadow(-8px -8px 6px rgba(0,0,0,.25))}
+.c1 .bot{position:absolute;left:0;right:0;bottom:120px;text-align:center;font:400 70px/1 'Jersey 10';color:var(--cream);text-shadow:5px 5px 0 var(--ink)}
+.c1 .bot span{display:block;margin-top:18px;font:400 46px/1 'VT323';color:var(--gold)}
+
+.c2{background:#efe8d3;background-image:linear-gradient(90deg,rgba(0,0,0,.05) 2px,transparent 2px);background-size:60px 100%}
+.c2 .band{position:absolute;left:0;right:0;top:0;height:520px;background:var(--navy);border-bottom:10px solid var(--gold)}
+.c2 h2{position:absolute;left:64px;top:190px;margin:0;font:400 170px/.8 'Jersey 10';color:var(--cream);letter-spacing:-2px}
+.c2 h2 span{color:var(--gold)}
+.c2 .sub{position:absolute;left:64px;top:560px;font:400 50px/1.1 'VT323';color:#4a4458}
+.grid{position:absolute;left:64px;right:64px;top:660px;display:grid;grid-template-columns:1fr 1fr;gap:34px 40px}
+.st2{height:320px;position:relative}
+.st2 .slot{position:absolute;inset:0;border:6px dashed #b9ae8d;border-radius:16px;display:grid;place-items:center;font:400 140px/1 'Jersey 10';color:#cfc4a4}
+.st2 .stk{position:absolute;inset:0;border-radius:16px;border:7px solid var(--ink);box-shadow:12px 12px 0 rgba(0,0,0,.25);overflow:hidden;display:flex;flex-direction:column}
+.st2 .art{flex:1;display:grid;place-items:center;font:400 140px/1 'Jersey 10';color:var(--gold);text-shadow:8px 8px 0 var(--ink)}
+.st2 .art img{width:34%;image-rendering:pixelated;filter:drop-shadow(8px 8px 0 var(--ink))}
+.st2 .lab{background:var(--cream);border-top:7px solid var(--ink);padding:14px 18px 8px;font:400 54px/1 'Jersey 10';display:flex;justify-content:space-between;align-items:baseline}
+.st2 .lab small{font:400 34px/1 'VT323';color:#5a5466}
+.st2.foil .stk::after{content:'';position:absolute;inset:0;background:conic-gradient(from 0deg at 30% 20%,rgba(255,180,230,.35),rgba(160,240,255,.35),rgba(255,245,160,.35),rgba(255,180,230,.35));mix-blend-mode:overlay;pointer-events:none}
+.st2.tilt1 .stk{transform:rotate(-2deg)}.st2.tilt2 .stk{transform:rotate(1.5deg)}.st2.tilt3 .stk{transform:rotate(-1deg)}
+.c2 .foot{position:absolute;left:64px;right:64px;bottom:110px;display:flex;justify-content:space-between;align-items:center;font:400 56px/1 'Jersey 10'}
+.c2 .foot em{font-style:normal;background:var(--gold);padding:14px 24px 8px;border:6px solid var(--ink);box-shadow:8px 8px 0 var(--ink)}
+</style></head><body>
+
+<!-- A1 -->
+<div class="s a1" id="a1">
+ <div class="mast"><span class="logo">UNICORNER</span><div class="issue"><b>No. 87</b>Official matchday<br>programme</div></div>
+ <div class="price"><div>£0<small>every day</small></div></div>
+ <div class="photo"><div class="circle"></div><div class="uni"></div><div class="cap">Cover star: the one who knew Belanov</div></div>
+ <h1>The daily football quiz</h1>
+ <div class="fix">Today's fixture: you against 3,000 players. Five questions, 30 seconds each, new at midnight.</div>
+ <div class="foot"><span>unicornergame.lol</span><span>Kick-off ▶</span></div>
+</div>
+
+<!-- A2 -->
+<div class="s a2" id="a2">
+ <div class="top"><h2>Team<br>sheet</h2><div class="vt">Six games,<br>one club</div></div>
+ <div class="lines"></div>
+ <div class="pl" style="left:50%;top:540px"><span class="shirtw"><div class="shirt" style="background:var(--gold);color:var(--ink);text-shadow:none">5</div></span><br><b>Daily 5</b><span>Five questions, every day</span></div>
+ <div class="pl" style="left:22%;top:790px"><span class="shirtw"><div class="shirt" style="background:#2246a8">A</div></span><br><b>Rosco</b><span>A to Z in 5 minutes</span></div>
+ <div class="pl" style="left:78%;top:790px"><span class="shirtw"><div class="shirt" style="background:#c2401f">1M</div></span><br><b>Millions</b><span>Bet a million</span></div>
+ <div class="pl" style="left:22%;top:1100px"><span class="shirtw"><div class="shirt" style="background:#2c8a3e">21</div></span><br><b>Stable Hand</b><span>Football blackjack</span></div>
+ <div class="pl" style="left:78%;top:1100px"><span class="shirtw"><div class="shirt" style="background:#6b2a7a">VS</div></span><br><b>Duels</b><span>1v1 your mates</span></div>
+ <div class="pl" style="left:50%;top:1390px"><span class="shirtw"><div class="shirt" style="background:#3a2a8a;color:#5ef0ff">∞</div></span><br><b>The Archive</b><span>Every past day</span></div>
+ <div class="foot">Pick your position <em>unicornergame.lol</em></div>
+</div>
+
+<!-- B1 -->
+<div class="s b1" id="b1">
+ <div class="sky"></div><div class="rays"></div><div class="glow"></div><div class="uni"></div>
+ <h1>Name the one <span>nobody else</span> will.</h1>
+ <div class="credits">Unicorner presents<b>UNICORNER</b>a daily football quiz · five questions · thirty seconds each<br>the rarer your answer, the more it scores<br><i>new every midnight · unicornergame.lol</i></div>
+</div>
+
+<!-- B2 -->
+<div class="s b2" id="b2">
+ <div class="q">Question 1 of 5<b>Name a Ballon d'Or winner</b></div>
+ <div class="messi">MESSI</div><div class="tag10">+10</div>
+ <div class="says">Everyone says Messi.</div>
+ <div class="bel">BELANOV</div>
+ <div class="tag100"><b>+100</b><span>Screamer</span></div>
+ <div class="line">Unicorner scores you by how few people got there first. Obvious answers 10, deep cuts 100.</div>
+ <div class="url">unicornergame.lol</div>
+ <div class="uni"></div>
+</div>
+
+<!-- C1 -->
+<div class="s c1" id="c1">
+ <div class="head"><span class="logo">UNICORNER</span><span class="vt">Official sticker · Season 26/27</span></div>
+ <div class="card"><div class="in"><div class="num">87</div><div class="pos">FWD</div><div class="uni"></div><div class="nm"><b>YOU?</b></div>
+  <div class="st"><div><b>5</b><span>questions a day</span></div><div><b>30s</b><span>each</span></div><div><b>100</b><span>for a screamer</span></div></div></div><div class="peel"></div></div>
+ <div class="bot">New to Unicorner?<span>Tap to see how it works</span></div>
+</div>
+
+<!-- C2 -->
+<div class="s c2" id="c2">
+ <div class="band"></div>
+ <h2>Got, got,<br><span>need</span></h2>
+ <div class="sub">Six games to collect. How many have you played?</div>
+ <div class="grid">
+  <div class="st2 foil tilt1"><div class="stk"><div class="art" style="background:#1f6b5a">5</div><div class="lab">Daily 5<small>every day</small></div></div></div>
+  <div class="st2 tilt2"><div class="stk"><div class="art" style="background:#2246a8">A</div><div class="lab">Rosco<small>A to Z</small></div></div></div>
+  <div class="st2 tilt2"><div class="stk"><div class="art" style="background:#c2401f">1M</div><div class="lab">Millions<small>bet it</small></div></div></div>
+  <div class="st2 tilt3"><div class="stk"><div class="art" style="background:#2c8a3e"><img src="/blackjack/art/chip.png" alt=""></div><div class="lab">Stable Hand<small>don't bust</small></div></div></div>
+  <div class="st2 tilt1"><div class="stk"><div class="art" style="background:#6b2a7a">VS</div><div class="lab">Duels<small>1v1</small></div></div></div>
+  <div class="st2"><div class="slot" style="color:#9fd8e0">∞</div></div>
+ </div>
+ <div class="foot"><span>Missing one? The Archive</span><em>Play ▶</em></div>
+</div>
+</body></html>
