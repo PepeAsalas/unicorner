@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Game thumbnails</title>
+<style>
+@font-face{font-family:'Jersey 10';src:url(/fonts/jersey10.woff2) format('woff2')}
+*{box-sizing:border-box}body{margin:0;background:#222;display:flex;flex-wrap:wrap;gap:30px;padding:30px}
+.t{flex:none;width:640px;height:400px;position:relative;overflow:hidden;image-rendering:pixelated;font-family:'Jersey 10',monospace}
+
+/* Rosco: the letter ring and the clock, the game's own look */
+#rosco{background:#0e1640}
+#rosco::before{content:'';position:absolute;inset:0;background:url(/bg/rosco-wide.webp) center/cover;filter:brightness(.38)}
+#rosco .l{position:absolute;width:46px;height:46px;margin:-23px;display:grid;place-items:center;background:#2a55c7;color:#fff;font:400 30px/1 'Jersey 10';border:3px solid #0b0b1e;box-shadow:0 3px 0 #0b0b1e}
+#rosco .l.now{background:#f2c230;color:#1d1a2b;transform:scale(1.25);z-index:2;box-shadow:0 0 0 5px rgba(242,194,48,.35),0 3px 0 #0b0b1e}
+#rosco .l.ok{background:#2f9e4f}#rosco .l.no{background:#d8432f}
+#rosco .clock{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:#f2c230;font:400 92px/1 'Jersey 10';text-shadow:4px 4px 0 #0b0b1e}
+
+/* Millions: the studio, the trapdoors and the million */
+#millions{background:url(/millon/art/studio-landscape.png) center 62%/cover}
+#millions .mq{position:absolute;left:50%;top:44px;width:420px;height:140px;margin-left:-210px;background:url(/millon/art/marquee.png) center/100% 100% no-repeat;display:grid;place-items:center;color:#f2c230;font:400 74px/1 'Jersey 10';text-shadow:4px 4px 0 #0b0b1e;padding-top:6px}
+
+/* Stable Hand: the felt, the shoe, a hand of cards */
+#stable{background:url(/blackjack/art/table-wide.webp) center/cover}
+#stable .shoe{position:absolute;left:46px;top:132px;width:192px;height:144px;background:url(/blackjack/art/shoe.png) center/contain no-repeat;filter:drop-shadow(6px 6px 0 rgba(0,0,0,.35))}
+#stable .c{position:absolute;top:96px;width:130px;height:182px;background:url(/blackjack/art/card-back.png) center/100% 100% no-repeat;filter:drop-shadow(6px 6px 0 rgba(0,0,0,.35));transform-origin:50% 120%}
+#stable .chip{position:absolute;left:470px;top:262px;width:84px;height:84px;background:url(/blackjack/art/chip.png) center/contain no-repeat;filter:drop-shadow(5px 5px 0 rgba(0,0,0,.35))}
+</style></head><body>
+<div class="t" id="rosco"><div class="clock">5:00</div></div>
+<div class="t" id="millions"><div class="mq">1,000,000</div></div>
+<div class="t" id="stable"><div class="shoe"></div>
+ <div class="c" style="left:300px;transform:rotate(-12deg)"></div><div class="c" style="left:360px;transform:rotate(0deg)"></div><div class="c" style="left:420px;transform:rotate(12deg)"></div>
+ <div class="chip"></div></div>
+<script>
+// the ring: 24 tiles on an ellipse that fits inside the frame
+const r=document.getElementById('rosco'),L='ABCDEFGHIJLMNOPQRSTUVXYZ';
+[...L].forEach((ch,i)=>{const a=-Math.PI/2+i/L.length*2*Math.PI,x=320+Math.cos(a)*250,y=200+Math.sin(a)*150;const d=document.createElement('div');
+ d.className='l'+(i===0?' now':i===3||i===6||i===13?' ok':i===9?' no':'');d.textContent=ch;d.style.left=x+'px';d.style.top=y+'px';r.appendChild(d)});
+</script>
+</body></html>
