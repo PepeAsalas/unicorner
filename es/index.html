@@ -2113,6 +2113,19 @@ body.playing .topbar .tb-split .sound-toggle+.sound-toggle{border-left:0!importa
 .hg-done{position:absolute;top:6px;right:6px;z-index:1;font:400 14px/1 "Jersey 10",monospace;background:#2f9a62;color:#fbf6e8;border:2px solid #1d1a2b;padding:2px 5px;max-width:calc(100% - 12px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hg-new{position:absolute;top:6px;left:6px;font:400 14px/1 "Jersey 10",monospace;background:#1d1a2b;color:#f2c230;padding:3px 6px 2px;letter-spacing:.06em}
 @media (prefers-reduced-motion:reduce){.hg-t,.hg-art img{transition:none}}
+.nx5{background:#fbf6e8;color:#1d1a2b;border:3px solid #1d1a2b;box-shadow:0 4px 0 #1d1a2b;display:flex;flex-direction:column;margin:14px 0}
+.nx5-r{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 10px;color:inherit;text-decoration:none;transition:background-color 160ms ease}
+.nx5-r+.nx5-r{border-top:3px solid #1d1a2b}
+@media (hover:hover) and (pointer:fine){.nx5-r:hover{background:#f3e6bf}}
+.nx5-a{width:52px;height:52px;border:2px solid #1d1a2b;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.nx5-a img{height:50px;width:auto;image-rendering:pixelated;display:block;margin-bottom:-2px}
+.nx5-t{display:flex;flex-direction:column;gap:3px;min-width:0}
+.nx5-t b{font:400 28px/.9 "Jersey 10",monospace;font-weight:400}
+.nx5-t small{font:400 17px/1 VT323,monospace;color:#5b5070;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nx5-go{background:#f2c230;color:#1d1a2b;border:3px solid #1d1a2b;box-shadow:0 4px 0 #1d1a2b;font:400 20px/1 "Jersey 10",monospace;padding:6px 12px;white-space:nowrap;transition:transform 120ms cubic-bezier(.23,1,.32,1)}
+.nx5-r:active .nx5-go{transform:translateY(3px);box-shadow:0 1px 0 #1d1a2b}
+.nx5-ok{font:400 18px/1 "Jersey 10",monospace;color:#2f9a62;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.nx5-r,.nx5-go{transition:none}}
 .hz3{display:grid;grid-template-columns:118px minmax(0,1fr);background:#fbf6e8;color:#1d1a2b;border:3px solid #1d1a2b;box-shadow:0 4px 0 #1d1a2b;overflow:hidden;min-width:0}
 .hz3-side{background:#f2c230;border-right:3px solid #1d1a2b;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:14px 6px 0;text-align:center;gap:8px}
 .hz3-side b{font:400 22px/.95 "Jersey 10",monospace;font-weight:400;color:#1d1a2b;letter-spacing:.04em}
@@ -3013,6 +3026,9 @@ const infMember=()=>{try{return localStorage.getItem('uc-inf-sub')==='1'}catch{r
 window.infMemberCls=()=>document.documentElement.classList.toggle('inf-member',infMember());infMemberCls();
 // after the Daily 5: the moment people want more, so Infinity is offered right under the score (members just keep playing)
 document.addEventListener('click',e=>{if(e.target.closest('.inf-nudge'))try{track('infinity_nudge',{member:infMember()})}catch{}});
+function nextGames(){if(INF)return'';const d=amsterdamDay(),pre=PT?'/pt/':ES?'/es/':'/';
+ const gs=HG_GAMES.filter(g=>!g.from||d>=g.from).map(g=>{let st=null;try{st=INF_ARCH[g.id]&&INF_ARCH[g.id].st(d)}catch{}return{g,st}}).sort((a,b)=>!!(a.st&&a.st.done)-!!(b.st&&b.st.done));
+ return`<nav class="nx5" aria-label="${L('More games','Más juegos',"Mais jogos")}">${gs.map(({g,st})=>`<a class="nx5-r" href="${pre}${g.page}" data-track="${g.id}_end5"><span class="nx5-a" style="background:${g.bg}"><img src="${g.art}" alt="" width="50" height="50" loading="lazy"></span><span class="nx5-t"><b>${g.name()}</b><small>${g.sub()}</small></span>${st&&st.done?`<span class="nx5-ok">✓ ${st.t}</span>`:`<span class="nx5-go">${st?st.t:L('Play','Jugar',"Jogar")}</span>`}</a>`).join('')}</nav>`}
 function infNudge(){if(INF)return'';const m=infMember();return`<button type="button" class="inf-strip inf-nudge" data-infinite><span class="inf-in"><i class="inf-stars" aria-hidden="true"></i><span class="inf-ico" aria-hidden="true">∞</span><span class="inf-txt"><b>${m?L('Keep playing','Sigue jugando',"Continue jogando"):L('Want more?','¿Quieres más?',"Quer mais?")}</b><small>${m?L('The Archive: every past day of every game','El Archivo: todos los días anteriores',"O Arquivo: todos os dias anteriores"):L('Play the Archive free taster','Prueba gratis el Archivo',"Experimente o Arquivo grátis")}</small></span><span class="inf-cta">${L('Play','Jugar',"Jogar")} ▶</span></span></button>`}
 // leave the Archive from any of its screens
 document.addEventListener('click',e=>{const x=e.target.closest('[data-inf-exit]');if(!x||!INF)return;if(INF.endless&&!x.dataset.final&&results.filter(Boolean).length){e.preventDefault();return infSummary()}track('infinity_exit',{at:document.body.classList.contains('playing')?'question '+(qi+1):'intro'});window.scrollTo({top:0});start()});
@@ -3270,7 +3286,7 @@ www.unicornergame.lol`};
    ${refCard()}
    <div class="chal-name" id="chal-name" hidden><label for="chal-nick">${L('Your name, so they know who to beat','Tu nombre, para que sepan a quién ganar',"Seu nome, pra saberem quem vencer")}</label><div><input id="chal-nick" maxlength="16" autocomplete="nickname" placeholder="${L('e.g. Pepo','p. ej. Pepo',"ex.: Pepo")}"><button type="button" class="cta" id="chal-ok">${L('Send','Enviar',"Enviar")}</button></div></div>
    <input class="chal-url" id="chal-url" readonly hidden aria-label="${L('Challenge link','Enlace del reto',"Link de desafio")}"><small>${chalMob()?L('They get the same 5 questions and see your score.','Le tocan las mismas 5 preguntas y ve tu puntuación.',"Eles recebem as mesmas 5 perguntas e veem sua pontuação."):L('Paste it in WhatsApp, Discord or any chat. They get the same 5 questions.','Pégalo en WhatsApp, Discord o cualquier chat. Le tocan las mismas 5 preguntas.',"Cole no WhatsApp, Discord ou qualquer chat. Eles recebem as mesmas 5 perguntas.")}</small></div>
-  ${infNudge()}<div class="result-share-row"><button class="ghost" id="copy-result">${L('Copy result','Copiar resultado',"Copiar resultado")}</button><button type="button" class="ghost" id="share-result">${L('Share','Compartir',"Compartilhar")}</button></div>
+  ${nextGames()}${infNudge()}<div class="result-share-row"><button class="ghost" id="copy-result">${L('Copy result','Copiar resultado',"Copiar resultado")}</button><button type="button" class="ghost" id="share-result">${L('Share','Compartir',"Compartilhar")}</button></div>
   <section class="jb" id="compete-results" data-compete><div class="jb-frame"><div class="jb-screen"><p class="jb-empty">GLOBAL RANKING · LOADING…</p></div></div></section>
   ${hits.length?`<section class="result-section"><div class="result-section-head"><h2>${L('Your match highlights','Lo mejor de tu partido',"Os melhores momentos")}</h2><p class="mute">${L('Best answers first','Primero las mejores respuestas',"Melhores respostas primeiro")}</p></div><div class="result-list">${hits.map(r=>resultItem(r,false)).join('')}</div></section>`:''}
   ${misses.length?`<div class="result-nearly"><section class="result-section"><div class="result-section-head"><h2>${L('Nearly had it','Casi',"Quase")}</h2><p class="mute">${PT?(misses.length===1?'1 resposta':misses.length+' respostas')+' para aprender pra amanhã':ES?(misses.length===1?'1 respuesta':misses.length+' respuestas')+' para aprender para mañana':(misses.length===1?'1 answer':misses.length+' answers')+' to learn for tomorrow'}</p></div><div class="result-list">${misses.map(r=>resultItem(r,true)).join('')}</div></section></div>`:''}
@@ -3354,7 +3370,7 @@ function rsLayoutA(){const rs=document.querySelector('.result-screen');if(!rs||r
  const L1=document.createElement('div'),R=document.createElement('div'),G=document.createElement('div');G.className='rsA';L1.className='rsA-l';R.className='rsA-r';
  const ans=[q('.result-section'),q('.result-nearly')].filter(Boolean);
  // everything above the league is "your result", in this order
- const order=['.hero','.pts','.tmrw','.tk-streak','.remind','.spicy','#dist','.chal-vs','.chal-box','.inf-nudge','.result-share-row'];
+ const order=['.hero','.pts','.nx5','.tmrw','.tk-streak','.remind','.spicy','#dist','.chal-vs','.chal-box','.inf-nudge','.result-share-row'];
  const left=[...rs.children].slice(0,[...rs.children].indexOf(lb)).filter(e=>!e.matches('.quick-home-x'));
  left.sort((a,b)=>{const i=x=>{const k=order.findIndex(s=>x.matches(s));return k<0?order.length:k};return i(a)-i(b)});
  left.forEach(e=>L1.appendChild(e));
