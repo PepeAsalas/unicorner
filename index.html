@@ -2098,6 +2098,9 @@ html body #screen .result-screen .rsA #dist{background:#fbf6e8!important;color:#
  .rsA{grid-template-columns:minmax(0,1fr) minmax(0,.92fr) minmax(0,1.05fr);gap:22px;align-items:start}
  .rsA-tabs button i{display:none}
  .rsA-r{padding-top:58px}
+ html body #screen .rsA #dist .dist-hist{height:250px}
+ .rsA-r details.result-item summary{padding:8px 0!important}
+ .rsA-r .result-list{gap:8px!important}
 }
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9034426912596924" crossorigin="anonymous"></script>
 <style id="horacio-games">/* Horacio's games: Rosco + Millions in one panel beside the daily game; Horacio stands in the left strip */
@@ -3383,6 +3386,8 @@ function rsLayoutA(){const rs=document.querySelector('.result-screen');if(!rs||r
  const tab=(t,txt)=>`<button type="button" role="tab" data-t="${t}" class="${!mob&&t===first?'on':''}" aria-selected="${!mob&&t===first}">${txt}<i aria-hidden="true">▾</i></button>`;
  R.innerHTML=`<div class="rsA-tabs" role="tablist">${ans.length?tab('ans',L('Your answers','Tus respuestas',"Suas respostas")):''}${tab('lb',L('League','Clasificación',"Classificação"))}</div><div class="rsA-p" data-p="ans" ${!mob&&first==='ans'?'':'hidden'}></div><div class="rsA-p" data-p="lb" ${!mob&&first==='lb'?'':'hidden'}></div>`;
  R.querySelector('[data-p=lb]').appendChild(lb);ans.forEach(e=>R.querySelector('[data-p=ans]').appendChild(e));
+ // desktop: the share buttons sit under the games so the first two columns end level
+ if(!mob&&next.length)L1.querySelectorAll(':scope>.chal-box,:scope>.result-share-row,:scope>.tmrw,:scope>.tk-streak,:scope>.remind').forEach(e=>M.appendChild(e));
  G.append(L1,...(next.length?[M]:[]),R);rs.insertBefore(G,q('.result-home-row')||null);
  // on a phone the tabs start closed; tapping the open one folds it again
  R.querySelectorAll('.rsA-tabs button').forEach(b=>b.onclick=()=>{const open=!b.classList.contains('on')||!matchMedia('(max-width:1099px)').matches;
