@@ -1,5 +1,6 @@
 // Daily Reel: posts the day's videos from unicornergame.lol/reels/queue.json to Instagram (Amsterdam time).
 // An entry posts at its "time" ("17:00"), or at 14:30 when it has none, so a day can have more than one video.
+// An entry with "type": "story" posts its file (a JPEG) as an Instagram story instead of a Reel.
 // Runs every 10 minutes (supabase/daily_reel.sql). Once an entry's time has come and it hasn't gone out, it asks
 // Instagram to fetch the video, waits until Instagram has processed it (over one or more runs), then publishes it.
 // Each entry posts at most once (public.ig_state keeps 'reel:<date>' for 14:30 and 'reel:<date>@<time>' for the others).
@@ -28,7 +29,7 @@ Deno.serve(async () => {
   try {
     const now = new Date(), parts = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Amsterdam", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(now).map((p) => [p.type, p.value]));
     const day = `${parts.year}-${parts.month}-${parts.day}`, hm = `${parts.hour}:${parts.minute}`;
-    const queue: { date: string; time?: string; file: string; caption: string }[] = await (await fetch(SITE + "queue.json", { cache: "no-store" })).json();
+    const queue: { date: string; time?: string; type?: string; file: string; caption?: string }[] = await (await fetch(SITE + "queue.json", { cache: "no-store" })).json();
     const due = queue.filter((x) => x.date === day && (x.time || "14:30") <= hm).sort((x, y) => (x.time || "14:30").localeCompare(y.time || "14:30"));
     if (!due.length) return Response.json({ day, wait: "nothing due yet" });
     // the first of today's due entries that hasn't been posted (one at a time: a video can take more than one run)
@@ -44,7 +45,9 @@ Deno.serve(async () => {
     // step 1: hand Instagram the video (once); step 2: wait for it to be processed; step 3: publish
     let container = st && st.startsWith("container:") ? st.slice(10) : "";
     if (!container) {
-      const c = await ig(`/${ME}/media`, "POST", { media_type: "REELS", video_url: SITE + encodeURIComponent(item.file), caption: item.caption, share_to_feed: "true" });
+      const c = item.type === "story"
+        ? await ig(`/${ME}/media`, "POST", { media_type: "STORIES", image_url: SITE + encodeURIComponent(item.file) })
+        : await ig(`/${ME}/media`, "POST", { media_type: "REELS", video_url: SITE + encodeURIComponent(item.file), caption: item.caption || "", share_to_feed: "true" });
       container = c.id;
       await setState(key, "container:" + container);
     }
