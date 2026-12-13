@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Unicorner stories v3</title>
+<style>
+@font-face{font-family:'Jersey 10';src:url(/fonts/jersey10.woff2) format('woff2')}
+@font-face{font-family:'VT323';src:url(/fonts/vt323.woff2) format('woff2')}
+:root{--navy:#10163a;--gold:#f2c230;--cream:#fbf6e8;--ink:#1d1a2b}
+*{box-sizing:border-box}body{margin:0;background:#222;display:flex;flex-wrap:wrap;gap:40px;padding:40px}.s{flex:none}
+.s{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:'Jersey 10',monospace;color:var(--ink)}
+.logo{display:inline-block;font:400 120px/1 'Jersey 10';letter-spacing:3px;background:var(--cream);color:var(--ink);padding:18px 40px 10px;border:10px solid var(--ink);box-shadow:12px 12px 0 var(--ink)}
+
+/* cover: the end card's look, nothing more */
+.cover{background:url(/bg/pat-mowed-stripes-tall.webp) center/cover;image-rendering:pixelated;display:flex;flex-direction:column;align-items:center}
+.cover .logo{margin-top:330px}
+.cover .uni{width:820px;height:684px;margin-top:150px;background:url(/mockups/archive/uni-plain.png) center/contain no-repeat;image-rendering:pixelated;filter:drop-shadow(20px 20px 0 rgba(0,0,0,.25))}
+.cover p{margin:110px 0 0;font:400 84px/1 'Jersey 10';color:var(--cream);text-shadow:6px 6px 0 var(--ink)}
+.cover small{margin-top:28px;font:400 48px/1 'VT323';color:var(--cream);opacity:.85}
+
+/* got, got, need */
+.album{background:var(--cream)}
+.album .band{height:470px;background:var(--navy);padding:190px 96px 0}
+.album h1{margin:0;font:400 172px/.8 'Jersey 10';color:var(--cream);letter-spacing:-1px}
+.album h1 span{color:var(--gold)}
+.album .sub{padding:40px 96px 0;font:400 52px/1 'VT323';color:#4a4458}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:34px 40px;padding:40px 96px 0}
+.st{background:#fff;padding:14px;border:6px solid var(--ink);box-shadow:10px 10px 0 rgba(29,26,43,.18)}
+.st:nth-child(odd){transform:rotate(-1.2deg)}.st:nth-child(even){transform:rotate(1deg)}
+.st img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;image-rendering:pixelated;border:4px solid var(--ink)}
+.st div{display:flex;justify-content:space-between;align-items:center;padding:16px 4px 2px}
+.st b{font:400 54px/1 'Jersey 10'}
+.st i{font:400 34px/1 'Jersey 10';font-style:normal;background:var(--gold);padding:8px 14px 4px;border:4px solid var(--ink)}
+.album .foot{position:absolute;left:72px;right:72px;bottom:64px;text-align:center;font:400 64px/1 'Jersey 10'}
+</style></head><body>
+
+<div class="s cover" id="cover">
+ <span class="logo">UNICORNER</span>
+ <div class="uni"></div>
+ <p>The daily football quiz</p>
+ <small>Tap to see how it works</small>
+</div>
+
+<div class="s album" id="album">
+ <div class="band"><h1>Got, got,<br><span>need</span></h1></div>
+ <div class="sub">Six football games. How many have you played?</div>
+ <div class="grid">
+  <div class="st"><img src="art-daily5.png" alt=""><div><b>Daily 5</b><i>PLAY</i></div></div>
+  <div class="st"><img src="/bg/more-rosco.webp" alt=""><div><b>Rosco</b><i>PLAY</i></div></div>
+  <div class="st"><img src="/bg/more-millon.webp" alt=""><div><b>Millions</b><i>PLAY</i></div></div>
+  <div class="st"><img src="/bg/more-stablehand.webp" alt=""><div><b>Stable Hand</b><i>PLAY</i></div></div>
+  <div class="st"><img src="art-duels.png" alt=""><div><b>Duels</b><i>PLAY</i></div></div>
+  <div class="st"><img src="art-archive.png" alt=""><div><b>The Archive</b><i>PLAY</i></div></div>
+ </div>
+</div>
+</body></html>
