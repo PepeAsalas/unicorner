@@ -2075,23 +2075,29 @@ body.playing .topbar .tb-split .sound-toggle+.sound-toggle{border-left:0!importa
 .lp-title{font-family:"Jersey 15","Jersey 10",monospace!important;font-weight:400!important;letter-spacing:.02em;-webkit-text-stroke:0!important;text-shadow:3px 0 0 #000,-3px 0 0 #000,0 3px 0 #000,0 -3px 0 #000,6px 6px 0 #000!important;-webkit-font-smoothing:none}
 .lp-title .uni-word{-webkit-text-stroke:0!important}
 
-/* end screen layout A (see rsLayoutA) */
-.rsA-l{display:grid;gap:14px;align-content:start}.rsA-l>*{margin-top:0!important;margin-bottom:0!important}
-.rsA-r{margin-top:18px}
+/* end screen layout (see rsLayoutA): result, play next, then answers/league tabs */
+.rsA,.rsA-l,.rsA-m{display:grid;gap:14px;align-content:start;min-width:0}.rsA-l>*,.rsA-m>*{margin-top:0!important;margin-bottom:0!important}
+.rsA{gap:18px}
+.rsA-h{font:400 20px/1 var(--px);letter-spacing:.06em;color:#fbf6e8;margin:2px 0 -6px}
 .rsA-tabs{display:flex;border:3px solid #1d1a2b;box-shadow:0 4px 0 #1d1a2b;margin-bottom:12px}
-.rsA-tabs button{flex:1;all:unset;flex:1;text-align:center;padding:11px 6px 9px;font:400 22px/1 var(--px);font-family:var(--px)!important;text-transform:none!important;letter-spacing:0!important;color:#fbf6e8!important;background:#162c63!important;box-shadow:none!important;border-radius:0!important;cursor:pointer;transition:background-color .15s}
-.rsA-tabs button+button{border-left:3px solid #1d1a2b}.rsA-tabs button.on{background:var(--gold)!important;color:#1d1a2b!important}.rsA-tabs button:not(.on):hover{background:#1f3a7c!important}.rsA-tabs button:active{transform:none}
-.rsA-tabs button:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+.rsA-tabs button{flex:1;all:unset;flex:1;text-align:center;padding:11px 6px 9px;font:400 22px/1 var(--px);font-family:var(--px)!important;text-transform:none!important;letter-spacing:0!important;color:#1d1a2b!important;background:#fbf6e8!important;box-shadow:none!important;border-radius:0!important;cursor:pointer;transition:background-color .15s}
+.rsA-tabs button i{font-style:normal;display:inline-block;margin-left:6px;font-size:18px;transition:transform .2s cubic-bezier(.23,1,.32,1)}.rsA-tabs button.on i{transform:rotate(180deg)}
+.rsA-tabs button+button{border-left:3px solid #1d1a2b}.rsA-tabs button.on{background:var(--gold)!important;color:#1d1a2b!important}@media (hover:hover) and (pointer:fine){.rsA-tabs button:not(.on):hover{background:#f3e6bf!important}}.rsA-tabs button:active{transform:none}
+.rsA-tabs button:focus-visible{outline:3px solid #1d1a2b;outline-offset:-6px}
 .rsA-p>*:first-child{margin-top:0!important}
 /* fewer words: the challenge explainer and the spicy sub-line go (the button and the chili say it) */
 .rsA .chal-box>small,.rsA .spicy small{display:none}
 .rsA .spicy{margin:0!important}.rsA .spicy-h{font-size:28px}
 .rsA .remind{padding:8px 12px!important}.rsA .remind span{font-size:13px}
 .rsA .result-share-row{margin:0!important}
+/* the comparison chart on cream */
+html body #screen .result-screen .rsA #dist{background:#fbf6e8!important;color:#1d1a2b!important}html body #screen .rsA #dist .mute{color:#5b5070!important}html body #screen .rsA #dist .dist-pct{color:#1d1a2b!important}html body #screen .rsA #dist .dist-pct b{color:#2f9a62!important}
+.rsA #dist .dh-col i{background:#c9bfa3}.rsA #dist .dh-col.me i{background:#f2c230;box-shadow:0 0 0 2px #1d1a2b}.rsA #dist .dh-col em{color:#1d1a2b}.rsA #dist .dist-axis{color:#5b5070}
 @media (min-width:1100px){
  body.results-view.rs-a .wrap{max-width:1240px!important}
- .rsA{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:26px;align-items:start}
- .rsA-r{margin-top:0;padding-top:54px}
+ .rsA{grid-template-columns:minmax(0,1fr) minmax(0,.92fr) minmax(0,1.05fr);gap:22px;align-items:start}
+ .rsA-tabs button i{display:none}
+ .rsA-r{padding-top:58px}
 }
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9034426912596924" crossorigin="anonymous"></script>
 <style id="horacio-games">/* Horacio's games: Rosco + Millions in one panel beside the daily game; Horacio stands in the left strip */
@@ -3365,19 +3371,23 @@ function firstGameAB(){if(!firstGame()||document.body.classList.contains('inf-mo
 // the league and your answers as two tabs on the right. Phones get the same order in one column.
 function rsLayoutA(){const rs=document.querySelector('.result-screen');if(!rs||rs.querySelector('.rsA'))return;
  const q=s=>rs.querySelector(':scope>'+s),lb=q('#compete-results');if(!lb)return;
- const L1=document.createElement('div'),R=document.createElement('div'),G=document.createElement('div');G.className='rsA';L1.className='rsA-l';R.className='rsA-r';
+ const mk=c=>{const e=document.createElement('div');e.className=c;return e},G=mk('rsA'),L1=mk('rsA-l'),M=mk('rsA-m'),R=mk('rsA-r');
  const ans=[q('.result-section'),q('.result-nearly')].filter(Boolean);
- // everything above the league is "your result", in this order
- const order=['.hero','.pts','.nx5','.tmrw','.tk-streak','.remind','.spicy','#dist','.chal-vs','.chal-box','.inf-nudge','.result-share-row'];
+ // column 1: your result and how you compare, then share; column 2: what to play next; column 3: answers and league behind tabs
+ const order=['.hero','.pts','.chal-vs','.spicy','.tmrw','.tk-streak','.remind','#dist','.chal-box','.result-share-row'];
  const left=[...rs.children].slice(0,[...rs.children].indexOf(lb)).filter(e=>!e.matches('.quick-home-x'));
- left.sort((a,b)=>{const i=x=>{const k=order.findIndex(s=>x.matches(s));return k<0?order.length:k};return i(a)-i(b)});
- left.forEach(e=>L1.appendChild(e));
- const nAns=rs.querySelectorAll('.result-section .result-item, .result-nearly .result-item').length;
- R.innerHTML=`<div class="rsA-tabs" role="tablist"><button type="button" role="tab" class="on" data-t="lb" aria-selected="true">${L('League','Clasificación',"Classificação")}</button>${ans.length?`<button type="button" role="tab" data-t="ans" aria-selected="false">${L('Your answers','Tus respuestas',"Suas respostas")}</button>`:''}</div><div class="rsA-p" data-p="lb"></div><div class="rsA-p" data-p="ans" hidden></div>`;
+ const next=left.filter(e=>e.matches('.nx5,.inf-nudge'));
+ left.filter(e=>!next.includes(e)).sort((a,b)=>{const i=x=>{const k=order.findIndex(s=>x.matches(s));return k<0?order.length:k};return i(a)-i(b)}).forEach(e=>L1.appendChild(e));
+ if(next.length){M.innerHTML=`<div class="rsA-h">${L('PLAY NEXT','SIGUE JUGANDO',"JOGUE A SEGUIR")}</div>`;next.forEach(e=>M.appendChild(e))}
+ const mob=!matchMedia('(min-width:1100px)').matches,first=ans.length?'ans':'lb';
+ const tab=(t,txt)=>`<button type="button" role="tab" data-t="${t}" class="${!mob&&t===first?'on':''}" aria-selected="${!mob&&t===first}">${txt}<i aria-hidden="true">▾</i></button>`;
+ R.innerHTML=`<div class="rsA-tabs" role="tablist">${ans.length?tab('ans',L('Your answers','Tus respuestas',"Suas respostas")):''}${tab('lb',L('League','Clasificación',"Classificação"))}</div><div class="rsA-p" data-p="ans" ${!mob&&first==='ans'?'':'hidden'}></div><div class="rsA-p" data-p="lb" ${!mob&&first==='lb'?'':'hidden'}></div>`;
  R.querySelector('[data-p=lb]').appendChild(lb);ans.forEach(e=>R.querySelector('[data-p=ans]').appendChild(e));
- G.append(L1,R);rs.insertBefore(G,q('.result-home-row')||null);
- R.querySelectorAll('.rsA-tabs button').forEach(b=>b.onclick=()=>{R.querySelectorAll('.rsA-tabs button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});R.querySelectorAll('.rsA-p').forEach(p=>p.hidden=p.dataset.p!==b.dataset.t);
-  R.querySelectorAll('.off-view').forEach(x=>x.classList.remove('off-view'));track('result_tab',{tab:b.dataset.t})});
+ G.append(L1,...(next.length?[M]:[]),R);rs.insertBefore(G,q('.result-home-row')||null);
+ // on a phone the tabs start closed; tapping the open one folds it again
+ R.querySelectorAll('.rsA-tabs button').forEach(b=>b.onclick=()=>{const open=!b.classList.contains('on')||!matchMedia('(max-width:1099px)').matches;
+  R.querySelectorAll('.rsA-tabs button').forEach(x=>{const on=open&&x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});R.querySelectorAll('.rsA-p').forEach(p=>p.hidden=!open||p.dataset.p!==b.dataset.t);
+  R.querySelectorAll('.off-view').forEach(x=>x.classList.remove('off-view'));track('result_tab',{tab:b.dataset.t,open})});
  document.body.classList.add('rs-a')}
 function tomorrowCard(){
  const push=pushOK()&&Notification.permission!=='denied'&&!(pushEP()&&Notification.permission==='granted');
