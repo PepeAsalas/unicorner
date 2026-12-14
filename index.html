@@ -2090,6 +2090,20 @@ body.playing .topbar .tb-split .sound-toggle+.sound-toggle{border-left:0!importa
 .rsA .spicy{margin:0!important}.rsA .spicy-h{font-size:28px}
 .rsA .remind{padding:8px 12px!important}.rsA .remind span{font-size:13px}
 .rsA .result-share-row{margin:0!important}
+/* Your answers: five cards */
+.ab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:start}
+html body #screen .result-screen .ab-grid details.res.result-item{background:#fbf6e8!important;color:#1d1a2b;border:3px solid #1d1a2b!important;border-radius:0!important;box-shadow:0 4px 0 #1d1a2b!important;padding:0!important;margin:0!important}
+html body #screen .result-screen .ab-grid details.res.ab-on{transform:translateY(-3px);box-shadow:0 7px 0 #1d1a2b!important;outline:3px solid #f2c230;outline-offset:-6px}
+.ab-panel{margin-top:12px;background:#1d1a2b;border:3px solid #1d1a2b;box-shadow:0 4px 0 #0d0b18;padding:12px 14px;color:#fbf6e8}
+.ab-ph{font:400 19px/1.1 VT323,monospace;color:#d9d2bd;margin-bottom:4px}
+html body #screen .ab-grid details.result-item>summary{display:flex!important;flex-direction:column;align-items:stretch!important;gap:0;padding:0!important;list-style:none;cursor:pointer}
+.ab-grid summary::-webkit-details-marker{display:none}.ab-grid summary::after{display:none!important}
+.ab-top{display:flex;justify-content:space-between;gap:6px;padding:7px 10px 5px;border-bottom:3px solid #1d1a2b;font:400 19px/1 var(--px);text-transform:uppercase;color:#1d1a2b}
+.ab-q{padding:9px 10px 0;font:400 17px/1.05 VT323,monospace;color:#5b5070;min-height:62px}
+.ab-a{padding:6px 10px 10px;font:400 26px/.95 var(--px)!important;font-size:26px!important;color:#1d1a2b!important}.ab-a.miss{color:#c8473b!important}
+.ab-ft{display:flex;justify-content:space-between;align-items:center;padding:7px 10px 2px;border-top:2px dashed #c9bfa3}
+.ab-ft b{font:400 28px/1 var(--px)!important;font-size:28px!important;color:#1d1a2b!important}.ab-more{font:400 16px/1 VT323,monospace;color:#1d1a2b;text-decoration:underline}
+.ab-crowd{display:block;padding:2px 10px 9px;font:400 16px/1.1 VT323,monospace;color:#2f6b4a;min-height:1em}
 /* the comparison chart on cream */
 html body #screen .result-screen .rsA #dist{background:#fbf6e8!important;color:#1d1a2b!important}html body #screen .rsA #dist .mute{color:#5b5070!important}html body #screen .rsA #dist .dist-pct{color:#1d1a2b!important}html body #screen .rsA #dist .dist-pct b{color:#2f9a62!important}
 .rsA #dist .dh-col i{background:#c9bfa3}.rsA #dist .dh-col.me i{background:#f2c230;box-shadow:0 0 0 2px #1d1a2b}.rsA #dist .dh-col em{color:#1d1a2b}.rsA #dist .dist-axis{color:#5b5070}
@@ -3410,7 +3424,22 @@ function rsLayoutA(){const rs=document.querySelector('.result-screen');if(!rs||r
  share.forEach(e=>D.appendChild(e));
  const tab=(t,txt)=>`<button type="button" role="tab" data-t="${t}" aria-selected="false">${txt}<i aria-hidden="true">▾</i></button>`;
  R.innerHTML=`<div class="rsA-tabs" role="tablist">${tab('lb',L('League','Clasificación',"Classificação"))}${ans.length?tab('ans',L('Your answers','Tus respuestas',"Suas respostas")):''}</div><div class="rsA-p" data-p="ans" hidden></div><div class="rsA-p" data-p="lb" hidden></div>`;
- R.querySelector('[data-p=lb]').appendChild(lb);ans.forEach(e=>R.querySelector('[data-p=ans]').appendChild(e));
+ R.querySelector('[data-p=lb]').appendChild(lb);
+ // your answers as five cards in question order: Q number and level on a coloured strip, the answer, points, how many others said it
+ {const pane=R.querySelector('[data-p=ans]'),grid=document.createElement('div');grid.className='ab-grid';
+  const items=ans.flatMap(e=>[...e.querySelectorAll('details.result-item')]).sort((a,b)=>+a.dataset.ri-+b.dataset.ri);
+  items.forEach(d=>{const sm=d.querySelector('summary'),cp=sm.querySelector('.result-item-copy'),miss=d.classList.contains('result-miss');
+   const pts=+((sm.querySelector('.result-verdict b')||{}).textContent||'0').replace(/[^0-9]/g,''),em=cp.querySelector('em'),lab=(em&&em.firstChild?em.firstChild.textContent:'').replace(/!+$/,'').replace(/^¡/,'');
+   const col=miss?'#c8473b':(TCOL[pts]||'#cfd8e6');
+   sm.innerHTML=`<span class="ab-top" style="background:${col}${miss?';color:#fbf6e8':''}"><span>Q${+d.dataset.ri+1}</span><span>${esc(lab)}</span></span><span class="ab-q">${cp.querySelector('small').innerHTML}</span><b class="ab-a${miss?' miss':''}">${cp.querySelector('b').innerHTML}</b><span class="ab-ft"><b>+${pts}</b><span class="ab-more">${L('All answers','Todas',"Todas")} ▾</span></span><span class="ab-crowd"></span>`;
+   grid.appendChild(d)});
+  ans.forEach(e=>e.remove());const panel=document.createElement('div');panel.className='ab-panel';panel.hidden=true;pane.append(grid,panel);
+  // a card's full answer list opens in one panel under the row, so the cards never jump around
+  items.forEach(d=>d.querySelector('summary').addEventListener('click',e=>{e.preventDefault();const on=!d.classList.contains('ab-on');
+   items.forEach(x=>{x.classList.remove('ab-on');const m=x.querySelector('.ab-more');if(m)m.textContent=m.textContent.replace('▴','▾')});panel.innerHTML='';panel.hidden=!on;
+   if(on){d.classList.add('ab-on');const m=d.querySelector('.ab-more');if(m)m.textContent=m.textContent.replace('▾','▴');
+    panel.innerHTML=`<div class="ab-ph">Q${+d.dataset.ri+1} · ${d.querySelector('.ab-q').innerHTML}</div>`;[...d.children].filter(c=>c.tagName!=='SUMMARY').forEach(c=>panel.appendChild(c.cloneNode(true)));
+    track('result_answers_open',{q:+d.dataset.ri})}}))}
  // two columns on desktop: your result | what's next (games, Archive, league/answers)
  const C1=mk('rsA-c'),C2=mk('rsA-c');if(!mob&&next.length)L1.querySelectorAll(':scope>.tmrw,:scope>.tk-streak,:scope>.remind').forEach(e=>M.appendChild(e));C1.append(L1,D);C2.append(...(next.length?[M]:[]));G.append(C1,C2,R);/* league/answers: a full-width row under both columns */rs.insertBefore(G,q('.result-home-row')||null);
  // the tabs start closed; tapping the open one folds it again
@@ -4955,6 +4984,7 @@ window.ucCrowdShare=async()=>{try{const p=getPlayed();if(!p||p.remote||!Array.is
  const rows=await window.ucPubRpc('uc_pick_share',{p_day:amsterdamDay(),p_picks:mine.map(({q,a})=>({q,a}))});if(!Array.isArray(rows))return;
  mine.forEach((m,j)=>{const r=rows.find(x=>x.q===m.q)||rows[j];if(!r||!r.n)return;const n=+r.n,k=Math.max(1,+r.k);
   const it=document.querySelector(`details.result-item[data-ri="${m.i}"]`);if(!it||it.querySelector('.crowd-pct'))return;
+  const ab=it.querySelector('.ab-crowd');if(ab){const o=k-1;ab.textContent=o<1?crowdText(n,k):PT?(o===1?'Outro jogador disse o mesmo':`Outros ${o.toLocaleString('pt-BR')} jogadores disseram o mesmo`):ES?(o===1?'Otro jugador dijo lo mismo':`Otros ${o.toLocaleString('es-ES')} jugadores dijeron lo mismo`):(o===1?'1 other player said it too':`${o.toLocaleString('en-US')} other players said it too`)}
   const em=it.querySelector('.result-item-copy em');if(em)em.insertAdjacentHTML('beforeend',`<span class="crowd-pct">${esc(crowdText(n,k))}</span>`);
   const you=it.querySelector('.ans li.you');if(you)you.insertAdjacentHTML('beforeend',`<span class="crowd-you">${esc(crowdShort(n,k))}</span>`)});
  track('crowd_share_shown',{n:mine.length})}catch{}};
