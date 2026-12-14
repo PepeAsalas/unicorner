@@ -2078,7 +2078,7 @@ body.playing .topbar .tb-split .sound-toggle+.sound-toggle{border-left:0!importa
 .lp-title .uni-word{-webkit-text-stroke:0!important}
 
 /* end screen layout (see rsLayoutA): result, play next, then answers/league tabs */
-.rsA,.rsA-l,.rsA-m{display:grid;gap:14px;align-content:start;min-width:0}.rsA-l>*,.rsA-m>*{margin-top:0!important;margin-bottom:0!important}
+.rsA,.rsA-l,.rsA-d,.rsA-m{display:grid;gap:14px;align-content:start;min-width:0}.rsA-l>*,.rsA-d>*,.rsA-m>*{margin-top:0!important;margin-bottom:0!important}
 .rsA{gap:18px}
 .rsA-h{font:400 20px/1 var(--px);letter-spacing:.06em;color:#fbf6e8;margin:2px 0 -6px}
 .rsA-tabs{display:flex;border:3px solid #1d1a2b;box-shadow:0 4px 0 #1d1a2b;margin-bottom:12px}
@@ -2096,11 +2096,12 @@ body.playing .topbar .tb-split .sound-toggle+.sound-toggle{border-left:0!importa
 html body #screen .result-screen .rsA #dist{background:#fbf6e8!important;color:#1d1a2b!important}html body #screen .rsA #dist .mute{color:#5b5070!important}html body #screen .rsA #dist .dist-pct{color:#1d1a2b!important}html body #screen .rsA #dist .dist-pct b{color:#2f9a62!important}
 .rsA #dist .dh-col i{background:#c9bfa3}.rsA #dist .dh-col.me i{background:#f2c230;box-shadow:0 0 0 2px #1d1a2b}.rsA #dist .dh-col em{color:#1d1a2b}.rsA #dist .dist-axis{color:#5b5070}
 @media (min-width:1100px){
- body.results-view.rs-a .wrap{max-width:1240px!important}
- .rsA{grid-template-columns:minmax(0,1fr) minmax(0,.92fr) minmax(0,1.05fr);gap:22px;align-items:start}
+ body.results-view.rs-a .wrap{max-width:1180px!important}
+ /* top: your result beside the chart; below: play next beside answers/league */
+ .rsA{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-areas:"res dist" "next tabs";gap:22px 26px;align-items:start}
+ .rsA-l{grid-area:res}.rsA-d{grid-area:dist;margin-top:58px;align-self:end}.rsA-m{grid-area:next}.rsA-r{grid-area:tabs}
  .rsA-tabs button i{display:none}
- .rsA-r{padding-top:58px}
- html body #screen .rsA #dist .dist-hist{height:250px}
+ html body #screen .rsA #dist .dist-hist{height:92px;margin-top:22px}
  .rsA-r details.result-item summary{padding:8px 0!important}
  .rsA-r .result-list{gap:8px!important}
 }
@@ -3376,21 +3377,23 @@ function firstGameAB(){if(!firstGame()||document.body.classList.contains('inf-mo
 // the league and your answers as two tabs on the right. Phones get the same order in one column.
 function rsLayoutA(){const rs=document.querySelector('.result-screen');if(!rs||rs.querySelector('.rsA'))return;
  const q=s=>rs.querySelector(':scope>'+s),lb=q('#compete-results');if(!lb)return;
- const mk=c=>{const e=document.createElement('div');e.className=c;return e},G=mk('rsA'),L1=mk('rsA-l'),M=mk('rsA-m'),R=mk('rsA-r');
+ const mk=c=>{const e=document.createElement('div');e.className=c;return e},G=mk('rsA'),L1=mk('rsA-l'),D=mk('rsA-d'),M=mk('rsA-m'),R=mk('rsA-r');
  const ans=[q('.result-section'),q('.result-nearly')].filter(Boolean);
- // column 1: your result and how you compare, then share; column 2: what to play next; column 3: answers and league behind tabs
- const order=['.hero','.pts','.chal-vs','.spicy','.tmrw','.tk-streak','.remind','#dist','.chal-box','.result-share-row'];
+ // your result | how you compare (+ share) | what to play next | answers and league behind tabs
+ const order=['.hero','.pts','.chal-vs','.spicy','.tmrw','.tk-streak','.remind'];
  const left=[...rs.children].slice(0,[...rs.children].indexOf(lb)).filter(e=>!e.matches('.quick-home-x'));
- const next=left.filter(e=>e.matches('.nx5,.inf-nudge'));
- left.filter(e=>!next.includes(e)).sort((a,b)=>{const i=x=>{const k=order.findIndex(s=>x.matches(s));return k<0?order.length:k};return i(a)-i(b)}).forEach(e=>L1.appendChild(e));
- if(next.length){M.innerHTML=`<div class="rsA-h">${L('PLAY NEXT','SIGUE JUGANDO',"JOGUE A SEGUIR")}</div>`;next.forEach(e=>M.appendChild(e))}
+ const pick=sel=>left.filter(e=>e.matches(sel));
+ const next=pick('.nx5,.inf-nudge'),share=pick('.chal-box,.result-share-row'),dist=pick('#dist');
+ left.filter(e=>!next.includes(e)&&!share.includes(e)&&!dist.includes(e)).sort((a,b)=>{const i=x=>{const k=order.findIndex(s=>x.matches(s));return k<0?order.length:k};return i(a)-i(b)}).forEach(e=>L1.appendChild(e));
  const mob=!matchMedia('(min-width:1100px)').matches,first=ans.length?'ans':'lb';
+ dist.forEach(e=>D.appendChild(e));
+ if(next.length){M.innerHTML=`<div class="rsA-h">${L('PLAY NEXT','SIGUE JUGANDO',"JOGUE A SEGUIR")}</div>`;next.forEach(e=>M.appendChild(e))}
+ // phone: share right under the chart; desktop: under the games, so the two lower columns sit side by side
+ share.forEach(e=>(mob||!next.length?D:M).appendChild(e));
  const tab=(t,txt)=>`<button type="button" role="tab" data-t="${t}" class="${!mob&&t===first?'on':''}" aria-selected="${!mob&&t===first}">${txt}<i aria-hidden="true">▾</i></button>`;
  R.innerHTML=`<div class="rsA-tabs" role="tablist">${ans.length?tab('ans',L('Your answers','Tus respuestas',"Suas respostas")):''}${tab('lb',L('League','Clasificación',"Classificação"))}</div><div class="rsA-p" data-p="ans" ${!mob&&first==='ans'?'':'hidden'}></div><div class="rsA-p" data-p="lb" ${!mob&&first==='lb'?'':'hidden'}></div>`;
  R.querySelector('[data-p=lb]').appendChild(lb);ans.forEach(e=>R.querySelector('[data-p=ans]').appendChild(e));
- // desktop: the share buttons sit under the games so the first two columns end level
- if(!mob&&next.length)L1.querySelectorAll(':scope>.chal-box,:scope>.result-share-row,:scope>.tmrw,:scope>.tk-streak,:scope>.remind').forEach(e=>M.appendChild(e));
- G.append(L1,...(next.length?[M]:[]),R);rs.insertBefore(G,q('.result-home-row')||null);
+ G.append(L1,D,...(next.length?[M]:[]),R);rs.insertBefore(G,q('.result-home-row')||null);
  // on a phone the tabs start closed; tapping the open one folds it again
  R.querySelectorAll('.rsA-tabs button').forEach(b=>b.onclick=()=>{const open=!b.classList.contains('on')||!matchMedia('(max-width:1099px)').matches;
   R.querySelectorAll('.rsA-tabs button').forEach(x=>{const on=open&&x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});R.querySelectorAll('.rsA-p').forEach(p=>p.hidden=!open||p.dataset.p!==b.dataset.t);
