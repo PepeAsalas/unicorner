@@ -2116,8 +2116,10 @@ html body #screen .result-screen .rsA #dist{background:#fbf6e8!important;color:#
  .rsA-me .motm{position:absolute;top:10px;right:12px;margin:0}
  .rsA-me .motm{position:absolute;top:10px;right:12px;margin:0}
  html body #screen .rsA #dist .dist-hist{height:120px;margin-top:24px}
+ .rsA-r{grid-column:1/-1}
  .rsA-r details.result-item summary{padding:8px 0!important}
- .rsA-r .result-list{gap:8px!important}
+ .rsA-r .result-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px!important;align-items:start}
+ .rsA-tabs{max-width:560px;margin-left:auto;margin-right:auto}
 }
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9034426912596924" crossorigin="anonymous"></script>
 <style id="horacio-games">/* Horacio's games: Rosco + Millions in one panel beside the daily game; Horacio stands in the left strip */
@@ -3410,7 +3412,7 @@ function rsLayoutA(){const rs=document.querySelector('.result-screen');if(!rs||r
  R.innerHTML=`<div class="rsA-tabs" role="tablist">${tab('lb',L('League','Clasificación',"Classificação"))}${ans.length?tab('ans',L('Your answers','Tus respuestas',"Suas respostas")):''}</div><div class="rsA-p" data-p="ans" hidden></div><div class="rsA-p" data-p="lb" hidden></div>`;
  R.querySelector('[data-p=lb]').appendChild(lb);ans.forEach(e=>R.querySelector('[data-p=ans]').appendChild(e));
  // two columns on desktop: your result | what's next (games, Archive, league/answers)
- const C1=mk('rsA-c'),C2=mk('rsA-c');if(!mob&&next.length)L1.querySelectorAll(':scope>.tmrw,:scope>.tk-streak,:scope>.remind').forEach(e=>M.appendChild(e));C1.append(L1,D);C2.append(...(next.length?[M]:[]),R);G.append(C1,C2);rs.insertBefore(G,q('.result-home-row')||null);
+ const C1=mk('rsA-c'),C2=mk('rsA-c');if(!mob&&next.length)L1.querySelectorAll(':scope>.tmrw,:scope>.tk-streak,:scope>.remind').forEach(e=>M.appendChild(e));C1.append(L1,D);C2.append(...(next.length?[M]:[]));G.append(C1,C2,R);/* league/answers: a full-width row under both columns */rs.insertBefore(G,q('.result-home-row')||null);
  // the tabs start closed; tapping the open one folds it again
  R.querySelectorAll('.rsA-tabs button').forEach(b=>b.onclick=()=>{const open=!b.classList.contains('on');
   R.querySelectorAll('.rsA-tabs button').forEach(x=>{const on=open&&x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});R.querySelectorAll('.rsA-p').forEach(p=>p.hidden=!open||p.dataset.p!==b.dataset.t);
