@@ -2076,7 +2076,7 @@ body.playing .topbar .tb-split .sound-toggle+.sound-toggle{border-left:0!importa
 .lp-title .uni-word{-webkit-text-stroke:0!important}
 
 /* end screen layout (see rsLayoutA): result, play next, then answers/league tabs */
-.rsA,.rsA-l,.rsA-d,.rsA-m{display:grid;gap:14px;align-content:start;min-width:0}.rsA-l>*,.rsA-d>*,.rsA-m>*{margin-top:0!important;margin-bottom:0!important}
+.rsA,.rsA-c,.rsA-l,.rsA-d,.rsA-m{display:grid;gap:14px;align-content:start;min-width:0}.rsA-l>*,.rsA-d>*,.rsA-m>*{margin-top:0!important;margin-bottom:0!important}
 .rsA{gap:18px}
 .rsA-h{font:400 20px/1 var(--px);letter-spacing:.06em;color:#fbf6e8;margin:2px 0 -6px}
 .rsA-tabs{display:flex;border:3px solid #1d1a2b;box-shadow:0 4px 0 #1d1a2b;margin-bottom:12px}
@@ -2095,11 +2095,13 @@ html body #screen .result-screen .rsA #dist{background:#fbf6e8!important;color:#
 .rsA #dist .dh-col i{background:#c9bfa3}.rsA #dist .dh-col.me i{background:#f2c230;box-shadow:0 0 0 2px #1d1a2b}.rsA #dist .dh-col em{color:#1d1a2b}.rsA #dist .dist-axis{color:#5b5070}
 @media (min-width:1100px){
  body.results-view.rs-a .wrap{max-width:1180px!important}
- /* top: your result beside the chart; below: play next beside answers/league */
- .rsA{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-areas:"res dist" "next tabs";gap:22px 26px;align-items:start}
- .rsA-l{grid-area:res}.rsA-d{grid-area:dist;margin-top:58px;align-self:end}.rsA-m{grid-area:next}.rsA-r{grid-area:tabs}
- .rsA-tabs button i{display:none}
- html body #screen .rsA #dist .dist-hist{height:92px;margin-top:22px}
+ .rsA{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+ .rsA-c{gap:14px}
+ .rsA-c+.rsA-c{padding-top:58px}
+ /* your score in one cream card with the unicorn */
+ .rsA-me{background:#fbf6e8;border:3px solid #1d1a2b;box-shadow:0 4px 0 #1d1a2b;padding:14px 18px;gap:8px}
+ html body #screen .rsA-me .mute{color:#5b5070!important;opacity:1!important}.rsA-me .pts{color:#1d1a2b!important;margin:0!important;font-size:26px!important}
+ html body #screen .rsA #dist .dist-hist{height:120px;margin-top:24px}
  .rsA-r details.result-item summary{padding:8px 0!important}
  .rsA-r .result-list{gap:8px!important}
 }
@@ -3383,17 +3385,18 @@ function rsLayoutA(){const rs=document.querySelector('.result-screen');if(!rs||r
  const pick=sel=>left.filter(e=>e.matches(sel));
  const next=pick('.nx5,.inf-nudge'),share=pick('.chal-box,.result-share-row'),dist=pick('#dist');
  left.filter(e=>!next.includes(e)&&!share.includes(e)&&!dist.includes(e)).sort((a,b)=>{const i=x=>{const k=order.findIndex(s=>x.matches(s));return k<0?order.length:k};return i(a)-i(b)}).forEach(e=>L1.appendChild(e));
- const mob=!matchMedia('(min-width:1100px)').matches,first=ans.length?'ans':'lb';
+ const me=mk('rsA-me');[L1.querySelector(':scope>.hero'),L1.querySelector(':scope>.pts')].filter(Boolean).forEach(e=>me.appendChild(e));L1.prepend(me);
+ const mob=!matchMedia('(min-width:1100px)').matches,first='lb';
  dist.forEach(e=>D.appendChild(e));
  if(next.length){M.innerHTML=`<div class="rsA-h">${L('PLAY NEXT','SIGUE JUGANDO',"JOGUE A SEGUIR")}</div>`;next.forEach(e=>M.appendChild(e))}
- // phone: share right under the chart; desktop: under the games, so the two lower columns sit side by side
- share.forEach(e=>(mob||!next.length?D:M).appendChild(e));
- const tab=(t,txt)=>`<button type="button" role="tab" data-t="${t}" class="${!mob&&t===first?'on':''}" aria-selected="${!mob&&t===first}">${txt}<i aria-hidden="true">▾</i></button>`;
- R.innerHTML=`<div class="rsA-tabs" role="tablist">${ans.length?tab('ans',L('Your answers','Tus respuestas',"Suas respostas")):''}${tab('lb',L('League','Clasificación',"Classificação"))}</div><div class="rsA-p" data-p="ans" ${!mob&&first==='ans'?'':'hidden'}></div><div class="rsA-p" data-p="lb" ${!mob&&first==='lb'?'':'hidden'}></div>`;
+ share.forEach(e=>D.appendChild(e));
+ const tab=(t,txt)=>`<button type="button" role="tab" data-t="${t}" aria-selected="false">${txt}<i aria-hidden="true">▾</i></button>`;
+ R.innerHTML=`<div class="rsA-tabs" role="tablist">${tab('lb',L('League','Clasificación',"Classificação"))}${ans.length?tab('ans',L('Your answers','Tus respuestas',"Suas respostas")):''}</div><div class="rsA-p" data-p="ans" hidden></div><div class="rsA-p" data-p="lb" hidden></div>`;
  R.querySelector('[data-p=lb]').appendChild(lb);ans.forEach(e=>R.querySelector('[data-p=ans]').appendChild(e));
- G.append(L1,D,...(next.length?[M]:[]),R);rs.insertBefore(G,q('.result-home-row')||null);
- // on a phone the tabs start closed; tapping the open one folds it again
- R.querySelectorAll('.rsA-tabs button').forEach(b=>b.onclick=()=>{const open=!b.classList.contains('on')||!matchMedia('(max-width:1099px)').matches;
+ // two columns on desktop: your result | what's next (games, Archive, league/answers)
+ const C1=mk('rsA-c'),C2=mk('rsA-c');if(!mob&&next.length)L1.querySelectorAll(':scope>.tmrw,:scope>.tk-streak,:scope>.remind').forEach(e=>M.appendChild(e));C1.append(L1,D);C2.append(...(next.length?[M]:[]),R);G.append(C1,C2);rs.insertBefore(G,q('.result-home-row')||null);
+ // the tabs start closed; tapping the open one folds it again
+ R.querySelectorAll('.rsA-tabs button').forEach(b=>b.onclick=()=>{const open=!b.classList.contains('on');
   R.querySelectorAll('.rsA-tabs button').forEach(x=>{const on=open&&x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});R.querySelectorAll('.rsA-p').forEach(p=>p.hidden=!open||p.dataset.p!==b.dataset.t);
   R.querySelectorAll('.off-view').forEach(x=>x.classList.remove('off-view'));track('result_tab',{tab:b.dataset.t,open})});
  document.body.classList.add('rs-a')}
