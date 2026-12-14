@@ -56,7 +56,7 @@ LANG = {'en': 'en', 'es': 'es', 'pt': 'pt-BR'}
 T = {  # interface text
     'en': dict(show='Show the {n} answers', play="Play today's football quiz ▶", play2='Play ▶', bar='Think you know ball? Five new questions every day.',
                tag='free daily football quiz ▶ play now', more='More football quizzes', back='Back to Unicorner',
-               hub_title='Football Quiz – Free Daily Football Trivia | Unicorner',
+               hub_title='Football Quiz Questions Today: 5 Free Questions | Unicorner',
                hub_desc='Free football quiz, new every day: name a player, club or country, and the rarer your answer, the more it scores. Plus Rosco and Millions. No sign-up.',
                hub_h1='Football Quiz', hub_lead='A free football quiz that changes every day. Five questions, 30 seconds each, and you can name <b>any</b> right answer: the rarer it is, the more it scores. No sign-up, no app needed.',
                games='Today\'s football quizzes', samples='Try five questions', topics='Football quizzes by topic', faq='Questions',
