@@ -1,0 +1,73 @@
+<!doctype html><html><head><meta charset="utf-8"><title>End screen desktop ideas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=VT323&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#2b6b3a url(/bg/pat-mowed-stripes-tall.webp);font-family:VT323,monospace;color:#1d1a2b;padding:24px;display:grid;gap:40px;justify-content:center}
+.lab{font:400 34px/1 "Jersey 10";color:#fbf6e8;text-shadow:0 3px 0 #1d1a2b;margin:0 0 12px}.note{color:#fbf6e8;font-size:22px;text-shadow:0 2px 0 #1d1a2b;margin:10px 0 0;max-width:1180px}
+.scr{width:1180px;background:#1f448f;border:3px solid #1d1a2b;box-shadow:0 6px 0 #1d1a2b;padding:22px;display:grid;gap:22px;position:relative}
+.x{position:absolute;top:14px;right:14px;width:44px;height:44px;border:3px solid #fbf6e8;background:#1d1a2b;color:#fbf6e8;font:400 30px/38px "Jersey 10";text-align:center}
+.box{background:#fbf6e8;border:3px solid #1d1a2b;box-shadow:0 4px 0 #1d1a2b}
+.btn{background:#f2c230;border:3px solid #1d1a2b;box-shadow:0 4px 0 #1d1a2b;font:400 24px/1 "Jersey 10";padding:13px 16px;text-align:center;white-space:nowrap}.btn.s{background:#c9a8ff}
+.digits{display:flex;gap:6px}.digits span{width:58px;height:84px;background:#1d1a2b;border:3px solid #0d0b18;color:#f2c230;font:400 64px/84px "Jersey 10";text-align:center}
+.hist{display:flex;align-items:flex-end;gap:4px;height:110px}.hist i{flex:1;background:#c9bfa3}.hist i.me{background:#f2c230;outline:2px solid #1d1a2b;position:relative}.hist i.me::after{content:"YOU";position:absolute;top:-20px;left:50%;transform:translateX(-50%);font:400 16px/1 "Jersey 10"}
+.axis{display:flex;justify-content:space-between;color:#5b5070;font-size:17px;margin-top:3px}
+.streak{display:flex;align-items:center;gap:10px;background:#1d1a2b;color:#fbf6e8;border:3px solid #0d0b18;padding:8px 12px;font-size:20px}.streak b{color:#f2c230;font-weight:400}
+.h{font:400 22px/1 "Jersey 10";color:#fbf6e8;letter-spacing:.06em}
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.t{background:#fbf6e8;border:3px solid #1d1a2b;box-shadow:0 4px 0 #1d1a2b;display:flex;flex-direction:column;position:relative}
+.t .art{height:120px;display:flex;align-items:flex-end;justify-content:center;border-bottom:3px solid #1d1a2b;overflow:hidden}.t .art img{height:116px;image-rendering:pixelated;margin-bottom:-2px}
+.t .i{padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}.t b{font:400 28px/.9 "Jersey 10";font-weight:400;display:block}.t small{font-size:17px;color:#5b5070}
+.go{background:#f2c230;border:3px solid #1d1a2b;box-shadow:0 3px 0 #1d1a2b;font:400 20px/1 "Jersey 10";padding:6px 12px}
+.done{position:absolute;top:8px;right:8px;background:#2f9a62;color:#fbf6e8;border:2px solid #1d1a2b;font:400 16px/1 "Jersey 10";padding:3px 6px}
+.t.arc{background:linear-gradient(#2a1650,#3b1f78);color:#fbf6e8}.t.arc .art{background:radial-gradient(circle at 50% 60%,#5a34b0,#2a1650);align-items:center}.t.arc .art span{width:80px;height:80px;border-radius:50%;background:#f2c230;border:3px solid #1d1a2b;color:#1d1a2b;font:400 64px/74px "Jersey 10";text-align:center}.t.arc small{color:#d6c8ff}
+/* tabs */
+.tabs{display:flex;border:3px solid #1d1a2b;box-shadow:0 4px 0 #1d1a2b}.tabs span{flex:1;text-align:center;font:400 24px/1 "Jersey 10";padding:12px;background:#fbf6e8}.tabs span+span{border-left:3px solid #1d1a2b}
+/* A: scoreboard band */
+.band{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;padding:18px 22px;background:#fbf6e8;border:3px solid #1d1a2b;box-shadow:0 5px 0 #1d1a2b}
+.band .me{display:flex;gap:16px;align-items:center}.band .me img{width:96px;image-rendering:pixelated}
+.band .lv{font:400 28px/.9 "Jersey 10";margin-top:8px}
+.band .cmp h3{margin:0 0 4px;font:400 32px/.9 "Jersey 10";font-weight:400}.band .cmp h3 em{font-style:normal;color:#2f9a62}.band .cmp p{margin:0 0 10px;color:#5b5070;font-size:18px}
+.band .sh{display:grid;gap:10px;width:220px}
+/* B: centered */
+.cen{width:600px;margin:0 auto 0 calc((100% - 340px - 600px)/2);display:grid;gap:16px}
+.hero2{display:flex;justify-content:center;gap:16px;align-items:center;color:#fbf6e8}.hero2 .lv{font:400 30px/1 "Jersey 10"}
+.drawer{position:absolute;top:0;right:0;bottom:0;width:340px;background:#fbf6e8;border-left:3px solid #1d1a2b;box-shadow:-6px 0 0 rgba(0,0,0,.25);padding:16px;display:grid;gap:8px;align-content:start}
+.pill{position:absolute;right:0;top:220px;display:grid;gap:8px}.pill span{writing-mode:vertical-rl;background:#f2c230;border:3px solid #1d1a2b;border-right:0;font:400 22px/1 "Jersey 10";padding:14px 8px}
+.lb{display:grid;grid-template-columns:34px 1fr auto;font-size:20px;padding:4px 0;border-bottom:1px dashed #c9bfa3}.lb.me{background:#f2c230;padding:4px}
+.tiles3{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.tiles3 .t .art{height:86px}.tiles3 .t .art img{height:84px}.tiles3 .t b{font-size:22px}.tiles3 .t .i{padding:7px 8px;display:block}.tiles3 .go{display:inline-block;margin-top:6px;font-size:17px;padding:4px 9px}
+</style></head><body>
+<script>
+const H=[4,5,10,16,30,22,40,42,46,30,34,18,14,9,6,3,3,2,2,2];const ME=5;
+const hist=()=>'<div class="hist">'+H.map((h,i)=>`<i ${i===ME?'class="me"':''} style="height:${h*2}%"></i>`).join('')+'</div><div class="axis"><span>0</span><span>250</span><span>500</span></div>';
+const digits='<div class="digits"><span>1</span><span>3</span><span>0</span></div>';
+const G=[['Rosco','24 letters','#1d4486','/rosco/host/think.png'],['Stable Hand','Football blackjack','#2f9a62','/blackjack/art/horacio-deal.png'],['Millions','Start with 1,000,000','#c8473b','/rosco/host/happy-talk.png',1]];
+const tiles=cls=>`<div class="${cls}">${G.map(g=>`<div class="t">${g[4]?'<span class="done">✓ 250k</span>':''}<div class="art" style="background:${g[2]}"><img src="${g[3]}"></div><div class="i"><div><b>${g[0]}</b><small>${g[1]}</small></div>${g[4]?'':'<span class="go">Play</span>'}</div></div>`).join('')}<div class="t arc"><div class="art"><span>∞</span></div><div class="i"><div><b>Archive</b><small>Every past game</small></div><span class="go" style="background:#fbf6e8;color:#1d1a2b">Open</span></div></div></div>`;
+const streak='<div class="streak">🔥 <span><b>2-day streak!</b> Back tomorrow to make it 3</span></div>';
+document.write(`
+<div><p class="lab">C · Scoreboard band + games shelf</p><div class="scr"><span class="x">×</span>
+ <div style="height:30px"></div>
+ <div class="band"><div class="me"><img src="/icons/unicorn.png" style="width:84px"><div><small style="font-size:18px;color:#5b5070">Final whistle</small>${digits}<div class="lv">Second tier</div></div></div>
+  <div class="cmp"><h3>Better than <em>20%</em> of players</h3><p>830 players today · average 200</p>${hist()}</div>
+  <div class="sh"><div class="btn">⇨ Challenge a friend</div><div class="btn s">Copy result</div>${streak.replace('Back tomorrow to make it 3','')}</div></div>
+ <div class="h">PLAY NEXT</div>${tiles('tiles')}
+ <div class="tabs"><span>Your answers ▾</span><span>League ▾</span></div>
+ <div style="text-align:center"><span class="btn" style="background:#fbf6e8;font-size:20px">Back to home</span></div>
+</div><p class="note">Three horizontal bands, all full width so nothing hangs. 1) Your result: score, chart and share in one scoreboard strip. 2) Play next as four big tiles (Archive is the fourth). 3) Answers and League folded into one bar, opening full width below.</p></div>
+
+<div><p class="lab">D · Centered column + side drawer</p><div class="scr" style="min-height:820px;padding-right:60px">
+ <div class="cen">
+  <div class="hero2"><img src="/icons/unicorn.png" style="width:80px"><div><div style="font-size:20px">Final whistle</div>${digits}</div><div class="lv">Second<br>tier</div></div>
+  ${streak}
+  <div class="box" style="padding:14px 16px"><h3 style="margin:0;font:400 30px/.9 'Jersey 10';font-weight:400">Better than <span style="color:#2f9a62">20%</span> of players</h3><p style="margin:4px 0 12px;color:#5b5070;font-size:18px">830 players today · average 200</p>${hist()}</div>
+  <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:12px"><div class="btn">⇨ Challenge a friend · beat 130</div><div class="btn s">Copy result</div></div>
+  <div class="h">PLAY NEXT</div>${tiles('tiles3')}
+  <div style="text-align:center;color:#fbf6e8;font:400 20px 'Jersey 10';text-decoration:underline">Back to home</div>
+ </div>
+ <div class="drawer"><div class="tabs"><span style="background:#f2c230">Your answers</span><span>League</span></div>
+  ${[['Le Havre','+100 · SCREAMER'],['Germany','+10'],['Deportivo La Coruña','+10'],['Pelé','+10'],['No answer','+0']].map(a=>`<div class="lb" style="grid-template-columns:1fr auto"><span style="font:400 22px 'Jersey 10'">${a[0]}</span><span>${a[1]}</span></div>`).join('')}
+  <div style="height:10px"></div><div style="font:400 22px 'Jersey 10'">League</div>
+  ${[[1,'THEGOAT',460],[2,'MBAPPE21',460],[3,'BRF_1871',440]].map(r=>`<div class="lb"><span>${r[0]}</span><span>${r[1]}</span><span>${r[2]}</span></div>`).join('')}<div class="lb me"><span>612</span><span>YOU</span><span>130</span></div>
+ </div>
+</div><p class="note">The page becomes one calm centered column (like the phone, but wider) for your result, share and the next games. Answers and League live in a side panel on the right, always there but out of the way.</p></div>
+`)
+</script></body></html>
