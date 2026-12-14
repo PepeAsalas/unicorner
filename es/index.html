@@ -2101,8 +2101,19 @@ html body #screen .result-screen .rsA #dist{background:#fbf6e8!important;color:#
  .rsA-c{gap:14px}
  .rsA-c+.rsA-c{padding-top:58px}
  /* your score in one cream card with the unicorn */
- .rsA-me{background:#fbf6e8;border:3px solid #1d1a2b;box-shadow:0 4px 0 #1d1a2b;padding:14px 18px;gap:8px}
- html body #screen .rsA-me .mute{color:#5b5070!important;opacity:1!important}.rsA-me .pts{color:#1d1a2b!important;margin:0!important;font-size:26px!important}
+ /* scoreboard card: centred score, level tag, the unicorn standing on a strip of grass */
+ .rsA-me{position:relative;overflow:hidden;background:#fbf6e8;border:3px solid #1d1a2b;box-shadow:0 4px 0 #1d1a2b;padding:16px 18px 62px;gap:10px;justify-items:center;text-align:center}
+ .rsA-me::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40px;background:repeating-linear-gradient(90deg,#2f9a62 0 44px,#38a86c 44px 88px);border-top:3px solid #1d1a2b}
+ .rsA-me .hero{display:block;position:static}
+ .rsA-me .hero>div:not(.motm){display:grid;justify-items:center;gap:4px}
+ html body #screen .rsA-me .mute{color:#5b5070!important;opacity:1!important;font-size:20px}
+ .rsA-me .big-sprite{position:absolute;left:18px;bottom:36px;width:176px;height:136px;z-index:1}
+ .rsA-me #fs{gap:2px;justify-content:center}
+ .rsA-me .sb-digit{background:none!important;border:0!important;box-shadow:none!important;width:auto;aspect-ratio:auto;font-size:220px}
+ .rsA-me .sb-digit::before,.rsA-me .sb-digit::after{display:none}
+ .rsA-me .sb-digit .num{color:#1d1a2b!important;line-height:.8}
+ html body #screen .rsA-me .pts{display:inline-block;background:#1d1a2b;color:#f2c230!important;margin:0!important;padding:6px 12px 4px;font-size:22px!important;letter-spacing:.06em;text-transform:uppercase;text-shadow:none!important;-webkit-text-stroke:0!important}
+ .rsA-me .motm{position:absolute;top:10px;right:12px;margin:0}
  html body #screen .rsA #dist .dist-hist{height:120px;margin-top:24px}
  .rsA-r details.result-item summary{padding:8px 0!important}
  .rsA-r .result-list{gap:8px!important}
@@ -3387,7 +3398,7 @@ function rsLayoutA(){const rs=document.querySelector('.result-screen');if(!rs||r
  const pick=sel=>left.filter(e=>e.matches(sel));
  const next=pick('.nx5,.inf-nudge'),share=pick('.chal-box,.result-share-row'),dist=pick('#dist');
  left.filter(e=>!next.includes(e)&&!share.includes(e)&&!dist.includes(e)).sort((a,b)=>{const i=x=>{const k=order.findIndex(s=>x.matches(s));return k<0?order.length:k};return i(a)-i(b)}).forEach(e=>L1.appendChild(e));
- const me=mk('rsA-me');[L1.querySelector(':scope>.hero'),L1.querySelector(':scope>.pts')].filter(Boolean).forEach(e=>me.appendChild(e));L1.prepend(me);
+ const me=mk('rsA-me');if(matchMedia('(min-width:1100px)').matches){const pt=L1.querySelector(':scope>.pts');if(pt)pt.textContent=pt.textContent.replace(/^[^:]*:\s*/,'')}[L1.querySelector(':scope>.hero'),L1.querySelector(':scope>.pts')].filter(Boolean).forEach(e=>me.appendChild(e));L1.prepend(me);
  const mob=!matchMedia('(min-width:1100px)').matches,first='lb';
  dist.forEach(e=>D.appendChild(e));
  if(next.length){M.innerHTML=`<div class="rsA-h">${L('PLAY NEXT','SIGUE JUGANDO',"JOGUE A SEGUIR")}</div>`;next.forEach(e=>M.appendChild(e))}
