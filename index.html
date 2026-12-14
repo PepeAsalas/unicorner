@@ -2099,18 +2099,19 @@ html body #screen .result-screen .rsA #dist{background:#fbf6e8!important;color:#
  .rsA-c{gap:14px}
  .rsA-c+.rsA-c{padding-top:58px}
  /* your score in one cream card with the unicorn */
- /* scoreboard card: centred score, level tag, the unicorn standing on a strip of grass */
- .rsA-me{position:relative;overflow:hidden;background:#fbf6e8;border:3px solid #1d1a2b;box-shadow:0 4px 0 #1d1a2b;padding:16px 18px 62px;gap:10px;justify-items:center;text-align:center}
- .rsA-me::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40px;background:repeating-linear-gradient(90deg,#2f9a62 0 44px,#38a86c 44px 88px);border-top:3px solid #1d1a2b}
- .rsA-me .hero{display:block;position:static}
- .rsA-me .hero>div:not(.motm){display:grid;justify-items:center;gap:4px}
+ /* score card: the unicorn beside one big number and the level tag */
+ .rsA-me{position:relative;background:#fbf6e8;border:3px solid #1d1a2b;box-shadow:0 4px 0 #1d1a2b;padding:16px 20px}
+ .rsA-me .hero{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:18px;align-items:center;position:static}
+ .rsA-me .big-sprite{grid-row:1/3;width:168px;height:130px}
+ .rsA-me .hero>div:not(.motm){display:grid;justify-items:start;gap:2px}
  html body #screen .rsA-me .mute{color:#5b5070!important;opacity:1!important;font-size:20px}
- .rsA-me .big-sprite{position:absolute;left:18px;bottom:36px;width:176px;height:136px;z-index:1}
- .rsA-me #fs{gap:2px;justify-content:center}
- .rsA-me .sb-digit{background:none!important;border:0!important;box-shadow:none!important;width:auto;aspect-ratio:auto;font-size:220px}
+ .rsA-me #fs{gap:0;justify-content:flex-start;align-items:baseline}
+ .rsA-me #fs::after{content:"/500";font:400 34px/1 var(--px);color:#8a8070;margin-left:6px;-webkit-text-stroke:0;text-shadow:none}
+ .rsA-me .sb-digit{background:none!important;border:0!important;box-shadow:none!important;width:auto;aspect-ratio:auto;font-size:170px}
  .rsA-me .sb-digit::before,.rsA-me .sb-digit::after{display:none}
  .rsA-me .sb-digit .num{color:#1d1a2b!important;line-height:.8}
- html body #screen .rsA-me .pts{display:inline-block;background:#1d1a2b;color:#f2c230!important;margin:0!important;padding:6px 12px 4px;font-size:22px!important;letter-spacing:.06em;text-transform:uppercase;text-shadow:none!important;-webkit-text-stroke:0!important}
+ html body #screen .rsA-me .pts{position:absolute;left:206px;bottom:18px;display:inline-block;background:#f2c230;border:2px solid #1d1a2b;color:#1d1a2b!important;margin:0!important;padding:5px 9px 3px;font-size:20px!important;letter-spacing:.06em;text-transform:uppercase;text-shadow:none!important;-webkit-text-stroke:0!important}
+ .rsA-me{padding-bottom:56px}
  .rsA-me .motm{position:absolute;top:10px;right:12px;margin:0}
  html body #screen .rsA #dist .dist-hist{height:120px;margin-top:24px}
  .rsA-r details.result-item summary{padding:8px 0!important}
