@@ -21,10 +21,15 @@ import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 
 // tokens starting "EAA" are Facebook-login (system-user) tokens and go to graph.facebook.com with the account ID;
 // Instagram-login tokens ("IG…") go to graph.instagram.com and work with "me"
-const FB_TOKEN = (Deno.env.get("IG_TOKEN") || "").startsWith("EAA");
-const IG_USER_ID = FB_TOKEN ? (Deno.env.get("IG_USER_ID") || "") : "";
-const IG = FB_TOKEN ? "https://graph.facebook.com/v23.0" : "https://graph.instagram.com/v27.0";
-const ME = IG_USER_ID || "me";
+// Two accounts: main (IG_TOKEN / IG_USER_ID) and the Spanish one @unicorner_es (IG_TOKEN_ES / IG_USER_ID_ES, skipped while unset).
+// Each gets its own allowances; the reply language comes from the video (bot/reel-answers.json "lang").
+const ACCOUNTS = [
+  { name: "main", token: Deno.env.get("IG_TOKEN") || "", user: Deno.env.get("IG_USER_ID") || "" },
+  { name: "es", token: Deno.env.get("IG_TOKEN_ES") || "", user: Deno.env.get("IG_USER_ID_ES") || "" },
+];
+let ACC = ACCOUNTS[0], FB_TOKEN = false, IG_USER_ID = "", IG = "", ME = "me";
+const useAccount = (a: any) => { ACC = a; FB_TOKEN = a.token.startsWith("EAA"); IG_USER_ID = FB_TOKEN ? a.user : ""; IG = FB_TOKEN ? "https://graph.facebook.com/v23.0" : "https://graph.instagram.com/v27.0"; ME = IG_USER_ID || "me" };
+useAccount(ACCOUNTS[0]);
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 const DRY = Deno.env.get("DRY_RUN") === "1";
 const KEYWORD = (Deno.env.get("IG_KEYWORD") || "birthday").toLowerCase();
@@ -193,13 +198,22 @@ const ONE = {
   85: [(n) => `${n}: BICYCLE KICK 🚲 85 points! Proper deep cut.`, (n) => `Bicycle kick! 🩷 ${n} = 85 points. Respect.`],
   100: [(n) => `${n}: SCREAMER 🚀 100 points! Hardly anyone gets that one.`, (n) => `SCREAMER!!! 🚀 ${n} = the full 100 points. Ball knowledge.`],
 };
-function scoreReply(comment, answers, seed, known) {
+const TIER_ES = { 10: "Empujarla", 30: "Remate", 60: "Volea", 85: "Chilena", 100: "Qué chicharro" };
+const ONE_ES = {
+  10: [(n) => `${n}: Empujarla ⚽ 10 puntos. Bien, pero lo ha dicho mucha gente. ¡Busca uno más raro!`, (n) => `¡Empujarla! ${n} te da 10 puntos ⚽ ¿Encuentras uno más raro?`],
+  30: [(n) => `${n}: Remate 🟢 30 puntos. ¡Nada mal!`, (n) => `¡Remate! ${n} = 30 puntos 🟢 Bien jugado.`],
+  60: [(n) => `${n}: Volea 🟣 60 puntos. ¡Sabes de fútbol!`, (n) => `¡Volea! 🟣 ${n} vale 60 puntos 👀`],
+  85: [(n) => `${n}: CHILENA 🚲 85 puntos. ¡Qué nivel!`, (n) => `¡Chilena! 🩷 ${n} = 85 puntos. Respeto.`],
+  100: [(n) => `${n}: QUÉ CHICHARRO 🚀 ¡100 puntos! Casi nadie lo dice.`, (n) => `¡¡¡QUÉ CHICHARRO!!! 🚀 ${n} = los 100 puntos. Sabes mucho.`],
+};
+function scoreReply(comment, answers, seed, known, lang = "en") {
   const named = namedPlayers(comment, answers, known).slice(0, 3);
   if (!named.length) return null;
+  const es = lang === "es", one = es ? ONE_ES : ONE, tier = es ? TIER_ES : TIER;
   const k = [...seed].reduce((a, ch) => a + ch.charCodeAt(0), 0);
-  if (named.length === 1) { const [n, p] = named[0], t = ONE[p] || ONE[85]; return t[k % t.length](n) }
+  if (named.length === 1) { const [n, p] = named[0], t = one[p] || one[85]; return t[k % t.length](n) }
   const best = named.reduce((a, b) => (b[1] > a[1] ? b : a));
-  return named.map(([n, p]) => `${n}: ${TIER[p] || "Bicycle kick"} (${p})`).join(" · ") + ` ⚽ Best one: ${best[0]}!`;
+  return named.map(([n, p]) => `${n}: ${tier[p] || tier[85]} (${p})`).join(" · ") + (es ? ` ⚽ El mejor: ¡${best[0]}!` : ` ⚽ Best one: ${best[0]}!`);
 }
 // SCORE_END
 
@@ -212,6 +226,7 @@ async function ig(path: string, token: string, init?: RequestInit) {
   return j;
 }
 async function token(): Promise<string> {
+  if (ACC.name !== "main") { if (!ACC.token) throw new Error(`token for ${ACC.name} is missing`); if (FB_TOKEN && !IG_USER_ID) throw new Error(`${ACC.name} needs its user ID too`); return ACC.token }
   const { data } = await db.from("ig_state").select("key,value,updated_at").in("key", ["token"]);
   const row = data?.[0];
   let t = row?.value || Deno.env.get("IG_TOKEN") || "";
@@ -231,11 +246,12 @@ async function token(): Promise<string> {
 
 Deno.serve(async (req: Request) => {
   try {
-    // {"check":true}: only test that Instagram answers (no comments read, nothing posted)
     const body = await req.json().catch(() => ({}));
-    if (body && body.check) { const me = await ig(`/${ME}?fields=username`, await token()); return Response.json({ ok: true, username: me.username }) }
+    const accs = ACCOUNTS.filter((a) => a.token && (!body?.account || body.account === a.name));
+    // {"check":true}: only test that Instagram answers (no comments read, nothing posted)
+    if (body && body.check) { const out: any = {}; for (const a of accs) { useAccount(a); try { out[a.name] = (await ig(`/${ME}?fields=username`, await token())).username } catch (e) { out[a.name] = String((e as Error).message || e) } } return Response.json({ ok: true, accounts: out }) }
     const birthdays: Record<string, [string, number, boolean][]> = await (await fetch("https://unicornergame.lol/bot/birthdays.json")).json();
-    const reels: Record<string, { answers: [string, string[], number][] }> = await (await fetch("https://unicornergame.lol/bot/reel-answers.json")).json().catch(() => ({}));
+    const reels: Record<string, { answers: [string, string[], number][]; lang?: string }> = await (await fetch("https://unicornergame.lol/bot/reel-answers.json")).json().catch(() => ({}));
     // a post is a question video when its caption's first line matches one (letters and digits only, so emoji and spacing don't matter)
     const capKey = (x: string) => norm((x || "").split("\n")[0] || "").replace(/[^a-z0-9]+/g, "");
     const byKey: Record<string, any> = {}; for (const k in reels) byKey[capKey(k)] = reels[k];
@@ -243,6 +259,20 @@ Deno.serve(async (req: Request) => {
     // surnames and one-word names of ~4,400 well-known footballers, so a real player's name isn't read as a typo
     const KNOWN = { last: new Set<string>(), owners: {} as Record<string, string[]> };
     for (const day in birthdays) for (const pl of birthdays[day]) { const f = words(pl[0]).trim(), w = f.split(" "); KNOWN.last.add(w[w.length - 1]); for (const x of w) if (x.length >= 4) (KNOWN.owners[x] ||= []).push(f) }
+    const out: any = {};
+    for (const a of accs) {
+      useAccount(a);
+      try { out[a.name] = await runAccount(body, birthdays, quizOf, KNOWN) } catch (e) { out[a.name] = { error: String((e as Error).message || e) } }
+    }
+    return Response.json({ dry: DRY, ...out });
+  } catch (e) {
+    return Response.json({ error: String((e as Error).message || e) }, { status: 500 });
+  }
+});
+
+// one account's run (useAccount first)
+async function runAccount(body: any, birthdays: any, quizOf: (p: any) => any, KNOWN: any) {
+  {
     const tk = await token();
     const me = await ig(`/${ME}?fields=username`, tk);
     // {"dedupe":true}: delete our own repeated replies (the same text twice under one comment), keeping the first
@@ -260,20 +290,22 @@ Deno.serve(async (req: Request) => {
           url = page.paging?.next ? page.paging.next.replace(/^https:\/\/graph\.(instagram|facebook)\.com\/v[\d.]+/, "").replace(/([?&])access_token=[^&]+&?/, "$1") : "";
         }
       }
-      return Response.json({ dedupe: true, removed: removed.length, list: removed });
+      return { dedupe: true, removed: removed.length, list: removed };
     }
     const since = new Date(Date.now() - 864e5).toISOString();
     // the daily limits count replies sent in the last 24 hours (skipped comments are saved too, with no reply);
     // birthday replies all carry a 🎂, so the two kinds are counted apart
-    const sent = (bday: boolean) => { const q = db.from("ig_replies").select("comment_id", { count: "exact", head: true }).gte("created_at", since).eq("dry", DRY).not("reply", "is", null);
+    // only this account's posts count towards its allowances
+    const media = await ig(`/${ME}/media?fields=id,caption,timestamp&limit=25`, tk);
+    const mine = (media.data || []).map((p: any) => p.id);
+    const sent = (bday: boolean) => { const q = db.from("ig_replies").select("comment_id", { count: "exact", head: true }).gte("created_at", since).eq("dry", DRY).in("media_id", mine).not("reply", "is", null);
       return bday ? q.ilike("reply", "%🎂%") : q.not("reply", "ilike", "%🎂%") };
     const [{ count: bdays }, { count: quizzes }] = await Promise.all([sent(true), sent(false)]);
     // question videos: PER_RUN sets the pace; NEW_DAY and OLD_DAY (below) set the daily amounts
     const budget: Record<string, number> = { quiz: PER_RUN, bday: Math.min(PER_RUN, BDAY_DAY - (bdays || 0)) };
     const done: unknown[] = [];
-    if (budget.quiz <= 0 && budget.bday <= 0) return Response.json({ dry: DRY, note: "daily limits reached", done });
+    if (budget.quiz <= 0 && budget.bday <= 0) return { note: "daily limits reached", done };
 
-    const media = await ig(`/${ME}/media?fields=id,caption,timestamp&limit=25`, tk);
     const posts = (media.data || []).filter((p: any) => ((p.caption || "").toLowerCase().includes(KEYWORD) || quizOf(p)) && Date.now() - Date.parse(p.timestamp) < 30 * 864e5);
     // question videos first, and among them the newest video first: today's post is where people are commenting right now
     posts.sort((x: any, y: any) => ((quizOf(y) ? 1 : 0) - (quizOf(x) ? 1 : 0)) || (Date.parse(y.timestamp) - Date.parse(x.timestamp)));
@@ -325,7 +357,7 @@ Deno.serve(async (req: Request) => {
           if (!claimed) continue;
           const quiz = quizOf(post);
           let text: string | null = null;
-          if (quiz) text = scoreReply(c.text || "", quiz.answers, c.id, KNOWN);
+          if (quiz) text = scoreReply(c.text || "", quiz.answers, c.id, KNOWN, quiz.lang || "en");
           else {
             const dt = readDate(c.text || "");
             const key = dt ? `${String(dt[0]).padStart(2, "0")}-${String(dt[1]).padStart(2, "0")}` : null;
@@ -338,8 +370,6 @@ Deno.serve(async (req: Request) => {
         }
       }
     }
-    return Response.json({ dry: DRY, posts: posts.length, replied: done.length, left: budget, done });
-  } catch (e) {
-    return Response.json({ error: String((e as Error).message || e) }, { status: 500 });
+    return { posts: posts.length, replied: done.length, left: budget, done };
   }
-});
+}

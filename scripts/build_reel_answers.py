@@ -15,7 +15,10 @@ for r in json.load(open(os.path.join(ROOT, 'reels', 'queue.json'), encoding='utf
     if not q:
         continue
     tab = V2 if (q.get('scoring_version') or 1) >= 2 else V1
-    out[r['caption'].split('\n')[0].strip()] = {'q': q['id'], 'prompt': q['prompt'],
+    e = {'q': q['id'], 'prompt': q['prompt'],
         'answers': [[a['name'], a.get('aliases', []), tab.get(a.get('fame'), PTS[3])] for a in q['answers']]}
+    if r.get('account') == 'es':   # Spanish account: replies in Spanish
+        e['lang'] = 'es'
+    out[r['caption'].split('\n')[0].strip()] = e
 json.dump(out, open(os.path.join(ROOT, 'bot', 'reel-answers.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print(len(out), 'question videos:', ', '.join(v['q'] for v in out.values()))
