@@ -105,14 +105,15 @@ def tts(lines, out):
     return tts_kokoro(lines, out)
 
 
-def tts_kokoro(lines, out):
+def tts_kokoro(lines, out, lang='en'):
     """The voice: Kokoro's Michael mixed 60/40 with Puck at 1.15x, then a little higher, compressed and brighter (livelier).
     Writes t1.wav… at 48 kHz, silence trimmed."""
     os.makedirs(out, exist_ok=True)
     code = ("import os,sys,json,soundfile as sf\nfrom kokoro_onnx import Kokoro\nK=os.path.expanduser('~/.cache/kokoro')\n"
-            "t=Kokoro(K+'/kokoro-v1.0.onnx',K+'/voices-v1.0.bin');v=0.6*t.get_voice_style('am_michael')+0.4*t.get_voice_style('am_puck')\n"
-            "for i,l in enumerate(json.loads(sys.argv[1]),1):\n x,sr=t.create(l,voice=v,speed=1.15,lang='en-us');sf.write(sys.argv[2]+f'/r{i}.wav',x,sr)")
-    subprocess.run([KPY, '-c', code, json.dumps(lines), out], check=True)
+            "t=Kokoro(K+'/kokoro-v1.0.onnx',K+'/voices-v1.0.bin')\n"
+            "v=0.6*t.get_voice_style('am_michael')+0.4*t.get_voice_style('am_puck') if sys.argv[3]=='en' else t.get_voice_style('em_alex')\n"
+            "for i,l in enumerate(json.loads(sys.argv[1]),1):\n x,sr=t.create(l,voice=v,speed=1.15 if sys.argv[3]=='en' else 1.1,lang='en-us' if sys.argv[3]=='en' else 'es');sf.write(sys.argv[2]+f'/r{i}.wav',x,sr)")
+    subprocess.run([KPY, '-c', code, json.dumps(lines), out, lang], check=True)
     fx = ('asetrate=24000*1.06,aresample=24000,atempo=0.97,acompressor=threshold=0.1:ratio=4:attack=5:release=60:makeup=2,'
           'equalizer=f=3000:t=q:w=1:g=3,silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,aresample=48000')
     for i in range(1, len(lines) + 1):
@@ -147,6 +148,11 @@ CLARIFY = {'Italia 90': 'the 1990 World Cup in Italy', 'USA 94': 'the 1994 World
            'Mexico 86': 'the 1986 World Cup in Mexico', 'Spain 82': 'the 1982 World Cup in Spain', 'Korea/Japan 2002': 'the 2002 World Cup in Korea and Japan',
            'Germany 2006': 'the 2006 World Cup in Germany', 'South Africa 2010': 'the 2010 World Cup in South Africa', 'Brazil 2014': 'the 2014 World Cup in Brazil',
            'Russia 2018': 'the 2018 World Cup in Russia', 'Qatar 2022': 'the 2022 World Cup in Qatar', 'Euro 96': 'Euro 96 in England'}
+GOLD_ES = {'fútbol', 'quiz', 'diez', 'segundos', 'comenta', 'puntos', 'puntuación', 'bio', 'hoy', 'piensa', 'rara'}
+# Spanish videos (--lang es): the words on screen
+TX_ES = {'title': 'PREGUNTA DE FÚTBOL DEL DÍA', 'secs': 'TIENES 10 SEGUNDOS', 'times': 'FIN DEL', 'up': 'TIEMPO', 'rarer': 'MÁS RARA = MÁS PUNTOS',
+         'pts': 'PTS', 'comment': 'COMENTA TU RESPUESTA', 'tell1': 'TE DECIMOS', 'tell2': 'TU PUNTUACIÓN', 'play': 'JUEGA EL QUIZ DE HOY · ENLACE EN LA BIO',
+         'site': 'unicornergame.lol/es', 'tiers': ['EMPUJARLA', 'REMATE', 'VOLEA', 'CHILENA', 'QUÉ CHICHARRO']}
 GOLD = {'football', 'quiz', 'ten', 'seconds', 'comment', 'screamers', 'screamer', 'hundred', 'points', 'tap-in', 'header', 'volley', 'bicycle', 'kick',
         'score', 'link', 'bio', "today's", 'locked', 'think'}
 TIER_OF_FAME = {6: 0, 5: 1, 4: 2, 3: 2, 2: 3, 1: 4}
@@ -223,6 +229,7 @@ def main():
     ap.add_argument('--qid', help='a question id from the Daily 5 bank instead')
     ap.add_argument('--out')
     ap.add_argument('--out-dir', default=os.path.join(ROOT, 'reels'))
+    ap.add_argument('--lang', default='en', choices=['en', 'es'], help='es: Spanish question, voice (Kokoro, no ElevenLabs) and on-screen words')
     ap.add_argument('--day', help='the day the video is posted (default today, Amsterdam); the question is from the day before')
     a = ap.parse_args()
     import datetime, zoneinfo
@@ -238,16 +245,23 @@ def main():
     if not q:
         sys.exit('no question left')
     yest = q['_day'] == (datetime.date.fromisoformat(day) - datetime.timedelta(days=1)).isoformat()
-    prompt = plain(q['prompt'])
-    for k, v in CLARIFY.items():
-        prompt = prompt.replace(k, v)
+    ES = a.lang == 'es'
+    prompt = plain(q['prompt_es'] if ES and q.get('prompt_es') else q['prompt'])
+    if not ES:
+        for k, v in CLARIFY.items():
+            prompt = prompt.replace(k, v)
     sub = ''   # never shown: the bank's fine print ("50+ appearances, 1992-2025") puts people off their niche answers
-    out = a.out or os.path.join(a.out_dir, f'unicorner-q-{q["id"]}.mp4')
+    out = a.out or os.path.join(a.out_dir, f'unicorner-{"es-" if ES else ""}q-{q["id"]}.mp4')
     tmp = tempfile.mkdtemp(prefix='qv-')
     end_line = "Comment your answer, we'll tell you your score! Link in bio for today's quiz."
     lines = ['Daily football question!', spoken(prompt).rstrip('?.!') + '!', 'Ten seconds! Pause it, think, and comment your answer!',
              'The rarer your answer, the more points!', end_line]
-    tts(lines, os.path.join(tmp, 'vo'))
+    if ES:
+        lines = ['¡Pregunta de fútbol del día!', prompt.rstrip('?.!') + '.', '¡Diez segundos! Pausa, piensa y comenta tu respuesta.',
+                 '¡Cuanto más rara tu respuesta, más puntos!', 'Comenta tu respuesta y te decimos tu puntuación. El quiz de hoy, en el enlace de la bio.']
+        tts_kokoro(lines, os.path.join(tmp, 'vo'), 'es')
+    else:
+        tts(lines, os.path.join(tmp, 'vo'))
     clips = []
     for i in range(1, len(lines) + 1):
         x, sr = rd(os.path.join(tmp, 'vo', f't{i}.wav'))
@@ -271,7 +285,8 @@ def main():
         tot = sum(len(w) + 2 for w in ws)
         acc = 0
         for w in ws:
-            words.append([round(t0 + du * acc / tot, 3), w.strip('!?,.:'), w.strip('!?,.:').lower() in GOLD])
+            ww = w.strip('!?,.:¡¿')
+            words.append([round(t0 + du * acc / tot, 3), ww, ww.lower() in (GOLD_ES if ES else GOLD)])
             acc += len(w) + 2
     # Horacio's mouth: how loud the voice is in each video frame -> 0 (closed) to 3 (wide open)
     vob = np.zeros(int(SR * (dur + 0.5)))
@@ -293,7 +308,9 @@ def main():
     qw, acc = [], 0
     for w, n in zip(qws, wlen):
         qw.append(round(starts[1] + d[1] * 0.96 * acc / tot, 3)); acc += n
-    Q = {'qw': qw, 'mouth': mouth, 'prompt': prompt, 'sub': sub, 'flag': flag_for(prompt, tmp), 'kicker': "YESTERDAY'S QUESTION" if yest else 'UNICORNER QUESTION', 'clock': clock,
+    Q = {'qw': qw, 'mouth': mouth, 'prompt': prompt, 'sub': sub, 'flag': flag_for(plain(q['prompt']), tmp),
+         'kicker': ('PREGUNTA DE AYER' if yest else 'PREGUNTA UNICORNER') if ES else ("YESTERDAY'S QUESTION" if yest else 'UNICORNER QUESTION'),
+         't': TX_ES if ES else {}, 'clock': clock,
          'ladder': ladder_t, 'locked': t_end, 'end': t_end, 'dur': dur, 'words': words}
     frames = os.path.join(tmp, 'f')
     os.makedirs(frames)

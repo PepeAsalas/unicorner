@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Unicorner 3-post banner (ES)</title>
+<style>
+@font-face{font-family:'Jersey 10';src:url(/fonts/jersey10.woff2) format('woff2')}
+@font-face{font-family:'VT323';src:url(/fonts/vt323.woff2) format('woff2')}
+:root{--cream:#fbf6e8;--ink:#1d1a2b;--gold:#f2c230}
+*{box-sizing:border-box}body{margin:0;background:#222;padding:40px}
+/* three 1080x1440 posts (the profile grid shows 3:4). Together they read as one bar: UNI | COR | NER */
+.row{display:flex;gap:12px}
+.t{flex:none;width:1080px;height:1440px;position:relative;overflow:hidden;background:url(/bg/pat-mowed-stripes-tall.webp) center/cover;image-rendering:pixelated}
+.bar{position:absolute;top:470px;height:330px;background:var(--cream);border-top:14px solid var(--ink);border-bottom:14px solid var(--ink);display:flex;align-items:center;justify-content:center;
+ font:400 330px/1 'Jersey 10';color:var(--ink);letter-spacing:.06em;padding-top:28px;box-shadow:0 20px 0 rgba(29,26,43,.45)}
+#a .bar{left:110px;right:0;border-left:14px solid var(--ink);padding-left:40px}
+#b .bar{left:0;right:0}
+#c .bar{left:0;right:110px;border-right:14px solid var(--ink);padding-right:40px}
+.under{position:absolute;top:900px;left:0;right:0;text-align:center;color:var(--cream);text-shadow:8px 8px 0 var(--ink)}
+.uni{position:absolute;left:200px;top:880px;width:640px;height:533px;background:url(/mockups/archive/uni-plain.png) center/contain no-repeat;image-rendering:pixelated;filter:drop-shadow(18px 18px 0 rgba(0,0,0,.25))}
+#b .under{font:400 110px/1.05 'Jersey 10'}
+#c .under{font:400 64px/1.2 'VT323'}
+#c .under b{display:inline-block;margin-top:30px;background:var(--gold);color:var(--ink);text-shadow:none;font:400 92px/1 'Jersey 10';padding:22px 40px 12px;border:10px solid var(--ink);box-shadow:12px 12px 0 var(--ink)}
+.top{position:absolute;top:250px;left:0;right:0;text-align:center;font:400 72px/1 'VT323';color:var(--cream);text-shadow:6px 6px 0 var(--ink)}
+</style></head><body>
+<div class="row">
+ <div class="t" id="a"><div class="bar">UNI</div><div class="uni"></div></div>
+ <div class="t" id="b"><div class="top">¿Cuánto sabes de fútbol?</div><div class="bar">COR</div><div class="under">El quiz diario<br>de fútbol</div></div>
+ <div class="t" id="c"><div class="bar">NER</div><div class="under">La respuesta más rara gana<br><b>Juega gratis</b><br>enlace en la bio</div></div>
+</div>
+</body></html>
