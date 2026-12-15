@@ -113,9 +113,9 @@
          [T('And here?', '¿Y aquí?', 'E aqui?'), ['Diego Maradona', 'Bernd Schuster', 'Gary Lineker', 'Mark Hughes'], 1],
          [T('Last one: who crossed the divide?', 'La última: ¿quién cruzó la línea?', 'A última: quem atravessou?'), ['Juan Román Riquelme', 'Ivan Rakitić', 'Rafael Márquez', 'Javier Saviola'], 3]] },
     11: { t: 'emoji', set: [['🦉', 'Sheffield Wednesday', ['Sheffield United', 'Bolton Wanderers', 'Hull City']], ['🍬', 'Everton', ['Liverpool', 'Preston North End', 'Bolton Wanderers']], ['🦢', 'Swansea City', ['Cardiff City', 'Norwich City', 'Reading']], ['🐐', 'FC Köln', ['Hamburger SV', 'Werder Bremen', 'Hertha Berlin']], ['🐍', 'Inter', ['AC Milan', 'Juventus', 'Napoli']]] },
-    12: { t: 'vote', q: T('Pick the theme of the Christmas Day Daily 5', 'Elige el tema del Diario 5 de Navidad', 'Escolha o tema do Diário 5 de Natal'),
+    12: { t: 'vote', q: T('Pick the theme of the Christmas Day Daily 5', 'Elige el tema de Las 5 del día de Navidad', 'Escolha o tema do Diário 5 de Natal'),
           opts: [[null, 'Premier League'], [null, T('World Cups', 'Mundiales', 'Copas do Mundo')], [null, 'La Liga'], [null, 'Champions League']],
-          after: T('The winning theme is the Daily 5 on 25 December.', 'El tema ganador será el Diario 5 del 25 de diciembre.', 'O tema vencedor será o Diário 5 de 25 de dezembro.') },
+          after: T('The winning theme is the Daily 5 on 25 December.', 'El tema ganador será Las 5 del día del 25 de diciembre.', 'O tema vencedor será o Diário 5 de 25 de dezembro.') },
     13: { t: 'goal', target: 1000 },
     14: { t: 'quiz', title: T('World Cup finals', 'Finales del Mundial', 'Finais de Copa'), qs: [
          [T('Who won the Golden Ball (best player) at the 2002 World Cup?', '¿Quién ganó el Balón de Oro (mejor jugador) del Mundial 2002?', 'Quem ganhou a Bola de Ouro (melhor jogador) da Copa de 2002?'), ['Ronaldo Nazário', 'Rivaldo', 'Oliver Kahn', 'Michael Ballack'], 2],
@@ -166,7 +166,7 @@
     const body = shell(n);
     if (d > t) { body.innerHTML = `<h3>${T('Not yet!', '¡Todavía no!', 'Ainda não!')}</h3><p>${T(`This door opens on ${n} December.`, `Esta puerta se abre el ${n} de diciembre.`, `Esta porta abre em ${n} de dezembro.`)}</p>`; return }
     if (d === t && !played(d)) {
-      body.innerHTML = `<h3>${T("Play today's Daily 5 to open this door", 'Juega el Diario 5 de hoy para abrir esta puerta', 'Jogue o Diário 5 de hoje para abrir esta porta')}</h3>
+      body.innerHTML = `<h3>${T("Play today's Daily 5 to open this door", 'Juega Las 5 del día para abrir esta puerta', 'Jogue o Diário 5 de hoje para abrir esta porta')}</h3>
         <p>${T('Five questions, about three minutes. Then come back and open it.', 'Cinco preguntas, unos tres minutos. Luego vuelve y ábrela.', 'Cinco perguntas, uns três minutos. Depois volte e abra.')}</p>
         <button type="button" class="adv-btn" data-adv-play>${T("Play today's game", 'Jugar el partido de hoy', 'Jogar o jogo de hoje')}</button>`;
       body.querySelector('[data-adv-play]').onclick = () => { dlg.close(); document.getElementById('go')?.click() };
@@ -326,7 +326,7 @@
         rare: [...new Set(g.flatMap(x => x.picks.filter(p => +p[2] >= 100 && p[1]).map(p => String(p[1]))))].slice(-3),
       } : { games: 47, total: 13420, best: { sc: 482, day: '2026-11-14' }, first: '2026-09-21', streak: 12, scr: 9, perfect: 6, wd: 2, rare: ['Ricardo Pereira', 'Marcos Senna', 'Asmir Begović'] };
       const fmt = d => { try { return new Date(d + 'T12:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) } catch { return d } };
-      const tiles = [[S.games, T('Daily 5 games', 'partidos del Diario 5', 'jogos do Diário 5')], [S.total.toLocaleString(), T('points in total', 'puntos en total', 'pontos no total')],
+      const tiles = [[S.games, T('Daily 5 games', 'partidos de Las 5 del día', 'jogos do Diário 5')], [S.total.toLocaleString(), T('points in total', 'puntos en total', 'pontos no total')],
         [Math.round(S.total / S.games), T('average score', 'puntuación media', 'pontuação média')], [S.best.sc, T(`best score (${fmt(S.best.day)})`, `mejor puntuación (${fmt(S.best.day)})`, `melhor pontuação (${fmt(S.best.day)})`)],
         [S.streak, T('best streak', 'mejor racha', 'melhor sequência')], [S.scr, T('Screamers found', 'chicharros', 'golaços')],
         [S.perfect, T('perfect 5/5 games', 'partidos 5/5', 'jogos 5/5')], [fmt(S.first), T('your first game', 'tu primer partido', 'seu primeiro jogo')]];
@@ -368,7 +368,7 @@
         const mine = PREVIEW ? w : (r.mine != null ? r.mine : ls('uc-adv-vote-4') != null ? +ls('uc-adv-vote-4') : null), won = mine === w && !o.missed;
         b.innerHTML = `<h3>${esc(opt[1])}!</h3><div class="adv-kit adv-pop"><i style="background-image:${kitImg(kitById(opt[0]))}"></i></div>
           <p>${won ? T('You voted for it, so it\'s yours. Find it in your kits!', 'Lo votaste, así que es tuya. ¡Búscala en tus equipaciones!', 'Você votou nele, então é seu. Veja nos seus uniformes!')
-            : T('Didn\'t vote for it? Play the Daily 5 on 23 and 24 December and it\'s yours too.', '¿No lo votaste? Juega el Diario 5 el 23 y el 24 de diciembre y también será tuya.', 'Não votou nele? Jogue o Diário 5 em 23 e 24 de dezembro e ele também é seu.')}</p>`;
+            : T('Didn\'t vote for it? Play the Daily 5 on 23 and 24 December and it\'s yours too.', '¿No lo votaste? Juega Las 5 del día el 23 y el 24 de diciembre y también será tuya.', 'Não votou nele? Jogue o Diário 5 em 23 e 24 de dezembro e ele também é seu.')}</p>`;
         ls('uc-adv-kitwin', opt[0]); if (won) grant(opt[0]);
       }).catch(() => { b.querySelector('.adv-note').textContent = T('Could not load the result. Try again later.', 'No se pudo cargar el resultado. Inténtalo luego.', 'Não foi possível carregar o resultado. Tente depois.') });
     },
@@ -377,7 +377,7 @@
       if (star && !o.missed) grant('xm-star');
       const kw = ls('uc-adv-kitwin'); if (kw && played(dateOf(23)) && played(dateOf(24))) grant(kw);
       b.innerHTML = `<h3>${T('Merry Christmas!', '¡Feliz Navidad!', 'Feliz Natal!')}</h3>
-        ${horacio('celebrate', T("You made it to door 24! Thank you for playing Unicorner every day. See you tomorrow for the Christmas Day Daily 5.", '¡Llegaste a la puerta 24! Gracias por jugar a Unicorner cada día. Nos vemos mañana en el Diario 5 de Navidad.', 'Você chegou à porta 24! Obrigado por jogar Unicorner todo dia. Até amanhã no Diário 5 de Natal.'))}
+        ${horacio('celebrate', T("You made it to door 24! Thank you for playing Unicorner every day. See you tomorrow for the Christmas Day Daily 5.", '¡Llegaste a la puerta 24! Gracias por jugar a Unicorner cada día. Nos vemos mañana en Las 5 del día de Navidad.', 'Você chegou à porta 24! Obrigado por jogar Unicorner todo dia. Até amanhã no Diário 5 de Natal.'))}
         <div class="yr"><div><b>${doors}</b><span>${T('doors opened', 'puertas abiertas', 'portas abertas')}</span></div><div><b>${total()}</b><span>${T('snowflakes', 'copos', 'flocos')}</span></div><div><b>${PREVIEW ? 4 : pieces(24)}/4</b><span>${T('Frost pieces', 'piezas Escarcha', 'peças Geada')}</span></div></div>
         <div class="adv-kit${star ? ' adv-pop' : ''}"><i style="background-image:${kitImg(kitById('xm-star'))}${star ? '' : ';filter:brightness(0) opacity(.35)'}"></i></div>
         <div class="lb-embed"></div><p class="adv-note">${star ? T('20 doors or more: the Golden star kit is yours!', '20 puertas o más: ¡la Estrella dorada es tuya!', '20 portas ou mais: a Estrela dourada é sua!') : T(`Open 20 doors for the Golden star kit (you have ${doors}). Or play on Christmas Day!`, `Abre 20 puertas para la Estrella dorada (llevas ${doors}). ¡O juega el día de Navidad!`, `Abra 20 portas para a Estrela dourada (você tem ${doors}). Ou jogue no dia de Natal!`)}</p>`;

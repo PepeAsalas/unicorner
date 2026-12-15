@@ -148,10 +148,10 @@ CLARIFY = {'Italia 90': 'the 1990 World Cup in Italy', 'USA 94': 'the 1994 World
            'Mexico 86': 'the 1986 World Cup in Mexico', 'Spain 82': 'the 1982 World Cup in Spain', 'Korea/Japan 2002': 'the 2002 World Cup in Korea and Japan',
            'Germany 2006': 'the 2006 World Cup in Germany', 'South Africa 2010': 'the 2010 World Cup in South Africa', 'Brazil 2014': 'the 2014 World Cup in Brazil',
            'Russia 2018': 'the 2018 World Cup in Russia', 'Qatar 2022': 'the 2022 World Cup in Qatar', 'Euro 96': 'Euro 96 in England'}
-GOLD_ES = {'fútbol', 'quiz', 'diez', 'segundos', 'comenta', 'puntos', 'puntuación', 'bio', 'hoy', 'piensa', 'rara'}
+GOLD_ES = {'futbolera', 'juega', 'link', 'fútbol', 'quiz', 'diez', 'segundos', 'comenta', 'puntos', 'puntuación', 'bio', 'hoy', 'piensa', 'rara'}
 # Spanish videos (--lang es): the words on screen
-TX_ES = {'title': 'PREGUNTA DE FÚTBOL DEL DÍA', 'secs': 'TIENES 10 SEGUNDOS', 'times': 'FIN DEL', 'up': 'TIEMPO', 'rarer': 'MÁS RARA = MÁS PUNTOS',
-         'pts': 'PTS', 'comment': 'COMENTA TU RESPUESTA', 'tell1': 'TE DECIMOS', 'tell2': 'TU PUNTUACIÓN', 'play': 'JUEGA EL QUIZ DE HOY · ENLACE EN LA BIO',
+TX_ES = {'title': 'PREGUNTA FUTBOLERA DEL DÍA', 'secs': 'TIENES 10 SEGUNDOS', 'times': '¡SE', 'up': 'ACABÓ!', 'rarer': 'MÁS RARA = MÁS PUNTOS',
+         'pts': 'PTS', 'comment': 'COMENTA TU RESPUESTA', 'tell1': 'TE DECIMOS', 'tell2': 'TU PUNTUACIÓN', 'play': 'JUEGA HOY · LINK EN LA BIO',
          'site': 'unicornergame.lol/es', 'tiers': ['EMPUJARLA', 'REMATE', 'VOLEA', 'CHILENA', 'QUÉ CHICHARRO']}
 GOLD = {'football', 'quiz', 'ten', 'seconds', 'comment', 'screamers', 'screamer', 'hundred', 'points', 'tap-in', 'header', 'volley', 'bicycle', 'kick',
         'score', 'link', 'bio', "today's", 'locked', 'think'}
@@ -257,8 +257,8 @@ def main():
     lines = ['Daily football question!', spoken(prompt).rstrip('?.!') + '!', 'Ten seconds! Pause it, think, and comment your answer!',
              'The rarer your answer, the more points!', end_line]
     if ES:
-        lines = ['¡Pregunta de fútbol del día!', prompt.rstrip('?.!') + '.', '¡Diez segundos! Pausa, piensa y comenta tu respuesta.',
-                 '¡Cuanto más rara tu respuesta, más puntos!', 'Comenta tu respuesta y te decimos tu puntuación. El quiz de hoy, en el enlace de la bio.']
+        lines = ['¡Pregunta futbolera del día!', prompt.rstrip('?.!') + '.', '¡Diez segundos! Pausa, piensa y comenta tu respuesta.',
+                 '¡Cuanto más rara tu respuesta, más puntos!', 'Comenta tu respuesta y te decimos tu puntuación. Juega hoy: link en la bio.']
         tts_kokoro(lines, os.path.join(tmp, 'vo'), 'es')
     else:
         tts(lines, os.path.join(tmp, 'vo'))

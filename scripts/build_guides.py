@@ -97,7 +97,7 @@ R = dict(
   (('Can I play old Roscos?', '¿Puedo jugar Roscos antiguos?', 'Posso jogar Roscos antigos?'),
    ('Yes, every past Rosco is in the Archive. Your first one is free.', 'Sí, todos los Roscos anteriores están en el Archivo. El primero es gratis.', 'Sim, todos os Roscos anteriores estão no Arquivo. O primeiro é grátis.'))],
  more=('More daily football games: <a href="/">the Daily 5</a>, <a href="/millon.html">Millions</a> and <a href="/stablehand.html">Stable Hand</a>.',
-       'Más juegos diarios de fútbol: <a href="/es/">el Diario 5</a>, <a href="/es/millon.html">Millones</a> y <a href="/es/stablehand.html">Mano de Cuadra</a>.',
+       'Más juegos diarios de fútbol: <a href="/es/">Las 5 del día</a>, <a href="/es/millon.html">Millones</a> y <a href="/es/stablehand.html">Mano de Cuadra</a>.',
        'Mais jogos diários de futebol: <a href="/pt/">o Diário 5</a>, <a href="/pt/millon.html">Milhões</a> e <a href="/pt/stablehand.html">Stable Hand</a>.'))
 
 M = dict(
@@ -147,7 +147,7 @@ M = dict(
   (('Can I play old games?', '¿Puedo jugar partidas antiguas?', 'Posso jogar partidas antigas?'),
    ('Yes, every past Millions game is in the Archive. Your first one is free.', 'Sí, todas las partidas de Millones están en el Archivo. La primera es gratis.', 'Sim, todas as partidas do Milhões estão no Arquivo. A primeira é grátis.'))],
  more=('More daily football games: <a href="/">the Daily 5</a>, <a href="/rosco.html">the Rosco</a> and <a href="/stablehand.html">Stable Hand</a>.',
-       'Más juegos diarios de fútbol: <a href="/es/">el Diario 5</a>, <a href="/es/rosco.html">el Rosco</a> y <a href="/es/stablehand.html">Mano de Cuadra</a>.',
+       'Más juegos diarios de fútbol: <a href="/es/">Las 5 del día</a>, <a href="/es/rosco.html">el Rosco</a> y <a href="/es/stablehand.html">Mano de Cuadra</a>.',
        'Mais jogos diários de futebol: <a href="/pt/">o Diário 5</a>, <a href="/pt/rosco.html">o Rosco</a> e <a href="/pt/stablehand.html">Stable Hand</a>.'))
 
 S = dict(
@@ -197,7 +197,7 @@ S = dict(
     'Avísanos con el recuadro de comentarios al final. Leemos todos los avisos y las respuestas que faltan se suelen añadir en un día.',
     'Avise pela caixa de comentários no fim. Lemos todos os avisos, e as respostas que faltam costumam entrar em um dia.'))],
  more=('More daily football games: <a href="/">the Daily 5</a>, <a href="/rosco.html">the Rosco</a> and <a href="/millon.html">Millions</a>. Every past question: <a href="/questions/">question archive</a>.',
-       'Más juegos diarios de fútbol: <a href="/es/">el Diario 5</a>, <a href="/es/rosco.html">el Rosco</a> y <a href="/es/millon.html">Millones</a>. Todas las preguntas anteriores: <a href="/es/preguntas/">archivo de preguntas</a>.',
+       'Más juegos diarios de fútbol: <a href="/es/">Las 5 del día</a>, <a href="/es/rosco.html">el Rosco</a> y <a href="/es/millon.html">Millones</a>. Todas las preguntas anteriores: <a href="/es/preguntas/">archivo de preguntas</a>.',
        'Mais jogos diários de futebol: <a href="/pt/">o Diário 5</a>, <a href="/pt/rosco.html">o Rosco</a> e <a href="/pt/millon.html">Milhões</a>. Todas as perguntas anteriores: <a href="/pt/perguntas/">arquivo de perguntas</a>.'))
 
 for name, g in (('rosco.html', R), ('millon.html', M), ('stablehand.html', S)):
