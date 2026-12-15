@@ -68,6 +68,10 @@ def build():
     s = s.replace('>Past answers</a>', '>Respuestas anteriores</a>', 1)
     s = s.replace('<a class="privacy-link" href="/football-quiz/">Football quiz</a><a class="privacy-link" href="/premier-league-quiz/">Premier League quiz</a><a class="privacy-link" href="/world-cup-quiz/">World Cup quiz</a>', '<a class="privacy-link" href="/es/quiz-de-futbol/">Quiz de fútbol</a><a class="privacy-link" href="/es/quiz-premier-league/">Quiz de la Premier</a><a class="privacy-link" href="/es/quiz-mundial/">Quiz del Mundial</a>', 1)
     s = re.sub(r'<a class="privacy-link ft-g" href="/([\w.]*)">', r'<a class="privacy-link ft-g" href="/es/\1">', s)  # footer game links
+    # Instagram links (footer, awards box, follow banner) go to the Spanish account; the ld+json profile list keeps the main one
+    s = s.replace('<a href="https://www.instagram.com/unicornergame.lol/"', '<a href="https://www.instagram.com/unicorner_es/"')
+    s = s.replace('<a class="aw-ig" href="https://www.instagram.com/unicornergame.lol/"', '<a class="aw-ig" href="https://www.instagram.com/unicorner_es/"')
+    s = s.replace("'https://www.instagram.com/unicornergame.lol/',L('Follow on Instagram'", "'https://www.instagram.com/unicorner_es/',L('Follow on Instagram'").replace("\"Seguir no Instagram\"),'@unicornergame.lol']", "\"Seguir no Instagram\"),'@unicorner_es']")
     s = s.replace('href="/questions/">Question archive</a>', 'href="/es/preguntas/">Archivo de preguntas</a>', 1).replace('href="/duel.html">Duels</a>', 'href="/duel.html">Duelos</a>', 1)
 
     def sub(old, new, count=1):
