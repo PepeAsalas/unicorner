@@ -33,8 +33,8 @@ const KEYWORD = (Deno.env.get("IG_KEYWORD") || "birthday").toLowerCase();
 // each question video gets its own allowance (POST_DAY), so a busy video from yesterday can't use up today's;
 // QUIZ_DAY is only an overall safety cap
 const PER_RUN = 5, QUIZ_DAY = 400, POST_DAY = 150, BDAY_DAY = 50, GAP_MS = 4000;
-// older question videos can only use the daily allowance up to QUIZ_DAY - NEW_RESERVE: the rest is kept for the newest one,
-// so a busy video from yesterday can't use everything overnight and leave nothing for today's when it goes up
+// older question videos together can send at most QUIZ_DAY - NEW_RESERVE replies a day; the newest video is never blocked by
+// them (only by its own POST_DAY), so a busy video from yesterday can't use everything overnight and leave today's with nothing
 const NEW_RESERVE = 150;
 // when the matching rules last changed: comments skipped before this are looked at once more
 const RULES_FROM = "2026-12-10T14:30:00Z";
@@ -269,7 +269,8 @@ Deno.serve(async (req: Request) => {
     const sent = (bday: boolean) => { const q = db.from("ig_replies").select("comment_id", { count: "exact", head: true }).gte("created_at", since).eq("dry", DRY).not("reply", "is", null);
       return bday ? q.ilike("reply", "%🎂%") : q.not("reply", "ilike", "%🎂%") };
     const [{ count: bdays }, { count: quizzes }] = await Promise.all([sent(true), sent(false)]);
-    const budget: Record<string, number> = { quiz: Math.min(PER_RUN, QUIZ_DAY - (quizzes || 0)), bday: Math.min(PER_RUN, BDAY_DAY - (bdays || 0)) };
+    // question videos: PER_RUN sets the pace; the newest video has its own POST_DAY allowance, older ones share QUIZ_DAY - NEW_RESERVE (below)
+    const budget: Record<string, number> = { quiz: PER_RUN, bday: Math.min(PER_RUN, BDAY_DAY - (bdays || 0)) };
     const done: unknown[] = [];
     if (budget.quiz <= 0 && budget.bday <= 0) return Response.json({ dry: DRY, note: "daily limits reached", done });
 
