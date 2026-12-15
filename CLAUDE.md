@@ -16,3 +16,10 @@
   `spriteDraw`/`kitColor` with no kit). Never the old rainbow-mane unicorn.
 - No background music in the render: the owner adds a trending sound in the app.
 - End with a clear call to action (comment prompt + "link in bio").
+
+## Question videos (`scripts/make_question_video.py`, Instagram)
+
+- Pick questions with lots of answers (50+ ideally, never under ~35): a thin list leaves only a few rare answers people remember,
+  and the comment bot can only score names on the list.
+- On the Spanish account (@unicorner_es, `--lang es`, Chris voice) mix topics: some Spain-tailored (LaLiga, Clásico), but not all;
+  Premier League, World Cup and other big topics work too.
