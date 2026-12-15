@@ -33,6 +33,9 @@ const KEYWORD = (Deno.env.get("IG_KEYWORD") || "birthday").toLowerCase();
 // each question video gets its own allowance (POST_DAY), so a busy video from yesterday can't use up today's;
 // QUIZ_DAY is only an overall safety cap
 const PER_RUN = 5, QUIZ_DAY = 400, POST_DAY = 150, BDAY_DAY = 50, GAP_MS = 4000;
+// older question videos can only use the daily allowance up to QUIZ_DAY - NEW_RESERVE: the rest is kept for the newest one,
+// so a busy video from yesterday can't use everything overnight and leave nothing for today's when it goes up
+const NEW_RESERVE = 150;
 // when the matching rules last changed: comments skipped before this are looked at once more
 const RULES_FROM = "2026-12-10T14:30:00Z";
 
@@ -274,10 +277,13 @@ Deno.serve(async (req: Request) => {
     const posts = (media.data || []).filter((p: any) => ((p.caption || "").toLowerCase().includes(KEYWORD) || quizOf(p)) && Date.now() - Date.parse(p.timestamp) < 30 * 864e5);
     // question videos first, and among them the newest video first: today's post is where people are commenting right now
     posts.sort((x: any, y: any) => ((quizOf(y) ? 1 : 0) - (quizOf(x) ? 1 : 0)) || (Date.parse(y.timestamp) - Date.parse(x.timestamp)));
+    const newest = posts.find((p: any) => quizOf(p));
+    let quizSent = quizzes || 0;
     for (const post of posts) {
       const kind = quizOf(post) ? "quiz" : "bday";
       if (budget[kind] <= 0) continue;
       let postLeft = Infinity;
+      if (kind === "quiz" && post !== newest && quizSent >= QUIZ_DAY - NEW_RESERVE) continue;
       if (kind === "quiz") {
         const { count: onPost } = await db.from("ig_replies").select("comment_id", { count: "exact", head: true }).gte("created_at", since).eq("dry", DRY).eq("media_id", post.id).not("reply", "is", null);
         postLeft = POST_DAY - (onPost || 0);
@@ -303,7 +309,7 @@ Deno.serve(async (req: Request) => {
         const { data: seen } = await db.from("ig_replies").select("comment_id,reply,created_at").eq("dry", DRY).in("comment_id", list.map((c: any) => c.id));
         const skip = new Set((seen || []).filter((s: any) => s.reply || s.created_at >= RULES_FROM).map((s: any) => s.comment_id));
         for (const c of list) {
-          if (budget[kind] <= 0 || postLeft <= 0) break;
+          if (budget[kind] <= 0 || postLeft <= 0 || (kind === "quiz" && post !== newest && quizSent >= QUIZ_DAY - NEW_RESERVE)) break;
           if (skip.has(c.id)) continue;
           // claim the comment in the database first: if two runs overlap, only the one that claims it replies
           let claimed = false;
@@ -326,7 +332,7 @@ Deno.serve(async (req: Request) => {
           if (text && !DRY) { await ig(`/${c.id}/replies?message=${encodeURIComponent(text)}`, tk, { method: "POST" }); await new Promise((r) => setTimeout(r, GAP_MS)) }
           // comments with nothing to answer stay saved with no reply, so they aren't read again every 10 minutes
           if (text) await db.from("ig_replies").update({ reply: text }).eq("comment_id", c.id).eq("dry", DRY);
-          if (text) { budget[kind]--; postLeft--; done.push({ comment: c.text, reply: text }) }
+          if (text) { budget[kind]--; postLeft--; if (kind === "quiz") quizSent++; done.push({ comment: c.text, reply: text }) }
         }
       }
     }
