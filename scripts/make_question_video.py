@@ -77,7 +77,7 @@ EL_FX = ('asetrate=44100*0.93,aresample=44100,atempo=1.075,asoftclip=type=tanh:t
          'equalizer=f=3000:t=q:w=1:g=5,acompressor=threshold=0.1:ratio=5:makeup=2.5')
 
 
-def tts(lines, out):
+def tts(lines, out, lang='en'):
     """The voice. ElevenLabs Chris (raspier) (needs ELEVENLABS_API_KEY, or a proxy that adds the key) and, if that fails, the free
     Kokoro mix. Writes t1.wav… at 48 kHz mono, silence trimmed at both ends."""
     os.makedirs(out, exist_ok=True)
@@ -102,7 +102,7 @@ def tts(lines, out):
         return
     except Exception as e:
         print('ElevenLabs failed, using Kokoro:', e, file=sys.stderr)
-    return tts_kokoro(lines, out)
+    return tts_kokoro(lines, out, lang)
 
 
 def tts_kokoro(lines, out, lang='en'):
@@ -229,7 +229,7 @@ def main():
     ap.add_argument('--qid', help='a question id from the Daily 5 bank instead')
     ap.add_argument('--out')
     ap.add_argument('--out-dir', default=os.path.join(ROOT, 'reels'))
-    ap.add_argument('--lang', default='en', choices=['en', 'es'], help='es: Spanish question, voice (Kokoro, no ElevenLabs) and on-screen words')
+    ap.add_argument('--lang', default='en', choices=['en', 'es'], help='es: Spanish question, voice and on-screen words')
     ap.add_argument('--day', help='the day the video is posted (default today, Amsterdam); the question is from the day before')
     a = ap.parse_args()
     import datetime, zoneinfo
@@ -259,7 +259,7 @@ def main():
     if ES:
         lines = ['¡Pregunta futbolera del día!', prompt.rstrip('?.!') + '.', '¡Diez segundos! Pausa, piensa y comenta tu respuesta.',
                  '¡Cuanto más rara tu respuesta, más puntos!', 'Comenta tu respuesta y te decimos tu puntuación. Juega hoy: link en la bio.']
-        tts_kokoro(lines, os.path.join(tmp, 'vo'), 'es')
+        tts(lines, os.path.join(tmp, 'vo'), 'es')   # Chris speaks Spanish natively (Kokoro if ElevenLabs fails)
     else:
         tts(lines, os.path.join(tmp, 'vo'))
     clips = []
