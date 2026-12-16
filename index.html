@@ -2904,8 +2904,9 @@ async function infSub(force){if(!window.ucSignedIn?.())return{active:false,signe
 async function startInfinity(o={}){if(INF)return;INF={Q,qi,score,results};document.body.classList.add('inf-mode');document.body.classList.remove('landing');window.scrollTo({top:0});
  swap(`<div class="card inf-load"><div class="inf-big">∞</div><p>${L('Opening the Archive…','Abriendo el Archivo…',"Abrindo o Arquivo…")}</p></div>`);
  const sub=await infSub(o.fresh);if(sub.active)return infEndless();if(o.buy)return infBuy();if(o.wall)return infWall(false);
- // freemium: the taste starts right away; when it's over, the paywall ("that was the free taster")
- if(!infDone())return infTaste5();return infWall(true)}
+ // freemium: the Archive itself opens first; pick any game's free taste from there. Each taste ends at the paywall,
+ // and once every taste is played the Archive offers the unlock
+ return infHub()}
 // ── the Archive taster, for players who haven't unlocked it: 5 past questions a day, then one past day of each game
 //    (Rosco, Millions, Stable Hand, In or Out), then the paywall. The free day of a game is the newest one you haven't
 //    played; once picked it stays your free one (uc-taste-<game>), and the game pages let that day through.
