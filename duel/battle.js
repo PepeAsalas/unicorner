@@ -2,7 +2,10 @@
 
 const W=540,H=780,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const K=id=>KITS.find(k=>k.id===id)||null;const IMG={};
-const sp=(m,f,kit)=>{f=f===2?2:((f%2)+2)%2||0;const k=m+f+kit;if(!IMG[k]){const i=new Image();i.src=spriteDraw(m,f,false,K(kit)).slice(5,-2);IMG[k]=i}return IMG[k]};
+// "away:<kit>": the rival's away kit when both players would look the same (no kit clash): that kit in negative colours
+function negImg(src){const i=new Image(),o=new Image();o.onload=()=>{try{const c=document.createElement('canvas');c.width=o.naturalWidth;c.height=o.naturalHeight;const x=c.getContext('2d');x.drawImage(o,0,0);
+ const d=x.getImageData(0,0,c.width,c.height),p=d.data;for(let n=0;n<p.length;n+=4){p[n]=255-p[n];p[n+1]=255-p[n+1];p[n+2]=255-p[n+2]}x.putImageData(d,0,0);i.src=c.toDataURL()}catch{i.src=src}};o.src=src;i.src=src;return i}
+const sp=(m,f,kit)=>{f=f===2?2:((f%2)+2)%2||0;const k=m+f+kit,away=String(kit||'').startsWith('away:'),base=away?kit.slice(5)||null:kit;if(!IMG[k]){const u=spriteDraw(m,f,false,K(base)).slice(5,-2);if(away)IMG[k]=negImg(u);else{const i=new Image();i.src=u;IMG[k]=i}}return IMG[k]};
 const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),seg=(t,a,b)=>cl((t-a)/(b-a)),eo=x=>1-Math.pow(1-x,3),eob=x=>{const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 const rnd=s=>{let x=Math.sin(s*127.1+311.7)*43758.5453;return x-Math.floor(x)};
 const TC={'TAP-IN':'#cfd8e6','HEADER':'#7fe0a8','VOLLEY':'#b48cff','BICYCLE KICK':'#ff7ac8','SCREAMER':'#ffd23f'};
@@ -197,6 +200,7 @@ function introFX(t){if(!O.intro||t>=INTRO)return;const out=1-seg(t,INTRO-.35,INT
    const tx=k?170:W-170;px(P.name.toUpperCase().slice(0,12),tx,y+h/2-6,P.name.length>9?32:P.name.length>6?40:56,'#f3ead2');
    const r=P.rec;if(r){px(`${r.w}-${r.d}-${r.l}`,tx,y+h/2+40,34,'#ffd23f',{font:'mono'});px('W-D-L',tx,y+h/2+68,20,'#c9bff5',{font:'mono',out:false})}
    if(P.elo)px(duelRating(P.elo),tx,y+h/2+96,20,'#9fe7ff',{font:'mono',out:false})
+   if(String(P.kit||'').startsWith('away:'))px('AWAY KIT · NO KIT CLASH',tx,y+h/2+(P.elo?122:P.rec?96:40),20,'#f3ead2',{font:'mono',out:false})
    g.restore()}
   const v=seg(t,1.2,1.4);if(v>0){const sc=(v<1?3-2*v:1+.05*Math.sin(t*10));g.save();g.translate(W/2,395);g.scale(sc,sc);g.fillStyle='#06041a';g.fillRect(-62,-44,124,88);g.fillStyle='#ffd23f';g.fillRect(-56,-38,112,76);px('VS',0,28,84,'#06041a',{out:false});g.restore()}
   if(t>2.3)px('FIGHT!',W/2,720,70*eob(seg(t,2.3,2.6)),'#ffd23f');g.globalAlpha=1}
