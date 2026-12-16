@@ -93,7 +93,7 @@ function resultCard(a){const k=eob(seg(a,0,.35));if(k<=0)return;g.globalAlpha=.5
  const st=seg(a,.4,.65),sc=st<1?3-2*st:1;if(st>0){const col=res==='WIN'?'#1f9a3a':res==='LOSS'?'#d12a2a':'#2f6bff',txt=me?res:(res==='DRAW'?'DRAW':win.name.toUpperCase().slice(0,10)+' WINS');
   g.save();g.translate(W/2,385);g.rotate(-.12);g.scale(sc,sc);g.globalAlpha=Math.min(1,st*2);g.strokeStyle=col;g.lineWidth=8;g.font='80px "Jersey 10",monospace';const w=Math.max(220,g.measureText(txt).width+60);g.strokeRect(-w/2,-52,w,92);px(txt,0,26,txt.length>6?60:84,col,{out:false});g.restore()}
  px((a0<=0||b0<=0?'KO · ':'ON POINTS · ')+Math.round(a0)+' – '+Math.round(b0)+' HP',W/2,468,26,'#06041a',{out:false,font:'mono'});
- const R2=O.rec;if(!R2||a<.9)return;px('YOUR DUEL RECORD',W/2,515,26,'#5a4a2a',{out:false,font:'mono'});const ch=res==='WIN'?0:res==='DRAW'?1:2;
+ const R2=O.rec;if(!R2&&O.practice&&a>=.9){px('PRACTICE',W/2,540,34,'#5a4a2a',{out:false});px('YOUR RATING DID NOT CHANGE',W/2,580,24,'#5a4a2a',{out:false,font:'mono'})}if(!R2||a<.9)return;px('YOUR DUEL RECORD',W/2,515,26,'#5a4a2a',{out:false,font:'mono'});const ch=res==='WIN'?0:res==='DRAW'?1:2;
  for(let i=0;i<3;i++){const x=W/2-110+i*110,flip=i===ch?seg(a,1.3,1.7):1,show=i===ch&&flip<.5?R2[i]-1:R2[i];g.fillStyle='#06041a';g.fillRect(x-40,528,80,92);g.fillStyle=i===ch&&flip>=.5?(['#39d353','#4fc3ff','#ff6b6b'][i]):'#2a1f78';g.fillRect(x-34,534,68,80);
   g.save();g.translate(x,574);if(i===ch&&flip<1)g.scale(1,Math.abs(Math.cos(flip*Math.PI))||.05);px(String(show),0,28,80,'#ffffff',{out:false});g.restore();px(['W','D','L'][i],x,650,26,'#06041a',{out:false,font:'mono'})}
  // rating change for this duel: counts up from the old number to the new one
@@ -161,13 +161,13 @@ function frame(now){if(!cv.isConnected)return;let r=paused?pausedAt:(now-t0)/100
  if(t>=INTRO&&ri<N){const s=eob(seg(lt,0,.3));g.save();g.translate(W/2,600);g.scale(s,s);g.fillStyle='#06041a';g.fillRect(-250,-62,500,128);g.fillStyle='#2a1f78';g.fillRect(-244,-56,488,116);g.strokeStyle='#f3ead2';g.lineWidth=4;g.strokeRect(-238,-50,476,104);g.restore();
   if(s>.6){let z=32,L=wrap(q,440,z);if(L.length>2){z=26;L=wrap(q,450,z)}L.forEach((l,i)=>px(l,W/2,612-(L.length-1)*z/2+i*z,z,'#ffffff'))}
   const left=Math.max(0,Math.ceil(15*(1-seg(lt,0,REV))));g.fillStyle='#06041a';g.fillRect(W/2-34,522,68,34);g.fillStyle=left<=5?'#ff4d4d':'#ffd23f';g.fillRect(W/2-30,526,60,26);px(String(left),W/2,548,30,'#06041a',{out:false});
-  for(const k of[0,1]){const a=k?op:yo,x=k?W-138:138,y=706;if(lt<.6)continue;const rev=lt>REV,landed=lt>=LAND[k];g.fillStyle='#06041a';g.fillRect(x-124,y-30,248,72);g.fillStyle='#120c38';g.fillRect(x-118,y-24,236,60);
+  for(const k of[0,1]){const a=k?op:yo,x=k?W-138:138,y=706;if(lt<.6)continue;const rev=lt>REV,none=a[0]==='NO ANSWER',landed=lt>=LAND[k]||(none&&rev);   // no answer: nothing to spin, it lands at onceg.fillStyle='#06041a';g.fillRect(x-124,y-30,248,72);g.fillStyle='#120c38';g.fillRect(x-118,y-24,236,60);
    g.strokeStyle=landed?(a[1]?TC[a[1]]:'#ff4d4d'):'#7a62d8';g.lineWidth=4;g.strokeRect(x-116,y-22,232,56);
    if(!rev){px('LOCKED IN',x,y+16,28,'#7a62d8',{out:false});continue}
    px(a[0],x,y+12,a[0].length>18?18:a[0].length>13?24:30,'#ffffff');
    // rarity roulette: the label spins through the tiers, then lands
-   const spin=TIERS[Math.floor(lt*14+k*2)%5],lab=landed?(a[1]?a[1]+' '+a[2]:'VAR: NO GOAL'):spin+' '+TPTS[spin],col=landed?(a[1]?TC[a[1]]:'#ff4d4d'):TC[spin];
-   const pop=landed?eob(seg(lt,LAND[k],LAND[k]+.25)):1;g.save();g.translate(x,y+56);g.scale(pop,pop);g.font='20px VT323,monospace';const w=g.measureText(lab).width+16;g.fillStyle=col;g.fillRect(-w/2,-12,w,24);px(lab,0,6,20,'#06041a',{out:false,font:'mono'});g.restore();
+   const spin=TIERS[Math.floor(lt*14+k*2)%5],lab=landed?(a[1]?a[1]+' '+a[2]:none?'0 PTS':'VAR: NO GOAL'):spin+' '+TPTS[spin],col=landed?(a[1]?TC[a[1]]:'#ff4d4d'):TC[spin];
+   const pop=landed&&!none?eob(seg(lt,LAND[k],LAND[k]+.25)):1;g.save();g.translate(x,y+56);g.scale(pop,pop);g.font='20px VT323,monospace';const w=g.measureText(lab).width+16;g.fillStyle=col;g.fillRect(-w/2,-12,w,24);px(lab,0,6,20,'#06041a',{out:false,font:'mono'});g.restore();
    if(landed&&a[1]==='SCREAMER'&&lt<LAND[k]+1.4)for(let i=0;i<22;i++){const e=((lt-LAND[k])*.9+rnd(i))%1;sq(g,x+(rnd(i+3)-.5)*230,660+e*120,6,i%2?'#ffd23f':'#fff3a0')}}}
  if(ri>=N){if(O.final){
    if(KO){flash(1-seg(end,0,.3));const ka=seg(end,.5,1.05);if(ka>0){if(KOIMG.complete&&KOIMG.naturalWidth){const s=eob(ka);g.save();g.translate(W/2,270);g.rotate(-.06-(1-Math.min(1,ka*1.4))*.35);g.scale(s,s);g.imageSmoothingEnabled=false;g.drawImage(KOIMG,-220,-110,440,220);g.restore()}else['K','.','O','.'].forEach((c,i)=>{const a=seg(end,.5+i*.15,.75+i*.15);if(a>0)px(c,W/2-120+i*80,-100+eob(a)*370,150,i%2?'#ffffff':'#ff3b30')})}resultCard(end-2.2)}

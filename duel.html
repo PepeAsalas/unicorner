@@ -52,7 +52,8 @@ button:focus-visible{outline:3px solid var(--pink);outline-offset:4px}
 .clock{font-family:var(--disp);font-size:40px;color:var(--gold);min-width:56px;text-align:right}
 .clock.low{color:var(--red)}
 .qtext{font-family:var(--disp);font-size:40px;line-height:.95;color:#fff;text-shadow:2px 2px 0 var(--ink)}
-.qsub{font-family:var(--mono);font-size:20px;color:var(--muted)}
+@media (max-width:700px){body.playing #ucc-host,body.in-battle #ucc-host{display:none!important}}
+.qsub{font-family:var(--mono);font-size:15px;color:var(--muted);margin-top:4px}
 .bar{height:12px;background:var(--ink)}.bar i{display:block;height:100%;background:var(--gold);transition:width .25s linear}
 .go{background:#2f9a62!important;margin-top:12px}
 #q-skip{margin-top:18px}
@@ -436,7 +437,7 @@ window.ucSplash=new Promise(res=>{const t0=performance.now(),sp=document.getElem
   <label for="nm">Your name<input id="nm" maxlength="16" autocomplete="nickname" placeholder="e.g. Pepo"></label>
   <div class="rules"><span class="rl-lbl">Questions per round</span><div class="seg" id="r-per" role="radiogroup" aria-label="Questions per round"><button type="button" data-v="3">3</button><button type="button" data-v="5">5</button><button type="button" data-v="15">All 15</button></div>
    <span class="rl-lbl">Seconds per question</span><div class="seg" id="r-secs" role="radiogroup" aria-label="Seconds per question"><button type="button" data-v="10">10</button><button type="button" data-v="15">15</button><button type="button" data-v="20">20</button><button type="button" data-v="30">30</button></div>
-   <span class="rl-lbl">Damage</span><div class="seg seg-txt" id="r-dmg" role="radiogroup" aria-label="Damage"><button type="button" data-v="full">Both answers hit</button><button type="button" data-v="diff">Only the gap</button></div></div>
+   <span class="rl-lbl">Damage</span><div class="seg seg-txt" id="r-dmg" role="radiogroup" aria-label="Damage"><button type="button" data-v="diff">Only the gap</button><button type="button" data-v="full">Both answers hit</button></div></div>
   <div class="find" id="find" hidden>
    <label for="find-q" class="find-l">Send it to a player</label>
    <div class="find-box"><span aria-hidden="true">⌕</span><input id="find-q" type="search" autocomplete="off" spellcheck="false" maxlength="16" placeholder="Search a nickname" aria-controls="find-res"></div>
@@ -595,7 +596,7 @@ async function botPicks(b,ids){const bk=await bank(),sk=b[3];return ids.map(id=>
  const a=q.answers.map(x=>[x.name,FAME_V2[x.fame]||60]),w=a.map(([,p])=>Math.pow(p,4*sk-1.6)),t=w.reduce((x,y)=>x+y,0);let r=Math.random()*t,ms=4000+Math.random()*16000|0;for(let i=0;i<a.length;i++){r-=w[i];if(r<=0)return[...a[i],ms]}return[...a[0],ms]})}
 function botOver(h,n){return n>0&&(h[0]===0||h[1]===0||(n>=15&&h[0]!==h[1])||n>=20)}
 async function botRpc(fn,a){const d=botGet(a.p_code);if(!d)return null;const b=botOf(d.bot);
- if(fn==='duel_rules')return{per:d.per,secs:d.secs};
+ if(fn==='duel_rules')return{per:d.per,secs:d.secs,dmg:d.dmg||'diff'};
  if(fn==='duel_submit'){const n=d.me.length;d.me=d.me.concat(a.p_picks);d.bp=d.bp.concat(await botPicks(b,d.qset.slice(n,n+a.p_picks.length)));botPut(a.p_code,d);return null}
  if(fn==='duel_get'){const sh=Math.min(d.me.length,d.bp.length),hp=hpAfter(d.me,d.bp,sh);
   return{code:a.p_code,qset:d.qset,me:1,shared:sh,hp,over:botOver(hp,sh),bot:true,players:[{slot:1,name:d.name,kit:KIT,played:d.me.length,picks:d.me},{slot:2,name:b[1],kit:b[4],played:d.bp.length,picks:d.bp.slice(0,sh)}]}}
@@ -609,7 +610,7 @@ const rpc=async(fn,args)=>{if(args&&isBot(args.p_code))return botRpc(fn,args);co
  const t=await r.text();if(!r.ok){let m=t;try{m=JSON.parse(t).message||t}catch{}throw new Error(m||('HTTP '+r.status))}return t?JSON.parse(t):null};
 let curScr=null;const SCR_RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let adPushed=false;
-const show=(id,dir)=>{if(false&&id==='s-inbox'&&!adPushed){adPushed=true;setTimeout(()=>{try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch{}},300)}for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!==id;window.ucSplashLift&&ucSplashLift();document.body.classList.toggle('playing',id==='s-play');document.body.classList.toggle('paper',!['s-play','s-battle','s-inbox'].includes(id));scrollTo(0,0);
+const show=(id,dir)=>{if(false&&id==='s-inbox'&&!adPushed){adPushed=true;setTimeout(()=>{try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch{}},300)}for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!==id;window.ucSplashLift&&ucSplashLift();document.body.classList.toggle('playing',id==='s-play');document.body.classList.toggle('in-battle',id==='s-battle');document.body.classList.toggle('paper',!['s-play','s-battle','s-inbox'].includes(id));scrollTo(0,0);
  const el=document.getElementById(id);if(el&&curScr!==id&&el.animate){if(!dir)try{dir=sessionStorage.getItem('uc-duel-dir');sessionStorage.removeItem('uc-duel-dir')}catch{}
   el.animate(SCR_RM?[{opacity:0},{opacity:1}]:[{opacity:0,transform:`translateX(${dir==='back'?-24:24}px)`},{opacity:1,transform:'none'}],{duration:SCR_RM?160:240,easing:'cubic-bezier(.32,.72,0,1)'})}
  curScr=id};
@@ -641,17 +642,27 @@ function match(input,answers,type){const x=norm(input);if(!x)return null;const p
 let BANK=null;
 async function bank(){if(!BANK)BANK=fetch('duel/bank.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('question bank HTTP '+r.status);return r.json()}).then(a=>Object.fromEntries(a.map(q=>[q.id,q]))).catch(e=>{BANK=null;throw e});return BANK}
 async function loadQ(id){const q=(await bank())[id];if(!q)throw new Error('question missing');
- return{id:q.id,prompt:q.prompt,sub:'',type:String(q.answer_type||'player').toLowerCase(),answers:q.answers.map(a=>({name:a.name,aliases:a.aliases||[],pts:FAME_V2[a.fame]||60}))}}
-async function pickQs(vs){let ids=Object.keys(await bank());for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
+ return{id:q.id,prompt:q.prompt,sub:q.upto?'Up to the end of '+q.upto:'',type:String(q.answer_type||'player').toLowerCase(),answers:q.answers.map(a=>({name:a.name,aliases:a.aliases||[],pts:FAME_V2[a.fame]||60}))}}
+// questions for a new duel: big lists only (12+ answers), the ones you (and the player you challenge) have played least
+// first, and a mix: no two from the same template (no 2007 and 2011 Asian Cup in one duel), at most 5 of 20 English
+const ENG=/premier|england|english|chelsea|arsenal|liverpool|man united|man city|tottenham|everton|league cup|fa cup|newcastle|west ham|aston villa/i;
+const seenLocal=()=>{try{return JSON.parse(localStorage.getItem('uc-duel-seenq')||'{}')}catch{return{}}};
+function markSeen(id){try{const m=seenLocal();m[id]=(m[id]||0)+1;localStorage.setItem('uc-duel-seenq',JSON.stringify(m))}catch{}}
+async function pickQs(vs){const bk=await bank();let ids=Object.keys(bk).filter(id=>((bk[id].answers||[]).length>=12));for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
  if(ids.length<20)throw new Error('Not enough questions');
- // fresh questions first: the ones you (and the player you challenge) have played least, so memory doesn't decide duels
- try{if(await userToken().catch(()=>null)){const s=await rpc('duel_seen_qs',{p_nick:vs||null}),seen=id=>((s&&s.mine&&s.mine[id])||0)+((s&&s.them&&s.them[id])||0);ids=ids.map((id,i)=>[id,seen(id),i]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(x=>x[0])}}catch{}
- const out=ids.slice(0,20);for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out}
+ // fresh questions first, so memory doesn't decide duels: from your account when signed in, else from this browser
+ const loc=seenLocal();let seen=id=>loc[id]||0;
+ try{if(await userToken().catch(()=>null)){const s=await rpc('duel_seen_qs',{p_nick:vs||null});seen=id=>Math.max(((s&&s.mine&&s.mine[id])||0),loc[id]||0)+((s&&s.them&&s.them[id])||0)}}catch{}
+ {const sv={};for(const id of ids)sv[id]=seen(id);ids=ids.map((id,i)=>[id,sv[id],i]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(x=>x[0])}
+ const out=[],tpl={};let eng=0;
+ for(const cap of[1,2,99])for(const id of ids){if(out.length>=20)break;if(out.includes(id))continue;const q=bk[id],t=String(q.template),e=ENG.test(q.prompt);
+  if((tpl[t]||0)>=cap||(cap<99&&e&&eng>=5))continue;out.push(id);tpl[t]=(tpl[t]||0)+1;if(e)eng++}
+ for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out}
 // rounds: PER questions (3, 5 or all 15) while under 15, then sudden death one at a time. Same rules as duel_submit/duel_over in the SQL.
 const roundSize=n=>n<15?PER:1,roundNo=n=>n<15?Math.floor(n/PER)+1:15/PER+1+(n-15);
 const roundStart=n=>n<=15?n-PER:n-1; // first question of the round that ends at n
-async function loadRules(){try{const r=await rpc('duel_rules',{p_code:code});if(r){PER=[3,5,15].includes(r.per)?r.per:5;SECS=[10,15,20,30].includes(r.secs)?r.secs:15;DMG=r.dmg==='diff'?'diff':'full';if(PER!==5||SECS!==15||DMG!=='full')sides()}}catch{}}
-const rulesTxt=(p,s,d)=>`${p===15?'all 15 questions in one go':'rounds of '+p+' questions'}, ${s} seconds each${d==='diff'?', only the gap between your answers hits':''}`
+async function loadRules(){try{const r=await rpc('duel_rules',{p_code:code});if(r){PER=[3,5,15].includes(r.per)?r.per:5;SECS=[10,15,20,30].includes(r.secs)?r.secs:15;DMG=r.dmg==='diff'?'diff':'full';if(PER!==5||SECS!==15||DMG!=='diff')sides()}}catch{}}
+const rulesTxt=(p,s,d)=>`${p===15?'all 15 questions in one go':'rounds of '+p+' questions'}, ${s} seconds each${d==='full'?', both answers hit':''}`
 // extra time (sudden death, question 16 on): both right and still level after it (same answer or same points)? the faster answer wins: the slower one loses 1 HP
 const xt=(x,y)=>x[1]>0&&y[1]>0&&x[2]>0&&y[2]>0&&x[2]!==y[2]?(x[2]>y[2]?[1,0]:[0,1]):[0,0];
 // damage 'diff' (only the gap): the better answer hits the other by the difference, 80 v 60 = 20; picks of such duels carry a "d" (supabase/duel_damage.sql)
@@ -665,7 +676,7 @@ let D=null,Q=[];
 // first-time intro: four steps, shown once, reopened from "How duels work"
 const DUEL_INTRO=[
  ()=>`<div class="in-art"><i style="background-image:${spBg(KIT)}"></i><b class="vs">VS</b><i style="background-image:${spBg('shadow')};transform:scaleX(-1)"></i></div><span class="in-tag">1. ROUNDS</span><p>You and your rival answer the same questions, 5 a round and 15 seconds each (a mate's duel can use other settings). Quick match pairs you with a player near your rating; bots are practice and don't change your rating. Play your round whenever you like, within 24 hours. New questions are added every week.</p>`,
- ()=>`<div class="in-art"><span class="in-chip" style="background:#c9d1e0">TAP-IN 10</span><span class="in-chip" style="background:#7dd8a8">HEADER 30</span><span class="in-chip" style="background:#b48cff">VOLLEY 60</span><span class="in-chip" style="background:#ff7ac8">BICYCLE 85</span><span class="in-chip" style="background:#ffd23f">SCREAMER 100</span></div><span class="in-tag">2. RARER HITS HARDER</span><p>Your answer is your attack: a Screamer does 100 damage. Same answer as your rival? Blocked, nobody gets hurt.</p>`,
+ ()=>`<div class="in-art"><span class="in-chip" style="background:#c9d1e0">TAP-IN 10</span><span class="in-chip" style="background:#7dd8a8">HEADER 30</span><span class="in-chip" style="background:#b48cff">VOLLEY 60</span><span class="in-chip" style="background:#ff7ac8">BICYCLE 85</span><span class="in-chip" style="background:#ffd23f">SCREAMER 100</span></div><span class="in-tag">2. RARER HITS HARDER</span><p>Your answer is your attack. The rarer answer hits by the gap: your Volley (60) against their Header (30) does 30 damage. Same answer, or the same tier? Blocked, nobody gets hurt.</p>`,
  ()=>`<div class="in-art"><div class="in-hp"><div>YOU <span><i style="width:78%;background:#39d353"></i></span> 234</div><div>RIVAL <span><i style="width:12%;background:#e3262f"></i></span> 36</div></div></div><span class="in-tag">3. KNOCK THEM OUT</span><p>Both start on 300 HP. First to 0 loses. Still level after 15 questions? Extra time, one question at a time: if you're both right and still level, the faster answer wins.</p>`,
  ()=>`<div class="in-art" style="flex-direction:column;gap:4px"><span class="in-chip" style="background:linear-gradient(90deg,#ff5a5a,#ffd23f,#39d353,#4fc3ff,#b48cff)">BALLON D'OR</span><span class="in-chip" style="background:#c6a8ff">CHAMPIONS LEAGUE</span><span class="in-chip" style="background:#ffd23f">PREMIER LEAGUE</span><span class="in-chip" style="background:#d9e0ee">CHAMPIONSHIP</span></div><span class="in-tag">4. CLIMB THE LADDER</span><p>Signed in? Your duels are rated. Play 5 to get your league; a new season starts every month.</p>`];
 let inStep=0;
@@ -851,9 +862,10 @@ $('join').onclick=async e=>{const n=$('nm2').value.trim();if(!n)return $('nm2').
  try{await rpc('duel_join',{p_code:code,p_token:TOKEN,p_name:n,p_kit:KIT});ls('uc-duel-pending','');track('duel_join',{code});play()}catch(err){fail(/someone else|declined|expired/.test(err.message)?'Could not join: '+err.message+'.':/duel yourself/.test(err.message)?"That's your own duel. Send the link to a mate.":err.message==='duel is full'?'This duel already has two players.':'Could not join: '+err.message)}};
 $('copy').onclick=async e=>{await copy(code);e.target.textContent='Copied ✓'};$('copy2').onclick=async e=>{await copy(code);e.target.textContent='Copied ✓'};
 // duel settings on the create screen, remembered for next time
-const myRules=()=>{let p=5,s=15,d='full';try{p=+localStorage.getItem('uc-duel-per')||5;s=+localStorage.getItem('uc-duel-secs')||15;d=localStorage.getItem('uc-duel-dmg')==='diff'?'diff':'full'}catch{}return[[3,5,15].includes(p)?p:5,[10,15,20,30].includes(s)?s:15,d]};
+const myRules=()=>{let p=5,s=15,d='diff';try{p=+localStorage.getItem('uc-duel-per')||5;s=+localStorage.getItem('uc-duel-secs')||15;d=localStorage.getItem('uc-duel-dmg')==='full'?'full':'diff'}catch{}return[[3,5,15].includes(p)?p:5,[10,15,20,30].includes(s)?s:15,d]};
 // rules other than the defaults go to the server; the damage setting needs supabase/duel_damage.sql (5 arguments)
-const setRules=(c,[p,s,d])=>p===5&&s===15&&d==='full'?Promise.resolve():rpc('duel_set_rules',d==='diff'?{p_code:c,p_token:TOKEN,p_per:p,p_secs:s,p_dmg:d}:{p_code:c,p_token:TOKEN,p_per:p,p_secs:s});
+// always sent, damage included: new duels default to 'only the gap' (duel_gap_default.sql), so a 'both answers hit' duel must say so
+const setRules=(c,[p,s,d])=>rpc('duel_set_rules',{p_code:c,p_token:TOKEN,p_per:p,p_secs:s,p_dmg:d});
 function homeRules(){const[p,s,d]=myRules(),vs=$('home-rules').dataset.vs;for(const[id,v]of[['r-per',p],['r-secs',s],['r-dmg',d]])for(const b of $(id).children){const on=b.dataset.v===String(v);b.classList.toggle('on',on);b.setAttribute('aria-checked',on)}
  $('home-rules').textContent=(vs?`${vs} gets it in their duel inbox. `:'You get a link to send. ')+`You both start on 300 HP and play ${rulesTxt(p,s)}, then watch the battle. ${d==='diff'?'Only the better answer hits, by the gap: 80 v 60 is 20 damage to the 60.':'Both answers hit: you lose their points, they lose yours.'} Keep going until someone is KO'd.`}
 for(const[id,key]of[['r-per','uc-duel-per'],['r-secs','uc-duel-secs'],['r-dmg','uc-duel-dmg']])$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;try{localStorage.setItem(key,b.dataset.v)}catch{}homeRules()};
@@ -885,7 +897,7 @@ async function play(){try{[D]=await Promise.all([rpc('duel_get',{p_code:code,p_t
  try{Q=await Promise.all(D.qset.slice(base,base+size).map(loadQ))}catch(e){track('duel_load_fail',{code,step:'bank',err:String(e.message).slice(0,200)});return fail('Could not load the questions ('+e.message+'). Refresh the page and try again.')}
  qi=0;picks=[];$('q-quit').hidden=!isBot(code);show('s-play');ask()}
 let qT0=0;
-function ask(){const q=Q[qi];locked=false;left=SECS;qT0=performance.now();for(const el of[$('q-text'),$('q-sub')]){el.getAnimations().forEach(a=>a.cancel());if(qi&&!SCR_RM&&el.animate)el.animate([{opacity:0,transform:'translateX(24px)'},{opacity:1,transform:'none'}],{duration:220,easing:EASE})}$('q-n').textContent=size>1?`${roundName(base)} · Q${qi+1} OF ${size}` :'EXTRA TIME · FASTEST RIGHT ANSWER WINS';$('q-text').textContent=q.prompt;$('q-sub').textContent=q.sub;$('q-in').value='';$('q-in').disabled=false;$('q-msg').textContent='';$('q-msg').className='msg';$('q-skip').hidden=false;$('q-go').hidden=false;
+function ask(){const q=Q[qi];markSeen(q.id);locked=false;left=SECS;qT0=performance.now();for(const el of[$('q-text'),$('q-sub')]){el.getAnimations().forEach(a=>a.cancel());if(qi&&!SCR_RM&&el.animate)el.animate([{opacity:0,transform:'translateX(24px)'},{opacity:1,transform:'none'}],{duration:220,easing:EASE})}$('q-n').textContent=size>1?`${roundName(base)} · Q${qi+1} OF ${size}` :'EXTRA TIME · FASTEST RIGHT ANSWER WINS';$('q-text').textContent=q.prompt;$('q-sub').textContent=q.sub;$('q-in').value='';$('q-in').disabled=false;$('q-msg').textContent='';$('q-msg').className='msg';$('q-skip').hidden=false;$('q-go').hidden=false;
  $('q-in').placeholder=PERSON.has(q.type)?'Type a '+(q.type==='player'?'player':q.type):'Type a '+q.type;tick();clearInterval(timer);timer=setInterval(()=>{left--;tick();if(left<=0)lock(null)},1000);setTimeout(()=>$('q-in').focus(),50)}
 function tick(){const c=$('q-clock');c.textContent=Math.max(0,left);c.classList.toggle('low',left<=5);if(left<=5&&left>0&&!SCR_RM){c.classList.remove('thump');void c.offsetWidth;c.classList.add('thump')}$('q-bar').style.width=Math.max(0,left/SECS*100)+'%'}
 // Keep rejected text for answer-bank reviews; telemetry must never block play.
@@ -912,14 +924,15 @@ async function battle(){const slot=D.me||1,me=D.players.find(p=>p.slot===slot),r
  const n=D.shared,s0=roundStart(n),A=me.picks,B=rv.picks;
  try{Q=await Promise.all(D.qset.slice(s0,n).map(loadQ))}catch(e){track('duel_load_fail',{code,step:'bank2',err:String(e.message).slice(0,200)});return fail('Could not load the questions ('+e.message+'). Refresh the page and try again.')}
  const row=p=>[p[0]?p[0].toUpperCase():'NO ANSWER',p[0]?TIER[p[1]]:null,p[1],p[2]||0];
- const R=Q.map((q,i)=>[q.prompt.toUpperCase(),row(A[s0+i]||[null,0]),row(B[s0+i]||[null,0])]);
+ const R=Q.map((q,i)=>[q.prompt,row(A[s0+i]||[null,0]),row(B[s0+i]||[null,0])]);
  const hp=hpAfter(A,B,n),over=D.over;ls('uc-duel-seen-'+code,n);if(over)rpc('duel_seen',{p_code:code,p_token:TOKEN}).catch(()=>{});   // watched the end: off to the archive
- $('next').hidden=true;$('rematch').hidden=!over;let rec=null,elo=null;try{elo=await rpc('duel_elo_duel',{p_code:code})}catch{}
- const dl=elo&&elo.delta,myE=elo&&(dl?{r:dl['b'+slot],g:Math.max(0,dl['g'+slot]-1)}:elo['p'+slot]),rvE=elo&&(dl?{r:dl['b'+(3-slot)],g:Math.max(0,dl['g'+(3-slot)]-1)}:elo['p'+(3-slot)]);if(over&&D.me)try{const r=await rpc('duel_record',{p_token:TOKEN});if(r)rec=[r.w,r.d,r.l]}catch{}
+ $('next').hidden=true;$('rematch').hidden=true;   // shown once the battle ends, so it doesn't give the result away
+ let rec=null,elo=null;try{elo=await rpc('duel_elo_duel',{p_code:code})}catch{}
+ const dl=elo&&elo.delta,myE=elo&&(dl?{r:dl['b'+slot],g:Math.max(0,dl['g'+slot]-1)}:elo['p'+slot]),rvE=elo&&(dl?{r:dl['b'+(3-slot)],g:Math.max(0,dl['g'+(3-slot)]-1)}:elo['p'+(3-slot)]);if(over&&D.me&&!isBot(code))try{const r=await rpc('duel_record',{p_token:TOKEN});if(r)rec=[r.w,r.d,r.l]}catch{}
  $('fb').hidden=true;if(over&&D.me){const res=hp[0]===hp[1]?'draw':hp[slot-1]>hp[2-slot]?'win':'loss';if(!ls('uc-duel-end-'+code)){ls('uc-duel-end-'+code,'1');track('duel_end',{code,result:res,questions:n})}fbFor=code}
- const opts={hp:hpAfter(A,B,s0),q0:s0,dmg:DMG==='diff'||(A[0]||[])[3]==='d'?'diff':'full',title:roundName(s0),final:over,rec,intro:s0===0?'vs':s0===15?'sd':null,next:n<15?'NO KO YET':'STILL LEVEL',elo:over&&D.me&&dl?{b:dl['b'+slot],a:dl['a'+slot],g:dl['g'+slot],x:!!dl['x'+slot]}:null};
+ const opts={practice:isBot(code),hp:hpAfter(A,B,s0),q0:s0,dmg:DMG==='diff'||(A[0]||[])[3]==='d'?'diff':'full',title:roundName(s0),final:over,rec,intro:s0===0?'vs':s0===15?'sd':null,next:n<15?'NO KO YET':'STILL LEVEL',elo:over&&D.me&&dl?{b:dl['b'+slot],a:dl['a'+slot],g:dl['g'+slot],x:!!dl['x'+slot]}:null};
  $('ans-all').hidden=true;$('ans-list').hidden=true;$('ans-list').innerHTML='';$('ans-tog').setAttribute('aria-expanded','false');$('ans-tog').textContent='See your answers';
- const go=()=>{show('s-battle');$('next').hidden=true;batAd(true);startBattle($('bc'),R,{name:D.me?'YOU':me.name,kit:me.kit,rec:me.rec,elo:myE},{name:rv.name,kit:rv.kit,rec:rv.rec,elo:rvE},()=>{if(!over&&D.me){$('next').hidden=false;$('next').textContent=n<15?'Play round '+roundNo(n):'Extra time'}batAd(false);if(over)ansAll(A,B,n,me,rv);if(over&&D.me&&!ls('uc-duel-fb-'+code)&&!isBot(code))$('fb').hidden=false;$('bot-note').hidden=!(over&&isBot(code))},opts)};$('v-title').textContent=over?'THE DUEL IS OVER':roundName(s0)+' IS IN';$('v-msg').textContent=over?'Full time. See who won.':"You've both played. See how it went.";$('v-go').onclick=go;$('replay').onclick=go;if(isBot(code))return go();show('s-view')}
+ const go=()=>{show('s-battle');$('next').hidden=true;batAd(true);startBattle($('bc'),R,{name:D.me?'YOU':me.name,kit:me.kit,rec:me.rec,elo:myE},{name:rv.name,kit:rv.kit,rec:rv.rec,elo:rvE},()=>{$('rematch').hidden=!over;if(!over&&D.me){$('next').hidden=false;$('next').textContent=n<15?'Play round '+roundNo(n):'Extra time'}batAd(false);if(over)ansAll(A,B,n,me,rv);if(over&&D.me&&!ls('uc-duel-fb-'+code)&&!isBot(code))$('fb').hidden=false;$('bot-note').hidden=true},opts)};$('v-title').textContent=over?'THE DUEL IS OVER':roundName(s0)+' IS IN';$('v-msg').textContent=over?'Full time. See who won.':"You've both played. See how it went.";$('v-go').onclick=go;$('replay').onclick=go;if(isBot(code))return go();show('s-view')}
 $('next').onclick=()=>play();
 // after a duel: every question with both answers and the full list of answers, grouped by tier (rarest first)
 async function ansAll(A,B,n,me,rv){const box=$('ans-all');if(!box.hidden)return;let qs;try{qs=await Promise.all(D.qset.slice(0,n).map(loadQ))}catch{return}
@@ -929,10 +942,10 @@ async function ansAll(A,B,n,me,rv){const box=$('ans-all');if(!box.hidden)return;
  box.hidden=false;track('duel_answers_shown',{code,questions:n})}
 $('ans-tog').onclick=()=>{const l=$('ans-list'),o=l.hidden;l.hidden=!o;$('ans-tog').setAttribute('aria-expanded',String(o));$('ans-tog').textContent=o?'Hide the answers':'See your answers';if(o)track('duel_answers_open',{code})};
 // while a battle plays on desktop: one of our own banners under the buttons (an AdSense square later); gone when the result comes in
-const BAT_B=[['reddit','https://www.reddit.com/r/Unicorner_Game/','Join the club','r/Unicorner_Game on Reddit'],['tiktok','https://www.tiktok.com/@unicornergame.lol','Follow on TikTok','@unicornergame.lol'],['linkedin','https://www.linkedin.com/company/unicorner-football-game','Join the board','Unicorner on LinkedIn']];
+const BAT_B=[['instagram','https://www.instagram.com/unicornergame.lol/','Follow on Instagram','@unicornergame.lol'],['instagram2','https://www.instagram.com/unicornergame.lol/','Follow on Instagram','@unicornergame.lol']];
 let batShown=false;
 function batAd(on){const a=$('bat-ad');if(!on||!matchMedia('(min-width:900px)').matches){a.hidden=true;return}
- const b=BAT_B[Math.floor(Date.now()/864e5)%3];a.href=b[1];a.style.backgroundImage=`url(banners/${b[0]}-wide.webp)`;
+ const b=BAT_B[Math.floor(Date.now()/864e5)%BAT_B.length];a.href=b[1];a.style.backgroundImage=`url(banners/${b[0]}-wide.webp)`;
  a.innerHTML=`<span><img src="banners/${b[0]}-logo.png" alt=""><b>${b[2]}</b><small>${b[3]} →</small></span>`;a.onclick=()=>track('banner_click',{banner:b[0],spot:'battle'});
  a.hidden=false;if(!batShown){batShown=true;track('banner_view',{banner:b[0],spot:'battle'})}}
 // feedback on the finished duel, shown once the battle ends

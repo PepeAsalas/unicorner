@@ -29,7 +29,7 @@ Duel questions live in `duel/bank.json`. Each one is built from a template below
 3. **8 to 200 answers.** Fewer is too narrow for a 15-second duel; more cannot be checked.
 4. **Aliases** for every answer people would type differently. No alias may be shared by two answers in the same question.
 5. **No duplicates** of a prompt already in the bank (same template + same scope).
-6. **Every scope ends at a finished season.** Never write an open-ended "since 2010" or "has ever": the current season is still being played, so answers would change and players would be marked wrong. Write "between 2010-11 and 2025-26" or "up to 2025-26" (use the last finished season). Do not state facts about a season that has not finished, in answers or in traps.
+6. **Every scope ends at a finished season.** Never write an open-ended "since 2010" or "has ever": the current season is still being played, so answers would change and players would be marked wrong. Keep the prompt short and put the last finished season in `"upto": "2025-26"` (shown small under the question as "Up to the end of 2025-26"): "Name a Brazilian who played for Barcelona", not "…up to 2025-26"; "…since 2010-11" with `upto`, not "between 2010-11 and 2025-26". No dates at all when the scope is the competition's whole history (Premier League since 1992-93). Leave small print out of brackets (starter or substitute, shared winners, caretakers): decide it in the answer list instead. Do not state facts about a season that has not finished, in answers or in traps.
 
 ## Templates
 
@@ -87,3 +87,7 @@ Duel questions live in `duel/bank.json`. Each one is built from a template below
 3. `python3 scripts/check_duel_bank.py duel/new/<date>.json` until it passes.
 4. `python3 scripts/check_duel_bank.py --merge duel/new/<date>.json` adds them to `duel/bank.json`.
 5. Commit to the review branch with a summary; a human says "push" before anything goes live.
+
+## Size
+
+Aim for 20+ answers. Questions with fewer than 12 answers are kept for old duels but never picked for new ones (duel.html pickQs).
