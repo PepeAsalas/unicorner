@@ -175,9 +175,7 @@ returns json language plpgsql security definer set search_path = public as $$
 declare uid uuid := auth.uid(); t date := (now() at time zone 'Europe/Amsterdam')::date;
         lw date := date_trunc('week', t)::date - 7;
 begin
-  if not exists (select 1 from weekly_awards_done where week = lw and (final or computed_at > now() - interval '10 minutes')) then
-    perform lg_compute_week(lw);
-  end if;
+  -- trophies are worked out by the weekly-awards job (awards_job.sql), never while a page waits
   return json_build_object(
     'week', lw, 'week_no', to_char(lw, 'IW')::int,
     'players', (select count(distinct s.user_id) from player_scores s join player_profiles p on p.user_id = s.user_id
@@ -199,9 +197,7 @@ returns json language plpgsql security definer set search_path = public as $$
 declare uid uuid := lg_uid(); t date := (now() at time zone 'Europe/Amsterdam')::date;
         wk date := date_trunc('week', t)::date;
 begin
-  if not exists (select 1 from weekly_awards_done where week = wk - 7 and (final or computed_at > now() - interval '10 minutes')) then
-    perform lg_compute_week(wk - 7);
-  end if;
+  -- trophies are worked out by the weekly-awards job (awards_job.sql), never while a page waits
   return json_build_object(
     'trophies', coalesce((select json_agg(json_build_object('week', a.week, 'week_no', to_char(a.week, 'IW')::int, 'trophy', a.trophy, 'detail', a.detail) order by a.week desc)
                  from weekly_awards a where a.user_id = uid), '[]'::json),

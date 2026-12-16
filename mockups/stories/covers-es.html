@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Highlight covers and play slide</title>
+<style>
+@font-face{font-family:'Jersey 10';src:url(/fonts/jersey10.woff2) format('woff2')}
+@font-face{font-family:'VT323';src:url(/fonts/vt323.woff2) format('woff2')}
+:root{--blue:#1f448f;--gold:#f2c230;--cream:#fbf6e8;--ink:#1d1a2b;--green:#2f7d3b}
+*{box-sizing:border-box}body{margin:0;background:#222;display:flex;flex-wrap:wrap;gap:40px;padding:40px}
+/* covers: 1080 square, the icon stays inside the middle 46% so Instagram's circle never touches it */
+.cv{flex:none;width:1080px;height:1080px;display:grid;place-items:center;background:var(--green);background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 135px,transparent 135px 270px)}
+.cv .ic{width:500px;height:500px;display:grid;place-items:center}
+.cv img{width:430px;height:430px;image-rendering:pixelated;filter:drop-shadow(14px 14px 0 rgba(0,0,0,.28))}
+.tile{width:400px;height:400px;display:grid;place-items:center;background:var(--gold);color:var(--ink);font:400 330px/1 'Jersey 10';padding-top:30px;border:22px solid var(--ink);box-shadow:20px 20px 0 rgba(0,0,0,.28)}
+.tile.inf{background:#1a1140;color:#5ef0ff;font-size:300px}
+.tile.play{background:var(--gold)}
+.tile.play i{width:0;height:0;border-left:190px solid var(--ink);border-top:115px solid transparent;border-bottom:115px solid transparent;margin-left:40px;margin-top:-30px}
+
+/* play slide: same look as the other stories, built around the link sticker */
+.s{flex:none;width:1080px;height:1920px;position:relative;overflow:hidden;font-family:'Jersey 10',monospace;color:#fff;
+ background:url(/bg/pat-mowed-stripes-tall.webp) center/cover;image-rendering:pixelated;display:flex;flex-direction:column;align-items:center;padding-top:230px}
+.box{display:inline-block;font:400 112px/1 'Jersey 10';background:var(--cream);color:var(--ink);padding:16px 44px 8px;border:10px solid var(--ink);box-shadow:12px 12px 0 var(--ink)}
+.s .uni{width:560px;height:467px;margin-top:70px;background:url(/mockups/archive/uni-plain.png) center/contain no-repeat;image-rendering:pixelated;filter:drop-shadow(18px 18px 0 rgba(0,0,0,.25))}
+.s .big{margin-top:60px;font:400 96px/1 'Jersey 10';color:var(--cream);text-shadow:7px 7px 0 var(--ink);text-align:center}
+.arrows{display:flex;gap:90px;margin-top:40px}
+.arrows i{width:0;height:0;border-top:70px solid var(--gold);border-left:48px solid transparent;border-right:48px solid transparent;filter:drop-shadow(6px 6px 0 var(--ink))}
+.slot{margin-top:34px;width:840px;height:230px;border:12px dashed var(--gold);background:rgba(29,26,43,.35)}
+.s small{margin-top:34px;font:400 52px/1 'VT323';color:var(--cream);text-shadow:4px 4px 0 var(--ink)}
+</style></head><body>
+<div class="cv" id="cv-new"><div class="ic"><img src="/icons/unicorn.png" alt="" style="width:560px;height:560px"></div></div>
+<div class="cv" id="cv-daily"><div class="ic"><div class="tile">5</div></div></div>
+<div class="cv" id="cv-leagues"><div class="ic"><img src="/icons/trophy.png" alt=""></div></div>
+<div class="cv" id="cv-ask"><div class="ic"><img src="/icons/envelope.png" alt=""></div></div>
+<div class="cv" id="cv-archive"><div class="ic"><div class="tile inf">∞</div></div></div>
+<div class="cv" id="cv-play"><div class="ic"><div class="tile play"><i></i></div></div></div>
+
+<div class="s" id="play">
+ <span class="box">Juega ya</span>
+ <div class="uni"></div>
+ <div class="big">Las 5 preguntas<br>de hoy ya están</div>
+ <div class="arrows"><i></i><i></i><i></i></div>
+ <div class="slot"></div>
+ <small>Sin registro. Son 2 minutos.</small>
+</div>
+</body></html>

@@ -1,6 +1,7 @@
 -- Quick match (not live): tap Quick match and you join a waiting duel from a player near your rating (within 150),
 -- or, if nobody is waiting, your own duel is posted for the next player near your rating to pick up.
 -- Rated like any duel between two signed-in players. A posted quick duel nobody joins closes after 24 hours (same as links).
+-- Several quick matches can run at once (up to 3 waiting for a rival), never two against the same player.
 -- Paste into Supabase -> SQL Editor -> Run. Safe to run more than once.
 
 alter table public.duels add column if not exists quick boolean not null default false;
@@ -20,17 +21,26 @@ begin
      and a.user_id is not null and a.user_id <> v_me
      and abs(coalesce(d.quick_r, 1000) - v_r) <= 150
      and not exists (select 1 from duel_players b where b.duel_id = d.id and b.slot = 2)
+     -- you can have several quick matches going, but never two against the same player at once
+     and not exists (select 1 from duel_players x join duel_players y on y.duel_id = x.duel_id and y.slot <> x.slot
+                       join duels dd on dd.id = x.duel_id
+                      where x.user_id = v_me and y.user_id = a.user_id and dd.created_at > now() - interval '24 hours')
    order by abs(coalesce(d.quick_r, 1000) - v_r), d.created_at
    limit 1 for update of d skip locked;
   if v_code is not null then
     perform duel_join(v_code, p_token, p_name, p_kit);
     return jsonb_build_object('code', v_code, 'matched', true, 'r', v_r);
   end if;
-  -- nobody near me is waiting: post mine (one open quick duel at a time)
-  select d.code into v_code from duels d join duel_players a on a.duel_id = d.id and a.slot = 1
-   where d.quick and a.user_id = v_me and d.created_at > now() - interval '23 hours'
-     and not exists (select 1 from duel_players b where b.duel_id = d.id and b.slot = 2) limit 1;
-  if v_code is not null then return jsonb_build_object('code', v_code, 'matched', false, 'r', v_r, 'already', true); end if;
+  -- nobody near me is waiting: post a new one (up to 3 waiting for a rival at once; at the cap, point at the oldest)
+  if (select count(*) from duels d join duel_players a on a.duel_id = d.id and a.slot = 1
+       where d.quick and a.user_id = v_me and d.created_at > now() - interval '23 hours'
+         and not exists (select 1 from duel_players b where b.duel_id = d.id and b.slot = 2)) >= 3 then
+    select d.code into v_code from duels d join duel_players a on a.duel_id = d.id and a.slot = 1
+     where d.quick and a.user_id = v_me and d.created_at > now() - interval '23 hours'
+       and not exists (select 1 from duel_players b where b.duel_id = d.id and b.slot = 2)
+     order by d.created_at limit 1;
+    return jsonb_build_object('code', v_code, 'matched', false, 'r', v_r, 'already', true);
+  end if;
   v_code := duel_create(p_token, p_name, p_kit, p_qset);
   update duels set quick = true, quick_r = v_r,
          per = case when p_per in (3, 5, 15) then p_per else 5 end,

@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Score card versions</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=VT323&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#1f448f;font-family:VT323,monospace;color:#1d1a2b;padding:28px;display:grid;grid-template-columns:repeat(2,560px);gap:34px 30px;justify-content:center}
+.lab{font:400 30px/1 "Jersey 10";color:#fbf6e8;margin:0 0 10px}.note{color:#d9e2ff;font-size:20px;margin:8px 0 0;line-height:1.05}
+.card{background:#fbf6e8;border:3px solid #1d1a2b;box-shadow:0 4px 0 #1d1a2b;padding:16px 18px;position:relative;overflow:hidden}
+.uni{image-rendering:pixelated;display:block}
+.mute{color:#5b5070;font-size:19px}
+.digits{display:flex;gap:6px}.digits span{width:54px;height:76px;background:#1d1a2b;border:3px solid #0d0b18;color:#f2c230;font:400 60px/72px "Jersey 10";text-align:center}
+.big{font:400 96px/.8 "Jersey 10"}.big small{font-size:34px;color:#8a8070;margin-left:4px}
+.chip{display:inline-block;font:400 18px/1 "Jersey 10";letter-spacing:.05em;border:2px solid #1d1a2b;padding:4px 7px 3px;background:#f2c230}
+.chip.d{background:#1d1a2b;color:#f2c230}.chip.r{background:#c8473b;color:#fbf6e8}
+.meter{height:16px;border:3px solid #1d1a2b;background:#e9dfc4;position:relative}.meter i{position:absolute;left:0;top:0;bottom:0;background:#2f9a62}
+.ticks{display:flex;justify-content:space-between;font-size:17px;color:#5b5070;margin-top:4px}
+.bub{position:relative;background:#fff;border:3px solid #1d1a2b;padding:8px 12px;font:400 26px/1 "Jersey 10"}
+.bub::after{content:"";position:absolute;left:-12px;bottom:14px;border:6px solid transparent;border-right-color:#1d1a2b;border-width:6px 9px}
+.grass{position:absolute;left:0;right:0;bottom:0;height:34px;background:repeating-linear-gradient(90deg,#2f9a62 0 40px,#38a86c 40px 80px);border-top:3px solid #1d1a2b}
+</style></head><body>
+
+<div><p class="lab">1 · Big number</p><div class="card" style="display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center">
+ <img class="uni" src="uni.png" style="width:150px">
+ <div><div class="mute">Final whistle</div><div class="big">130<small>/500</small></div><div style="margin-top:10px;display:flex;gap:6px"><span class="chip">SECOND TIER</span><span class="chip r">1 SCREAMER</span></div></div>
+</div><p class="note">No flip tiles: the score in one big pixel number, level and Screamers as tags.</p></div>
+
+<div><p class="lab">2 · Level bar</p><div class="card">
+ <div style="display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center"><img class="uni" src="uni.png" style="width:120px"><div><div class="mute">Final whistle</div><div class="big" style="font-size:84px">130</div></div></div>
+ <div style="display:flex;justify-content:space-between;align-items:end;margin:12px 0 6px"><b style="font:400 28px/1 'Jersey 10';font-weight:400">Second tier</b><span class="mute">10 pts to Top flight</span></div>
+ <div class="meter"><i style="width:26%"></i><b style="position:absolute;left:28%;top:-7px;bottom:-7px;width:3px;background:#1d1a2b"></b></div><div class="ticks" style="position:relative"><span>0</span><span style="position:absolute;left:28%;transform:translateX(-50%)">Top flight 140</span><span>500</span></div>
+</div><p class="note">Shows how close you were to the next level, so a near miss feels like a reason to come back.</p></div>
+
+<div><p class="lab">3 · Unicorn on the pitch</p><div class="card" style="text-align:center;padding-bottom:44px">
+ <div class="mute">Final whistle</div><div class="big" style="font-size:104px;margin:4px 0 6px">130</div><span class="chip d">SECOND TIER</span>
+ <img class="uni" src="uni.png" style="width:110px;position:absolute;left:24px;bottom:24px"><div class="grass"></div>
+</div><p class="note">Centred score like a scoreboard; the unicorn stands on a strip of grass in the corner.</p></div>
+
+<div><p class="lab">4 · Unicorn says it</p><div class="card" style="display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:end">
+ <img class="uni" src="uni.png" style="width:150px">
+ <div style="display:grid;gap:10px;justify-items:start"><div class="bub">Second tier!</div><div class="digits"><span>1</span><span>3</span><span>0</span></div></div>
+</div><p class="note">Keeps the flip tiles you have now; the level comes out of the unicorn's mouth in a speech bubble.</p></div>
+</body></html>

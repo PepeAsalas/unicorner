@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Historias destacadas de Unicorner (ES)</title>
+<style>
+@font-face{font-family:'Jersey 10';src:url(/fonts/jersey10.woff2) format('woff2')}
+@font-face{font-family:'VT323';src:url(/fonts/vt323.woff2) format('woff2')}
+:root{--blue:#1f448f;--gold:#f2c230;--cream:#fbf6e8;--ink:#1d1a2b}
+*{box-sizing:border-box}body{margin:0;background:#222;display:flex;flex-wrap:wrap;gap:40px;padding:40px}
+/* every slide: the game's pitch, a cream header box, the game's blue card. The bottom 300px stay clear for Instagram's reply bar */
+.s{flex:none;width:1080px;height:1920px;position:relative;overflow:hidden;font-family:'Jersey 10',monospace;color:#fff;
+ background:url(/bg/pat-mowed-stripes-tall.webp) center/cover;image-rendering:pixelated;display:flex;flex-direction:column;align-items:center;padding-top:230px}
+.box{display:inline-block;font:400 104px/1 'Jersey 10';background:var(--cream);color:var(--ink);padding:16px 40px 8px;border:10px solid var(--ink);box-shadow:12px 12px 0 var(--ink);text-align:center}
+.card{width:920px;margin-top:70px;background:var(--blue);border:10px solid var(--ink);box-shadow:14px 14px 0 rgba(29,26,43,.55);padding:48px 52px}
+.lines{display:grid;gap:34px;font:400 64px/1.05 'Jersey 10'}
+.lines div{display:flex;gap:26px;align-items:flex-start}
+.lines div::before{content:'';flex:none;width:28px;height:28px;margin-top:14px;background:var(--gold);border:5px solid var(--ink)}
+.note{margin-top:46px;font:400 50px/1.15 'VT323';color:var(--cream);text-align:center;text-shadow:4px 4px 0 var(--ink);padding:0 90px}
+.uni{background:url(/mockups/archive/uni-plain.png) center/contain no-repeat;image-rendering:pixelated;filter:drop-shadow(18px 18px 0 rgba(0,0,0,.25))}
+
+/* cover */
+#cover{padding-top:330px}
+#cover .uni{width:820px;height:684px;margin-top:150px}
+#cover p{margin:110px 0 0;font:400 84px/1 'Jersey 10';color:var(--cream);text-shadow:6px 6px 0 var(--ink)}
+#cover small{margin-top:28px;font:400 50px/1 'VT323';color:var(--cream)}
+
+/* how it works */
+.shot{width:620px;margin-top:60px;border:10px solid var(--ink);box-shadow:14px 14px 0 rgba(29,26,43,.55)}
+.shot img{display:block;width:100%}
+
+/* points */
+.q{font:400 62px/1 'Jersey 10';text-align:center;margin-bottom:40px}
+.tier{display:grid;grid-template-columns:330px 1fr;gap:28px;align-items:center;margin-top:20px}
+.tier b{text-align:center;padding:16px 0 10px;font:400 46px/1 'Jersey 10';color:var(--ink);border:5px solid var(--ink)}
+.tier span{font:400 64px/1 'Jersey 10'}
+
+/* games */
+.games{width:940px;margin-top:56px;display:grid;gap:26px}
+.g{display:grid;grid-template-columns:300px 1fr;background:var(--cream);color:var(--ink);border:8px solid var(--ink);box-shadow:10px 10px 0 rgba(29,26,43,.5)}
+.g img{display:block;width:300px;height:100%;min-height:188px;object-fit:cover;border-right:8px solid var(--ink)}
+.g div{padding:26px 28px;align-self:center}
+.g b{display:block;font:400 62px/1 'Jersey 10'}
+.g span{display:block;margin-top:10px;font:400 44px/1.05 'VT323';color:#4a4458}
+
+/* leagues */
+.lb{width:920px;margin-top:60px;background:var(--cream);color:var(--ink);border:10px solid var(--ink);box-shadow:14px 14px 0 rgba(29,26,43,.55);font:400 52px/1 'Jersey 10'}
+.lb div{display:grid;grid-template-columns:70px 1fr auto;padding:20px 30px 14px;border-top:4px solid #ddd5c0}.lb div:first-child{border-top:0}
+.lb .me{background:var(--gold)}
+</style></head><body>
+
+<!-- 1 · New player: cover -->
+<div class="s" id="cover">
+ <span class="box" style="font-size:120px">UNICORNER</span>
+ <div class="uni"></div>
+ <p>El quiz diario de fútbol</p>
+ <small>Toca para ver cómo funciona</small>
+</div>
+
+<!-- 2 · How it works -->
+<div class="s" id="how">
+ <span class="box">Cómo se juega</span>
+ <div class="shot"><img src="shot-q-es.png" alt=""></div>
+ <div class="card lines" style="margin-top:56px"><div>5 preguntas de fútbol al día</div><div>30 segundos cada una</div><div>Las mismas 5 para todos</div></div>
+</div>
+
+<!-- 3 · Points -->
+<div class="s" id="points">
+ <span class="box">Más rara = más puntos</span>
+ <div class="card">
+  <div class="q">Nombra un ganador del Balón de Oro</div>
+  <div class="tier"><b style="background:#d7dbe8">EMPUJARLA +10</b><span>Messi</span></div>
+  <div class="tier"><b style="background:#6fe0b0">REMATE +30</b><span>Modrić</span></div>
+  <div class="tier"><b style="background:#a98bff">VOLEA +60</b><span>Kaká</span></div>
+  <div class="tier"><b style="background:#ff7ac8">CHILENA +85</b><span>Nedvěd</span></div>
+  <div class="tier"><b style="background:var(--gold)">CHICHARRO +100</b><span>Belanov</span></div>
+ </div>
+ <div class="note">Vale cualquier respuesta correcta. Cuanta menos gente la diga, más puntos.</div>
+</div>
+
+<!-- 4 · More games -->
+<div class="s" id="games">
+ <span class="box">Más juegos</span>
+ <div class="note" style="margin-top:40px">Horacio es nuestro presentador. Lleva tres juegos más, nuevos cada día.</div>
+ <div class="games">
+  <div class="g"><img src="art-rosco.png" alt=""><div><b>Rosco</b><span>Una pista de fútbol por cada letra, de la A a la Z, en 5 minutos</span></div></div>
+  <div class="g"><img src="art-millions.png" alt=""><div><b>Millones</b><span>Empiezas con un millón. Apuéstalo a las respuestas correctas</span></div></div>
+  <div class="g"><img src="art-stable.png" alt=""><div><b>Mano de Cuadra</b><span>Blackjack de fútbol. Acércate al objetivo sin pasarte</span></div></div>
+  <div class="g"><img src="art-duels.png" alt=""><div><b>Duelos</b><span>Reta a un amigo, 1 contra 1</span></div></div>
+ </div>
+</div>
+
+<!-- 5 · Leagues -->
+<div class="s" id="leagues">
+ <span class="box">Ligas</span>
+ <div class="lb"><div><span>1</span><span>PITCHPERFECT</span><span>470</span></div><div><span>2</span><span>NUTMEG_NINA</span><span>445</span></div><div class="me"><span>3</span><span>TÚ</span><span>430</span></div><div><span>4</span><span>VAR_VICTIM</span><span>395</span></div></div>
+ <div class="card lines"><div>Una clasificación para cada juego, hoy y esta semana</div><div>Trofeos cada semana</div><div>Crea una liga privada con tus amigos</div></div>
+ <div class="note">Entra con tu email para salir en la tabla.</div>
+</div>
+
+<!-- 6 · Ask us -->
+<div class="s" id="ask">
+ <span class="box">Escríbenos</span>
+ <div class="card lines"><div>Ideas de preguntas</div><div>Ideas de juegos</div><div>Errores</div><div>Opiniones</div></div>
+ <div class="note">Responde a esta historia. Leemos todos los mensajes, y las mejores ideas acaban en el juego.</div>
+ <div class="uni" style="width:420px;height:350px;margin-top:40px"></div>
+</div>
+
+<!-- 7 · The Archive -->
+<div class="s" id="archive">
+ <span class="box">El Archivo</span>
+ <div class="shot" style="width:880px"><img src="art-archive.png" alt=""></div>
+ <div class="card lines"><div>Todos los días anteriores de cada juego</div><div>¿Te perdiste un día? Juégalo ahora</div><div>Prueba antes 5 preguntas pasadas</div></div>
+</div>
+
+<!-- 8 · Creators -->
+<div class="s" id="creators">
+ <span class="box" style="font-size:84px;white-space:nowrap">Graba vídeos con nosotros</span>
+ <div class="uni" style="width:460px;height:384px;margin-top:60px"></div>
+ <div class="card lines" style="margin-top:50px"><div>Grábate jugando a Unicorner</div><div>Publícalo y etiqueta a @unicorner_es</div><div>Consigue el Archivo gratis, para siempre</div></div>
+ <div class="note">Responde a esta historia para apuntarte. Cuentas de cualquier tamaño.</div>
+</div>
+</body></html>

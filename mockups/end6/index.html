@@ -1,0 +1,70 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Daily 5 end screen, simpler</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=VT323&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#2b6b3a url(/bg/pat-mowed-stripes-tall.webp);font-family:VT323,monospace;color:#1d1a2b;padding:24px}
+.row{display:flex;flex-wrap:wrap;gap:36px;justify-content:center;align-items:flex-start;margin-bottom:40px}
+.lab{font:400 34px/1 "Jersey 10";color:#fbf6e8;text-shadow:0 3px 0 #1d1a2b;margin:0 0 12px}
+.note{color:#fbf6e8;font-size:21px;text-shadow:0 2px 0 #1d1a2b;line-height:1.05;margin:10px 0 0;max-width:390px}
+.phone{width:390px;flex:none}.desk{width:1180px;flex:none}
+.scr{background:#1f448f;border:3px solid #1d1a2b;box-shadow:0 6px 0 #1d1a2b;padding:14px;display:grid;gap:12px;align-content:start}
+.box{background:#fbf6e8;border:3px solid #1d1a2b;box-shadow:0 4px 0 #1d1a2b}
+/* hero */
+.hero{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;padding:12px 14px}
+.hero .sc{font:400 72px/.8 "Jersey 10"}.hero .sc small{display:block;font:400 18px/1 VT323;color:#5b5070;margin-bottom:6px}
+.hero .lv{font:400 26px/.9 "Jersey 10"}.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.chip{font:400 16px/1 "Jersey 10";letter-spacing:.04em;border:2px solid #1d1a2b;padding:3px 6px 2px;background:#fbf6e8}.chip.f{background:#f2c230}.chip.r{background:#c8473b;color:#fbf6e8}
+/* comparison */
+.cmp{padding:12px 14px 10px}.cmp h3{margin:0;font:400 30px/.9 "Jersey 10";font-weight:400}.cmp h3 em{font-style:normal;color:#2f9a62}
+.cmp p{margin:4px 0 8px;font-size:18px;color:#5b5070}
+.hist{height:84px;display:flex;align-items:flex-end;gap:3px}.hist i{flex:1;background:#c9bfa3}.hist i.me{background:#f2c230;outline:2px solid #1d1a2b;position:relative}
+.hist i.me::after{content:"YOU";position:absolute;top:-20px;left:50%;transform:translateX(-50%);font:400 15px/1 "Jersey 10";color:#1d1a2b}
+.axis{display:flex;justify-content:space-between;font-size:16px;color:#5b5070;margin-top:3px}
+.inl{display:grid;grid-template-columns:1fr 150px;gap:12px;align-items:end}.inl .hist{height:58px}
+/* share */
+.share{display:grid;grid-template-columns:1fr auto;gap:10px}
+.btn{background:#f2c230;border:3px solid #1d1a2b;box-shadow:0 4px 0 #1d1a2b;font:400 26px/1 "Jersey 10";padding:12px 14px;text-align:center}
+.btn.s{background:#c9a8ff;font-size:22px}
+/* games */
+.nx5 .r{display:grid;grid-template-columns:50px 1fr auto;align-items:center;gap:10px;padding:7px 10px}.nx5 .r+.r{border-top:3px solid #1d1a2b}
+.nx5 .a{width:50px;height:50px;border:2px solid #1d1a2b;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}.nx5 .a img{height:48px;image-rendering:pixelated;margin-bottom:-2px}
+.nx5 b{font:400 27px/.9 "Jersey 10";display:block;font-weight:400}.nx5 small{font-size:17px;color:#5b5070}
+.go{background:#f2c230;border:3px solid #1d1a2b;box-shadow:0 3px 0 #1d1a2b;font:400 20px/1 "Jersey 10";padding:5px 12px}.ok{font:400 18px/1 "Jersey 10";color:#2f9a62}
+/* archive */
+.arc{background:linear-gradient(#2a1650,#3b1f78);border:3px solid #1d1a2b;box-shadow:0 4px 0 #1d1a2b;color:#fbf6e8;display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:9px 12px}
+.arc .i{width:44px;height:44px;border-radius:50%;background:#f2c230;color:#1d1a2b;font:400 34px/44px "Jersey 10";text-align:center;border:2px solid #1d1a2b}
+.arc b{font:400 24px/.9 "Jersey 10";display:block;font-weight:400}.arc small{font-size:17px;color:#d6c8ff}.arc .p{border:2px solid #fbf6e8;font:400 18px/1 "Jersey 10";padding:5px 9px}
+/* tabs */
+.tabs{display:flex;gap:0;border:3px solid #1d1a2b;box-shadow:0 4px 0 #1d1a2b}.tabs span{flex:1;text-align:center;font:400 22px/1 "Jersey 10";padding:10px 4px;background:#fbf6e8}.tabs span+span{border-left:3px solid #1d1a2b}.tabs span.on{background:#f2c230}
+.pane{padding:10px 12px;display:grid;gap:6px}
+.lb{display:grid;grid-template-columns:30px 1fr auto;font-size:20px;padding:3px 0;border-bottom:1px dashed #c9bfa3}.lb.me{background:#f2c230;padding:3px 4px}
+.ans{display:grid;grid-template-columns:1fr auto;align-items:center;font-size:19px;padding:4px 0;border-bottom:1px dashed #c9bfa3}.ans b{font:400 20px/1 "Jersey 10";font-weight:400}.ans .pt{font:400 20px/1 "Jersey 10"}.ans .scr2{background:#c8473b;color:#fbf6e8;padding:2px 5px;font:400 14px/1 "Jersey 10";margin-left:5px}
+/* accordion rows */
+.acc .r{display:grid;grid-template-columns:1fr auto;align-items:center;padding:11px 12px}.acc .r+.r{border-top:3px solid #1d1a2b}
+.acc b{font:400 24px/.9 "Jersey 10";font-weight:400}.acc small{font-size:18px;color:#5b5070;margin-left:8px}.acc .c{font:400 22px/1 "Jersey 10"}
+.home{text-align:center;font:400 20px/1 "Jersey 10";color:#fbf6e8;padding:6px;text-decoration:underline}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.col{display:grid;gap:12px;align-content:start}
+.cols3{display:grid;grid-template-columns:1.05fr 1fr 1fr;gap:16px;align-items:start}
+.h{font:400 20px/1 "Jersey 10";color:#fbf6e8;letter-spacing:.06em;margin:2px 0 -4px}
+</style></head><body>
+<script>
+const H=[6,10,16,24,34,46,58,70,84,96,100,90,76,60,44,30,20,12,7,4];const ME=13;
+const hist=()=>'<div class="hist">'+H.map((h,i)=>`<i ${i===ME?'class="me"':''} style="height:${h}%"></i>`).join('')+'</div>';
+const hero=(inline)=>`<div class="box hero"><img src="/rosco/host/point.png" style="width:74px;image-rendering:pixelated" alt=""><div><div class="sc"><small>Final whistle</small>214</div><div class="chips"><span class="chip f">SUNDAY LEAGUE</span><span class="chip">🔥 2 DAYS</span><span class="chip r">2 SCREAMERS</span></div></div></div>`;
+const cmp=()=>`<div class="box cmp"><h3>Better than <em>72%</em></h3><p>2,097 players · average 204</p>${hist()}<div class="axis"><span>0</span><span>250</span><span>500</span></div></div>`;
+const heroInline=()=>`<div class="box" style="padding:12px 14px"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div><small style="font-size:18px;color:#5b5070">Final whistle</small><div style="font:400 72px/.8 'Jersey 10'">214</div></div><div style="text-align:right"><div style="font:400 30px/.9 'Jersey 10'">Better than <span style="color:#2f9a62">72%</span></div><small style="font-size:17px;color:#5b5070">2,097 players · avg 204</small></div></div><div style="margin-top:14px">${hist()}</div><div class="chips"><span class="chip f">SUNDAY LEAGUE</span><span class="chip">🔥 2 DAYS</span><span class="chip r">2 SCREAMERS</span></div></div>`;
+const share=()=>`<div class="share"><div class="btn">Share result ▶</div><div class="btn s">⚔ Challenge</div></div>`;
+const games=()=>`<div class="box nx5"><div class="r"><div class="a" style="background:#1d4486"><img src="/rosco/host/think.png"></div><div><b>Rosco</b><small>24 letters</small></div><span class="go">Play</span></div><div class="r"><div class="a" style="background:#2f9a62"><img src="/blackjack/art/horacio-deal.png"></div><div><b>Stable Hand</b><small>Football blackjack</small></div><span class="go">Play</span></div><div class="r"><div class="a" style="background:#c8473b"><img src="/rosco/host/happy-talk.png"></div><div><b>Millions</b><small>Start with 1,000,000</small></div><span class="ok">✓ 250k</span></div></div>`;
+const arc=()=>`<div class="arc"><span class="i">∞</span><div><b>Want more?</b><small>Every past game in the Archive</small></div><span class="p">PLAY ▸</span></div>`;
+const tabsLb=()=>`<div><div class="tabs"><span class="on">League</span><span>Your answers</span></div><div class="box pane" style="border-top:0;box-shadow:0 4px 0 #1d1a2b">${[[1,'THEGOAT',460],[2,'MBAPPE21',460],[3,'BRF_1871',440]].map(r=>`<div class="lb"><span>${r[0]}</span><span>${r[1]}</span><span>${r[2]}</span></div>`).join('')}<div class="lb me"><span>412</span><span>YOU</span><span>214</span></div><div style="text-align:right;font-size:18px">Full table ▸</div></div></div>`;
+const tabsClosed=()=>`<div class="tabs"><span>League ▾</span><span>Your answers ▾</span></div>`;
+const acc=()=>`<div class="box acc"><div class="r"><div><b>League</b><small>you're #412</small></div><span class="c">▸</span></div><div class="r"><div><b>Your answers</b><small>2 Screamers</small></div><span class="c">▸</span></div><div class="r"><div><b>Streak</b><small>back tomorrow for 3</small></div><span class="c">▸</span></div></div>`;
+const ansPane=()=>`<div class="box pane">${[['Q1 · Real Madrid player','Raúl Albiol',62],['Q2 · Club in Lisbon','Belenenses',97,1],['Q3 · Ballon d\'Or winner','Kaká',18],['Q4 · Italian manager','Ranieri',23],['Q5 · Played for Ajax','Litmanen',14]].map(a=>`<div class="ans"><span><small style="color:#5b5070">${a[0]}</small><br><b>${a[1]}</b>${a[3]?'<span class="scr2">SCREAMER</span>':''}</span><span class="pt">+${a[2]}</span></div>`).join('')}</div>`;
+document.write(`
+<div class="row">
+ <div class="phone"><p class="lab">A · Mobile: tabs at the bottom</p><div class="scr">${hero()}${cmp()}${share()}<div class="h">PLAY NEXT</div>${games()}${arc()}${tabsClosed()}<div class="home">Back to home</div></div><p class="note">Score, then how you compare, then Share. League and your answers sit in two tabs at the bottom, closed until tapped. Streak, level and Screamers become small tags under the score.</p></div>
+ <div class="phone"><p class="lab">B · Mobile: one card + folded rows</p><div class="scr">${heroInline()}${share()}<div class="h">PLAY NEXT</div>${games()}${arc()}${acc()}<div class="home">Back to home</div></div><p class="note">Score and the comparison chart merge into one card. Everything else (league, answers, streak) folds into rows that open when tapped. Shortest screen.</p></div>
+</div>
+<div class="row"><div class="desk"><p class="lab">A · Desktop: tabs</p><div class="scr"><div class="cols2"><div class="col">${hero()}${cmp()}${share()}</div><div class="col"><div class="h">PLAY NEXT</div>${games()}${arc()}${tabsLb()}</div></div><div class="home">Back to home</div></div><p class="note" style="max-width:none">Left: your result and Share. Right: the next games and the Archive, with League / Your answers tabs under them (League open here).</p></div></div>
+<div class="row"><div class="desk"><p class="lab">B · Desktop: three columns</p><div class="scr"><div class="cols3"><div class="col">${heroInline()}${share()}</div><div class="col"><div class="h">PLAY NEXT</div>${games()}${arc()}</div><div class="col"><div class="tabs"><span class="on">Your answers</span><span>League</span></div>${ansPane()}</div></div><div class="home">Back to home</div></div><p class="note" style="max-width:none">Result, next games and details side by side, all visible without scrolling. The third column switches between Your answers and League.</p></div></div>
+`)
+</script></body></html>

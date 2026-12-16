@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Unicorner 3-post banner</title>
+<style>
+@font-face{font-family:'Jersey 10';src:url(/fonts/jersey10.woff2) format('woff2')}
+:root{--cream:#fbf6e8;--ink:#1d1a2b}
+*{box-sizing:border-box}body{margin:0;background:#222;padding:40px}
+/* one picture across three 1080x1440 posts (the profile grid shows 3:4): the pitch, the halfway line,
+   the centre circle on the middle post, and the cream UNICORNER box across all three — same as the main account */
+#b{width:3240px;height:1440px;position:relative;overflow:hidden;background:url(/bg/pat-mowed-stripes-tall.webp) 0 0/2160px 3840px repeat-x;image-rendering:pixelated}
+#b svg{position:absolute;inset:0}
+.box{position:absolute;left:355px;top:560px;width:2540px;height:400px;background:var(--cream);border:22px solid var(--ink);box-shadow:20px 26px 0 var(--ink);
+ display:flex;align-items:center;justify-content:center;font:400 540px/1 'Jersey 10';color:var(--ink);letter-spacing:.05em;padding:66px 0 0 30px}
+</style></head><body>
+<div id="b">
+ <svg viewBox="0 0 3240 1440" shape-rendering="crispEdges">
+  <rect x="0" y="704" width="3240" height="32" fill="#f4f1e6"/>
+  <circle cx="1620" cy="720" r="640" fill="none" stroke="#f4f1e6" stroke-width="30" stroke-dasharray="60 34"/>
+  <rect x="1596" y="50" width="48" height="60" fill="#f4f1e6"/><rect x="1596" y="1330" width="48" height="60" fill="#f4f1e6"/>
+ </svg>
+ <div class="box">UNICORNER</div>
+</div>
+</body></html>

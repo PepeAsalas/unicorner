@@ -1,0 +1,63 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Daily 5 end: next game</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=VT323&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#2b6b3a url(/bg/pat-mowed-stripes-tall.webp);font-family:VT323,monospace;color:#1d1a2b;display:flex;flex-wrap:wrap;gap:28px;padding:24px;justify-content:center;align-items:flex-start}
+.s{flex:none;width:390px}.lab{font:400 30px/1 "Jersey 10";color:#fbf6e8;text-shadow:0 3px 0 #1d1a2b;margin:0 0 10px}
+.ph{display:grid;gap:14px}
+.box{background:#fbf6e8;border:3px solid #1d1a2b;box-shadow:0 4px 0 #1d1a2b}
+.hero{padding:14px;text-align:center}.hero small{font-size:20px;color:#5b5070}.hero b{display:block;font:400 64px/.9 "Jersey 10"}.hero i{font-style:normal;font-size:20px}
+.dist{height:86px;background:#fbf6e8;border:3px solid #1d1a2b;box-shadow:0 4px 0 #1d1a2b;display:flex;align-items:flex-end;gap:3px;padding:10px}.dist i{flex:1;background:#c9bfa3}.dist i.me{background:#f2c230;outline:2px solid #1d1a2b}
+.ghost{opacity:.45}
+.go{background:#f2c230;border:3px solid #1d1a2b;box-shadow:0 4px 0 #1d1a2b;font:400 24px/1 "Jersey 10";padding:9px 16px;white-space:nowrap}
+/* A: one big next-up card */
+.nx{display:grid;grid-template-columns:118px 1fr;overflow:hidden}
+.nx .art{background:#1d4486;border-right:3px solid #1d1a2b;display:flex;align-items:flex-end;justify-content:center}.nx .art img{width:112px;image-rendering:pixelated;display:block;margin-bottom:-3px}
+.nx .t{padding:12px 12px;display:grid;gap:6px;align-content:center}
+.nx .k{font:400 16px/1 "Jersey 10";letter-spacing:.08em;background:#1d1a2b;color:#f2c230;padding:3px 6px 2px;justify-self:start}
+.nx .t small{white-space:nowrap}.nx .t b{font:400 38px/.85 "Jersey 10";display:block}.nx .t small{font-size:19px;color:#5b5070;line-height:1}
+.nx .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.dots{display:flex;gap:6px;padding:0 2px;font-size:19px;color:#fbf6e8;text-shadow:0 2px 0 #1d1a2b;align-items:center}
+.dots span{background:#fbf6e8;color:#1d1a2b;border:2px solid #1d1a2b;padding:1px 6px;text-shadow:none}.dots span.d{background:#2f9a62;color:#fbf6e8}
+/* B: three tiles */
+.hg-h{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#f2c230;border-bottom:3px solid #1d1a2b}.hg-h b{font:400 22px/1 "Jersey 10";letter-spacing:.04em}.hg-h a{font-size:19px}
+.hg-g{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:#1d1a2b}
+.hg-t{background:#fbf6e8;position:relative;display:flex;flex-direction:column}
+.hg-art{height:86px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;border-bottom:3px solid #1d1a2b}.hg-art img{height:84px;image-rendering:pixelated;margin-bottom:-2px}
+.hg-i{padding:6px 8px 8px}.hg-i b{font:400 22px/.9 "Jersey 10";display:block}.hg-i small{font-size:17px;color:#5b5070}
+.hg-done{position:absolute;top:5px;right:5px;font:400 13px/1 "Jersey 10";background:#2f9a62;color:#fbf6e8;border:2px solid #1d1a2b;padding:2px 4px}
+.hg-t.done .hg-art{filter:saturate(.35) brightness(.9)}
+.hg-t .pl{font:400 18px/1 "Jersey 10";background:#f2c230;border:2px solid #1d1a2b;padding:3px 6px;display:inline-block;margin-top:4px}
+/* C: slim rows */
+.rw{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:10px;padding:8px 10px}.rw+.rw{border-top:3px solid #1d1a2b}
+.rw .a{width:52px;height:52px;border:2px solid #1d1a2b;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}.rw .a img{height:50px;image-rendering:pixelated;margin-bottom:-2px}
+.rw b{font:400 28px/.9 "Jersey 10";display:block}.rw small{font-size:17px;color:#5b5070}
+.rw .go{font-size:20px;padding:6px 12px}.rw .ok{font:400 18px/1 "Jersey 10";color:#2f9a62}
+.note{color:#fbf6e8;font-size:21px;text-shadow:0 2px 0 #1d1a2b;line-height:1.05;margin:8px 0 0}
+</style></head><body>
+
+<div class="s"><p class="lab">A · One "next up"</p><div class="ph">
+ <div class="box hero"><small>Today's score</small><b>214</b><i>Top 18% · 2 Screamers</i></div>
+ <div class="box nx"><div class="art"><img src="/rosco/host/think.png" alt=""></div><div class="t"><span class="k">NEXT UP</span><div class="row"><div><b>Rosco</b><small>24 letters</small></div><span class="go">Play ▶</span></div></div></div>
+ <div class="dist ghost"><i style="height:20%"></i><i style="height:45%"></i><i style="height:80%"></i><i style="height:100%"></i><i class="me" style="height:70%"></i><i style="height:40%"></i><i style="height:18%"></i></div>
+</div><p class="note">One clear next step. Shows the first game you haven't played today; after Rosco it suggests Millions, and so on.</p></div>
+
+<div class="s"><p class="lab">B · All games, tiles</p><div class="ph">
+ <div class="box hero"><small>Today's score</small><b>214</b><i>Top 18% · 2 Screamers</i></div>
+ <div class="box"><div class="hg-h"><b>KEEP PLAYING</b><a>Archive ▸</a></div><div class="hg-g">
+  <div class="hg-t"><div class="hg-art" style="background:#1d4486"><img src="/rosco/host/think.png"></div><div class="hg-i"><b>Rosco</b><span class="pl">Play ▶</span></div></div>
+  <div class="hg-t done"><span class="hg-done">✓ 250k</span><div class="hg-art" style="background:#c8473b"><img src="/rosco/host/happy-talk.png"></div><div class="hg-i"><b>Millions</b><small>Done</small></div></div>
+  <div class="hg-t"><div class="hg-art" style="background:#2f9a62"><img src="/blackjack/art/horacio-deal.png"></div><div class="hg-i"><b>Stable Hand</b><span class="pl">Play ▶</span></div></div>
+ </div></div>
+ <div class="dist ghost"><i style="height:20%"></i><i style="height:45%"></i><i style="height:80%"></i><i style="height:100%"></i><i class="me" style="height:70%"></i><i style="height:40%"></i><i style="height:18%"></i></div>
+</div><p class="note">Same tiles as the home page. Games already played today show ✓ and your result.</p></div>
+
+<div class="s"><p class="lab">C · Slim list</p><div class="ph">
+ <div class="box hero"><small>Today's score</small><b>214</b><i>Top 18% · 2 Screamers</i></div>
+ <div class="box">
+  <div class="rw"><div class="a" style="background:#1d4486"><img src="/rosco/host/think.png"></div><div><b>Rosco</b><small>24 letters</small></div><span class="go">Play</span></div>
+  <div class="rw"><div class="a" style="background:#c8473b"><img src="/rosco/host/happy-talk.png"></div><div><b>Millions</b><small>Start with 1,000,000</small></div><span class="ok">✓ 250k</span></div>
+  <div class="rw"><div class="a" style="background:#2f9a62"><img src="/blackjack/art/horacio-deal.png"></div><div><b>Stable Hand</b><small>Football blackjack</small></div><span class="go">Play</span></div>
+ </div>
+ <div class="dist ghost"><i style="height:20%"></i><i style="height:45%"></i><i style="height:80%"></i><i style="height:100%"></i><i class="me" style="height:70%"></i><i style="height:40%"></i><i style="height:18%"></i></div>
+</div><p class="note">Compact; takes the least space on the end screen.</p></div>
+</body></html>

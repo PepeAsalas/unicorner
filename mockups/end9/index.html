@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Your answers layouts</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=VT323&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#1f448f;font-family:VT323,monospace;color:#1d1a2b;padding:28px;display:grid;gap:40px;justify-content:center}
+.lab{font:400 32px/1 "Jersey 10";color:#fbf6e8;margin:0 0 12px}.note{color:#d9e2ff;font-size:21px;margin:10px 0 0}
+.w{width:1130px}
+.box{background:#fbf6e8;border:3px solid #1d1a2b;box-shadow:0 4px 0 #1d1a2b}
+.chip{display:inline-block;font:400 16px/1 "Jersey 10";letter-spacing:.05em;border:2px solid #1d1a2b;padding:4px 7px 3px;text-transform:uppercase;white-space:nowrap}
+.mute{color:#5b5070}
+/* A table */
+.tb .r{display:grid;grid-template-columns:44px minmax(0,1.5fr) minmax(0,1fr) 130px 70px 110px 30px;gap:14px;align-items:center;padding:11px 16px}
+.tb .r+.r{border-top:2px solid #e3d8bc}
+.tb .hd{font:400 17px/1 VT323;color:#5b5070;padding:8px 16px;border-bottom:3px solid #1d1a2b}
+.tb .q{font:400 26px/1 "Jersey 10";color:#8a8070}
+.tb .pr{font-size:19px;line-height:1.1}
+.tb .an{font:400 26px/.95 "Jersey 10"}
+.tb .pt{font:400 28px/1 "Jersey 10";text-align:right}
+.tb .pc{font-size:18px;color:#5b5070}
+.tb .r.miss{background:#f7e3dc}.tb .r.miss .an{color:#c8473b}
+.tb .ft{display:flex;justify-content:space-between;padding:10px 16px;border-top:3px solid #1d1a2b;font:400 26px/1 "Jersey 10"}
+.tb .ex{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 6px}
+/* B cards */
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.c{background:#fbf6e8;border:3px solid #1d1a2b;box-shadow:0 4px 0 #1d1a2b;display:flex;flex-direction:column}
+.c .top{padding:8px 10px;border-bottom:3px solid #1d1a2b;display:flex;justify-content:space-between;align-items:center;font:400 20px/1 "Jersey 10"}
+.c .bd{padding:10px;display:grid;gap:8px;flex:1;align-content:start}
+.c .pr{font-size:18px;line-height:1.05;color:#5b5070;min-height:57px}
+.c .an{font:400 28px/.95 "Jersey 10"}
+.c .ft{padding:8px 10px;border-top:2px dashed #c9bfa3;display:flex;justify-content:space-between;align-items:center}
+.c .pt{font:400 30px/1 "Jersey 10"}
+.c.miss .an{color:#c8473b}
+.more{font-size:18px;text-decoration:underline}
+</style></head><body>
+<script>
+const COL={'Tap-in':'#cfd8e6','Header':'#7fe0a8','Volley':'#b48cff','Bicycle kick':'#ff7ac8','Screamer':'#ffd23f'};
+const A=[[1,'Name a club that played in Ligue 1 in 2024-25','Le Havre','Screamer',100,7],[2,'Name a country that won a World Cup third-place match','Germany','Tap-in',10,4],[3,"Name a club that played in Spain's Segunda División in 2024-25",'Deportivo La Coruña','Tap-in',10,8],[4,'Name a manager of the Italy men\'s team',null,'Stinker',0,0],[5,'Scored a hat-trick at a World Cup','Pelé','Tap-in',10,6]];
+const chip=t=>t==='Stinker'?`<span class="chip" style="background:#c8473b;color:#fbf6e8">Stinker</span>`:`<span class="chip" style="background:${COL[t]}">${t}</span>`;
+document.write(`
+<div class="w"><p class="lab">A · One scorecard, in question order</p><div class="box tb">
+ <div class="r hd"><span>#</span><span>Question</span><span>Your answer</span><span>Level</span><span style="text-align:right">Pts</span><span>Players</span><span></span></div>
+ ${A.map((a,i)=>`<div class="r ${a[2]?'':'miss'}"><span class="q">Q${a[0]}</span><span class="pr">${a[1]}</span><span class="an">${a[2]||'No answer'}</span><span>${chip(a[3])}</span><span class="pt">+${a[4]}</span><span class="pc">${a[2]?a[5]+'% picked it':''}</span><span>${i===0?'▴':'▾'}</span>${i===0?`<div class="ex"><span class="mute" style="font-size:18px;margin-right:4px">Rarest answers:</span>${['Brest','Angers','Auxerre','Le Havre','Saint-Étienne'].map((n,j)=>`<span class="chip" style="background:${j==3?'#ffd23f':'#fbf6e8'}">${n}</span>`).join('')}<span class="more">See all 18</span></div>`:''}</div>`).join('')}
+ <div class="ft"><span>TOTAL</span><span>130</span></div>
+</div><p class="note">All five questions in order, like a match report. One line each: your answer, its level colour, points and how many picked it. Missed ones are tinted red in place, no separate "Nearly had it" box. Click a row to see the other answers.</p></div>
+
+<div class="w"><p class="lab">B · Five answer cards in a row</p><div class="cards">
+ ${A.map(a=>`<div class="c ${a[2]?'':'miss'}"><div class="top" style="background:${a[2]?COL[a[3]]:'#c8473b'};${a[2]?'':'color:#fbf6e8'}"><span>Q${a[0]}</span><span>${a[2]?a[3].toUpperCase():'STINKER'}</span></div><div class="bd"><div class="pr">${a[1]}</div><div class="an">${a[2]||'No answer'}</div></div><div class="ft"><span class="pt">+${a[4]}</span><span class="more">${a[2]?a[5]+'% · all answers':'See answers'}</span></div></div>`).join('')}
+</div><p class="note">Each question is a card, coloured by the level you hit (gold for the Screamer, red for a miss). Fits in one row on desktop; "all answers" opens the full list.</p></div>
+`)
+</script></body></html>

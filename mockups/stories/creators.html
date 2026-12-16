@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Creators story options</title>
+<style>
+@font-face{font-family:'Jersey 10';src:url(/fonts/jersey10.woff2) format('woff2')}
+@font-face{font-family:'VT323';src:url(/fonts/vt323.woff2) format('woff2')}
+:root{--blue:#1f448f;--gold:#f2c230;--cream:#fbf6e8;--ink:#1d1a2b;--red:#d8432f;--navy:#10163a}
+*{box-sizing:border-box}body{margin:0;background:#222;display:flex;flex-wrap:wrap;gap:40px;padding:40px}
+.s{flex:none;width:1080px;height:1920px;position:relative;overflow:hidden;font-family:'Jersey 10',monospace;color:#fff;image-rendering:pixelated;
+ display:flex;flex-direction:column;align-items:center;padding-top:220px}
+.pitch{background:url(/bg/pat-mowed-stripes-tall.webp) center/cover}
+.uni{background:url(/mockups/archive/uni-plain.png) center/contain no-repeat;image-rendering:pixelated;filter:drop-shadow(18px 18px 0 rgba(0,0,0,.28))}
+.reply{margin-top:auto;margin-bottom:330px;font:400 64px/1 'Jersey 10';background:var(--gold);color:var(--ink);padding:22px 40px 14px;border:8px solid var(--ink);box-shadow:12px 12px 0 var(--ink)}
+.sm{font:400 46px/1.2 'VT323';color:var(--cream);text-shadow:4px 4px 0 var(--ink);text-align:center;padding:0 100px}
+
+/* A · transfer announcement */
+#a{background:var(--navy)}
+#a::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 40% at 50% 38%,rgba(242,194,48,.22),transparent 70%)}
+#a>*{position:relative}
+#a .brk{font:400 46px/1 'Jersey 10';background:var(--red);padding:14px 26px 8px;letter-spacing:2px}
+#a h1{margin:40px 0 0;font:400 230px/.8 'Jersey 10';color:var(--gold);text-align:center;text-shadow:12px 12px 0 #000}
+#a .sign{margin-top:40px;font:400 84px/1 'Jersey 10';color:var(--cream);text-align:center}
+#a .uni{width:560px;height:467px;margin-top:50px}
+#a .deal{margin-top:40px;width:880px;background:var(--cream);color:var(--ink);border:8px solid #000;font:400 54px/1 'Jersey 10'}
+#a .deal div{display:flex;justify-content:space-between;padding:22px 34px 16px}#a .deal div+div{border-top:5px solid #ddd5c0}
+#a .deal b{font-weight:400;color:#6a6478}
+#a .reply{margin-top:70px;margin-bottom:0}
+
+/* B · wanted poster */
+#b .poster{margin-top:10px;width:860px;background:#f3e3b8;border:12px solid var(--ink);box-shadow:18px 18px 0 rgba(29,26,43,.55);padding:46px 50px 50px;display:flex;flex-direction:column;align-items:center;color:var(--ink)}
+#b h1{margin:0;font:400 200px/.8 'Jersey 10';letter-spacing:6px;color:var(--red)}
+#b .who{margin-top:16px;font:400 64px/1 'Jersey 10'}
+#b .frame{margin-top:34px;width:480px;height:400px;border:10px solid var(--ink);background:#2f7d3b;display:grid;place-items:center}
+#b .frame .uni{width:400px;height:334px;filter:none}
+#b .rw{margin-top:34px;font:400 46px/1 'VT323';letter-spacing:4px;color:#6a5a30}
+#b .rw b{display:block;margin-top:8px;font:400 96px/1 'Jersey 10';letter-spacing:0;color:var(--ink)}
+#b .reply{margin-bottom:300px}
+
+/* C · big offer */
+#c .q{font:400 82px/1 'Jersey 10';color:var(--cream);text-shadow:6px 6px 0 var(--ink);text-align:center}
+#c .tag{margin-top:60px;background:var(--gold);color:var(--ink);border:12px solid var(--ink);box-shadow:18px 18px 0 rgba(29,26,43,.55);padding:40px 50px 30px;text-align:center;transform:rotate(-3deg)}
+#c .tag small{display:block;font:400 54px/1 'Jersey 10'}
+#c .tag b{display:block;font:400 190px/.85 'Jersey 10';margin:14px 0}
+#c .tag span{display:block;font:400 54px/1 'Jersey 10'}
+#c .for{margin-top:70px;font:400 70px/1 'Jersey 10';color:var(--cream);text-shadow:6px 6px 0 var(--ink)}
+#c .uni{width:420px;height:350px;margin-top:40px}
+#c .reply{margin-bottom:290px}
+</style></head><body>
+
+<div class="s" id="a">
+ <span class="brk">BREAKING</span>
+ <h1>HERE<br>WE GO!</h1>
+ <div class="sign">Unicorner is signing<br>football creators</div>
+ <div class="uni"></div>
+ <div class="deal"><div><b>The job</b><span>1 video playing Unicorner</span></div><div><b>Your fee</b><span>Lifetime Archive</span></div></div>
+ <div class="reply">Reply "IN" to sign</div>
+</div>
+
+<div class="s pitch" id="b">
+ <div class="poster">
+  <h1>WANTED</h1>
+  <div class="who">Football creators</div>
+  <div class="frame"><div class="uni"></div></div>
+  <div class="rw">REWARD<b>Lifetime Archive</b></div>
+ </div>
+ <div class="sm" style="margin-top:50px">Make one video playing Unicorner</div>
+ <div class="reply">Reply "IN" to sign up</div>
+</div>
+
+<div class="s pitch" id="c">
+ <div class="q">Make football videos?</div>
+ <div class="tag"><small>Get the</small><b>Archive</b><span>free, for life</span></div>
+ <div class="for">for 1 video of you playing</div>
+ <div class="uni"></div>
+ <div class="reply">Reply "IN"</div>
+</div>
+</body></html>
