@@ -1,0 +1,6373 @@
+{
+  "date": "2026-12-16",
+  "run_started_at": "2026-12-16T07:04:13Z",
+  "aggregate_scan_completed_by_berlin": "2026-12-16T08:11:37+01:00",
+  "baseline_commit": "16df95da3e50a3db9b625c2b99162ccde22c669d",
+  "correction_commit": "2f26e8af13618d5effeb5282dc6f05dec1b178c9",
+  "previous_checkpoint": 3205822,
+  "last_scanned_event_id": 3205822,
+  "scanned_raw_events": 0,
+  "scan_pages": [
+    0
+  ],
+  "raw_query_scope": "public.events: name='rejected' AND data->>'page'='duel' AND id>3205822 ORDER BY id ASC LIMIT 500",
+  "prior_pending_count": 95275,
+  "pending_count": 98532,
+  "aggregation_transition": {
+    "source": "public.upkeep_rejections",
+    "outcome": "duel",
+    "current_triggers_checked": "events_tally_rejects BEFORE INSERT calls upkeep_tally; events_zskip_rejects runs later and suppresses raw rejection rows. Required raw scan is supplemented by cumulative aggregate counters. No database writes.",
+    "initial_scan_pages": [
+      2000,
+      2000,
+      2000,
+      2000,
+      2000,
+      2000,
+      1579
+    ],
+    "refresh_day": "2026-12-16",
+    "refresh_rows": 864,
+    "final_unique_counter_rows": 13594,
+    "final_cumulative_attempts": 16624,
+    "new_counter_increments": 8370,
+    "increased_or_new_counter_rows": 6972,
+    "nonadditive_counts": true,
+    "pagination": "Ascending bounded keyset pages by day/question_id/input; changing current-day counters refreshed before saving. Cumulative counters are rescanned in later runs, including newly inserted earlier keys.",
+    "coverage": "Dec 7-13 source day totals unchanged; late Dec 14 increments included. Future Dec 17 keys retained unchanged as untrusted source labels.",
+    "limitations": "Input truncated to 120 characters, client day untrusted, no per-attempt identity, duplicate outcome or timing. Counts are attempts, not unique people and overlap historical raw event_count."
+  },
+  "corrections": [
+    {
+      "question_id": "d8-name-a-striker-who-played-in-the-premier-league-since-2010",
+      "prompt": "Name a striker who played in the Premier League between 2010-11 and 2025-26",
+      "submitted_texts": [
+        "Osula",
+        "osula"
+      ],
+      "decision": "add_verified_missing_player",
+      "correction": {
+        "name": "William Osula",
+        "aliases": [
+          "Osula"
+        ],
+        "fame": 3
+      },
+      "fame_rationale": "Matches existing fame 3 for the same player in the Danish Premier League question.",
+      "evidence": [
+        {
+          "url": "https://www.premierleague.com/en/news/4074143",
+          "supports": "League report dated 8 August 2024 explicitly calls William Osula a striker and records 21 Premier League appearances for Sheffield United in 2023/24, within the fixed 2010/11-2025/26 scope."
+        },
+        {
+          "url": "https://www.newcastleunited.com/en/news/magpies-complete-osula-signing",
+          "supports": "Official club signing article independently identifies the striker and his 21 Premier League appearances in the preceding season."
+        }
+      ],
+      "commit": "2f26e8af13618d5effeb5282dc6f05dec1b178c9"
+    },
+    {
+      "question_id": "d8-name-a-left-back-who-played-in-the-premier-league-since-2005",
+      "prompt": "Name a left-back who played in the Premier League between 2005-06 and 2025-26",
+      "submitted_texts": [
+        "souza"
+      ],
+      "decision": "add_verified_missing_player",
+      "correction": {
+        "name": "Souza",
+        "aliases": [],
+        "fame": 2
+      },
+      "fame_rationale": "Matches existing fame 2 and official playing name for the same player in the Brazilian Premier League defenders question. Spurs official profile Full Name field is Souza; no unsupported legal-name expansion is invented.",
+      "evidence": [
+        {
+          "url": "https://www.tottenhamhotspur.com/news/1009998/souza-signs-from-santos",
+          "supports": "Official 22 January 2026 signing announcement explicitly identifies Souza as a left-back."
+        },
+        {
+          "url": "https://www.tottenhamhotspur.com/news/1017856/eagles-inflict-defeat-on-our-10-men",
+          "supports": "Official match report dated 5 March 2026 confirms Souza started the first-team Premier League match against Crystal Palace, within the fixed 2005/06-2025/26 scope."
+        },
+        {
+          "url": "https://www.tottenhamhotspur.com/player/616221/souza/biography",
+          "supports": "Official player profile gives Full Name as Souza, left-back role and February 2026 first-team debut. This establishes the accepted canonical playing name."
+        }
+      ],
+      "commit": "2f26e8af13618d5effeb5282dc6f05dec1b178c9"
+    }
+  ],
+  "unresolved_cases": [
+    {
+      "question_id": "d10-name-a-left-footed-brazilian-player",
+      "submitted_text": "andre santos",
+      "decision": "pending_unsafe_alias_collision",
+      "reason": "Alias safety blocker: adding Andre Santos to Andre Clarindo dos Santos also makes the real unchanged matcher accept Andrey Santos, a distinct right-footed player (Opta profile). Keep unchanged pending a safe unambiguous representation; no broad matcher edits are authorized.",
+      "evidence_urls": [
+        "https://theanalyst.com/players/3561/andrey-santos",
+        "https://github.com/PepeAsalas/unicorner/blob/16df95da3e50a3db9b625c2b99162ccde22c669d/duel.html#L624"
+      ],
+      "matcher_test": {
+        "input": "Andrey Santos",
+        "before": null,
+        "after_proposed_alias": "André Clarindo dos Santos"
+      }
+    },
+    {
+      "question_id": "d1-name-a-spanish-player-who-played-for-liverpool",
+      "submitted_text": "enrique",
+      "decision": "pending_unsafe_alias_collision",
+      "reason": "Jose Enrique qualifies and Liverpool calls him Enrique, but adding bare Enrique also makes the unchanged fuzzy matcher accept Henrique. Fuller Jose Enrique is already accepted. Keep this short alias unchanged pending a safe ambiguity solution.",
+      "evidence_urls": [
+        "https://www.liverpoolfc.com/jose-enrique"
+      ],
+      "matcher_test": {
+        "input": "Henrique",
+        "before": null,
+        "after_proposed_alias": "José Enrique Sánchez Díaz"
+      }
+    },
+    {
+      "question_id": "d8-name-a-right-back-who-played-in-la-liga-since-2005",
+      "submitted_text": "miguel",
+      "decision": "pending_playing_name_ambiguity",
+      "reason": "Miguel Brito is already accepted, but Miguel Torres and Miguel Layun also appear in this question. Fuller names remain the safe route; no arbitrary bare-name alias added."
+    }
+  ],
+  "validation": {
+    "questions": 610,
+    "baseline_errors": 0,
+    "final_errors": 0,
+    "baseline_warnings": 611,
+    "final_warnings": 611,
+    "new_warning_messages": [],
+    "json_valid": true,
+    "real_matcher_screened_normalized_question_inputs": 98892,
+    "changed_question_real_matcher_comparisons": 1019,
+    "regressions_or_collisions": [],
+    "existing_answers_fame_prompts_ids_cutoffs_preserved": true,
+    "diff_scope": [
+      "duel/bank.json",
+      "duel/rejection-reviews/state.json",
+      "duel/rejection-reviews/2026-12-16.json"
+    ]
+  },
+  "decision_counts": {
+    "corrected_now_accepted": 2,
+    "ignore_explicit_trap": 268,
+    "ignore_genuine_ambiguity_requires_fuller_name": 92,
+    "already_accepted": 69,
+    "ignore_blank": 2
+  },
+  "decisions": [
+    {
+      "input": "Osula",
+      "event_count": 1,
+      "reason_ref": "r0073",
+      "question_ref": "q0388",
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "question_id": "d8-name-a-striker-who-played-in-the-premier-league-since-2010",
+      "decision": "corrected_now_accepted",
+      "accepted_as": "William Osula"
+    },
+    {
+      "input": "elche",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-14",
+          3
+        ],
+        [
+          "2026-12-15",
+          4
+        ]
+      ],
+      "reason_ref": "r3043",
+      "question_ref": "q0065",
+      "question_id": "d17-name-a-club-that-played-in-la-liga-in-2015-16",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "silva",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3094",
+      "question_ref": "q0266",
+      "question_id": "d1-name-a-brazilian-who-played-for-real-madrid",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "correra",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2655",
+      "question_ref": "q0073",
+      "question_id": "d1-name-a-uruguayan-who-played-for-atl-tico-madrid",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "diaz",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2656",
+      "question_ref": "q0058",
+      "question_id": "d1-name-an-argentine-who-played-for-atl-tico-madrid",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "ake",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          3
+        ]
+      ],
+      "reason_ref": "r2657",
+      "question_ref": "q0269",
+      "question_id": "d10-name-a-dutch-centre-back",
+      "decision": "already_accepted",
+      "accepted_as": "Nathan Aké"
+    },
+    {
+      "input": "nathan ake",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          3
+        ]
+      ],
+      "reason_ref": "r2657",
+      "question_ref": "q0269",
+      "question_id": "d10-name-a-dutch-centre-back",
+      "decision": "already_accepted",
+      "accepted_as": "Nathan Aké"
+    },
+    {
+      "input": "bender",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3102",
+      "question_ref": "q0095",
+      "question_id": "d10-name-a-german-midfielder",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "gabriel",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2658",
+      "question_ref": "q0144",
+      "question_id": "d10-name-a-left-footed-brazilian-player",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "garica",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2660",
+      "question_ref": "q0270",
+      "question_id": "d10-name-a-spanish-striker",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "fernades",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2662",
+      "question_ref": "q0129",
+      "question_id": "d10-name-an-argentine-striker",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "hernadez",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2662",
+      "question_ref": "q0129",
+      "question_id": "d10-name-an-argentine-striker",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "donaruma",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          3
+        ]
+      ],
+      "reason_ref": "r3105",
+      "question_ref": "q0375",
+      "question_id": "d10-name-an-italian-goalkeeper",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "donnaruma",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r3105",
+      "question_ref": "q0375",
+      "question_id": "d10-name-an-italian-goalkeeper",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "donnarumma",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r3105",
+      "question_ref": "q0375",
+      "question_id": "d10-name-an-italian-goalkeeper",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "neymar",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          3
+        ]
+      ],
+      "reason_ref": "r2666",
+      "question_ref": "q0096",
+      "question_id": "d11-name-a-brazilian-midfielder-who-played-in-la-liga",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "de jong",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2669",
+      "question_ref": "q0184",
+      "question_id": "d11-name-a-dutch-midfielder-who-played-in-the-premier-league",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "van de be",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          3
+        ]
+      ],
+      "reason_ref": "r2669",
+      "question_ref": "q0184",
+      "question_id": "d11-name-a-dutch-midfielder-who-played-in-the-premier-league",
+      "decision": "already_accepted",
+      "accepted_as": "Donny van de Beek"
+    },
+    {
+      "input": "van de bek",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          7
+        ]
+      ],
+      "reason_ref": "r2669",
+      "question_ref": "q0184",
+      "question_id": "d11-name-a-dutch-midfielder-who-played-in-the-premier-league",
+      "decision": "already_accepted",
+      "accepted_as": "Donny van de Beek"
+    },
+    {
+      "input": "moreno",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2674",
+      "question_ref": "q0376",
+      "question_id": "d11-name-a-spanish-defender-who-played-in-the-premier-league",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "rodri",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2674",
+      "question_ref": "q0376",
+      "question_id": "d11-name-a-spanish-defender-who-played-in-the-premier-league",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "caceres",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2676",
+      "question_ref": "q0113",
+      "question_id": "d11-name-a-uruguayan-defender-who-played-in-la-liga",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "romero",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r3109",
+      "question_ref": "q0039",
+      "question_id": "d11-name-an-argentine-defender-who-played-in-la-liga",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "caicedo",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ],
+        [
+          "2026-12-16",
+          12
+        ]
+      ],
+      "reason_ref": "r2682",
+      "question_ref": "q0076",
+      "question_id": "d12-name-a-senior-ecuador-international-who-played-in-the-premier-league-up-to-2025-26",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "valencai",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2682",
+      "question_ref": "q0076",
+      "question_id": "d12-name-a-senior-ecuador-international-who-played-in-the-premier-league-up-to-2025-26",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "valencia",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          5
+        ],
+        [
+          "2026-12-16",
+          13
+        ]
+      ],
+      "reason_ref": "r2682",
+      "question_ref": "q0076",
+      "question_id": "d12-name-a-senior-ecuador-international-who-played-in-the-premier-league-up-to-2025-26",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "lamptey",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2684",
+      "question_ref": "q0413",
+      "question_id": "d12-name-a-senior-ghana-international-who-played-in-the-premier-league-up-to-2025-26",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "sigurddson",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2685",
+      "question_ref": "q0418",
+      "question_id": "d12-name-a-senior-iceland-international-who-played-in-the-premier-league-up-to-2025-26",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "sigurdson",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r2685",
+      "question_ref": "q0418",
+      "question_id": "d12-name-a-senior-iceland-international-who-played-in-the-premier-league-up-to-2025-26",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "sigurdsson",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          3
+        ]
+      ],
+      "reason_ref": "r2685",
+      "question_ref": "q0418",
+      "question_id": "d12-name-a-senior-iceland-international-who-played-in-the-premier-league-up-to-2025-26",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "amrabat",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          3
+        ]
+      ],
+      "reason_ref": "r2687",
+      "question_ref": "q0271",
+      "question_id": "d12-name-a-senior-morocco-international-who-played-in-the-premier-league-up-to-2025-26",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "haaland",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2688",
+      "question_ref": "q0424",
+      "question_id": "d12-name-a-senior-norway-international-who-played-in-the-premier-league-up-to-2025-26",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "robert lewandowski",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2690",
+      "question_ref": "q0426",
+      "question_id": "d12-name-a-senior-poland-international-who-played-in-the-premier-league-up-to-2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "lee kang in",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2691",
+      "question_ref": "q0390",
+      "question_id": "d12-name-a-senior-south-korea-international-who-played-in-the-premier-league-up-to-2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "thiago silva",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          5
+        ]
+      ],
+      "reason_ref": "r3114",
+      "question_ref": "q0399",
+      "question_id": "d14-name-a-brazilian-player-who-played-in-the-premier-league-for-chelsea-up-to-2025-26",
+      "decision": "already_accepted",
+      "accepted_as": "Thiago Silva"
+    },
+    {
+      "input": "greizmann",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r2699",
+      "question_ref": "q0408",
+      "question_id": "d14-name-a-french-player-who-played-in-la-liga-for-atletico-madrid-between-2000-01-and-2025-26",
+      "decision": "already_accepted",
+      "accepted_as": "Antoine Griezmann"
+    },
+    {
+      "input": "griezmann",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r2699",
+      "question_ref": "q0408",
+      "question_id": "d14-name-a-french-player-who-played-in-la-liga-for-atletico-madrid-between-2000-01-and-2025-26",
+      "decision": "already_accepted",
+      "accepted_as": "Antoine Griezmann"
+    },
+    {
+      "input": "rivaldo",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r3041",
+      "question_ref": "q0336",
+      "question_id": "d16-name-a-brazilian-player-who-played-for-the-winning-team-in-a-champions-league-final-between-1992-93-and-2025-26-starter-or-substitute-who-came-on",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "ronaldo",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r3041",
+      "question_ref": "q0336",
+      "question_id": "d16-name-a-brazilian-player-who-played-for-the-winning-team-in-a-champions-league-final-between-1992-93-and-2025-26-starter-or-substitute-who-came-on",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "de boer",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2709",
+      "question_ref": "q0359",
+      "question_id": "d16-name-a-dutch-player-who-played-for-the-winning-team-in-a-champions-league-final-between-1992-93-and-2025-26-starter-or-substitute-who-came-on",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "cesc fabregas",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2712",
+      "question_ref": "q0420",
+      "question_id": "d16-name-a-spanish-player-who-played-for-the-winning-team-in-a-champions-league-final-between-1992-93-and-2025-26-starter-or-substitute-who-came-on",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "deportivo la coruna",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3119",
+      "question_ref": "q0165",
+      "question_id": "d17-name-a-club-that-played-in-la-liga-between-2020-21-and-2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "malaga",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3119",
+      "question_ref": "q0165",
+      "question_id": "d17-name-a-club-that-played-in-la-liga-between-2020-21-and-2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "tenerife",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3119",
+      "question_ref": "q0165",
+      "question_id": "d17-name-a-club-that-played-in-la-liga-between-2020-21-and-2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "athetic",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2715",
+      "question_ref": "q0464",
+      "question_id": "d17-name-a-club-that-played-in-la-liga-in-2005-06",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "levante",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2715",
+      "question_ref": "q0464",
+      "question_id": "d17-name-a-club-that-played-in-la-liga-in-2005-06",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "osasuna",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3043",
+      "question_ref": "q0065",
+      "question_id": "d17-name-a-club-that-played-in-la-liga-in-2015-16",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "caen",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r3120",
+      "question_ref": "q0471",
+      "question_id": "d17-name-a-club-that-played-in-ligue-1-in-2005-06",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "lorient",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r3120",
+      "question_ref": "q0471",
+      "question_id": "d17-name-a-club-that-played-in-ligue-1-in-2005-06",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "le mans",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2719",
+      "question_ref": "q0584",
+      "question_id": "d17-name-a-club-that-played-in-ligue-1-in-2010-11",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "lens",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r3121",
+      "question_ref": "q0186",
+      "question_id": "d17-name-a-club-that-played-in-ligue-1-in-2015-16",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "montpellier",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3122",
+      "question_ref": "q0244",
+      "question_id": "d17-name-a-club-that-played-in-ligue-1-in-2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "saint etienne",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3122",
+      "question_ref": "q0244",
+      "question_id": "d17-name-a-club-that-played-in-ligue-1-in-2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "spal",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3044",
+      "question_ref": "q0297",
+      "question_id": "d17-name-a-club-that-played-in-serie-a-between-2020-21-and-2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "bologna",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2720",
+      "question_ref": "q0470",
+      "question_id": "d17-name-a-club-that-played-in-serie-a-in-2005-06",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "genoa",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r2720",
+      "question_ref": "q0470",
+      "question_id": "d17-name-a-club-that-played-in-serie-a-in-2005-06",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "siena",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          5
+        ]
+      ],
+      "reason_ref": "r2648",
+      "question_ref": "q0581",
+      "question_id": "d17-name-a-club-that-played-in-serie-a-in-2010-11",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "torino",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          3
+        ]
+      ],
+      "reason_ref": "r2648",
+      "question_ref": "q0581",
+      "question_id": "d17-name-a-club-that-played-in-serie-a-in-2010-11",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "monza",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          8
+        ]
+      ],
+      "reason_ref": "r2721",
+      "question_ref": "q0130",
+      "question_id": "d17-name-a-club-that-played-in-serie-a-in-2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "venezia",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          3
+        ]
+      ],
+      "reason_ref": "r2721",
+      "question_ref": "q0130",
+      "question_id": "d17-name-a-club-that-played-in-serie-a-in-2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "koln",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          3
+        ]
+      ],
+      "reason_ref": "r3045",
+      "question_ref": "q0484",
+      "question_id": "d17-name-a-club-that-played-in-the-bundesliga-in-2025-26",
+      "decision": "already_accepted",
+      "accepted_as": "1. FC Köln"
+    },
+    {
+      "input": "barnsley",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3250",
+      "question_ref": "q0131",
+      "question_id": "d17-name-a-club-that-played-in-the-premier-league-between-2000-01-and-2010-11",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "wimbledon",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3250",
+      "question_ref": "q0131",
+      "question_id": "d17-name-a-club-that-played-in-the-premier-league-between-2000-01-and-2010-11",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "derby county",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3126",
+      "question_ref": "q0272",
+      "question_id": "d17-name-a-club-that-played-in-the-premier-league-between-2011-12-and-2019-20",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "middlesbrough",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2726",
+      "question_ref": "q0023",
+      "question_id": "d17-name-a-club-that-played-in-the-premier-league-between-2020-21-and-2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "derby county",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2727",
+      "question_ref": "q0559",
+      "question_id": "d17-name-a-club-that-played-in-the-premier-league-in-1995-96",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "sunderland",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2727",
+      "question_ref": "q0559",
+      "question_id": "d17-name-a-club-that-played-in-the-premier-league-in-1995-96",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "southampton",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2728",
+      "question_ref": "q0461",
+      "question_id": "d17-name-a-club-that-played-in-the-premier-league-in-2005-06",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "blackburn",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          3
+        ]
+      ],
+      "reason_ref": "r2729",
+      "question_ref": "q0586",
+      "question_id": "d17-name-a-club-that-played-in-the-premier-league-in-2010-11",
+      "decision": "already_accepted",
+      "accepted_as": "Blackburn Rovers"
+    },
+    {
+      "input": "burnley",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2729",
+      "question_ref": "q0586",
+      "question_id": "d17-name-a-club-that-played-in-the-premier-league-in-2010-11",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "portsmouth",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2729",
+      "question_ref": "q0586",
+      "question_id": "d17-name-a-club-that-played-in-the-premier-league-in-2010-11",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "qpr",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r2729",
+      "question_ref": "q0586",
+      "question_id": "d17-name-a-club-that-played-in-the-premier-league-in-2010-11",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "burnley",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2730",
+      "question_ref": "q0066",
+      "question_id": "d17-name-a-club-that-played-in-the-premier-league-in-2015-16",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "luton town",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3127",
+      "question_ref": "q0024",
+      "question_id": "d17-name-a-club-that-played-in-the-premier-league-in-2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "westham",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r3127",
+      "question_ref": "q0024",
+      "question_id": "d17-name-a-club-that-played-in-the-premier-league-in-2025-26",
+      "decision": "already_accepted",
+      "accepted_as": "West Ham United"
+    },
+    {
+      "input": "sporting",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          7
+        ]
+      ],
+      "reason_ref": "r2732",
+      "question_ref": "q0298",
+      "question_id": "d17-name-a-club-that-played-in-the-primeira-liga-in-2015-16",
+      "decision": "already_accepted",
+      "accepted_as": "Sporting CP"
+    },
+    {
+      "input": "hibernian",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r3248",
+      "question_ref": "q0300",
+      "question_id": "d17-name-a-club-that-played-in-the-scottish-premiership-in-2015-16",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "rangers",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r3248",
+      "question_ref": "q0300",
+      "question_id": "d17-name-a-club-that-played-in-the-scottish-premiership-in-2015-16",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "genoa",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2736",
+      "question_ref": "q0491",
+      "question_id": "d17-name-a-club-that-won-serie-a-between-1929-30-and-2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "parma",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          5
+        ]
+      ],
+      "reason_ref": "r2736",
+      "question_ref": "q0491",
+      "question_id": "d17-name-a-club-that-won-serie-a-between-1929-30-and-2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "southampton",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r2737",
+      "question_ref": "q0587",
+      "question_id": "d17-name-a-club-that-won-the-efl-championship-between-2004-05-and-2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "watford",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          3
+        ]
+      ],
+      "reason_ref": "r2737",
+      "question_ref": "q0587",
+      "question_id": "d17-name-a-club-that-won-the-efl-championship-between-2004-05-and-2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "toulouse",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2739",
+      "question_ref": "q0496",
+      "question_id": "d17-name-a-club-that-won-the-french-top-flight-division-1-or-ligue-1-between-1932-33-and-2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "lens",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          3
+        ]
+      ],
+      "reason_ref": "r2740",
+      "question_ref": "q0046",
+      "question_id": "d17-name-a-french-club-that-won-the-coupe-de-france-between-2000-01-and-2024-25",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "marseille",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ],
+        [
+          "2026-12-16",
+          1
+        ]
+      ],
+      "reason_ref": "r2740",
+      "question_ref": "q0046",
+      "question_id": "d17-name-a-french-club-that-won-the-coupe-de-france-between-2000-01-and-2024-25",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "monaco",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2740",
+      "question_ref": "q0046",
+      "question_id": "d17-name-a-french-club-that-won-the-coupe-de-france-between-2000-01-and-2024-25",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "nice",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          3
+        ]
+      ],
+      "reason_ref": "r2740",
+      "question_ref": "q0046",
+      "question_id": "d17-name-a-french-club-that-won-the-coupe-de-france-between-2000-01-and-2024-25",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "getafe",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3128",
+      "question_ref": "q0088",
+      "question_id": "d17-name-a-spanish-club-that-won-the-copa-del-rey-between-2000-01-and-2024-25",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "sosiedad",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          4
+        ],
+        [
+          "2026-12-16",
+          2
+        ]
+      ],
+      "reason_ref": "r3128",
+      "question_ref": "q0088",
+      "question_id": "d17-name-a-spanish-club-that-won-the-copa-del-rey-between-2000-01-and-2024-25",
+      "decision": "already_accepted",
+      "accepted_as": "Real Sociedad"
+    },
+    {
+      "input": "newcastle united",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3047",
+      "question_ref": "q0187",
+      "question_id": "d17-name-an-english-club-that-won-the-top-flight-league-title-between-1960-61-and-2024-25",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "torino",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r2744",
+      "question_ref": "q0034",
+      "question_id": "d17-name-an-italian-club-that-won-the-coppa-italia-between-2000-01-and-2024-25",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "udinese",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2744",
+      "question_ref": "q0034",
+      "question_id": "d17-name-an-italian-club-that-won-the-coppa-italia-between-2000-01-and-2024-25",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "arsenal",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2745",
+      "question_ref": "q0439",
+      "question_id": "d18-name-a-club-that-played-in-a-european-cup-final-between-1955-56-and-1991-92",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "chelsea",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2745",
+      "question_ref": "q0439",
+      "question_id": "d18-name-a-club-that-played-in-a-european-cup-final-between-1955-56-and-1991-92",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "celtic",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2746",
+      "question_ref": "q0077",
+      "question_id": "d18-name-a-club-that-played-in-a-european-cup-or-champions-league-final-between-1992-93-and-2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "celtic",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2747",
+      "question_ref": "q0433",
+      "question_id": "d18-name-a-club-that-played-in-a-european-cup-winners-cup-final-1960-61-to-1998-99",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "milan",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2748",
+      "question_ref": "q0588",
+      "question_id": "d18-name-a-club-that-played-in-the-2025-26-champions-league-league-phase",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "valencia",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2749",
+      "question_ref": "q0380",
+      "question_id": "d18-name-a-club-that-reached-the-champions-league-quarter-finals-between-2008-09-and-2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "lazio",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2750",
+      "question_ref": "q0472",
+      "question_id": "d18-name-a-club-that-reached-the-champions-league-semi-finals-between-1993-94-and-1999-2000",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "marseille",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2750",
+      "question_ref": "q0472",
+      "question_id": "d18-name-a-club-that-reached-the-champions-league-semi-finals-between-1993-94-and-1999-2000",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "benfica",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3131",
+      "question_ref": "q0339",
+      "question_id": "d18-name-a-club-that-reached-the-champions-league-semi-finals-between-2000-01-and-2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "sevilla",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3131",
+      "question_ref": "q0339",
+      "question_id": "d18-name-a-club-that-reached-the-champions-league-semi-finals-between-2000-01-and-2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "everton",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r2751",
+      "question_ref": "q0360",
+      "question_id": "d18-name-a-club-that-reached-the-europa-league-quarter-finals-between-2009-10-and-2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "lazio",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3048",
+      "question_ref": "q0301",
+      "question_id": "d18-name-a-club-that-reached-the-europa-league-semi-finals-between-2009-10-and-2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "independiente",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2753",
+      "question_ref": "q0465",
+      "question_id": "d18-name-a-club-that-won-the-copa-libertadores-between-2000-and-2024",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "penarol",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2753",
+      "question_ref": "q0465",
+      "question_id": "d18-name-a-club-that-won-the-copa-libertadores-between-2000-and-2024",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "marseille",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r2757",
+      "question_ref": "q0132",
+      "question_id": "d18-name-a-club-that-won-the-uefa-cup-or-europa-league-between-2000-01-and-2024-25",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "shaktar",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r2757",
+      "question_ref": "q0132",
+      "question_id": "d18-name-a-club-that-won-the-uefa-cup-or-europa-league-between-2000-01-and-2024-25",
+      "decision": "already_accepted",
+      "accepted_as": "Shakhtar Donetsk"
+    },
+    {
+      "input": "leverkusen",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          5
+        ]
+      ],
+      "reason_ref": "r2759",
+      "question_ref": "q0188",
+      "question_id": "d18-name-a-german-club-that-played-in-the-champions-league-group-or-league-phase-between-2001-02-and-2025-26",
+      "decision": "already_accepted",
+      "accepted_as": "Bayer Leverkusen"
+    },
+    {
+      "input": "sc freiburg",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2759",
+      "question_ref": "q0188",
+      "question_id": "d18-name-a-german-club-that-played-in-the-champions-league-group-or-league-phase-between-2001-02-and-2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "osasuna",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3133",
+      "question_ref": "q0303",
+      "question_id": "d18-name-a-spanish-club-that-played-in-the-champions-league-group-or-league-phase-since-2000-01",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "everton",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3134",
+      "question_ref": "q0167",
+      "question_id": "d18-name-an-english-club-that-played-in-the-champions-league-group-or-league-phase-since-2000-01",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "parma",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          3
+        ],
+        [
+          "2026-12-16",
+          1
+        ]
+      ],
+      "reason_ref": "r3049",
+      "question_ref": "q0217",
+      "question_id": "d18-name-an-italian-club-that-played-in-the-champions-league-group-or-league-phase-between-2001-02-and-2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "torino",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          3
+        ]
+      ],
+      "reason_ref": "r3049",
+      "question_ref": "q0217",
+      "question_id": "d18-name-an-italian-club-that-played-in-the-champions-league-group-or-league-phase-between-2001-02-and-2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "valencia",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r2760",
+      "question_ref": "q0047",
+      "question_id": "d19-name-a-club-from-andalusia-that-played-in-la-liga-between-2000-01-and-2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "valencia",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2761",
+      "question_ref": "q0422",
+      "question_id": "d19-name-a-club-from-catalonia-that-played-in-la-liga-up-to-2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "valência",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2761",
+      "question_ref": "q0422",
+      "question_id": "d19-name-a-club-from-catalonia-that-played-in-la-liga-up-to-2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "fiorentina",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ],
+        [
+          "2026-12-16",
+          1
+        ]
+      ],
+      "reason_ref": "r2762",
+      "question_ref": "q0402",
+      "question_id": "d19-name-a-club-from-emilia-romagna-that-played-in-serie-a-between-2000-01-and-2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "spezia",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2762",
+      "question_ref": "q0402",
+      "question_id": "d19-name-a-club-from-emilia-romagna-that-played-in-serie-a-between-2000-01-and-2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "trabzonspor",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          3
+        ]
+      ],
+      "reason_ref": "r2763",
+      "question_ref": "q0435",
+      "question_id": "d19-name-a-club-from-istanbul-that-played-in-the-turkish-super-lig-up-to-2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "juventus",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2764",
+      "question_ref": "q0419",
+      "question_id": "d19-name-a-club-from-lombardy-that-played-in-serie-a-up-to-2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "millwall",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          3
+        ]
+      ],
+      "reason_ref": "r3136",
+      "question_ref": "q0098",
+      "question_id": "d19-name-a-club-from-london-that-played-in-the-premier-league-between-2000-01-and-2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "wimbledon",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3136",
+      "question_ref": "q0098",
+      "question_id": "d19-name-a-club-from-london-that-played-in-the-premier-league-between-2000-01-and-2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "newcastle united",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2768",
+      "question_ref": "q0416",
+      "question_id": "d19-name-a-club-from-yorkshire-that-played-in-the-premier-league-up-to-2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "garcia",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2774",
+      "question_ref": "q0304",
+      "question_id": "d2-name-a-centre-back-who-played-for-real-madrid-sinc",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "donaruma",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2780",
+      "question_ref": "q0189",
+      "question_id": "d2-name-a-goalkeeper-who-played-for-milan",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "donnaruma",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          3
+        ]
+      ],
+      "reason_ref": "r2780",
+      "question_ref": "q0189",
+      "question_id": "d2-name-a-goalkeeper-who-played-for-milan",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "donnaumma",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2780",
+      "question_ref": "q0189",
+      "question_id": "d2-name-a-goalkeeper-who-played-for-milan",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "frosinone",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r3145",
+      "question_ref": "q0563",
+      "question_id": "d21-name-a-club-promoted-from-serie-b-to-serie-a-in-the-summers-of-2000-to-2010-clubs-that-then-played-that-serie-a-season",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "elche",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3146",
+      "question_ref": "q0436",
+      "question_id": "d21-name-a-club-promoted-to-la-liga-in-the-summers-of-2000-to-2010",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "granada",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3146",
+      "question_ref": "q0436",
+      "question_id": "d21-name-a-club-promoted-to-la-liga-in-the-summers-of-2000-to-2010",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "mallorca",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3146",
+      "question_ref": "q0436",
+      "question_id": "d21-name-a-club-promoted-to-la-liga-in-the-summers-of-2000-to-2010",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "rayo vallecano",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3146",
+      "question_ref": "q0436",
+      "question_id": "d21-name-a-club-promoted-to-la-liga-in-the-summers-of-2000-to-2010",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "sevilla",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2785",
+      "question_ref": "q0219",
+      "question_id": "d21-name-a-club-promoted-to-la-liga-in-the-summers-of-2011-to-2025-automatic-promotion-or-play-offs",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "lille",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3147",
+      "question_ref": "q0247",
+      "question_id": "d21-name-a-club-promoted-to-ligue-1-in-the-summers-of-2011-to-2025-automatic-promotion-or-play-offs",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "toulosue",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          3
+        ]
+      ],
+      "reason_ref": "r3147",
+      "question_ref": "q0247",
+      "question_id": "d21-name-a-club-promoted-to-ligue-1-in-the-summers-of-2011-to-2025-automatic-promotion-or-play-offs",
+      "decision": "already_accepted",
+      "accepted_as": "Toulouse FC"
+    },
+    {
+      "input": "udinese",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3148",
+      "question_ref": "q0274",
+      "question_id": "d21-name-a-club-promoted-to-serie-a-in-the-summers-of-2011-to-2025-automatic-promotion-or-play-offs",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "derby county",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ],
+        [
+          "2026-12-16",
+          1
+        ]
+      ],
+      "reason_ref": "r2788",
+      "question_ref": "q0089",
+      "question_id": "d21-name-a-club-promoted-to-the-premier-league-in-the-summers-of-2015-to-2025-automatic-promotion-or-play-offs",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "cordoba",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3150",
+      "question_ref": "q0443",
+      "question_id": "d21-name-a-club-relegated-from-la-liga-between-2004-05-and-2013-14",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "elche",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3150",
+      "question_ref": "q0443",
+      "question_id": "d21-name-a-club-relegated-from-la-liga-between-2004-05-and-2013-14",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "espanyol",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3150",
+      "question_ref": "q0443",
+      "question_id": "d21-name-a-club-relegated-from-la-liga-between-2004-05-and-2013-14",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "getafe",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          3
+        ]
+      ],
+      "reason_ref": "r3150",
+      "question_ref": "q0443",
+      "question_id": "d21-name-a-club-relegated-from-la-liga-between-2004-05-and-2013-14",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "lorient",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r2790",
+      "question_ref": "q0482",
+      "question_id": "d21-name-a-club-relegated-from-ligue-1-between-2004-05-and-2013-14",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "toulouse",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r2790",
+      "question_ref": "q0482",
+      "question_id": "d21-name-a-club-relegated-from-ligue-1-between-2004-05-and-2013-14",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "as monaco",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2791",
+      "question_ref": "q0035",
+      "question_id": "d21-name-a-club-relegated-from-ligue-1-between-2014-15-and-2024-25-relegation-play-off-losers-included",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "milan",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2792",
+      "question_ref": "q0481",
+      "question_id": "d21-name-a-club-relegated-from-serie-a-between-2004-05-and-2013-14",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "napoli",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2792",
+      "question_ref": "q0481",
+      "question_id": "d21-name-a-club-relegated-from-serie-a-between-2004-05-and-2013-14",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "udinese",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2792",
+      "question_ref": "q0481",
+      "question_id": "d21-name-a-club-relegated-from-serie-a-between-2004-05-and-2013-14",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "aston villa",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r3151",
+      "question_ref": "q0115",
+      "question_id": "d21-name-a-club-relegated-from-the-premier-league-between-1992-93-and-2013-14",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "everton",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r3151",
+      "question_ref": "q0115",
+      "question_id": "d21-name-a-club-relegated-from-the-premier-league-between-1992-93-and-2013-14",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "everton",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3152",
+      "question_ref": "q0048",
+      "question_id": "d21-name-a-club-relegated-from-the-premier-league-between-2014-15-and-2024-25",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "china",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ],
+        [
+          "2026-12-16",
+          1
+        ]
+      ],
+      "reason_ref": "r2795",
+      "question_ref": "q0049",
+      "question_id": "d22-name-a-country-that-has-won-the-afc-asian-cup-up-to-2023",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "iraq",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r2795",
+      "question_ref": "q0049",
+      "question_id": "d22-name-a-country-that-has-won-the-afc-asian-cup-up-to-2023",
+      "decision": "already_accepted",
+      "accepted_as": "Iraq"
+    },
+    {
+      "input": "japan",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r2795",
+      "question_ref": "q0049",
+      "question_id": "d22-name-a-country-that-has-won-the-afc-asian-cup-up-to-2023",
+      "decision": "already_accepted",
+      "accepted_as": "Japan"
+    },
+    {
+      "input": "uzbekistan",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2795",
+      "question_ref": "q0049",
+      "question_id": "d22-name-a-country-that-has-won-the-afc-asian-cup-up-to-2023",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "angola",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3154",
+      "question_ref": "q0275",
+      "question_id": "d22-name-a-country-that-has-won-the-africa-cup-of-nations-up-to-2023",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "cameroon",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r3154",
+      "question_ref": "q0275",
+      "question_id": "d22-name-a-country-that-has-won-the-africa-cup-of-nations-up-to-2023",
+      "decision": "already_accepted",
+      "accepted_as": "Cameroon"
+    },
+    {
+      "input": "mali",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r3154",
+      "question_ref": "q0275",
+      "question_id": "d22-name-a-country-that-has-won-the-africa-cup-of-nations-up-to-2023",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "togo",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          3
+        ]
+      ],
+      "reason_ref": "r3154",
+      "question_ref": "q0275",
+      "question_id": "d22-name-a-country-that-has-won-the-africa-cup-of-nations-up-to-2023",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "mexico",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3155",
+      "question_ref": "q0309",
+      "question_id": "d22-name-a-country-that-has-won-the-copa-america-up-to-2024",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "venezuela",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r3155",
+      "question_ref": "q0309",
+      "question_id": "d22-name-a-country-that-has-won-the-copa-america-up-to-2024",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "belgium",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r2796",
+      "question_ref": "q0221",
+      "question_id": "d22-name-a-country-that-has-won-the-european-championship-up-to-euro-2024",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "england",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2796",
+      "question_ref": "q0221",
+      "question_id": "d22-name-a-country-that-has-won-the-european-championship-up-to-euro-2024",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "croatia",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3156",
+      "question_ref": "q0248",
+      "question_id": "d22-name-a-country-that-has-won-the-world-cup-up-to-2022",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "hungary",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3156",
+      "question_ref": "q0248",
+      "question_id": "d22-name-a-country-that-has-won-the-world-cup-up-to-2022",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "turkey",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2797",
+      "question_ref": "q0489",
+      "question_id": "d22-name-a-country-that-hosted-matches-at-a-european-championship-finals-tournament-1960-to-2024",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "wales",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r2797",
+      "question_ref": "q0489",
+      "question_id": "d22-name-a-country-that-hosted-matches-at-a-european-championship-finals-tournament-1960-to-2024",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "yugoslavia",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r3052",
+      "question_ref": "q0171",
+      "question_id": "d22-name-a-country-that-played-at-euro-1980",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "england",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2798",
+      "question_ref": "q0191",
+      "question_id": "d22-name-a-country-that-played-at-euro-1984",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "italy",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2798",
+      "question_ref": "q0191",
+      "question_id": "d22-name-a-country-that-played-at-euro-1984",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "soviet union",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2798",
+      "question_ref": "q0191",
+      "question_id": "d22-name-a-country-that-played-at-euro-1984",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "belgium",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3053",
+      "question_ref": "q0099",
+      "question_id": "d22-name-a-country-that-played-at-euro-1988",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "france",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3053",
+      "question_ref": "q0099",
+      "question_id": "d22-name-a-country-that-played-at-euro-1988",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "portugal",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3053",
+      "question_ref": "q0099",
+      "question_id": "d22-name-a-country-that-played-at-euro-1988",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "scotland]",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3053",
+      "question_ref": "q0099",
+      "question_id": "d22-name-a-country-that-played-at-euro-1988",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "spain",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r3157",
+      "question_ref": "q0116",
+      "question_id": "d22-name-a-country-that-played-at-euro-1992",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "poland",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3158",
+      "question_ref": "q0100",
+      "question_id": "d22-name-a-country-that-played-at-euro-1996",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "russia",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3158",
+      "question_ref": "q0100",
+      "question_id": "d22-name-a-country-that-played-at-euro-1996",
+      "decision": "already_accepted",
+      "accepted_as": "Russia"
+    },
+    {
+      "input": "sweden",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          5
+        ]
+      ],
+      "reason_ref": "r3158",
+      "question_ref": "q0100",
+      "question_id": "d22-name-a-country-that-played-at-euro-1996",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "greece",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r3159",
+      "question_ref": "q0027",
+      "question_id": "d22-name-a-country-that-played-at-euro-2000",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "poland",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2799",
+      "question_ref": "q0149",
+      "question_id": "d22-name-a-country-that-played-at-euro-2004",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "england",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          4
+        ]
+      ],
+      "reason_ref": "r2800",
+      "question_ref": "q0150",
+      "question_id": "d22-name-a-country-that-played-at-euro-2008",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "serbia",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r2800",
+      "question_ref": "q0150",
+      "question_id": "d22-name-a-country-that-played-at-euro-2008",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "austria",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r2801",
+      "question_ref": "q0050",
+      "question_id": "d22-name-a-country-that-played-at-euro-2012",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "serbia",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r2801",
+      "question_ref": "q0050",
+      "question_id": "d22-name-a-country-that-played-at-euro-2012",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "wales",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r2801",
+      "question_ref": "q0050",
+      "question_id": "d22-name-a-country-that-played-at-euro-2012",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "greece",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r2802",
+      "question_ref": "q0051",
+      "question_id": "d22-name-a-country-that-played-at-euro-2020",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "serbia",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2802",
+      "question_ref": "q0051",
+      "question_id": "d22-name-a-country-that-played-at-euro-2020",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "england",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r2803",
+      "question_ref": "q0151",
+      "question_id": "d22-name-a-country-that-played-at-the-1930-world-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "germany",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2803",
+      "question_ref": "q0151",
+      "question_id": "d22-name-a-country-that-played-at-the-1930-world-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "italy",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2803",
+      "question_ref": "q0151",
+      "question_id": "d22-name-a-country-that-played-at-the-1930-world-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "uruguay",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3160",
+      "question_ref": "q0101",
+      "question_id": "d22-name-a-country-that-played-at-the-1934-world-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "yugoslavia",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r3160",
+      "question_ref": "q0101",
+      "question_id": "d22-name-a-country-that-played-at-the-1934-world-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "uruguay",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ],
+        [
+          "2026-12-16",
+          1
+        ]
+      ],
+      "reason_ref": "r2804",
+      "question_ref": "q0564",
+      "question_id": "d22-name-a-country-that-played-at-the-1938-world-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "sweden",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r3054",
+      "question_ref": "q0090",
+      "question_id": "d22-name-a-country-that-played-at-the-1954-world-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "italy",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3162",
+      "question_ref": "q0117",
+      "question_id": "d22-name-a-country-that-played-at-the-1958-world-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "netherlands",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3162",
+      "question_ref": "q0117",
+      "question_id": "d22-name-a-country-that-played-at-the-1958-world-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "portugal",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3162",
+      "question_ref": "q0117",
+      "question_id": "d22-name-a-country-that-played-at-the-1958-world-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "sweden",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r3163",
+      "question_ref": "q0133",
+      "question_id": "d22-name-a-country-that-played-at-the-1962-world-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "uruguay",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          3
+        ]
+      ],
+      "reason_ref": "r3163",
+      "question_ref": "q0133",
+      "question_id": "d22-name-a-country-that-played-at-the-1962-world-cup",
+      "decision": "already_accepted",
+      "accepted_as": "Uruguay"
+    },
+    {
+      "input": "peru",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3164",
+      "question_ref": "q0091",
+      "question_id": "d22-name-a-country-that-played-at-the-1966-world-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "sweden",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r3164",
+      "question_ref": "q0091",
+      "question_id": "d22-name-a-country-that-played-at-the-1966-world-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "argentina",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2805",
+      "question_ref": "q0078",
+      "question_id": "d22-name-a-country-that-played-at-the-1970-world-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "belgium",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r3165",
+      "question_ref": "q0118",
+      "question_id": "d22-name-a-country-that-played-at-the-1974-world-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "poland",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r3165",
+      "question_ref": "q0118",
+      "question_id": "d22-name-a-country-that-played-at-the-1974-world-cup",
+      "decision": "already_accepted",
+      "accepted_as": "Poland"
+    },
+    {
+      "input": "spain",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r3165",
+      "question_ref": "q0118",
+      "question_id": "d22-name-a-country-that-played-at-the-1974-world-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "chile",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          6
+        ]
+      ],
+      "reason_ref": "r3167",
+      "question_ref": "q0041",
+      "question_id": "d22-name-a-country-that-played-at-the-1982-world-cup",
+      "decision": "already_accepted",
+      "accepted_as": "Chile"
+    },
+    {
+      "input": "mexico",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3167",
+      "question_ref": "q0041",
+      "question_id": "d22-name-a-country-that-played-at-the-1982-world-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "sweden",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r3167",
+      "question_ref": "q0041",
+      "question_id": "d22-name-a-country-that-played-at-the-1982-world-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "netherlands",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2806",
+      "question_ref": "q0103",
+      "question_id": "d22-name-a-country-that-played-at-the-1986-world-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "sweden",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2806",
+      "question_ref": "q0103",
+      "question_id": "d22-name-a-country-that-played-at-the-1986-world-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "korea",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          10
+        ]
+      ],
+      "reason_ref": "r3168",
+      "question_ref": "q0079",
+      "question_id": "d22-name-a-country-that-played-at-the-1990-world-cup",
+      "decision": "already_accepted",
+      "accepted_as": "South Korea"
+    },
+    {
+      "input": "portugal",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r3169",
+      "question_ref": "q0025",
+      "question_id": "d22-name-a-country-that-played-at-the-1994-world-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "russia",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3169",
+      "question_ref": "q0025",
+      "question_id": "d22-name-a-country-that-played-at-the-1994-world-cup",
+      "decision": "already_accepted",
+      "accepted_as": "Russia"
+    },
+    {
+      "input": "uruguay",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r3055",
+      "question_ref": "q0566",
+      "question_id": "d22-name-a-country-that-played-at-the-1995-copa-america",
+      "decision": "already_accepted",
+      "accepted_as": "Uruguay"
+    },
+    {
+      "input": "bolivi",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2808",
+      "question_ref": "q0567",
+      "question_id": "d22-name-a-country-that-played-at-the-1997-copa-america",
+      "decision": "already_accepted",
+      "accepted_as": "Bolivia"
+    },
+    {
+      "input": "bolivia",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          3
+        ]
+      ],
+      "reason_ref": "r2808",
+      "question_ref": "q0567",
+      "question_id": "d22-name-a-country-that-played-at-the-1997-copa-america",
+      "decision": "already_accepted",
+      "accepted_as": "Bolivia"
+    },
+    {
+      "input": "venezuela",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          4
+        ]
+      ],
+      "reason_ref": "r2808",
+      "question_ref": "q0567",
+      "question_id": "d22-name-a-country-that-played-at-the-1997-copa-america",
+      "decision": "already_accepted",
+      "accepted_as": "Venezuela"
+    },
+    {
+      "input": "uruguay",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3056",
+      "question_ref": "q0152",
+      "question_id": "d22-name-a-country-that-played-at-the-1998-world-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "costa rica",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r2809",
+      "question_ref": "q0548",
+      "question_id": "d22-name-a-country-that-played-at-the-1999-copa-america",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "egypt",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2811",
+      "question_ref": "q0019",
+      "question_id": "d22-name-a-country-that-played-at-the-2002-world-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "argentina",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2812",
+      "question_ref": "q0545",
+      "question_id": "d22-name-a-country-that-played-at-the-2003-fifa-confederations-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "mexico",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2812",
+      "question_ref": "q0545",
+      "question_id": "d22-name-a-country-that-played-at-the-2003-fifa-confederations-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "méxico",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2812",
+      "question_ref": "q0545",
+      "question_id": "d22-name-a-country-that-played-at-the-2003-fifa-confederations-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "dr congo",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3171",
+      "question_ref": "q0528",
+      "question_id": "d22-name-a-country-that-played-at-the-2004-africa-cup-of-nations",
+      "decision": "already_accepted",
+      "accepted_as": "DR Congo"
+    },
+    {
+      "input": "ghana",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ],
+        [
+          "2026-12-16",
+          1
+        ]
+      ],
+      "reason_ref": "r3171",
+      "question_ref": "q0528",
+      "question_id": "d22-name-a-country-that-played-at-the-2004-africa-cup-of-nations",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "france",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2814",
+      "question_ref": "q0540",
+      "question_id": "d22-name-a-country-that-played-at-the-2005-fifa-confederations-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "italy",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r2814",
+      "question_ref": "q0540",
+      "question_id": "d22-name-a-country-that-played-at-the-2005-fifa-confederations-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "mali",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2815",
+      "question_ref": "q0543",
+      "question_id": "d22-name-a-country-that-played-at-the-2006-africa-cup-of-nations",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "syria",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2816",
+      "question_ref": "q0119",
+      "question_id": "d22-name-a-country-that-played-at-the-2007-afc-asian-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "honduras",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r3174",
+      "question_ref": "q0222",
+      "question_id": "d22-name-a-country-that-played-at-the-2007-copa-america",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "algeria",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2817",
+      "question_ref": "q0120",
+      "question_id": "d22-name-a-country-that-played-at-the-2008-africa-cup-of-nations",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "argentina",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2818",
+      "question_ref": "q0052",
+      "question_id": "d22-name-a-country-that-played-at-the-2009-fifa-confederations-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "germany",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r2818",
+      "question_ref": "q0052",
+      "question_id": "d22-name-a-country-that-played-at-the-2009-fifa-confederations-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "south africa",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          3
+        ],
+        [
+          "2026-12-16",
+          1
+        ]
+      ],
+      "reason_ref": "r2819",
+      "question_ref": "q0121",
+      "question_id": "d22-name-a-country-that-played-at-the-2010-africa-cup-of-nations",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "russia",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2820",
+      "question_ref": "q0276",
+      "question_id": "d22-name-a-country-that-played-at-the-2010-world-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "vietnam",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ],
+        [
+          "2026-12-16",
+          1
+        ]
+      ],
+      "reason_ref": "r2821",
+      "question_ref": "q0044",
+      "question_id": "d22-name-a-country-that-played-at-the-2011-afc-asian-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "jamaica",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3175",
+      "question_ref": "q0080",
+      "question_id": "d22-name-a-country-that-played-at-the-2011-copa-america",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "egypt",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2823",
+      "question_ref": "q0192",
+      "question_id": "d22-name-a-country-that-played-at-the-2013-africa-cup-of-nations",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "senegal",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r2823",
+      "question_ref": "q0192",
+      "question_id": "d22-name-a-country-that-played-at-the-2013-africa-cup-of-nations",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "argentina",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r2824",
+      "question_ref": "q0053",
+      "question_id": "d22-name-a-country-that-played-at-the-2013-fifa-confederations-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "germany",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2824",
+      "question_ref": "q0053",
+      "question_id": "d22-name-a-country-that-played-at-the-2013-fifa-confederations-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "costa rica",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          3
+        ]
+      ],
+      "reason_ref": "r3057",
+      "question_ref": "q0013",
+      "question_id": "d22-name-a-country-that-played-at-the-2014-world-cup",
+      "decision": "already_accepted",
+      "accepted_as": "Costa Rica"
+    },
+    {
+      "input": "south korea",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          4
+        ]
+      ],
+      "reason_ref": "r3057",
+      "question_ref": "q0013",
+      "question_id": "d22-name-a-country-that-played-at-the-2014-world-cup",
+      "decision": "already_accepted",
+      "accepted_as": "South Korea"
+    },
+    {
+      "input": "india",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r2825",
+      "question_ref": "q0028",
+      "question_id": "d22-name-a-country-that-played-at-the-2015-afc-asian-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "thailand",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r2825",
+      "question_ref": "q0028",
+      "question_id": "d22-name-a-country-that-played-at-the-2015-afc-asian-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "egypt",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3176",
+      "question_ref": "q0134",
+      "question_id": "d22-name-a-country-that-played-at-the-2015-africa-cup-of-nations",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "nigeria",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3176",
+      "question_ref": "q0134",
+      "question_id": "d22-name-a-country-that-played-at-the-2015-africa-cup-of-nations",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "chile",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r3251",
+      "question_ref": "q0172",
+      "question_id": "d22-name-a-country-that-played-at-the-2015-copa-america",
+      "decision": "already_accepted",
+      "accepted_as": "Chile"
+    },
+    {
+      "input": "paraguay",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3177",
+      "question_ref": "q0310",
+      "question_id": "d22-name-a-country-that-played-at-the-2016-copa-america-centenario",
+      "decision": "already_accepted",
+      "accepted_as": "Paraguay"
+    },
+    {
+      "input": "nigeria",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2826",
+      "question_ref": "q0081",
+      "question_id": "d22-name-a-country-that-played-at-the-2017-africa-cup-of-nations",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "south africa",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          3
+        ],
+        [
+          "2026-12-16",
+          1
+        ]
+      ],
+      "reason_ref": "r2826",
+      "question_ref": "q0081",
+      "question_id": "d22-name-a-country-that-played-at-the-2017-africa-cup-of-nations",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "zambia",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2826",
+      "question_ref": "q0081",
+      "question_id": "d22-name-a-country-that-played-at-the-2017-africa-cup-of-nations",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "argentina",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r2827",
+      "question_ref": "q0250",
+      "question_id": "d22-name-a-country-that-played-at-the-2017-fifa-confederations-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "brazil",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          3
+        ]
+      ],
+      "reason_ref": "r2827",
+      "question_ref": "q0250",
+      "question_id": "d22-name-a-country-that-played-at-the-2017-fifa-confederations-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "japan",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r2827",
+      "question_ref": "q0250",
+      "question_id": "d22-name-a-country-that-played-at-the-2017-fifa-confederations-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "ivory coast",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          31
+        ]
+      ],
+      "reason_ref": "r2828",
+      "question_ref": "q0153",
+      "question_id": "d22-name-a-country-that-played-at-the-2019-africa-cup-of-nations",
+      "decision": "already_accepted",
+      "accepted_as": "Ivory Coast"
+    },
+    {
+      "input": "zambia",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2828",
+      "question_ref": "q0153",
+      "question_id": "d22-name-a-country-that-played-at-the-2019-africa-cup-of-nations",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "mexico",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r3179",
+      "question_ref": "q0030",
+      "question_id": "d22-name-a-country-that-played-at-the-2019-copa-america",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "qatar",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2830",
+      "question_ref": "q0054",
+      "question_id": "d22-name-a-country-that-played-at-the-2021-copa-america",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "iraq",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          3
+        ]
+      ],
+      "reason_ref": "r3181",
+      "question_ref": "q0193",
+      "question_id": "d22-name-a-country-that-played-at-the-2023-afc-asian-cup",
+      "decision": "already_accepted",
+      "accepted_as": "Iraq"
+    },
+    {
+      "input": "new zealand",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3181",
+      "question_ref": "q0193",
+      "question_id": "d22-name-a-country-that-played-at-the-2023-afc-asian-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "curacao",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2832",
+      "question_ref": "q0537",
+      "question_id": "d22-name-a-country-that-played-at-the-2023-concacaf-gold-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "honduras",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r3182",
+      "question_ref": "q0343",
+      "question_id": "d22-name-a-country-that-played-at-the-2024-copa-america",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "ghana",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          4
+        ]
+      ],
+      "reason_ref": "r2833",
+      "question_ref": "q0442",
+      "question_id": "d22-name-a-country-that-played-at-the-2025-africa-cup-of-nations",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "guinea",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2833",
+      "question_ref": "q0442",
+      "question_id": "d22-name-a-country-that-played-at-the-2025-africa-cup-of-nations",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "cuba",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2834",
+      "question_ref": "q0525",
+      "question_id": "d22-name-a-country-that-played-at-the-2025-concacaf-gold-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "qatar",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2834",
+      "question_ref": "q0525",
+      "question_id": "d22-name-a-country-that-played-at-the-2025-concacaf-gold-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "greece",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3184",
+      "question_ref": "q0277",
+      "question_id": "d22-name-a-country-that-played-at-the-euro-2016",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "norway",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r3059",
+      "question_ref": "q0031",
+      "question_id": "d22-name-a-country-that-played-at-the-euro-2024",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "sweden",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3059",
+      "question_ref": "q0031",
+      "question_id": "d22-name-a-country-that-played-at-the-euro-2024",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "ecuador",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3060",
+      "question_ref": "q0490",
+      "question_id": "d22-name-a-country-that-played-in-a-copa-america-final-between-1993-and-2024",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "venezuela",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3060",
+      "question_ref": "q0490",
+      "question_id": "d22-name-a-country-that-played-in-a-copa-america-final-between-1993-and-2024",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "russia",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2835",
+      "question_ref": "q0478",
+      "question_id": "d22-name-a-country-that-played-in-a-european-championship-final-1960-to-2024",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "sweden",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2835",
+      "question_ref": "q0478",
+      "question_id": "d22-name-a-country-that-played-in-a-european-championship-final-1960-to-2024",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "japan",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3185",
+      "question_ref": "q0155",
+      "question_id": "d22-name-a-country-that-reached-a-world-cup-quarter-final-between-1998-and-2022",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "bulgaria",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2836",
+      "question_ref": "q0123",
+      "question_id": "d22-name-a-country-that-reached-a-world-cup-semi-final-between-1998-and-2022",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "japan",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2836",
+      "question_ref": "q0123",
+      "question_id": "d22-name-a-country-that-reached-a-world-cup-semi-final-between-1998-and-2022",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "sweden",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r2836",
+      "question_ref": "q0123",
+      "question_id": "d22-name-a-country-that-reached-a-world-cup-semi-final-between-1998-and-2022",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "croatia",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          5
+        ]
+      ],
+      "reason_ref": "r3186",
+      "question_ref": "q0311",
+      "question_id": "d22-name-a-country-that-reached-the-euro-semi-finals-between-1996-and-2024",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "poland",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r3186",
+      "question_ref": "q0311",
+      "question_id": "d22-name-a-country-that-reached-the-euro-semi-finals-between-1996-and-2024",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "sweden",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3186",
+      "question_ref": "q0311",
+      "question_id": "d22-name-a-country-that-reached-the-euro-semi-finals-between-1996-and-2024",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "switzerland",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3186",
+      "question_ref": "q0311",
+      "question_id": "d22-name-a-country-that-reached-the-euro-semi-finals-between-1996-and-2024",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "china",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          4
+        ]
+      ],
+      "reason_ref": "r2837",
+      "question_ref": "q0500",
+      "question_id": "d22-name-a-country-that-won-the-afc-asian-cup-1956-to-2023",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "senega",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2838",
+      "question_ref": "q0414",
+      "question_id": "d23-name-a-country-outside-the-uk-that-had-a-player-in-the-premier-league-for-aston-villa-up-to-2025-26-his-national-team-or-country-of-birth-if-uncapped",
+      "decision": "already_accepted",
+      "accepted_as": "Senegal"
+    },
+    {
+      "input": "senegal",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r2838",
+      "question_ref": "q0414",
+      "question_id": "d23-name-a-country-outside-the-uk-that-had-a-player-in-the-premier-league-for-aston-villa-up-to-2025-26-his-national-team-or-country-of-birth-if-uncapped",
+      "decision": "already_accepted",
+      "accepted_as": "Senegal"
+    },
+    {
+      "input": "wales",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3187",
+      "question_ref": "q0398",
+      "question_id": "d23-name-a-country-outside-the-uk-that-had-a-player-in-the-premier-league-for-chelsea-up-to-2025-26-his-national-team-or-country-of-birth-if-uncapped",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "israel",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          3
+        ]
+      ],
+      "reason_ref": "r2839",
+      "question_ref": "q0421",
+      "question_id": "d23-name-a-country-outside-the-uk-that-had-a-player-in-the-premier-league-for-everton-up-to-2025-26-his-national-team-or-country-of-birth-if-uncapped",
+      "decision": "already_accepted",
+      "accepted_as": "Israel"
+    },
+    {
+      "input": "wales",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2840",
+      "question_ref": "q0428",
+      "question_id": "d23-name-a-country-outside-the-uk-that-had-a-player-in-the-premier-league-for-leeds-up-to-2025-26-his-national-team-or-country-of-birth-if-uncapped",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "slovakia",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2841",
+      "question_ref": "q0400",
+      "question_id": "d23-name-a-country-outside-the-uk-that-had-a-player-in-the-premier-league-for-liverpool-up-to-2025-26-his-national-team-or-country-of-birth-if-uncapped",
+      "decision": "already_accepted",
+      "accepted_as": "Slovakia"
+    },
+    {
+      "input": "south korea",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          4
+        ]
+      ],
+      "reason_ref": "r2842",
+      "question_ref": "q0394",
+      "question_id": "d23-name-a-country-outside-the-uk-that-had-a-player-in-the-premier-league-for-man-united-up-to-2025-26-his-national-team-or-country-of-birth-if-uncapped",
+      "decision": "already_accepted",
+      "accepted_as": "South Korea"
+    },
+    {
+      "input": "rijkaard",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2845",
+      "question_ref": "q0519",
+      "question_id": "d24-name-a-barcelona-head-coach-between-2000-01-and-2025-26-caretakers-excluded",
+      "decision": "already_accepted",
+      "accepted_as": "Frank Rijkaard"
+    },
+    {
+      "input": "rijkard",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r2845",
+      "question_ref": "q0519",
+      "question_id": "d24-name-a-barcelona-head-coach-between-2000-01-and-2025-26-caretakers-excluded",
+      "decision": "already_accepted",
+      "accepted_as": "Frank Rijkaard"
+    },
+    {
+      "input": "xabi alonso",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3193",
+      "question_ref": "q0251",
+      "question_id": "d24-name-a-spaniard-who-was-a-permanent-premier-league-manager-up-to-2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "ronaldo",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          4
+        ]
+      ],
+      "reason_ref": "r2877",
+      "question_ref": "q0475",
+      "question_id": "d25-name-a-player-jose-mourinho-managed-at-inter-2008-09-to-2009-10-competitive-first-team-matches",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "neymar",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3066",
+      "question_ref": "q0454",
+      "question_id": "d25-name-a-player-luis-enrique-managed-at-psg-2023-24-to-2025-26-competitive-first-team-matches",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "jordi alba",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3196",
+      "question_ref": "q0447",
+      "question_id": "d25-name-a-player-who-played-for-barcelona-under-pep-guardiola-2008-09-to-2011-12-competitive-first-team-matches",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "sanchez",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3196",
+      "question_ref": "q0447",
+      "question_id": "d25-name-a-player-who-played-for-barcelona-under-pep-guardiola-2008-09-to-2011-12-competitive-first-team-matches",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "pavel nedved",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2880",
+      "question_ref": "q0595",
+      "question_id": "d25-name-a-player-who-played-in-a-champions-league-final-for-juventus-under-marcello-lippi-1996-1997-1998-or-2003-starter-or-substitute-who-came-on",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "trezeguet",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2880",
+      "question_ref": "q0595",
+      "question_id": "d25-name-a-player-who-played-in-a-champions-league-final-for-juventus-under-marcello-lippi-1996-1997-1998-or-2003-starter-or-substitute-who-came-on",
+      "decision": "already_accepted",
+      "accepted_as": "David Trezeguet"
+    },
+    {
+      "input": "trezeguetµ",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          3
+        ]
+      ],
+      "reason_ref": "r2880",
+      "question_ref": "q0595",
+      "question_id": "d25-name-a-player-who-played-in-a-champions-league-final-for-juventus-under-marcello-lippi-1996-1997-1998-or-2003-starter-or-substitute-who-came-on",
+      "decision": "already_accepted",
+      "accepted_as": "David Trezeguet"
+    },
+    {
+      "input": "claudio bravo",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2886",
+      "question_ref": "q0547",
+      "question_id": "d25-name-a-player-who-played-in-a-champions-league-final-under-luis-enrique-barcelona-2015-psg-2025-starter-or-substitute-who-came-on",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "\\",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r2887",
+      "question_ref": "q0596",
+      "question_id": "d25-name-a-player-who-played-in-a-champions-league-final-under-ottmar-hitzfeld-dortmund-1997-bayern-1999-or-2001-starter-or-substitute-who-came-on",
+      "decision": "ignore_blank"
+    },
+    {
+      "input": "koller",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2887",
+      "question_ref": "q0596",
+      "question_id": "d25-name-a-player-who-played-in-a-champions-league-final-under-ottmar-hitzfeld-dortmund-1997-bayern-1999-or-2001-starter-or-substitute-who-came-on",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "bojan krkic",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2888",
+      "question_ref": "q0492",
+      "question_id": "d25-name-a-player-who-played-in-a-champions-league-final-under-pep-guardiola-barcelona-2009-2011-man-city-2021-2023-starter-or-substitute-who-came-on",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "capdevila",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2896",
+      "question_ref": "q0572",
+      "question_id": "d26-name-a-player-who-played-alongside-andres-iniesta-for-spain-in-a-tournament-final-euro-2008-world-cup-2010-euro-2012-confederations-cup-2013-starter-or-substitute-who-came-on",
+      "decision": "already_accepted",
+      "accepted_as": "Joan Capdevila"
+    },
+    {
+      "input": "nacho",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          18
+        ]
+      ],
+      "reason_ref": "r2897",
+      "question_ref": "q0515",
+      "question_id": "d26-name-a-player-who-played-alongside-cristiano-ronaldo-in-a-champions-league-final-man-united-2008-2009-real-madrid-2014-2016-2017-2018-starter-or-substitute-who-came-on",
+      "decision": "already_accepted",
+      "accepted_as": "Nacho"
+    },
+    {
+      "input": "dybala",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2898",
+      "question_ref": "q0599",
+      "question_id": "d26-name-a-player-who-played-alongside-gianluigi-buffon-for-juventus-in-a-champions-league-final-2003-2015-or-2017-starter-or-substitute-who-came-on",
+      "decision": "already_accepted",
+      "accepted_as": "Paulo Dybala"
+    },
+    {
+      "input": "hernandez",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2649",
+      "question_ref": "q0582",
+      "question_id": "d26-name-a-player-who-played-alongside-kylian-mbappe-for-france-in-a-world-cup-final-2018-or-2022-starter-or-substitute-who-came-on",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "ronaldinho",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2901",
+      "question_ref": "q0600",
+      "question_id": "d26-name-a-player-who-played-alongside-thierry-henry-in-a-champions-league-final-arsenal-2006-barcelona-2009-starter-or-substitute-who-came-on",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "toure",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          3
+        ]
+      ],
+      "reason_ref": "r2901",
+      "question_ref": "q0600",
+      "question_id": "d26-name-a-player-who-played-alongside-thierry-henry-in-a-champions-league-final-arsenal-2006-barcelona-2009-starter-or-substitute-who-came-on",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "garcia",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2905",
+      "question_ref": "q0455",
+      "question_id": "d26-name-a-player-who-was-a-teammate-of-kylian-mbappe-at-real-madrid-2024-25-to-2025-26-both-played-a-competitive-game-for-the-club-in-the-same-season",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "goncalo ramos",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2906",
+      "question_ref": "q0456",
+      "question_id": "d26-name-a-player-who-was-a-teammate-of-lionel-messi-at-psg-2021-22-to-2022-23-both-played-a-competitive-game-for-the-club-in-the-same-season",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "neymar",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3071",
+      "question_ref": "q0445",
+      "question_id": "d26-name-a-player-who-was-a-teammate-of-zlatan-ibrahimovic-at-psg-2012-13-to-2015-16-both-played-a-competitive-game-for-the-club-in-the-same-season",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "rivaldo",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r2910",
+      "question_ref": "q0602",
+      "question_id": "d27-name-a-player-in-brazil-s-final-1994-world-cup-squad-under-carlos-alberto-parreira",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "miranda",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2912",
+      "question_ref": "q0575",
+      "question_id": "d27-name-a-player-in-brazil-s-final-2014-world-cup-squad-under-luiz-felipe-scolari",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "estevao",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ],
+        [
+          "2026-12-16",
+          2
+        ]
+      ],
+      "reason_ref": "r2913",
+      "question_ref": "q0603",
+      "question_id": "d27-name-a-player-in-brazil-s-final-2026-world-cup-squad-under-carlo-ancelotti",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "richarlison",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2913",
+      "question_ref": "q0603",
+      "question_id": "d27-name-a-player-in-brazil-s-final-2026-world-cup-squad-under-carlo-ancelotti",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "rodrygo",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2913",
+      "question_ref": "q0603",
+      "question_id": "d27-name-a-player-in-brazil-s-final-2026-world-cup-squad-under-carlo-ancelotti",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "henderson",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ],
+        [
+          "2026-12-16",
+          1
+        ]
+      ],
+      "reason_ref": "r2914",
+      "question_ref": "q0604",
+      "question_id": "d27-name-a-player-in-england-s-final-2026-world-cup-squad-under-thomas-tuchel",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "hernanzes",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          4
+        ]
+      ],
+      "reason_ref": "r2918",
+      "question_ref": "q0607",
+      "question_id": "d27-name-a-player-in-france-s-final-2026-world-cup-squad-under-didier-deschamps",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "gavi",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3073",
+      "question_ref": "q0511",
+      "question_id": "d27-name-a-player-in-spain-s-final-euro-2024-squad-under-luis-de-la-fuente",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "roben",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          4
+        ]
+      ],
+      "reason_ref": "r3199",
+      "question_ref": "q0578",
+      "question_id": "d27-name-a-player-in-the-netherlands-final-2010-world-cup-squad-under-bert-van-marwijk",
+      "decision": "already_accepted",
+      "accepted_as": "Arjen Robben"
+    },
+    {
+      "input": "koeman",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          7
+        ]
+      ],
+      "reason_ref": "r2924",
+      "question_ref": "q0608",
+      "question_id": "d27-name-a-player-in-the-netherlands-final-euro-1988-squad-under-rinus-michels",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "de jong",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ],
+        [
+          "2026-12-16",
+          1
+        ]
+      ],
+      "reason_ref": "r2925",
+      "question_ref": "q0493",
+      "question_id": "d27-name-a-player-louis-van-gaal-named-in-the-netherlands-final-world-cup-squad-2014-or-2022",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "de.jomg",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2925",
+      "question_ref": "q0493",
+      "question_id": "d27-name-a-player-louis-van-gaal-named-in-the-netherlands-final-world-cup-squad-2014-or-2022",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "jong",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2925",
+      "question_ref": "q0493",
+      "question_id": "d27-name-a-player-louis-van-gaal-named-in-the-netherlands-final-world-cup-squad-2014-or-2022",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "hazard",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3252",
+      "question_ref": "q0518",
+      "question_id": "d27-name-a-player-roberto-martinez-named-in-belgium-s-final-squad-at-world-cup-2018-euro-2020-or-world-cup-2022",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "endrick",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2926",
+      "question_ref": "q0508",
+      "question_id": "d27-name-a-player-tite-named-in-brazil-s-final-world-cup-squad-2018-or-2022",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "martinez",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2927",
+      "question_ref": "q0448",
+      "question_id": "d27-name-a-player-who-played-for-argentina-at-a-world-cup-or-copa-america-while-lionel-scaloni-was-head-coach-2019-to-2024",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "rabiot",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          4
+        ]
+      ],
+      "reason_ref": "r2929",
+      "question_ref": "q0457",
+      "question_id": "d27-name-a-player-who-played-for-france-under-didier-deschamps-at-a-world-cup-or-euro-from-2014-to-2024",
+      "decision": "already_accepted",
+      "accepted_as": "Adrien Rabiot"
+    },
+    {
+      "input": "samir nasri",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2929",
+      "question_ref": "q0457",
+      "question_id": "d27-name-a-player-who-played-for-france-under-didier-deschamps-at-a-world-cup-or-euro-from-2014-to-2024",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "moise kean",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2931",
+      "question_ref": "q0485",
+      "question_id": "d27-name-a-player-who-played-for-italy-under-roberto-mancini-at-euro-2020",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "de boer",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ],
+        [
+          "2026-12-16",
+          1
+        ]
+      ],
+      "reason_ref": "r2933",
+      "question_ref": "q0175",
+      "question_id": "d3-name-a-player-who-played-for-both-ajax-and-barcelona",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "ronaldinho",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3077",
+      "question_ref": "q0315",
+      "question_id": "d3-name-a-player-who-played-for-both-barcelona-and-inter",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "kaka",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2937",
+      "question_ref": "q0177",
+      "question_id": "d3-name-a-player-who-played-for-both-barcelona-and-milan",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "di maria",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          3
+        ]
+      ],
+      "reason_ref": "r2939",
+      "question_ref": "q0055",
+      "question_id": "d3-name-a-player-who-played-for-both-benfica-and-real-madrid",
+      "decision": "already_accepted",
+      "accepted_as": "Ángel Fabián Di María"
+    },
+    {
+      "input": "sterling",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          3
+        ]
+      ],
+      "reason_ref": "r2940",
+      "question_ref": "q0346",
+      "question_id": "d3-name-a-player-who-played-for-both-chelsea-and-arsenal",
+      "decision": "already_accepted",
+      "accepted_as": "Raheem Sterling"
+    },
+    {
+      "input": "sterlinn",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2940",
+      "question_ref": "q0346",
+      "question_id": "d3-name-a-player-who-played-for-both-chelsea-and-arsenal",
+      "decision": "already_accepted",
+      "accepted_as": "Raheem Sterling"
+    },
+    {
+      "input": "xabi alonso",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r3254",
+      "question_ref": "q0135",
+      "question_id": "d3-name-a-player-who-played-for-both-chelsea-and-liverpool",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "pep guardiola",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r3205",
+      "question_ref": "q0196",
+      "question_id": "d3-name-a-player-who-played-for-both-man-city-and-barcelona",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "filipe luis",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3079",
+      "question_ref": "q0069",
+      "question_id": "d3-name-a-player-who-played-for-both-real-madrid-and-atl-tico-madrid",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "llorente",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          7
+        ]
+      ],
+      "reason_ref": "r3079",
+      "question_ref": "q0069",
+      "question_id": "d3-name-a-player-who-played-for-both-real-madrid-and-atl-tico-madrid",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "lorente",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ],
+        [
+          "2026-12-16",
+          1
+        ]
+      ],
+      "reason_ref": "r3079",
+      "question_ref": "q0069",
+      "question_id": "d3-name-a-player-who-played-for-both-real-madrid-and-atl-tico-madrid",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "diaz",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2960",
+      "question_ref": "q0199",
+      "question_id": "d4-name-a-player-who-won-the-champions-league-with-real-madrid-since-2000",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "fabio central",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2960",
+      "question_ref": "q0199",
+      "question_id": "d4-name-a-player-who-won-the-champions-league-with-real-madrid-since-2000",
+      "decision": "already_accepted",
+      "accepted_as": "Fábio Coentrão"
+    },
+    {
+      "input": "fabio coentrao",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          5
+        ]
+      ],
+      "reason_ref": "r2960",
+      "question_ref": "q0199",
+      "question_id": "d4-name-a-player-who-won-the-champions-league-with-real-madrid-since-2000",
+      "decision": "already_accepted",
+      "accepted_as": "Fábio Coentrão"
+    },
+    {
+      "input": "de jong",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2961",
+      "question_ref": "q0318",
+      "question_id": "d4-name-a-player-who-won-the-eredivisie-with-ajax-since-2000",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "van der vart",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2961",
+      "question_ref": "q0318",
+      "question_id": "d4-name-a-player-who-won-the-eredivisie-with-ajax-since-2000",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "declan rice",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2962",
+      "question_ref": "q0200",
+      "question_id": "d4-name-a-player-who-won-the-fa-cup-with-arsenal-since-2000",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "neville",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2964",
+      "question_ref": "q0256",
+      "question_id": "d4-name-a-player-who-won-the-premier-league-with-man-united-since-2000",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "fernandez",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r3084",
+      "question_ref": "q0109",
+      "question_id": "d4-name-a-player-who-won-the-primeira-liga-with-porto-since-2000",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "pepe",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          7
+        ]
+      ],
+      "reason_ref": "r3084",
+      "question_ref": "q0109",
+      "question_id": "d4-name-a-player-who-won-the-primeira-liga-with-porto-since-2000",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "dos santos",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r3218",
+      "question_ref": "q0063",
+      "question_id": "d5-name-a-mexican-who-played-in-la-liga-since-2000",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "milinkovic savic",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2971",
+      "question_ref": "q0320",
+      "question_id": "d5-name-a-serbian-who-played-in-serie-a-since-2000",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "savic",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2971",
+      "question_ref": "q0320",
+      "question_id": "d5-name-a-serbian-who-played-in-serie-a-since-2000",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "alcacer",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          3
+        ]
+      ],
+      "reason_ref": "r3220",
+      "question_ref": "q0281",
+      "question_id": "d5-name-a-spanish-player-who-played-in-the-bundesliga-since-2000",
+      "decision": "already_accepted",
+      "accepted_as": "Paco Alcácer"
+    },
+    {
+      "input": "larsson",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3221",
+      "question_ref": "q0016",
+      "question_id": "d5-name-a-swedish-player-who-played-in-serie-a-since-2000",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "alvarez",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2975",
+      "question_ref": "q0322",
+      "question_id": "d6-name-a-player-who-played-for-argentina-at-a-world-cup-since-2006",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "weverton",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2977",
+      "question_ref": "q0064",
+      "question_id": "d6-name-a-player-who-played-for-brazil-at-a-copa-america-since-2015",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "δαντε",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2977",
+      "question_ref": "q0064",
+      "question_id": "d6-name-a-player-who-played-for-brazil-at-a-copa-america-since-2015",
+      "decision": "ignore_blank"
+    },
+    {
+      "input": "cole",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3225",
+      "question_ref": "q0367",
+      "question_id": "d6-name-a-player-who-played-for-england-at-a-world-cup-since-2006",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "henderson",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3225",
+      "question_ref": "q0367",
+      "question_id": "d6-name-a-player-who-played-for-england-at-a-world-cup-since-2006",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "adil rami",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3086",
+      "question_ref": "q0282",
+      "question_id": "d6-name-a-player-who-played-for-france-at-a-world-cup-since-2006",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "jose sa",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2982",
+      "question_ref": "q0160",
+      "question_id": "d6-name-a-player-who-played-for-portugal-at-a-euro-since-2012",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "neves",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2982",
+      "question_ref": "q0160",
+      "question_id": "d6-name-a-player-who-played-for-portugal-at-a-euro-since-2012",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "silva",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2982",
+      "question_ref": "q0160",
+      "question_id": "d6-name-a-player-who-played-for-portugal-at-a-euro-since-2012",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "neves",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3227",
+      "question_ref": "q0368",
+      "question_id": "d6-name-a-player-who-played-for-portugal-at-a-world-cup-since-2006",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "rodrigues",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2985",
+      "question_ref": "q0010",
+      "question_id": "d6-name-a-player-who-played-for-uruguay-at-a-copa-america-since-2015",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "rodriguez",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2985",
+      "question_ref": "q0010",
+      "question_id": "d6-name-a-player-who-played-for-uruguay-at-a-copa-america-since-2015",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "henry",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2986",
+      "question_ref": "q0324",
+      "question_id": "d7-name-a-player-who-played-for-arsenal-in-the-2000s",
+      "decision": "already_accepted",
+      "accepted_as": "Thierry Henry"
+    },
+    {
+      "input": "thiery henry",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2986",
+      "question_ref": "q0324",
+      "question_id": "d7-name-a-player-who-played-for-arsenal-in-the-2000s",
+      "decision": "already_accepted",
+      "accepted_as": "Thierry Henry"
+    },
+    {
+      "input": "busquets",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2989",
+      "question_ref": "q0259",
+      "question_id": "d7-name-a-player-who-played-for-barcelona-in-the-2010s",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "ronaldinho",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2989",
+      "question_ref": "q0259",
+      "question_id": "d7-name-a-player-who-played-for-barcelona-in-the-2010s",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "schule",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2990",
+      "question_ref": "q0233",
+      "question_id": "d7-name-a-player-who-played-for-dortmund-in-the-2010s",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "vieiri",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3088",
+      "question_ref": "q0137",
+      "question_id": "d7-name-a-player-who-played-for-inter-in-the-2000s",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "silva",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2993",
+      "question_ref": "q0204",
+      "question_id": "d7-name-a-player-who-played-for-man-city-in-the-2010s",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "neville",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r2994",
+      "question_ref": "q0352",
+      "question_id": "d7-name-a-player-who-played-for-man-united-in-the-2000s",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "diaz",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3232",
+      "question_ref": "q0353",
+      "question_id": "d7-name-a-player-who-played-for-real-madrid-in-the-2010s",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "sanchez",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          13
+        ]
+      ],
+      "reason_ref": "r3000",
+      "question_ref": "q0045",
+      "question_id": "d7-name-a-player-who-played-for-valencia-in-the-2000s",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "de ligy",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3233",
+      "question_ref": "q0037",
+      "question_id": "d8-name-a-centre-back-who-played-in-serie-a-since-2010",
+      "decision": "already_accepted",
+      "accepted_as": "Matthijs de Ligt"
+    },
+    {
+      "input": "lux",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3089",
+      "question_ref": "q0234",
+      "question_id": "d8-name-a-goalkeeper-who-played-in-la-liga-since-2000",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "carasso",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3005",
+      "question_ref": "q0354",
+      "question_id": "d8-name-a-goalkeeper-who-played-in-ligue-1-since-2000",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "fernadez",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3007",
+      "question_ref": "q0205",
+      "question_id": "d8-name-a-left-back-who-played-in-la-liga-since-2005",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "souza",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r3008",
+      "question_ref": "q0287",
+      "question_id": "d8-name-a-left-back-who-played-in-the-premier-league-since-2005",
+      "decision": "corrected_now_accepted",
+      "accepted_as": "Souza"
+    },
+    {
+      "input": "cafu",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r3235",
+      "question_ref": "q0085",
+      "question_id": "d8-name-a-right-back-who-played-in-la-liga-since-2005",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "lope",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3235",
+      "question_ref": "q0085",
+      "question_id": "d8-name-a-right-back-who-played-in-la-liga-since-2005",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "lopez",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r3235",
+      "question_ref": "q0085",
+      "question_id": "d8-name-a-right-back-who-played-in-la-liga-since-2005",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "lopezz",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3235",
+      "question_ref": "q0085",
+      "question_id": "d8-name-a-right-back-who-played-in-la-liga-since-2005",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "vidal",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3235",
+      "question_ref": "q0085",
+      "question_id": "d8-name-a-right-back-who-played-in-la-liga-since-2005",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "fereira",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3009",
+      "question_ref": "q0206",
+      "question_id": "d8-name-a-right-back-who-played-in-the-premier-league-since-2005",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "pereira",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3009",
+      "question_ref": "q0206",
+      "question_id": "d8-name-a-right-back-who-played-in-the-premier-league-since-2005",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "tores",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3240",
+      "question_ref": "q0264",
+      "question_id": "d9-name-a-player-who-scored-10-goals-for-spain-since-2000",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "marco reus",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3090",
+      "question_ref": "q0008",
+      "question_id": "d9-name-a-player-who-scored-20-bundesliga-goals-in-a-single-season-since-2000",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "kaka",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3018",
+      "question_ref": "q0207",
+      "question_id": "d9-name-a-player-who-scored-20-serie-a-goals-in-a-single-season-since-2000",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "ibrahovic",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r3021",
+      "question_ref": "q0494",
+      "question_id": "d9-name-a-player-who-was-serie-a-top-scorer-capocannoniere-between-2000-01-and-2025-26-shared-winners-count",
+      "decision": "already_accepted",
+      "accepted_as": "Zlatan Ibrahimović"
+    },
+    {
+      "input": "david villa",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3028",
+      "question_ref": "q0510",
+      "question_id": "d9-name-a-player-who-won-the-pichichi-la-liga-top-scorer-between-2000-01-and-2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "guiza",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          5
+        ]
+      ],
+      "reason_ref": "r3028",
+      "question_ref": "q0510",
+      "question_id": "d9-name-a-player-who-won-the-pichichi-la-liga-top-scorer-between-2000-01-and-2025-26",
+      "decision": "already_accepted",
+      "accepted_as": "Dani Güiza"
+    },
+    {
+      "input": "muller",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          8
+        ]
+      ],
+      "reason_ref": "r3091",
+      "question_ref": "q0140",
+      "question_id": "d9-name-a-player-with-100-bundesliga-goals",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "villa",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          3
+        ]
+      ],
+      "reason_ref": "r3245",
+      "question_ref": "q0072",
+      "question_id": "d9-name-a-player-with-100-la-liga-goals",
+      "decision": "already_accepted",
+      "accepted_as": "David Villa"
+    },
+    {
+      "input": "ibrohimovic",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          5
+        ]
+      ],
+      "reason_ref": "r3034",
+      "question_ref": "q0239",
+      "question_id": "d9-name-a-player-with-20-champions-league-goals-since-1992-93",
+      "decision": "already_accepted",
+      "accepted_as": "Zlatan Ibrahimović"
+    },
+    {
+      "input": "zlatan",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3034",
+      "question_ref": "q0239",
+      "question_id": "d9-name-a-player-with-20-champions-league-goals-since-1992-93",
+      "decision": "already_accepted",
+      "accepted_as": "Zlatan Ibrahimović"
+    },
+    {
+      "input": "silav",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          1
+        ]
+      ],
+      "reason_ref": "r3092",
+      "question_ref": "q0208",
+      "question_id": "d9-name-a-player-with-50-premier-league-assists",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "silva",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-15",
+          2
+        ]
+      ],
+      "reason_ref": "r3092",
+      "question_ref": "q0208",
+      "question_id": "d9-name-a-player-with-50-premier-league-assists",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "silva",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-16",
+          1
+        ]
+      ],
+      "reason_ref": "r3093",
+      "question_ref": "q0240",
+      "question_id": "d1-name-a-brazilian-who-played-for-barcelona",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "griezman",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-16",
+          5
+        ]
+      ],
+      "reason_ref": "r3038",
+      "question_ref": "q0241",
+      "question_id": "d10-name-a-french-striker",
+      "decision": "already_accepted",
+      "accepted_as": "Antoine Griezmann"
+    },
+    {
+      "input": "ayew",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-16",
+          1
+        ]
+      ],
+      "reason_ref": "r3108",
+      "question_ref": "q0022",
+      "question_id": "d11-name-an-african-striker-who-played-in-the-premier-league",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "caiceido",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-16",
+          2
+        ]
+      ],
+      "reason_ref": "r2682",
+      "question_ref": "q0076",
+      "question_id": "d12-name-a-senior-ecuador-international-who-played-in-the-premier-league-up-to-2025-26",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "parma",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-16",
+          1
+        ]
+      ],
+      "reason_ref": "r3123",
+      "question_ref": "q0014",
+      "question_id": "d17-name-a-club-that-played-in-serie-a-in-2015-16",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "hull city",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-16",
+          1
+        ]
+      ],
+      "reason_ref": "r2730",
+      "question_ref": "q0066",
+      "question_id": "d17-name-a-club-that-played-in-the-premier-league-in-2015-16",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "villarreal",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-16",
+          1
+        ]
+      ],
+      "reason_ref": "r2735",
+      "question_ref": "q0513",
+      "question_id": "d17-name-a-club-that-won-la-liga-between-1928-29-and-2025-26",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "osasuna",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-16",
+          1
+        ]
+      ],
+      "reason_ref": "r3128",
+      "question_ref": "q0088",
+      "question_id": "d17-name-a-spanish-club-that-won-the-copa-del-rey-between-2000-01-and-2024-25",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "sevilla",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-16",
+          2
+        ]
+      ],
+      "reason_ref": "r2751",
+      "question_ref": "q0360",
+      "question_id": "d18-name-a-club-that-reached-the-europa-league-quarter-finals-between-2009-10-and-2025-26",
+      "decision": "already_accepted",
+      "accepted_as": "Sevilla FC"
+    },
+    {
+      "input": "blackburn rovers",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-16",
+          3
+        ]
+      ],
+      "reason_ref": "r3134",
+      "question_ref": "q0167",
+      "question_id": "d18-name-an-english-club-that-played-in-the-champions-league-group-or-league-phase-since-2000-01",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "malaga",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-16",
+          1
+        ]
+      ],
+      "reason_ref": "r2785",
+      "question_ref": "q0219",
+      "question_id": "d21-name-a-club-promoted-to-la-liga-in-the-summers-of-2011-to-2025-automatic-promotion-or-play-offs",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "las palmas",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-16",
+          1
+        ]
+      ],
+      "reason_ref": "r3150",
+      "question_ref": "q0443",
+      "question_id": "d21-name-a-club-relegated-from-la-liga-between-2004-05-and-2013-14",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "yugoslavia",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-16",
+          1
+        ]
+      ],
+      "reason_ref": "r3153",
+      "question_ref": "q0220",
+      "question_id": "d22-name-a-country-that-has-played-in-a-world-cup-final-up-to-2022",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "spain",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-16",
+          1
+        ]
+      ],
+      "reason_ref": "r2805",
+      "question_ref": "q0078",
+      "question_id": "d22-name-a-country-that-played-at-the-1970-world-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "denmark",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-16",
+          1
+        ]
+      ],
+      "reason_ref": "r3169",
+      "question_ref": "q0025",
+      "question_id": "d22-name-a-country-that-played-at-the-1994-world-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "egypt",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-16",
+          1
+        ]
+      ],
+      "reason_ref": "r3056",
+      "question_ref": "q0152",
+      "question_id": "d22-name-a-country-that-played-at-the-1998-world-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "costa rica",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-16",
+          1
+        ]
+      ],
+      "reason_ref": "r3174",
+      "question_ref": "q0222",
+      "question_id": "d22-name-a-country-that-played-at-the-2007-copa-america",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "ghana",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-16",
+          5
+        ]
+      ],
+      "reason_ref": "r2822",
+      "question_ref": "q0104",
+      "question_id": "d22-name-a-country-that-played-at-the-2012-africa-cup-of-nations",
+      "decision": "already_accepted",
+      "accepted_as": "Ghana"
+    },
+    {
+      "input": "south africa",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-16",
+          6
+        ]
+      ],
+      "reason_ref": "r2829",
+      "question_ref": "q0122",
+      "question_id": "d22-name-a-country-that-played-at-the-2021-africa-cup-of-nations",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "italy",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-16",
+          1
+        ]
+      ],
+      "reason_ref": "r3180",
+      "question_ref": "q0154",
+      "question_id": "d22-name-a-country-that-played-at-the-2022-world-cup",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "pep",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-16",
+          9
+        ]
+      ],
+      "reason_ref": "r3190",
+      "question_ref": "q0364",
+      "question_id": "d24-name-a-manager-who-won-the-bundesliga-title-between-2000-01-and-2024-25",
+      "decision": "already_accepted",
+      "accepted_as": "Pep Guardiola"
+    },
+    {
+      "input": "enzo maresca",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-16",
+          1
+        ]
+      ],
+      "reason_ref": "r2869",
+      "question_ref": "q0593",
+      "question_id": "d24-name-a-permanent-man-city-manager-between-1990-91-and-2025-26-caretakers-excluded",
+      "decision": "ignore_explicit_trap"
+    },
+    {
+      "input": "torres",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-16",
+          1
+        ]
+      ],
+      "reason_ref": "r2889",
+      "question_ref": "q0597",
+      "question_id": "d25-name-a-player-who-played-in-a-champions-league-uefa-cup-or-europa-league-final-under-rafael-benitez-valencia-2004-liverpool-2005-2007-chelsea-2013-starter-or-substitute-who-came-on",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "de yong",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-16",
+          1
+        ]
+      ],
+      "reason_ref": "r2925",
+      "question_ref": "q0493",
+      "question_id": "d27-name-a-player-louis-van-gaal-named-in-the-netherlands-final-world-cup-squad-2014-or-2022",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "edgar david",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-16",
+          1
+        ]
+      ],
+      "reason_ref": "r2933",
+      "question_ref": "q0175",
+      "question_id": "d3-name-a-player-who-played-for-both-ajax-and-barcelona",
+      "decision": "already_accepted",
+      "accepted_as": "Edgar Davids"
+    },
+    {
+      "input": "edgar davis",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-16",
+          3
+        ]
+      ],
+      "reason_ref": "r2933",
+      "question_ref": "q0175",
+      "question_id": "d3-name-a-player-who-played-for-both-ajax-and-barcelona",
+      "decision": "already_accepted",
+      "accepted_as": "Edgar Davids"
+    },
+    {
+      "input": "sivic",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-16",
+          1
+        ]
+      ],
+      "reason_ref": "r2971",
+      "question_ref": "q0320",
+      "question_id": "d5-name-a-serbian-who-played-in-serie-a-since-2000",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "de jong",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-16",
+          2
+        ]
+      ],
+      "reason_ref": "r2984",
+      "question_ref": "q0323",
+      "question_id": "d6-name-a-player-who-played-for-the-netherlands-at-a-world-cup-since-2006",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    },
+    {
+      "input": "hernades",
+      "event_count": 0,
+      "aggregate_counts": [
+        [
+          "2026-12-16",
+          1
+        ]
+      ],
+      "reason_ref": "r3000",
+      "question_ref": "q0045",
+      "question_id": "d7-name-a-player-who-played-for-valencia-in-the-2000s",
+      "decision": "ignore_genuine_ambiguity_requires_fuller_name"
+    }
+  ],
+  "review_limit": "Every prior pending and newly observed normalized question/input combination retried against the current matcher. Authoritative football verification completed for the published corrections; this does not claim every backlog case is verified. All unresolved identity/scope cases retained with criterion-specific reasons."
+}
