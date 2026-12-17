@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><style id="uc-zoom">html{zoom:.9}</style><script src="/ios-app.js" defer></script><link rel="preload" href="/fonts/jersey10.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PPT4FJC4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Duel emails · Unicorner</title>
+<style>@font-face{font-family:'Jersey 10';src:url(/fonts/jersey10.woff2) format('woff2')}@font-face{font-family:VT323;src:url(/fonts/vt323.woff2) format('woff2')}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1d1a2b;font:20px/1.4 VT323,monospace;color:#1d1a2b;padding:16px;box-sizing:border-box}
+.c{max-width:420px;width:100%;background:#fbf6e8;border:4px solid #1d1a2b;box-shadow:8px 8px 0 #000}
+.h{background:#c8473b;color:#fff;font:400 26px/1 'Jersey 10',sans-serif;letter-spacing:1px;padding:14px 18px}
+.b{padding:20px 18px}h1{font:400 34px/1.05 'Jersey 10',sans-serif;margin:0 0 10px}p{margin:0 0 16px}
+button,a.btn{display:inline-block;font:400 22px/1 'Jersey 10',sans-serif;background:#f2c230;color:#1d1a2b;border:3px solid #1d1a2b;box-shadow:4px 4px 0 #1d1a2b;padding:10px 18px;cursor:pointer;text-decoration:none;margin:0 8px 8px 0}
+button.g{background:#fbf6e8}</style></head>
+<body><div class="c"><div class="h">UNICORNER DUEL</div><div class="b" id="b"><h1>One moment…</h1></div></div>
+<script>
+const SB='https://yujhjepukzdahsppntua.supabase.co',K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl1amhqZXB1a3pkYWhzcHBudHVhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk2NDMzNDcsImV4cCI6MjEwNTIxOTM0N30.YIOdtL7tJnNLPFPy19QuXe6w3Dcnz6Xedw0tFGdV_CE',t=new URLSearchParams(location.search).get('t'),b=document.getElementById('b');
+async function set(on){const r=await fetch(SB+'/rest/v1/rpc/duel_mail_unsubscribe',{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify({p_token:t,p_on:on})});return r.ok&&await r.json()}
+function draw(on){b.innerHTML=on?'<h1>Duel emails are on</h1><p>We\'ll email you when your rival has played and when your clock is running out.</p><button class="g" id="x">Turn them off</button><a class="btn" href="/duel.html">Go to Duels</a>'
+ :'<h1>Duel emails are off</h1><p>No more emails about your duels. You can still see whose turn it is in your duel inbox.</p><button id="x">Turn them back on</button><a class="btn" href="/duel.html">Go to Duels</a>';
+ document.getElementById('x').onclick=async e=>{e.target.disabled=true;draw(await set(!on).catch(()=>false)?!on:on)}}
+(async()=>{if(!/^[0-9a-f-]{36}$/i.test(t||'')){b.innerHTML='<h1>Link not recognised</h1><p>Open the link from your duel email again.</p>';return}
+ const ok=await set(false).catch(()=>false);if(ok)draw(false);else b.innerHTML='<h1>Something went wrong</h1><p>We couldn\'t find that link. Open it from your duel email again, or reply to the email and we\'ll turn them off for you.</p>'})();
+</script></body></html>
