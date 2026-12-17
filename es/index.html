@@ -2296,7 +2296,10 @@ window.ucSplash=new Promise(res=>{const t0=performance.now(),sp=document.getElem
 const D=JSON.parse(document.getElementById('data').textContent);let Q=D.questions;const TIME=30;
 // Language: ?lang=es|en, then the saved choice, then the browser's language. English stays the default.
 const LANG=(()=>{try{const u=new URLSearchParams(location.search).get('lang');if(u==='es'||u==='en'||u==='pt'){localStorage.setItem('uc-lang',u);return u}if(/^\/es(\/|$)/.test(location.pathname)){localStorage.setItem('uc-lang','es');return 'es'}if(/^\/pt(\/|$)/.test(location.pathname)){localStorage.setItem('uc-lang','pt');return 'pt'}const s=localStorage.getItem('uc-lang');if(s==='es'||s==='en'||s==='pt')return s}catch{}const nl=navigator.language||'';return /^es\b/i.test(nl)?'es':/^pt\b/i.test(nl)?'pt':'en'})();
-const ES=LANG==='es',PT=LANG==='pt',L=(en,es,pt)=>PT?(pt??en):ES?es:en,LOC=PT?'pt-BR':PT?'pt-BR':ES?'es-ES':'en-GB';document.documentElement.lang=PT?'pt-BR':LANG;
+const ES=LANG==='es',PT=LANG==='pt',L=(en,es,pt)=>PT?(pt??en):ES?es:en,
+ // Spanish players go to the Spanish Instagram (@unicorner_es), wherever the Spanish page is served from: /es/, or / with
+ // ?lang=es, a saved choice or a Spanish browser. Links written in the HTML are swapped on load and again on click.
+ IG_URL=LANG==='es'?'https://www.instagram.com/unicorner_es/':'https://www.instagram.com/unicornergame.lol/',IG_AT=LANG==='es'?'@unicorner_es':'@unicornergame.lol',LOC=PT?'pt-BR':PT?'pt-BR':ES?'es-ES':'en-GB';document.documentElement.lang=PT?'pt-BR':LANG;
 const TIER_PT={'Tap-in':'Empurrãozinho','Header':'Cabeçada','Volley':'Voleio','Bicycle kick':'Bicicleta','Screamer':'Golaço','Mythic':'Mítico'};
 const ZONE_PT={'Sunday league':'Pelada','Non-league':'Várzea','Second tier':'Série B','Top flight':'Série A','Champions League':'Champions League','World Cup final':'Final da Copa',"Ballon d'Or":'Bola de Ouro'};
 const TIER_ES={'Tap-in':'Empujarla','Header':'Remate','Volley':'Volea','Bicycle kick':'Chilena','Screamer':'Qué chicharro','Mythic':'Mítico'};
@@ -5112,7 +5115,7 @@ window.ucAwards=async()=>{const el=document.getElementById('uc-awards');if(!el||
   <div class="aw-side">${mine.length?`<div class="aw-me"><div class="k">${L('YOU WON','HAS GANADO',"VOCÊ GANHOU")}</div>${mine.map(t=>`<div class="aw-row">${icoHtml(t.trophy)}<span><b>${esc(trName(t.trophy))}</b><span>${esc(why(t.trophy,t.detail))}</span></span></div>`).join('')}</div>`
    :''}
   <button type="button" class="aw-btn" data-aw="cab">${icoHtml('champion','width:44px;height:44px;flex:none')}<span class="aw-bt"><b>${L('Open the trophy cabinet','Abrir la vitrina de trofeos',"Abrir a galeria de troféus")}</b><small>${L('New trophies every Monday at midnight','Nuevos trofeos cada lunes a medianoche',"Troféus novos toda segunda à meia-noite")}</small></span><span class="aw-arr" aria-hidden="true">▶</span></button>
-  <a class="aw-ig" href="https://www.instagram.com/unicorner_es/" target="_blank" rel="noopener"><img src="/banners/instagram-logo.png" alt="" width="28" height="28"><span>${L("We post the week's top 3 on Instagram",'Publicamos el top 3 de la semana en Instagram',"Postamos o top 3 da semana no Instagram")} <b>@unicornergame.lol</b></span></a></div></section>`;
+  <a class="aw-ig" href="${IG_URL}" target="_blank" rel="noopener"><img src="/banners/instagram-logo.png" alt="" width="28" height="28"><span>${L("We post the week's top 3 on Instagram",'Publicamos el top 3 de la semana en Instagram',"Postamos o top 3 da semana no Instagram")} <b>@unicornergame.lol</b></span></a></div></section>`;
  {const v=new URLSearchParams(location.search).get('aw')||'a';const sec=el.querySelector('.aw');
   if(v==='a'){sec.classList.add('aw-fold','aw-a');const g=P[0];sec.querySelector('.aw-h').insertAdjacentHTML('beforeend',`<button type="button" class="aw-tog" aria-expanded="false"><span class="aw-mini"><span class="spr" style="background-image:${spr(g,'happy')}"></span><b>${esc(g.nickname)}</b> ${L('won','ganó',"venceu")}</span><span class="aw-tl">${L('Show','Ver',"Ver")} ▼</span></button>`)}
   if(v==='b'){sec.classList.add('aw-fold','aw-b');sec.querySelector('.aw-pod').insertAdjacentHTML('afterend',`<button type="button" class="aw-tog aw-more" aria-expanded="false"><span class="aw-tl">${L('View more','Ver más',"Ver mais")} ▼</span></button>`)}
@@ -5326,7 +5329,7 @@ html.polish .pz-count{font-variant-numeric:tabular-nums}
 <script>
 // AdSense: hand-placed units only (Auto ads off). Under Game modes on home, under Infinity on the results page.
 // house banners in the ad spots until AdSense is on (only Instagram for now); each click is tracked as banner_click
-(()=>{const B=[['instagram','https://www.instagram.com/unicorner_es/',L('Follow on Instagram','Síguenos en Instagram',"Seguir no Instagram"),'@unicorner_es'],['instagram2','https://www.instagram.com/unicorner_es/',L('Follow on Instagram','Síguenos en Instagram',"Seguir no Instagram"),'@unicorner_es']];
+(()=>{const B=[['instagram',IG_URL,L('Follow on Instagram','Síguenos en Instagram',"Seguir no Instagram"),IG_AT],['instagram2',IG_URL,L('Follow on Instagram','Síguenos en Instagram',"Seguir no Instagram"),IG_AT]];
  const pick=i=>B[(Math.floor(Date.now()/864e5)+i)%B.length];
  const go=(b,spot)=>{try{track('banner_click',{banner:b[0],spot})}catch{}};
  // banner_view: once per banner spot per visit, when at least half of it is on screen for a moment
@@ -5703,4 +5706,8 @@ html.xm .hz3-side:before{content:"";position:absolute;left:50%;top:66px;width:52
  put();santa();setInterval(()=>{put();santa()},700);
 })();
 </script>
-<script src="/xmas/advent.js" defer></script><script src="/lecture.js" defer></script></body></html>
+<script src="/xmas/advent.js" defer></script><script src="/lecture.js" defer></script><script>/* Spanish Instagram for Spanish players: links in the HTML (footer, guides) point at the main account */
+(()=>{if(typeof IG_URL==='undefined'||LANG!=='es')return;const M=/https?:\/\/(www\.)?instagram\.com\/unicornergame\.lol\/?/;const fix=a=>{if(M.test(a.href))a.href=IG_URL};
+document.querySelectorAll('a[href*="instagram.com/unicornergame.lol"]').forEach(fix);
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href*="instagram.com/unicornergame.lol"]');if(a)fix(a)},true)})();</script>
+</body></html>
