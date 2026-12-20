@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mock-up: the unicorn's career (Daily 5)</title>
+<style>
+@font-face{font-family:J;src:url(/fonts/jersey10.woff2)}@font-face{font-family:V;src:url(/fonts/vt323.woff2)}
+*{box-sizing:border-box}html,body{margin:0;background:#14111f;color:#f6efd9;font:18px/1.3 V,monospace}
+.wrap{max-width:390px;margin:0 auto;padding:0 0 24px}
+#cv{display:block;width:100%;image-rendering:pixelated;background:#000}
+.card{margin:-6px 12px 0;position:relative;background:#1f3f8f;border:4px solid #0b0812;box-shadow:6px 6px 0 #0b0812;padding:12px 14px}
+.card .q{font:400 24px/1.05 J,sans-serif}.card small{color:#c9d6ff;font-size:16px}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 12px 0}
+.pad button{font:400 19px/1 J,sans-serif;border:3px solid #0b0812;box-shadow:3px 3px 0 #0b0812;padding:10px 4px 7px;cursor:pointer;color:#0b0812}
+.pad button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #0b0812}
+.t10{background:#c9d1e0}.t30{background:#7dd8a8}.t60{background:#b48cff}.t85{background:#ff8fc8}.t100{background:#ffd23f}.tx{background:#ff6b6b}
+.row{display:flex;gap:8px;margin:10px 12px 0;flex-wrap:wrap}.row button,.row label{font:400 18px/1 V,monospace;background:#2a2440;color:#f6efd9;border:2px solid #4a4068;padding:8px 10px;cursor:pointer}
+.row .go{background:#f2c230;color:#0b0812;border-color:#0b0812;font-family:J,sans-serif;font-size:20px}
+p.note{margin:12px;color:#a99fc7;font-size:16px}
+</style></head><body><div class="wrap">
+<canvas id="cv" width="390" height="400"></canvas>
+<div class="card"><small>Q1 of 5 · mock-up</small><div class="q">Name a club that won the Europa League</div></div>
+<div class="pad">
+ <button class="t10" data-p="10">Tap-in 10</button><button class="t30" data-p="30">Header 30</button><button class="t60" data-p="60">Volley 60</button>
+ <button class="t85" data-p="85">Bicycle 85</button><button class="t100" data-p="100">Screamer 100</button><button class="tx" data-p="0">Wrong</button>
+</div>
+<div class="row"><button class="go" id="demo">▶ Play a full game</button><button id="reset">Reset</button>
+ <label><input type="checkbox" id="kits" checked> Outfits per stage</label><label><input type="checkbox" id="snd" checked> Sound</label></div>
+<p class="note">Tap an answer tier to see the unicorn's career move on. Sound on: turn your phone's volume up.</p>
+</div>
+<script src="../duel/sprites.js"></script>
+<script>
+// ── the unicorn's career: one world for the whole Daily 5. Points carry the unicorn from a park kickabout to the Ballon d'Or ──
+const cv=document.getElementById('cv'),g=cv.getContext('2d');g.imageSmoothingEnabled=false;
+const W=390,H=400,P=3;                  // world drawn in 3px "pixels"
+const GROUND=300;                        // ground line (screen y)
+const PX_PER_PT=7.2;                     // world px per point (500 pts = 3600 px of career)
+const STAGES=[ // from points, name, banner, kit
+ [0,'Local park','KICKABOUT IN THE PARK',null],
+ [60,'Sunday league','SIGNED: SUNDAY LEAGUE','hoops'],
+ [120,'Non-league','SIGNED: NON-LEAGUE','stripes'],
+ [200,'Top flight','TOP FLIGHT DEBUT!','halves'],
+ [280,'Champions League','CHAMPIONS LEAGUE NIGHT','night'],
+ [370,'World Cup','CALLED UP: WORLD CUP','quarters'],
+ [450,"Ballon d'Or","BALLON D'OR GALA",'boardroom'],
+ [500,'Legend','A LEGEND. STATUE UNVEILED','gold']];
+const stageAt=pts=>{let s=0;for(let i=0;i<STAGES.length;i++)if(pts>=STAGES[i][0])s=i;return s};
+const sx=pts=>pts*PX_PER_PT;             // world x of a points value
+// palette per stage: sky top, sky bottom, far colour, ground, ground2
+const SKY=[['#7ec8f0','#cfeefe','#4e8f4a','#4aa04a','#43923f'],['#8a96a6','#c8cdd4','#5d6a5a','#5b8a3a','#6b7a35'],
+ ['#f08a4b','#ffd59a','#3b3450','#3f8f45','#387f3d'],['#2a1f5c','#7a4a9c','#151030','#2f8f4a','#2a8043'],
+ ['#070a26','#1a2a6a','#0b0f2a','#256f45','#21643e'],['#2f8fe0','#9fdcff','#d9c27a','#3aa050','#349347'],
+ ['#1a0710','#4a1020','#2a0a14','#8a0f22','#7a0c1d'],['#ffb36b','#ffe7b0','#c2a26a','#4aa04a','#43923f']];
+const mix=(a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),A=p(a),B=p(b);return'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join(',')+')'};
+const R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.round(x/P)*P,Math.round(y/P)*P,Math.ceil(w/P)*P,Math.ceil(h/P)*P)};
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+
+// ── state ──
+let pts=0,cam=0,uni={x:0,y:0,vx:0,anim:'idle',t:0,sq:1,trip:0},run=null,parts=[],banner=null,shake=0,flash=0,ctr=0,ctrShown=0,last=performance.now(),qn=0;
+const KITS_ON=()=>document.getElementById('kits').checked,SND=()=>document.getElementById('snd').checked;
+const IMG={};const spr=(f,kit,mood)=>{const k=f+'|'+kit+'|'+mood;if(!IMG[k]){const i=new Image();i.src=spriteDraw(mood||'happy',f,false,KITS.find(x=>x.id===kit)||null).slice(5,-2);IMG[k]=i}return IMG[k]};
+
+// ── sound: WebAudio, all synthesised. Steps thud; a pluck every 5 points climbing a major scale; a bell at each
+//    marker; the landing resolves on the home note ("just right"); a new stage = crowd swell + fanfare ──
+let AC=null;const ac=()=>{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();}if(AC.state==='suspended')AC.resume();return AC};
+const tone=(f,t0,d,type='triangle',v=.18,slide=0)=>{if(!SND())return;const a=ac(),o=a.createOscillator(),e=a.createGain();o.type=type;o.frequency.setValueAtTime(f,a.currentTime+t0);if(slide)o.frequency.exponentialRampToValueAtTime(f*slide,a.currentTime+t0+d);
+ e.gain.setValueAtTime(0,a.currentTime+t0);e.gain.linearRampToValueAtTime(v,a.currentTime+t0+.006);e.gain.exponentialRampToValueAtTime(.0008,a.currentTime+t0+d);o.connect(e).connect(a.destination);o.start(a.currentTime+t0);o.stop(a.currentTime+t0+d+.02)};
+const noise=(t0,d,{f=800,q=1,v=.2,type='bandpass',fEnd=0,att=.01}={})=>{if(!SND())return;const a=ac(),n=a.sampleRate*d,b=a.createBuffer(1,n,a.sampleRate),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=Math.random()*2-1;
+ const s=a.createBufferSource();s.buffer=b;const fl=a.createBiquadFilter();fl.type=type;fl.frequency.setValueAtTime(f,a.currentTime+t0);if(fEnd)fl.frequency.exponentialRampToValueAtTime(fEnd,a.currentTime+t0+d);fl.Q.value=q;
+ const e=a.createGain();e.gain.setValueAtTime(0,a.currentTime+t0);e.gain.linearRampToValueAtTime(v,a.currentTime+t0+att);e.gain.exponentialRampToValueAtTime(.0008,a.currentTime+t0+d);s.connect(fl).connect(e).connect(a.destination);s.start(a.currentTime+t0)};
+const SCALE=[0,2,4,7,9,12,14,16,19,21,24,26,28,31,33,36];   // major pentatonic: every step sounds good
+const note=n=>262*Math.pow(2,n/12);
+const sStep=()=>{noise(0,.07,{f:180,q:.8,v:.22,type:'lowpass'});};
+const sTick=i=>tone(note(SCALE[Math.min(i,SCALE.length-1)]),0,.12,'triangle',.11);
+const sBell=i=>{tone(note(24+SCALE[i%6]),0,.5,'sine',.14);tone(note(36+SCALE[i%6]),0,.25,'sine',.05)};
+const sLand=top=>{const r=note(SCALE[Math.min(top,SCALE.length-1)]);[0,4,7,12].forEach((s,i)=>tone(r*Math.pow(2,s/12)/2,i*.05,.5,'triangle',.12));noise(0,.18,{f:600,q:.6,v:.12,type:'lowpass'})};
+const sStage=()=>{noise(0,2.2,{f:700,q:.4,v:.26,att:.5});noise(.1,1.8,{f:1800,q:.6,v:.08,att:.6});[0,4,7,12,16].forEach((s,i)=>tone(note(12+s),.05+i*.09,.35,'square',.06));tone(note(24),.55,.8,'square',.06)};
+const sWhoosh=()=>noise(0,.45,{f:400,fEnd:4000,q:1.2,v:.16,type:'bandpass',att:.2});
+const sWrong=()=>{tone(220,0,.35,'sawtooth',.07,.6);tone(165,.18,.45,'sawtooth',.06,.55);noise(0,.12,{f:220,v:.2,type:'lowpass'})};
+const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch{}};
+
+// ── answering: anticipation (crouch) → run with rising ticks → skid and land exactly on the mark ──
+function answer(p){if(run)return;qn++;
+ if(!p){uni.anim='trip';uni.t=0;sWrong();buzz([20,40,20]);return}
+ const from=pts,to=Math.min(500,pts+p),dur=650+p*13;run={from,to,p,t:-200,dur,ticks:0,steps:0,marks:0,stage:stageAt(from)};pts=to;
+ uni.anim='crouch';uni.t=0;if(p>=85)sWhoosh()}
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;            // slow off the mark, fast in the middle, gentle stop
+function update(dt){
+ if(run){run.t+=dt;
+  if(run.t<0){uni.sq=1-.18*Math.sin(Math.min(1,(run.t+200)/200)*Math.PI/2)}   // crouch
+  else{const k=Math.min(1,run.t/run.dur),e=ease(k),cur=run.from+(run.to-run.from)*e;uni.anim='run';
+   const prev=uni.x;uni.x=sx(cur);uni.vx=(uni.x-prev)/dt;ctr=cur;uni.sq=1+Math.min(.12,Math.abs(uni.vx)*.06);
+   const nt=Math.floor((cur-run.from)/5);while(run.ticks<nt){run.ticks++;sTick(run.ticks)}               // a pluck every 5 points, climbing
+   const ns=Math.floor(uni.x/40);if(ns!==run.steps){run.steps=ns;sStep();dust(uni.x-14,2)}
+   const mk=Math.floor(cur/25);if(mk>Math.floor(run.from/25)+run.marks){run.marks++;sBell(mk);buzz(8);pop(sx(mk*25))}
+   const st=stageAt(cur);if(st!==run.stage){run.stage=st;newStage(st)}
+   if(k>=1){uni.anim='land';uni.t=0;uni.sq=.78;sLand(run.ticks);dust(uni.x+10,8);buzz(14);ctr=run.to;run=null}}}
+ // springs: squash back to 1, camera follows with a little lag
+ uni.sq+=(1-uni.sq)*Math.min(1,dt*.012);uni.t+=dt;
+ const tgt=uni.x-W*.38;cam+=(tgt-cam)*Math.min(1,dt*.006);
+ ctrShown+=(ctr-ctrShown)*Math.min(1,dt*.02);if(Math.abs(ctr-ctrShown)<.5)ctrShown=ctr;
+ for(const q of parts){q.t+=dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=q.gr*dt}parts=parts.filter(q=>q.t<q.life);
+ if(banner)banner.t+=dt;if(banner&&banner.t>2600)banner=null;shake*=.88;flash*=.9;
+ if(uni.anim==='trip'&&uni.t>1100)uni.anim='idle'}
+function newStage(i){banner={i,t:0};shake=6;flash=.5;sStage();buzz([15,30,15]);
+ for(let k=0;k<40;k++)parts.push({x:uni.x+(rnd(k)-.5)*200,y:GROUND-200-rnd(k+9)*60,vx:(rnd(k+3)-.5)*.12,vy:-.05-rnd(k+5)*.1,gr:.0004,t:0,life:1800,c:['#ffd23f','#ff6fb5','#4fc3ff','#7dd8a8','#ffffff'][k%5],s:3})}
+function dust(x,n){for(let k=0;k<n;k++)parts.push({x,y:GROUND-3,vx:-.02-Math.random()*.06,vy:-.02-Math.random()*.05,gr:.0002,t:0,life:420,c:'rgba(240,230,210,.8)',s:3})}
+function pop(x){for(let k=0;k<8;k++)parts.push({x,y:GROUND-30,vx:(Math.random()-.5)*.14,vy:-.08-Math.random()*.08,gr:.0005,t:0,life:600,c:'#ffd23f',s:3})}
+
+// ── drawing ──
+function draw(){
+ const sh=shake>.3?(Math.random()-.5)*shake:0;g.save();g.translate(Math.round(sh),Math.round(sh*.6));
+ // sky: blends between the stages around the camera
+ const cp=(cam+W*.5)/PX_PER_PT,si=stageAt(cp),nx=STAGES[si+1],tb=nx?Math.max(0,Math.min(1,(cp-(nx[0]-18))/18)):0,A=SKY[si],B=SKY[Math.min(si+1,SKY.length-1)];
+ const grd=g.createLinearGradient(0,0,0,GROUND);grd.addColorStop(0,mix(A[0],B[0],tb));grd.addColorStop(1,mix(A[1],B[1],tb));g.fillStyle=grd;g.fillRect(-10,-10,W+20,GROUND+10);
+ if(si>=3&&si!==5&&si!==7)for(let i=0;i<40;i++){const x=((rnd(i)*900-cam*.05)%W+W)%W,y=rnd(i+40)*150;R(x,y,3,3,`rgba(255,255,255,${si===4?.9:.35})`)}   // stars
+ // far layer (slow): what's behind you at each stage
+ // clouds drift slowly behind everything (depth); each stage's backdrop sits between its gates
+ for(let k=0;k<8;k++){const x=((rnd(k)*1400-cam*.15)%1400+1400)%1400-200,y=70+rnd(k+7)*70;R(x,y,48,9,'rgba(255,255,255,.35)');R(x+9,y-6,27,6,'rgba(255,255,255,.3)')}
+ for(let i=0;i<STAGES.length;i++){const g0=sx(STAGES[i][0])-cam,g1=(STAGES[i+1]?sx(STAGES[i+1][0]):sx(640))-cam;if(g1<0||g0>W)continue;
+  g.save();g.beginPath();g.rect(g0,0,g1-g0,GROUND);g.clip();farScene(i,g0,g1);g.restore()}
+ // ground
+ for(let i=0;i<STAGES.length;i++){const x0=sx(STAGES[i][0])-cam,x1=(STAGES[i+1]?sx(STAGES[i+1][0]):sx(600))-cam;if(x1<0||x0>W)continue;const c=SKY[i];
+  R(Math.max(-3,x0),GROUND,Math.min(W+6,x1)-Math.max(-3,x0),H-GROUND,c[3]);
+  if(i===6){R(Math.max(0,x0),GROUND+12,Math.min(W,x1)-Math.max(0,x0),24,'#c2132d');R(Math.max(0,x0),GROUND+12,Math.min(W,x1)-Math.max(0,x0),3,'#ffd23f')}
+  else for(let s=Math.floor(Math.max(x0,0)/24);s*24<Math.min(x1,W);s++){const wx=s*24+((-cam)%24);if((Math.floor((wx+cam)/24))%2)R(wx,GROUND+3,24,H-GROUND,c[4])}}
+ // stage gates: an arch you run through, with the stage's name
+ for(let i=1;i<STAGES.length;i++){const x=sx(STAGES[i][0])-cam;if(x<-60||x>W+60)continue;R(x-3,GROUND-84,6,84,'#f6efd9');R(x+57,GROUND-84,6,84,'#f6efd9');R(x-6,GROUND-96,72,15,'#0b0812');R(x-3,GROUND-93,66,9,'#f2c230');
+  g.fillStyle='#0b0812';g.font='12px J,monospace';g.textAlign='center';g.fillText(STAGES[i][1].toUpperCase(),x+30,GROUND-86)}
+ // markers every 25 points: small cones that pop when passed
+ for(let m=1;m<=20;m++){const x=sx(m*25)-cam;if(x<-10||x>W+10)continue;const passed=m*25<=ctr;R(x-3,GROUND-9,6,9,passed?'#ffd23f':'rgba(255,255,255,.45)');R(x-6,GROUND-3,12,3,passed?'#e0a000':'rgba(255,255,255,.3)')}
+ // the unicorn
+ const stg=stageAt(uni.x/PX_PER_PT),kit=KITS_ON()?STAGES[stg][3]:null;
+ const running=uni.anim==='run',f=running?Math.floor(uni.t/90)%2:(uni.anim==='land'&&uni.t<200?1:0),mood=uni.anim==='trip'?'hurt':uni.anim==='land'&&uni.t<700?'joy':'happy';
+ const im=spr(f,kit,mood),ux=uni.x-cam,bob=running?Math.abs(Math.sin(uni.t/90*Math.PI))*-6:0;
+ g.save();g.translate(Math.round(ux),GROUND+bob);
+ if(uni.anim==='trip'){const k=Math.min(1,uni.t/250);g.rotate(-.35*k*(uni.t<900?1:Math.max(0,1-(uni.t-900)/200)))}
+ g.scale(2-uni.sq,uni.sq);                     // squash: wider when short, taller when stretched
+ if(im.complete)g.drawImage(im,-54,-90,108,90);g.restore();
+ if(uni.anim==='trip'&&uni.t<1000)for(let k=0;k<3;k++){const a=uni.t/150+k*2.1;R(ux+Math.cos(a)*22-2,GROUND-96+Math.sin(a)*6,6,6,'#ffd23f')}
+ // particles
+ for(const q of parts){g.globalAlpha=Math.max(0,1-q.t/q.life);R(q.x-cam,q.y,q.s,q.s,q.c)}g.globalAlpha=1;
+ g.restore();
+ // HUD: career counter and where you are
+ R(0,0,W,42,'rgba(11,8,18,.72)');g.fillStyle='#f6efd9';g.font='16px V,monospace';g.textAlign='left';g.fillText('CAREER',12,17);
+ g.font='26px J,monospace';g.fillStyle='#ffd23f';g.fillText(Math.round(ctrShown)+' pts',12,37);
+ g.textAlign='right';g.fillStyle='#f6efd9';g.font='16px V,monospace';g.fillText('NOW',W-12,17);g.font='22px J,monospace';g.fillText(STAGES[stageAt(ctrShown)][1],W-12,37);
+ // progress strip with the stages
+ R(12,48,W-24,6,'rgba(255,255,255,.18)');R(12,48,(W-24)*ctrShown/500,6,'#ffd23f');for(const s of STAGES.slice(1))R(12+(W-24)*s[0]/500-1,46,3,10,'#0b0812');
+ // banner when a new stage begins
+ if(banner){const t=banner.t,y=t<240?-50+170*(1-Math.pow(1-t/240,3)):t>2200?120-(t-2200)*.35:120;R(20,y,W-40,46,'#0b0812');R(24,y+4,W-48,38,'#f2c230');
+  g.fillStyle='#0b0812';g.font='24px J,monospace';g.textAlign='center';g.fillText(STAGES[banner.i][2],W/2,y+31)}
+ if(flash>.02){g.fillStyle=`rgba(255,255,255,${flash*.5})`;g.fillRect(0,0,W,H)}
+}
+function farScene(i,x0,x1){const w=x1-x0,base=GROUND,c=SKY[i][2];
+ if(i===0){for(let k=0;k*60<w;k++){const x=x0+k*60+rnd(k)*20;R(x,base-70,8,70,'#5a3a22');R(x-22,base-110,52,48,c);R(x-14,base-126,36,20,c)}R(x0+w*.5,base-30,10,30,'#ffffff');R(x0+w*.5+40,base-30,10,30,'#ffffff')}            // trees, jumpers-for-posts
+ else if(i===1){for(let k=0;k*70<w;k++){const x=x0+k*70;R(x,base-54,56,54,'#8a7a6a');R(x-4,base-66,64,14,'#6a4a3a');R(x+20,base-38,12,16,'#3a3040')}R(x0+40,base-26,40,26,'#ffffff');R(x0+46,base-22,28,10,'#d12a2a')}  // houses, burger van
+ else if(i===2){R(x0+20,base-60,w-40,60,'#4a4060');for(let k=0;k*12<w-60;k++)R(x0+30+k*12,base-52+(k%2)*4,6,6,['#d12a2a','#f6efd9','#1a2a6a'][k%3]);for(const fx of[x0+10,x1-20]){R(fx,base-150,6,150,'#2a2440');R(fx-12,base-162,30,12,'#fff6c0')}}
+ else if(i===3||i===4||i===5){const hgt=i===3?150:i===4?175:165;R(x0,base-hgt,w,hgt,c);for(let r=0;r<10;r++)for(let k=0;k*9<w;k++)R(x0+k*9+(r%2)*4,base-hgt+10+r*12,4,4,['#d12a2a','#f6efd9','#ffd23f','#4fc3ff'][(k+r)%4]);
+  for(const fx of[x0+20,x1-40]){R(fx,base-hgt-60,6,60,'#1a1a2a');R(fx-14,base-hgt-72,34,14,'#fff6c0')}
+  if(i===4){g.strokeStyle='rgba(255,255,255,.8)';g.lineWidth=3;for(let k=0;k<5;k++){const a=k/5*Math.PI*2-Math.PI/2;R(x0+w/2+Math.cos(a)*30-4,base-hgt-40+Math.sin(a)*30-4,9,9,'#ffffff')}}
+  if(i===5)for(let k=0;k*40<w;k++){R(x0+k*40,base-hgt-40,3,40,'#3a3a3a');R(x0+k*40+3,base-hgt-40,18,12,['#d12a2a','#1a8a3a','#f2c230','#1a5ad1'][k%4])}}
+ else if(i===6){R(x0,base-220,w,220,'#3a0a16');for(let k=0;k*30<w;k++)R(x0+k*30,base-220,15,220,'#4a0c1c');R(x0+w/2-30,base-90,60,90,'#2a2440');g.fillStyle='#ffd23f';g.beginPath();g.arc(x0+w/2,base-112,22,0,Math.PI*2);g.fill();
+  for(let k=0;k<4;k++){g.fillStyle='rgba(255,240,180,.08)';g.beginPath();g.moveTo(x0+w*(k+.5)/4,-10);g.lineTo(x0+w*(k+.5)/4-60,base);g.lineTo(x0+w*(k+.5)/4+60,base);g.fill()}}
+ else if(i===7){R(x0+w*.3,base-40,90,40,'#9a9080');const im=spr(0,'gold','happy');if(im.complete){g.save();g.translate(x0+w*.3+45,base-40);g.drawImage(im,-54,-90,108,90);g.restore()}}}
+let rafT=0;function loop(now){const dt=Math.min(50,now-last);last=now;update(dt);draw();requestAnimationFrame(loop)}requestAnimationFrame(loop);
+// controls
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ac();answer(+b.dataset.p)});
+document.getElementById('reset').onclick=()=>{pts=0;ctr=0;ctrShown=0;uni.x=0;cam=-W*.38;run=null;parts=[];banner=null;uni.anim='idle'};
+document.getElementById('demo').onclick=async()=>{ac();document.getElementById('reset').onclick();const seq=[60,30,0,100,85];for(const p of seq){await new Promise(r=>setTimeout(r,500));answer(p);await new Promise(r=>{const w=()=>run||uni.anim==='trip'&&uni.t<1100?setTimeout(w,100):r();setTimeout(w,300)});await new Promise(r=>setTimeout(r,900))}};
+cam=-W*.38;
+</script></body></html>
