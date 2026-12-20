@@ -142,8 +142,8 @@ function draw(){
  for(let i=0;i<STAGES.length;i++){const[g0,g1]=rng(i);if(g1<-BL||g0>W+BL)continue;paint(g,i,g0,g1)}
  for(let i=1;i<STAGES.length;i++){const b=rng(i)[0];if(b<-BL||b>W+BL)continue;
   // only the sky and skyline blend (pixel-dithered, half and half at the boundary); stands, boards and pitch cut cleanly at the stage post
-  const bb=Math.round(b),M=ditherMask(BL);
-  for(const[k,c0,c1,flip]of[[i-1,bb,bb+BL,0],[i,bb-BL,bb,1]]){oc.clearRect(0,-OFFY,W,H0);paint(oc,k,c0,c1);
+  const bb=Math.round(b),DB=48,M=ditherMask(DB);   // a narrow dithered seam: wide blends between very different skies read as dotted patches
+  for(const[k,c0,c1,flip]of[[i-1,bb,bb+DB,0],[i,bb-DB,bb,1]]){oc.clearRect(0,-OFFY,W,H0);paint(oc,k,c0,c1);
    oc.globalCompositeOperation='destination-in';if(flip){oc.save();oc.translate(c1,0);oc.scale(-1,1);oc.drawImage(M,0,-OFFY);oc.restore()}else oc.drawImage(M,c0,-OFFY);
    oc.globalCompositeOperation='source-over';g.drawImage(OC,0,-OFFY)}
   R(bb-3,SKYCUT-48,6,GROUND-SKYCUT+48,'#100c18');R(bb-3,SKYCUT-48,6,3,'#2a2236')}
