@@ -57,16 +57,16 @@ const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch{}};
 
 // ── answering: anticipation (crouch) → run with rising ticks → skid and land exactly on the mark ──
 let onLand=null;
-function answer(p,cb){if(run)finishRun();onLand=cb||null;qn++;
+function answer(p,cb){if(run)finishRun();onLand=cb||null;qn++;gainShow=null;
  if(!p){uni.anim='trip';uni.t=0;sWrong();buzz([20,40,20]);setTimeout(()=>{const f=onLand;onLand=null;f&&f()},REDUCED?0:900);return}
- const from=pts,to=Math.min(500,pts+p),dur=REDUCED?1:650+p*13;run={from,to,p,t:REDUCED?0:-200,dur,ticks:0,steps:0,marks:0,stage:stageAt(from)};pts=to;
+ const from=pts,to=Math.min(500,pts+p),dur=REDUCED?1:1300+p*24;run={from,to,p,t:REDUCED?0:-320,dur,ticks:0,steps:0,marks:0,stage:stageAt(from)};pts=to;
  uni.anim='crouch';uni.t=0;if(p>=85)sWhoosh()}
 function finishRun(){if(!run)return;run.t=Math.max(run.t,run.dur);update(0)}
 const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;            // slow off the mark, fast in the middle, gentle stop
 function update(dt){
  if(run){run.t+=dt;
-  if(run.t<0){uni.sq=1-.18*Math.sin(Math.min(1,(run.t+200)/200)*Math.PI/2)}   // crouch
+  if(run.t<0){uni.sq=1-.18*Math.sin(Math.min(1,(run.t+320)/320)*Math.PI/2)}   // crouch
   else{const k=Math.min(1,run.t/run.dur),e=ease(k),cur=run.from+(run.to-run.from)*e;uni.anim='run';
    const prev=uni.x;uni.x=sx(cur);uni.vx=(uni.x-prev)/dt;ctr=cur;uni.sq=1+Math.min(.12,Math.abs(uni.vx)*.06);
    const nt=Math.floor((cur-run.from)/5);while(run.ticks<nt){run.ticks++;sTick(run.ticks)}               // a pluck every 5 points, climbing
@@ -76,10 +76,10 @@ function update(dt){
    if(k>=1){uni.anim='land';uni.t=0;uni.sq=.78;sLand(run.ticks);dust(uni.x+10,8);buzz(14);ctr=run.to;run=null;const f=onLand;onLand=null;f&&f()}}}
  // springs: squash back to 1, camera follows with a little lag
  uni.sq+=(1-uni.sq)*Math.min(1,dt*.012);uni.t+=dt;
- const tgt=legend?uni.x-W*.22:uni.x-W*.38;cam+=(tgt-cam)*Math.min(1,dt*.006);
+ const tgt=legend?uni.x-W*.22:uni.x-W*.38;cam+=(tgt-cam)*Math.min(1,dt*.0045);
  ctrShown+=(ctr-ctrShown)*Math.min(1,dt*.02);if(Math.abs(ctr-ctrShown)<.5)ctrShown=ctr;
  for(const q of parts){q.t+=dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=q.gr*dt}parts=parts.filter(q=>q.t<q.life);
- if(legend)legend.t+=dt;if(banner)banner.t+=dt;if(banner&&banner.t>2600)banner=null;shake*=.88;flash*=.9;
+ if(legend)legend.t+=dt;if(gainShow&&!run)gainShow.t+=dt;if(banner)banner.t+=dt;if(banner&&banner.t>2600)banner=null;shake*=.88;flash*=.9;
  if(uni.anim==='trip'&&uni.t>1100)uni.anim='idle'}
 function newStage(i){if(i===7){legend={t:0};sLegend();buzz([20,80,40]);return}
  // the banner goes just under the question panel, in the sky over the stadium; no room there (a tall panel on desktop): no banner, the panel already says it
@@ -128,13 +128,13 @@ function draw(){
  const sh=shake>.3?(Math.random()-.5)*shake:0;g.save();g.translate(Math.round(sh),Math.round(sh*.6)+OFFY);
  const zoom=legend?1+.06*Math.min(1,legend.t/2500):1;if(zoom!==1){g.translate(W/2,FOOT);g.scale(zoom,zoom);g.translate(-W/2,-FOOT)}
  const cp=(cam+W*.5)/PX_PER_PT,si=stageAt(cp);R(-10,-10,W+20,GROUND+10,SKY[si][0]);
- const BL=70,OC=window._oc||(window._oc=Object.assign(document.createElement('canvas'),{width:W,height:H0})),oc=OC.getContext('2d');oc.setTransform(1,0,0,1,0,OFFY);
+ const BL=Math.round(Math.max(150,Math.min(480,W*.3))),OC=window._oc||(window._oc=Object.assign(document.createElement('canvas'),{width:W,height:H0})),oc=OC.getContext('2d');oc.setTransform(1,0,0,1,0,OFFY);
  const rng=i=>[sx(STAGES[i][0])-cam-(i?0:W*1.2),(STAGES[i+1]?sx(STAGES[i+1][0]):sx(640))-cam];
  const STOP=['#8a96a6','#d86a44','#6e9cc4','#1b1238','#05071e','#3a7ec8','#2a0810','#2e2a44'];
  const paint=(ctx,i,c0,c1)=>{const[g0,g1]=rng(i),keep=g;g=ctx;ctx.save();ctx.beginPath();ctx.rect(c0,-OFFY,c1-c0,H+OFFY);ctx.clip();ctx.fillStyle=STOP[i];ctx.fillRect(c0,-OFFY,c1-c0,OFFY+2);farScene(i,g0-BL,g1+BL);pitch(i,c0,c1);ctx.restore();g=keep};
  for(let i=0;i<STAGES.length;i++){const[g0,g1]=rng(i);if(g1<-BL||g0>W+BL)continue;paint(g,i,g0,g1)}
  for(let i=1;i<STAGES.length;i++){const b=rng(i)[0];if(b<-BL||b>W+BL)continue;
-  for(const[k,c0,c1,a0,a1]of[[i-1,b,b+BL,1,0],[i,b-BL,b,0,1]]){oc.clearRect(0,-OFFY,W,H0);paint(oc,k,c0,c1);const gr=oc.createLinearGradient(c0,0,c1,0);gr.addColorStop(0,`rgba(0,0,0,${a0})`);gr.addColorStop(1,`rgba(0,0,0,${a1})`);
+  for(const[k,c0,c1,a0,a1]of[[i-1,b,b+BL,.5,0],[i,b-BL,b,0,.5]])   /* half and half at the boundary, each fading out over BL */{oc.clearRect(0,-OFFY,W,H0);paint(oc,k,c0,c1);const gr=oc.createLinearGradient(c0,0,c1,0);for(let q=0;q<=8;q++){const t=q/8,e=t*t*(3-2*t);gr.addColorStop(t,`rgba(0,0,0,${a0+(a1-a0)*e})`)}
    oc.globalCompositeOperation='destination-in';oc.fillStyle=gr;oc.fillRect(c0,-OFFY,c1-c0,H0);oc.globalCompositeOperation='source-over';g.drawImage(OC,0,-OFFY)}}
  // rain on the Sunday-league morning
  {const s0=sx(STAGES[0][0])-cam-BL,s1=sx(STAGES[1][0])-cam;if(s1>0&&s0<W){const T=performance.now();for(let k=0;k<70;k++){const x=((hsh(k)*W*1.6+T*.06)%(W*1.6))-W*.3+s0*0,y=((hsh(k+90)*H+T*.35)%H);if(x>s0&&x<s1)R(x,y,3,9,'rgba(200,210,225,.35)')}}}
@@ -145,7 +145,8 @@ function draw(){
  for(let i=1;i<STAGES.length-1;i++){const x=sx(STAGES[i][0])-cam;if(x<-80||x>W+80)continue;R(x-2,FOOT-66,3,66,'#2a2a36');R(x-40,FOOT-84,80,18,'rgba(20,18,30,.85)');
   g.fillStyle='#d8cfb4';g.font='13px "Jersey 10",monospace';g.textAlign='center';g.fillText(zname(i).toUpperCase(),x,FOOT-71)}
  // markers every 25 points: small posts in the grass that light up when passed
- for(let m=1;m<=20;m++){const x=sx(m*25)-cam;if(x<-10||x>W+10)continue;const passed=m*25<=ctr;R(x-2,FOOT-12,3,12,passed?'#d9b45a':'rgba(230,230,220,.35)');R(x-5,FOOT,9,3,'rgba(0,0,0,.25)')}
+ for(let m=1;m<=20;m++){const x=sx(m*25)-cam;if(x<-30||x>W+30)continue;const passed=m*25<=ctr+.01;R(x-2,FOOT-15,3,15,passed?'#d9b45a':'rgba(230,230,220,.45)');R(x-5,FOOT,9,3,'rgba(0,0,0,.25)');
+  g.font='15px VT323,monospace';g.textAlign='center';g.fillStyle=passed?'#f2d27a':'rgba(240,236,220,.6)';g.fillText(String(m*25),x,FOOT+17)}
  
  }
  if(!ART){
@@ -157,6 +158,7 @@ function draw(){
  g.save();g.translate(Math.round(ux),FOOT+bob);
  if(uni.anim==='trip'){const k=Math.min(1,uni.t/250);g.rotate(-.35*k*(uni.t<900?1:Math.max(0,1-(uni.t-900)/200)))}
  g.scale(2-uni.sq,uni.sq);if(im)g.drawImage(im,-54,-90,108,90);g.restore();
+ gain(ux);
  if(uni.anim==='trip'&&uni.t<1000)for(let k=0;k<3;k++){const a=uni.t/150+k*2.1;R(ux+Math.cos(a)*22-2,FOOT-96+Math.sin(a)*6,6,6,'#d9b45a')}
  }
  for(const q of parts){g.globalAlpha=Math.max(0,1-q.t/q.life);R(q.x-cam,q.y,q.s,q.s,q.c)}g.globalAlpha=1;
@@ -176,12 +178,20 @@ function draw(){
  // banner when a new stage begins
  // the banner sits just under the question panel (measured every frame: the panel slides in), in the sky over the stadium;
  // no room there (a tall panel on desktop): no banner, the panel already says it
- let by=OFFY+70;if(banner){try{const c=document.querySelector('#screen .card'),r=cv.getBoundingClientRect();if(c)by=Math.max(by,(c.getBoundingClientRect().bottom-r.top)/ZM()+8)}catch{}}
+ let by=OFFY+70;if(banner){try{const c=document.querySelector('#screen .card'),r=cv.getBoundingClientRect();if(c)by=Math.max(by,(c.getBoundingClientRect().bottom-r.top)/ZM()/SCL+8)}catch{}}
  if(banner&&STAGES[banner.i][2]&&by<OFFY+GROUND-110){g.save();g.translate(0,by-120);const t=banner.t,y=t<240?-50+170*(1-Math.pow(1-t/240,3)):t>2200?120-(t-2200)*.35:120;R(20,y,W-40,46,'#0b0812');R(24,y+4,W-48,38,'#f2c230');
   g.fillStyle='#0b0812';g.font='24px "Jersey 10",monospace';g.textAlign='center';g.fillText(zname(banner.i).toUpperCase(),W/2,y+31);g.restore()}
  if(legend)drawLegend();
  if(flash>.02){g.fillStyle=`rgba(255,255,255,${flash*.5})`;g.fillRect(0,0,W,H0)}
 }
+// the points of this answer, climbing over the unicorn's head while it runs, with the tier it has reached so far
+let gainShow=null;const TIERX=[[100,'Screamer','#f2c230'],[85,'Bicycle kick','#ff8fc8'],[60,'Volley','#b48cff'],[30,'Header','#7dd8a8'],[10,'Tap-in','#cfd8e6']];
+function gain(ux){const a=run&&run.t>=0?{v:ctr-run.from,t:0}:gainShow;if(run&&run.t>=0)gainShow={v:run.to-run.from,t:0,end:true};if(!a)return;
+ const v=Math.round(a.v),age=a.end?a.t:0,al=a.end?Math.max(0,1-Math.max(0,age-1200)/500):1;if(al<=0){gainShow=null;return}
+ const tr=TIERX.find(x=>v>=x[0]),name=tr?(()=>{try{return tl(tr[1])}catch{return tr[1]}})():'';
+ g.globalAlpha=al;g.textAlign='center';const y=FOOT-112;g.font='30px "Jersey 10",monospace';g.fillStyle='#0b0812';g.fillText('+'+v,ux+2,y+2);g.fillStyle='#ffd23f';g.fillText('+'+v,ux,y);
+ if(name){g.font='16px "Jersey 10",monospace';const tw=g.measureText(name.toUpperCase()).width+12;g.fillStyle='rgba(11,8,18,.75)';g.fillRect(ux-tw/2,y+6,tw,18);g.fillStyle=tr[2];g.fillText(name.toUpperCase(),ux,y+20)}
+ g.globalAlpha=1}
 function drawLegend(){const t=legend.t,a=Math.min(1,Math.max(0,(t-1600)/1200));if(!a)return;
  g.fillStyle=`rgba(12,8,6,${.55*a})`;g.fillRect(0,H0-58,W,58);g.globalAlpha=a;g.textAlign='center';
  g.fillStyle='#d9b45a';g.font='30px "Jersey 10",monospace';const word=L('L E G E N D','L E Y E N D A','L E N D A');g.fillText(word,W/2,H0-28);
@@ -367,14 +377,15 @@ const zname=i=>{try{return zl(STAGES[i][1])}catch{return STAGES[i][1]}};
 // ── the game's side ──
 let on=false,raf=0,host=null;
 // the site is zoomed (html{zoom:.9}): on-screen rectangles are divided by the zoom to get CSS / canvas pixels
-const ZM=()=>parseFloat(getComputedStyle(document.documentElement).zoom)||1;
+let SCL=1;const ZM=()=>parseFloat(getComputedStyle(document.documentElement).zoom)||1;
 function size(){if(!cv)return;const top=Math.max(0,Math.round((document.getElementById('screen')||document.body).getBoundingClientRect().top/ZM())-6);const Z=ZM();cv.style.top=top+'px';cv.style.height=Math.max(200,Math.round(innerHeight/Z-top))+'px';
- const w=Math.max(320,Math.round(cv.clientWidth)),h=Math.max(400,Math.round(cv.clientHeight));if(w===W&&h===H0)return;W=w;H0=h;OFFY=H0-400;cv.width=W;cv.height=H0;g=cv.getContext('2d');g.imageSmoothingEnabled=false;
+ const A=cv.clientHeight,res=Math.min(A*.42,360),k=Math.max(1,Math.min(2.2,(A-res)/400));SCL=k;
+ const w=Math.max(320,Math.round(cv.clientWidth/k)),h=Math.max(400,Math.round(A/k));if(w===W&&h===H0)return;W=w;H0=h;OFFY=H0-400;cv.width=W;cv.height=H0;g=cv.getContext('2d');g.imageSmoothingEnabled=false;
  PX_PER_PT=Math.max(10,Math.min(22,W/40));window._oc=null;uni.x=sx(pts);cam=uni.x-W*.38}
 // while nothing is running the scene still breathes (flags, smoke, flashes) but at half rate, to spare older phones
 let fr=0;function loop(now){const dt=Math.min(50,now-last);last=now;update(dt);const idle=!run&&!banner&&!legend&&!parts.length&&uni.anim==='idle';if(!idle||(fr++&1)){draw();if(legend)drawLegend()}raf=on?requestAnimationFrame(loop):0}
 function mount(){if(cv)return;cv=document.createElement('canvas');cv.id='uc-scene';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);
- g=cv.getContext('2d');addEventListener('resize',()=>on&&size());cv.addEventListener('pointerdown',()=>finishRun())}
+ g=cv.getContext('2d');addEventListener('resize',()=>on&&size());cv.addEventListener('pointerdown',()=>finishRun());document.addEventListener('pointerdown',e=>{if(run&&!e.target.closest('button,a,input,dialog'))finishRun()},true)}
 window.UCScene={
  // show or hide the scene (Daily 5 questions and answers only)
  show(v){mount();if(v===on)return;on=v;document.body.classList.toggle('scene-on',v);if(v){size();last=performance.now();if(!raf)raf=requestAnimationFrame(loop)}},

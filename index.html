@@ -2146,6 +2146,8 @@ html body.scene-on #screen .card.card,html body.scene-on.playing #screen>.card.c
 html body.scene-on #screen .card .answer-row{display:flex!important;flex-direction:row!important;gap:8px}
 html body.scene-on #screen .card .answer-row input{flex:1;min-width:0}
 html body.scene-on #screen .card .answer-row .submitbtn{width:auto!important;margin:0!important;padding-left:18px!important;padding-right:18px!important}
+body.scene-on #screen .card.rv{transition:opacity .3s ease,transform .3s cubic-bezier(.23,1,.32,1)}body.scene-on #screen .card.rv.scn-wait{opacity:0;transform:translateY(-10px);pointer-events:none}
+@media (min-width:760px){html body.scene-on #screen .card.card{max-width:620px;margin-left:auto;margin-right:auto}}
 body.scene-on .card.rv #gauge,body.scene-on .card.rv .reveal-top .sprite,body.scene-on .card.rv .scream-bubble{display:none!important}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9034426912596924" crossorigin="anonymous"></script>
 <style id="horacio-games">/* Horacio's games: Rosco + Millions in one panel beside the daily game; Horacio stands in the left strip */
@@ -3262,7 +3264,7 @@ function reveal(ans){if(results[qi])return;const q=Q[qi];const pts=ans?ans.pts:0
  // tier names in the bar: shrink a name that doesn't fit its section (Screamer is the narrowest), hide it if it still doesn't
  document.querySelectorAll('#gauge .gname').forEach(el=>{const tight=()=>el.scrollWidth>el.clientWidth+1;let f=12;el.style.fontSize='';if(tight())el.style.letterSpacing='0';if(tight())el.style.padding='0 3px';while(tight()&&f>8){f--;el.style.fontSize=f+'px'}if(tight())el.style.visibility='hidden'});
  const lab=document.getElementById('glabel'),segs=[...document.querySelectorAll('#gauge .gpts span')];const COLS=['#cfd8e6','#7fe0a8','#b48cff','#ff7ac8','#f2c230'];
- if(SCN()){UCScene.answer(pts,land);const cd=nx.closest('.card');if(cd)cd.addEventListener('pointerdown',e=>{if(!e.target.closest('button,a'))UCScene.skip()})}
+ if(SCN()){const cd=nx.closest('.card');if(cd)cd.classList.add('scn-wait');UCScene.answer(pts,()=>{if(cd)cd.classList.remove('scn-wait');land()})}   // the panel waits while the unicorn runs, so the run can be seen
  else if(target<0){const gauge=document.getElementById('gauge'),bar=gauge.querySelector('.gbar'),uni=document.getElementById('guni');gauge.classList.add('empty');
   // a miss: your unicorn just sits sadly at the start of the empty bar
   const H=bar.clientHeight,uh=Math.round(H/.44),uw=Math.round(uh*1.2);uni.style.width=uw+'px';uni.style.height=uh+'px';uni.style.backgroundImage=sprite('sad',0,false,UC_KIT);uni.style.transform=`translate(${Math.round(-uw*.14)}px,${Math.round(H/2-uh*.6)}px)`;uni.classList.remove('hold');setTimeout(land,500)}else{
