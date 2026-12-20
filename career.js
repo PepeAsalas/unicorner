@@ -182,6 +182,7 @@ function draw(){
  if(banner&&STAGES[banner.i][2]&&by<OFFY+GROUND-110){g.save();g.translate(0,by-120);const t=banner.t,y=t<240?-50+170*(1-Math.pow(1-t/240,3)):t>2200?120-(t-2200)*.35:120;R(20,y,W-40,46,'#0b0812');R(24,y+4,W-48,38,'#f2c230');
   g.fillStyle='#0b0812';g.font='24px "Jersey 10",monospace';g.textAlign='center';g.fillText(zname(banner.i).toUpperCase(),W/2,y+31);g.restore()}
  if(legend)drawLegend();
+ if(HDR>4){const sg=g.createLinearGradient(0,0,0,HDR*1.3);sg.addColorStop(0,'rgba(11,8,18,.62)');sg.addColorStop(1,'rgba(11,8,18,0)');g.fillStyle=sg;g.fillRect(0,0,W,HDR*1.3)}
  if(flash>.02){g.fillStyle=`rgba(255,255,255,${flash*.5})`;g.fillRect(0,0,W,H0)}
 }
 // the points of this answer, climbing over the unicorn's head while it runs, with the tier it has reached so far
@@ -378,21 +379,26 @@ const zname=i=>{try{return zl(STAGES[i][1])}catch{return STAGES[i][1]}};
 let on=false,raf=0,host=null;
 // the site is zoomed (html{zoom:.9}): on-screen rectangles are divided by the zoom to get CSS / canvas pixels
 let SCL=1;const ZM=()=>parseFloat(getComputedStyle(document.documentElement).zoom)||1;
-function size(){if(!cv)return;const top=Math.max(0,Math.round((document.getElementById('screen')||document.body).getBoundingClientRect().top/ZM())-6);const Z=ZM();cv.style.top=top+'px';cv.style.height=Math.max(200,Math.round(innerHeight/Z-top))+'px';
- const A=cv.clientHeight,res=Math.min(A*.42,360),k=Math.max(1,Math.min(2.2,(A-res)/400));SCL=k;
+// the canvas fills the whole window (behind the header too); its scale is chosen so the unicorn and the
+// counter above its head always stand below the question panel, whatever the panel's height (PB: the lowest
+// the panel has reached this game, so the scene doesn't jump in scale between the question and the answer)
+let PB=0,HDR=0;
+function size(){if(!cv)return;const Z=ZM(),A=Math.max(200,Math.round(innerHeight/Z));cv.style.top='0px';cv.style.height=A+'px';
+ let pb=0,st=0;try{const c=document.querySelector('#screen .card');if(c)pb=c.getBoundingClientRect().bottom/Z;st=(document.getElementById('screen')||document.body).getBoundingClientRect().top/Z}catch{}
+ if(pb>PB)PB=pb;const k=Math.max(.7,Math.min(2.4,A/400,(A-PB-10)/170));SCL=k;HDR=Math.max(0,st/k);
  const w=Math.max(320,Math.round(cv.clientWidth/k)),h=Math.max(400,Math.round(A/k));if(w===W&&h===H0)return;W=w;H0=h;OFFY=H0-400;cv.width=W;cv.height=H0;g=cv.getContext('2d');g.imageSmoothingEnabled=false;
  PX_PER_PT=Math.max(10,Math.min(22,W/40));window._oc=null;uni.x=sx(pts);cam=uni.x-W*.38}
 // while nothing is running the scene still breathes (flags, smoke, flashes) but at half rate, to spare older phones
-let fr=0;function loop(now){const dt=Math.min(50,now-last);last=now;update(dt);const idle=!run&&!banner&&!legend&&!parts.length&&uni.anim==='idle';if(!idle||(fr++&1)){draw();if(legend)drawLegend()}raf=on?requestAnimationFrame(loop):0}
+let fr=0,szc=0;function loop(now){const dt=Math.min(50,now-last);last=now;if(!run&&++szc%30===0)size();update(dt);const idle=!run&&!banner&&!legend&&!parts.length&&uni.anim==='idle';if(!idle||(fr++&1)){draw();if(legend)drawLegend()}raf=on?requestAnimationFrame(loop):0}
 function mount(){if(cv)return;cv=document.createElement('canvas');cv.id='uc-scene';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);
  g=cv.getContext('2d');addEventListener('resize',()=>on&&size());cv.addEventListener('pointerdown',()=>finishRun());document.addEventListener('pointerdown',e=>{if(run&&!e.target.closest('button,a,input,dialog'))finishRun()},true)}
 window.UCScene={
  // show or hide the scene (Daily 5 questions and answers only)
- show(v){mount();if(v===on)return;on=v;document.body.classList.toggle('scene-on',v);if(v){size();last=performance.now();if(!raf)raf=requestAnimationFrame(loop)}},
+ show(v){mount();if(v===on)return;on=v;document.body.classList.toggle('scene-on',v);if(v){PB=0;size();last=performance.now();if(!raf)raf=requestAnimationFrame(loop)}},
  // put the unicorn at a score without running (a new game, a page reload in the middle of a game)
  place(score){if(run)return;mount();pts=Math.max(0,Math.min(500,score||0));ctr=ctrShown=pts;uni.x=sx(pts);uni.anim='idle';cam=uni.x-W*.38;legend=null;banner=null;parts=[]},
  // an answer worth p points: the unicorn runs to the new score; cb when it has landed
- answer(p,cb){mount();if(!on)this.show(true);answer(p||0,cb)},
+ answer(p,cb){mount();if(!on)this.show(true);size();answer(p||0,cb)},
  skip(){finishRun()},
  get busy(){return!!run},get at(){return pts}};
 })();

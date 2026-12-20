@@ -2144,13 +2144,23 @@ html body #screen .result-screen .rsA #dist{background:#fbf6e8!important;color:#
 body.scene-on #uc-scene{display:block}
 body.scene-on .wrap{position:relative;z-index:1}
 body.scene-on #screen::before,body.scene-on #screen::after{display:none!important}
-html body.scene-on #screen .card.card,html body.scene-on.playing #screen>.card.card,html body.scene-on.inf-mode #screen .card.card{background:rgba(11,8,18,.66)!important;border:3px solid rgba(11,8,18,.92)!important;box-shadow:4px 4px 0 rgba(0,0,0,.35)!important}
+html body.scene-on #screen .card.card,html body.scene-on.playing #screen>.card.card,html body.scene-on.inf-mode #screen .card.card{background:rgba(11,8,18,.76)!important;border:3px solid rgba(11,8,18,.92)!important;box-shadow:0 0 0 1px rgba(255,255,255,.14),4px 4px 0 rgba(0,0,0,.35)!important}
 html body.scene-on #screen .card .answer-row{display:flex!important;flex-direction:row!important;gap:8px}
 html body.scene-on #screen .card .answer-row input{flex:1;min-width:0}
 html body.scene-on #screen .card .answer-row .submitbtn{width:auto!important;margin:0!important;padding-left:18px!important;padding-right:18px!important}
 body.scene-on #screen .card.rv{transition:opacity .3s ease,transform .3s cubic-bezier(.23,1,.32,1)}body.scene-on #screen .card.rv.scn-wait{opacity:0;transform:translateY(-10px);pointer-events:none}
 @media (min-width:760px){html body.scene-on #screen .card.card{max-width:620px;margin-left:auto;margin-right:auto}}
 body.scene-on .card.rv #gauge,body.scene-on .card.rv .reveal-top .sprite,body.scene-on .card.rv .scream-bubble{display:none!important}
+/* compact panel while the scene plays, so the unicorn stands below it and nothing scrolls */
+html body.scene-on{overflow-x:hidden}
+#uc-scene{top:0}
+html body.scene-on #screen .card.card{padding:14px 18px!important}
+html body.scene-on #screen .card.card .prompt{font-size:clamp(21px,2.1vw,28px)!important;line-height:1.12!important;margin:8px 0 8px!important}
+html body.scene-on #screen .card.card .q-sub{font-size:14px!important;line-height:1.35!important;padding:6px 10px!important;margin:0 0 8px!important}
+html body.scene-on #screen .card.card .timer{margin:6px 0!important}
+html body.scene-on #screen .card.card .skiprow{margin-top:4px!important}
+html body.scene-on #screen .card.rv .rlv{display:none!important}
+@media (min-width:760px){html body.scene-on #screen .card.card{max-width:560px}}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9034426912596924" crossorigin="anonymous"></script>
 <style id="horacio-games">/* Horacio's games: Rosco + Millions in one panel beside the daily game; Horacio stands in the left strip */
 .hg{background:#fbf6e8;color:#1d1a2b;border:3px solid #1d1a2b;box-shadow:0 4px 0 #1d1a2b;min-width:0;display:flex;flex-direction:column}
