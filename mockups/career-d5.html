@@ -23,8 +23,8 @@ p.note{margin:12px;color:#a99fc7;font-size:16px}
  <button class="t10" data-p="10">Tap-in 10</button><button class="t30" data-p="30">Header 30</button><button class="t60" data-p="60">Volley 60</button>
  <button class="t85" data-p="85">Bicycle 85</button><button class="t100" data-p="100">Screamer 100</button><button class="tx" data-p="0">Wrong</button>
 </div>
-<div class="row"><button class="go" id="demo">▶ Play a full game</button><button id="reset">Reset</button>
- <label><input type="checkbox" id="kits" checked> Outfits per stage</label><label><input type="checkbox" id="snd" checked> Sound</label></div>
+<div class="row"><button class="go" id="demo">▶ Play a full game</button><button id="perfect">▶ Perfect day (500)</button><button id="reset">Reset</button>
+<label><input type="checkbox" id="snd" checked> Sound</label></div>
 <p class="note">Tap an answer tier to see the unicorn's career move on. Sound on: turn your phone's volume up.</p>
 </div>
 <script src="../duel/sprites.js"></script>
@@ -55,8 +55,8 @@ const R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.round(x/P)*P,Math.round(y/P)
 const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
 
 // ── state ──
-let pts=0,cam=0,uni={x:0,y:0,vx:0,anim:'idle',t:0,sq:1,trip:0},run=null,parts=[],banner=null,shake=0,flash=0,ctr=0,ctrShown=0,last=performance.now(),qn=0;
-const KITS_ON=()=>document.getElementById('kits').checked,SND=()=>document.getElementById('snd').checked;
+let legend=null,pts=0,cam=0,uni={x:0,y:0,vx:0,anim:'idle',t:0,sq:1,trip:0},run=null,parts=[],banner=null,shake=0,flash=0,ctr=0,ctrShown=0,last=performance.now(),qn=0;
+const KITS_ON=()=>false,SND=()=>document.getElementById('snd').checked;
 const IMG={};const spr=(f,kit,mood)=>{const k=f+'|'+kit+'|'+mood;if(!IMG[k]){const i=new Image();i.src=spriteDraw(mood||'happy',f,false,KITS.find(x=>x.id===kit)||null).slice(5,-2);IMG[k]=i}return IMG[k]};
 
 // ── sound: WebAudio, all synthesised. Steps thud; a pluck every 5 points climbing a major scale; a bell at each
@@ -74,6 +74,12 @@ const sTick=i=>tone(note(SCALE[Math.min(i,SCALE.length-1)]),0,.12,'triangle',.11
 const sBell=i=>{tone(note(24+SCALE[i%6]),0,.5,'sine',.14);tone(note(36+SCALE[i%6]),0,.25,'sine',.05)};
 const sLand=top=>{const r=note(SCALE[Math.min(top,SCALE.length-1)]);[0,4,7,12].forEach((s,i)=>tone(r*Math.pow(2,s/12)/2,i*.05,.5,'triangle',.12));noise(0,.18,{f:600,q:.6,v:.12,type:'lowpass'})};
 const sStage=()=>{noise(0,2.2,{f:700,q:.4,v:.26,att:.5});noise(.1,1.8,{f:1800,q:.6,v:.08,att:.6});[0,4,7,12,16].forEach((s,i)=>tone(note(12+s),.05+i*.09,.35,'square',.06));tone(note(24),.55,.8,'square',.06)};
+const sLegend=()=>{for(let k=0;k<14;k++)noise(k*.06,.08,{f:200,v:.12+k*.008,type:'lowpass'});   // drum roll
+ noise(.9,.5,{f:300,fEnd:3000,q:1,v:.2,att:.3});                                                           // the cloth comes off
+ [0,4,7,12,16,19].forEach((s,i)=>{tone(note(s),1.2+i*.03,2.6,'sine',.07);tone(note(s+12),1.2+i*.03,2.6,'triangle',.03)});   // choir-ish chord
+ [0,4,7,12,16,19,24].forEach((s,i)=>tone(note(24+s),1.3+i*.08,.3,'square',.04));
+ for(let k=0;k<6;k++){noise(1.8+k*.45,.6,{f:2500,q:.5,v:.12,att:.005});tone(note(36+SCALE[k]),1.8+k*.45,.4,'sine',.05)}   // fireworks pops
+ noise(1.2,3.2,{f:900,q:.3,v:.22,att:.8})};                                                                  // the crowd
 const sWhoosh=()=>noise(0,.45,{f:400,fEnd:4000,q:1.2,v:.16,type:'bandpass',att:.2});
 const sWrong=()=>{tone(220,0,.35,'sawtooth',.07,.6);tone(165,.18,.45,'sawtooth',.06,.55);noise(0,.12,{f:220,v:.2,type:'lowpass'})};
 const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch{}};
@@ -90,7 +96,7 @@ function update(dt){
   else{const k=Math.min(1,run.t/run.dur),e=ease(k),cur=run.from+(run.to-run.from)*e;uni.anim='run';
    const prev=uni.x;uni.x=sx(cur);uni.vx=(uni.x-prev)/dt;ctr=cur;uni.sq=1+Math.min(.12,Math.abs(uni.vx)*.06);
    const nt=Math.floor((cur-run.from)/5);while(run.ticks<nt){run.ticks++;sTick(run.ticks)}               // a pluck every 5 points, climbing
-   const ns=Math.floor(uni.x/40);if(ns!==run.steps){run.steps=ns;sStep();dust(uni.x-14,2)}
+   const ns=Math.floor(uni.x/56);if(ns!==run.steps){run.steps=ns;sStep();dust(uni.x-14,2)}
    const mk=Math.floor(cur/25);if(mk>Math.floor(run.from/25)+run.marks){run.marks++;sBell(mk);buzz(8);pop(sx(mk*25))}
    const st=stageAt(cur);if(st!==run.stage){run.stage=st;newStage(st)}
    if(k>=1){uni.anim='land';uni.t=0;uni.sq=.78;sLand(run.ticks);dust(uni.x+10,8);buzz(14);ctr=run.to;run=null}}}
@@ -99,10 +105,12 @@ function update(dt){
  const tgt=uni.x-W*.38;cam+=(tgt-cam)*Math.min(1,dt*.006);
  ctrShown+=(ctr-ctrShown)*Math.min(1,dt*.02);if(Math.abs(ctr-ctrShown)<.5)ctrShown=ctr;
  for(const q of parts){q.t+=dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=q.gr*dt}parts=parts.filter(q=>q.t<q.life);
- if(banner)banner.t+=dt;if(banner&&banner.t>2600)banner=null;shake*=.88;flash*=.9;
+ if(legend){legend.t+=dt;if(legend.t>1700&&legend.t<4600&&Math.floor(legend.t/450)!==Math.floor((legend.t-dt)/450))firework()}if(banner)banner.t+=dt;if(banner&&banner.t>2600)banner=null;shake*=.88;flash*=.9;
  if(uni.anim==='trip'&&uni.t>1100)uni.anim='idle'}
-function newStage(i){banner={i,t:0};shake=6;flash=.5;sStage();buzz([15,30,15]);
+function newStage(i){if(i===7){legend={t:0};sLegend();buzz([30,60,30,60,80]);return}banner={i,t:0};shake=6;flash=.5;sStage();buzz([15,30,15]);
  for(let k=0;k<40;k++)parts.push({x:uni.x+(rnd(k)-.5)*200,y:GROUND-200-rnd(k+9)*60,vx:(rnd(k+3)-.5)*.12,vy:-.05-rnd(k+5)*.1,gr:.0004,t:0,life:1800,c:['#ffd23f','#ff6fb5','#4fc3ff','#7dd8a8','#ffffff'][k%5],s:3})}
+function firework(){const x=cam+80+Math.random()*(W-160),y=70+Math.random()*90,c=['#ffd23f','#ff6fb5','#4fc3ff','#7dd8a8','#ffffff'][Math.floor(Math.random()*5)];
+ for(let k=0;k<26;k++){const a=k/26*Math.PI*2,v=.09+Math.random()*.05;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,gr:.00012,t:0,life:1100,c,s:3})}}
 function dust(x,n){for(let k=0;k<n;k++)parts.push({x,y:GROUND-3,vx:-.02-Math.random()*.06,vy:-.02-Math.random()*.05,gr:.0002,t:0,life:420,c:'rgba(240,230,210,.8)',s:3})}
 function pop(x){for(let k=0;k<8;k++)parts.push({x,y:GROUND-30,vx:(Math.random()-.5)*.14,vy:-.08-Math.random()*.08,gr:.0005,t:0,life:600,c:'#ffd23f',s:3})}
 
@@ -130,8 +138,8 @@ function draw(){
  for(let m=1;m<=20;m++){const x=sx(m*25)-cam;if(x<-10||x>W+10)continue;const passed=m*25<=ctr;R(x-3,GROUND-9,6,9,passed?'#ffd23f':'rgba(255,255,255,.45)');R(x-6,GROUND-3,12,3,passed?'#e0a000':'rgba(255,255,255,.3)')}
  // the unicorn
  const stg=stageAt(uni.x/PX_PER_PT),kit=KITS_ON()?STAGES[stg][3]:null;
- const running=uni.anim==='run',f=running?Math.floor(uni.t/90)%2:(uni.anim==='land'&&uni.t<200?1:0),mood=uni.anim==='trip'?'hurt':uni.anim==='land'&&uni.t<700?'joy':'happy';
- const im=spr(f,kit,mood),ux=uni.x-cam,bob=running?Math.abs(Math.sin(uni.t/90*Math.PI))*-6:0;
+ const running=uni.anim==='run',f=running?Math.floor(uni.t/160)%2:(uni.anim==='land'&&uni.t<200?1:0),mood=uni.anim==='trip'?'hurt':uni.anim==='land'&&uni.t<700?'joy':'happy';
+ const im=spr(f,kit,mood),ux=uni.x-cam,bob=running?Math.abs(Math.sin(uni.t/160*Math.PI))*-3:0;
  g.save();g.translate(Math.round(ux),GROUND+bob);
  if(uni.anim==='trip'){const k=Math.min(1,uni.t/250);g.rotate(-.35*k*(uni.t<900?1:Math.max(0,1-(uni.t-900)/200)))}
  g.scale(2-uni.sq,uni.sq);                     // squash: wider when short, taller when stretched
@@ -149,8 +157,24 @@ function draw(){
  // banner when a new stage begins
  if(banner){const t=banner.t,y=t<240?-50+170*(1-Math.pow(1-t/240,3)):t>2200?120-(t-2200)*.35:120;R(20,y,W-40,46,'#0b0812');R(24,y+4,W-48,38,'#f2c230');
   g.fillStyle='#0b0812';g.font='24px J,monospace';g.textAlign='center';g.fillText(STAGES[banner.i][2],W/2,y+31)}
+ if(legend)drawLegend();
  if(flash>.02){g.fillStyle=`rgba(255,255,255,${flash*.5})`;g.fillRect(0,0,W,H)}
 }
+function drawLegend(){const t=legend.t,k=Math.min(1,t/600);
+ g.fillStyle=`rgba(10,6,20,${.55*k})`;g.fillRect(0,0,W,H);
+ // spotlights sweep onto the plinth
+ const cx=W*.62,base=GROUND;for(let i=0;i<2;i++){const a=Math.sin(t/700+i*2)*.25*(1-Math.min(1,t/1400)),sx0=i?W+20:-20;g.fillStyle='rgba(255,236,170,.13)';g.beginPath();g.moveTo(sx0,0);g.lineTo(cx-50+a*200,base);g.lineTo(cx+50+a*200,base);g.fill()}
+ // plinth and the golden unicorn statue, twice the size
+ R(cx-60,base-60,120,60,'#6a5a3a');R(cx-66,base-66,132,9,'#8a7a50');R(cx-50,base-40,100,6,'#4a3e28');
+ const im=spr(0,'gold','happy');if(im.complete){g.save();g.translate(cx,base-66);g.drawImage(im,-81,-135,162,135);g.restore()}
+ // the cloth: covers it, then slides down and away at 0.9 s
+ const ct=Math.max(0,(t-900)/500);if(ct<1){const y=base-210+ct*ct*230;g.globalAlpha=1-ct*.6;R(cx-90,y,180,150,'#c2132d');R(cx-90,y+144,180,9,'#8a0f22');for(let i=0;i<4;i++)R(cx-78+i*48,y,6,150,'#a1102a');g.globalAlpha=1}
+ // golden glow pulse once revealed
+ if(t>1300){const p=.5+.5*Math.sin(t/220);g.fillStyle=`rgba(255,210,63,${.10+.08*p})`;g.beginPath();g.arc(cx,base-130,90,0,Math.PI*2);g.fill()}
+ // LEGEND stamps in, letter by letter, each with a thud
+ const word='LEGEND';g.textAlign='center';for(let i=0;i<word.length;i++){const lt=t-1500-i*130;if(lt<0)continue;if(lt<20&&!legend['s'+i]){legend['s'+i]=1;noise(0,.12,{f:160,v:.25,type:'lowpass'});shake=3}
+  const sc=lt<160?2.4-1.4*(lt/160):1;g.save();g.translate(W/2-110+i*44,104);g.scale(sc,sc);g.font='52px J,monospace';g.fillStyle='#0b0812';g.fillText(word[i],3,3);g.fillStyle='#ffd23f';g.fillText(word[i],0,0);g.restore()}
+ if(t>2500){g.globalAlpha=Math.min(1,(t-2500)/500);g.font='18px V,monospace';g.fillStyle='#f6efd9';g.fillText('500 / 500 · A PERFECT CAREER',W/2,128);g.globalAlpha=1}}
 function farScene(i,x0,x1){const w=x1-x0,base=GROUND,c=SKY[i][2];
  if(i===0){for(let k=0;k*60<w;k++){const x=x0+k*60+rnd(k)*20;R(x,base-70,8,70,'#5a3a22');R(x-22,base-110,52,48,c);R(x-14,base-126,36,20,c)}R(x0+w*.5,base-30,10,30,'#ffffff');R(x0+w*.5+40,base-30,10,30,'#ffffff')}            // trees, jumpers-for-posts
  else if(i===1){for(let k=0;k*70<w;k++){const x=x0+k*70;R(x,base-54,56,54,'#8a7a6a');R(x-4,base-66,64,14,'#6a4a3a');R(x+20,base-38,12,16,'#3a3040')}R(x0+40,base-26,40,26,'#ffffff');R(x0+46,base-22,28,10,'#d12a2a')}  // houses, burger van
@@ -161,11 +185,12 @@ function farScene(i,x0,x1){const w=x1-x0,base=GROUND,c=SKY[i][2];
   if(i===5)for(let k=0;k*40<w;k++){R(x0+k*40,base-hgt-40,3,40,'#3a3a3a');R(x0+k*40+3,base-hgt-40,18,12,['#d12a2a','#1a8a3a','#f2c230','#1a5ad1'][k%4])}}
  else if(i===6){R(x0,base-220,w,220,'#3a0a16');for(let k=0;k*30<w;k++)R(x0+k*30,base-220,15,220,'#4a0c1c');R(x0+w/2-30,base-90,60,90,'#2a2440');g.fillStyle='#ffd23f';g.beginPath();g.arc(x0+w/2,base-112,22,0,Math.PI*2);g.fill();
   for(let k=0;k<4;k++){g.fillStyle='rgba(255,240,180,.08)';g.beginPath();g.moveTo(x0+w*(k+.5)/4,-10);g.lineTo(x0+w*(k+.5)/4-60,base);g.lineTo(x0+w*(k+.5)/4+60,base);g.fill()}}
- else if(i===7){R(x0+w*.3,base-40,90,40,'#9a9080');const im=spr(0,'gold','happy');if(im.complete){g.save();g.translate(x0+w*.3+45,base-40);g.drawImage(im,-54,-90,108,90);g.restore()}}}
+ else if(i===7){}}
 let rafT=0;function loop(now){const dt=Math.min(50,now-last);last=now;update(dt);draw();requestAnimationFrame(loop)}requestAnimationFrame(loop);
 // controls
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ac();answer(+b.dataset.p)});
-document.getElementById('reset').onclick=()=>{pts=0;ctr=0;ctrShown=0;uni.x=0;cam=-W*.38;run=null;parts=[];banner=null;uni.anim='idle'};
+document.getElementById('reset').onclick=()=>{legend=null;pts=0;ctr=0;ctrShown=0;uni.x=0;cam=-W*.38;run=null;parts=[];banner=null;uni.anim='idle'};
 document.getElementById('demo').onclick=async()=>{ac();document.getElementById('reset').onclick();const seq=[60,30,0,100,85];for(const p of seq){await new Promise(r=>setTimeout(r,500));answer(p);await new Promise(r=>{const w=()=>run||uni.anim==='trip'&&uni.t<1100?setTimeout(w,100):r();setTimeout(w,300)});await new Promise(r=>setTimeout(r,900))}};
+document.getElementById('perfect').onclick=async()=>{ac();document.getElementById('reset').onclick();for(let q=0;q<5;q++){await new Promise(r=>setTimeout(r,400));answer(100);await new Promise(r=>{const w=()=>run?setTimeout(w,100):r();setTimeout(w,300)});await new Promise(r=>setTimeout(r,700))}};
 cam=-W*.38;
 </script></body></html>
