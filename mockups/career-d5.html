@@ -6,7 +6,7 @@
 @font-face{font-family:J;src:url(/fonts/jersey10.woff2)}@font-face{font-family:V;src:url(/fonts/vt323.woff2)}
 *{box-sizing:border-box}html,body{margin:0;background:#14111f;color:#f6efd9;font:18px/1.3 V,monospace}
 .wrap{max-width:390px;margin:0 auto;padding:0 0 24px}
-#cv{display:block;width:100%;image-rendering:pixelated;background:#000}
+#cv{display:block;width:100%;image-rendering:pixelated;background:#000;filter:saturate(.85)}   /* calmer colours */
 .card{margin:-6px 12px 0;position:relative;background:#1f3f8f;border:4px solid #0b0812;box-shadow:6px 6px 0 #0b0812;padding:12px 14px}
 .card .q{font:400 24px/1.05 J,sans-serif}.card small{color:#c9d6ff;font-size:16px}
 .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 12px 0}
@@ -74,12 +74,8 @@ const sTick=i=>tone(note(SCALE[Math.min(i,SCALE.length-1)]),0,.12,'triangle',.11
 const sBell=i=>{tone(note(24+SCALE[i%6]),0,.5,'sine',.14);tone(note(36+SCALE[i%6]),0,.25,'sine',.05)};
 const sLand=top=>{const r=note(SCALE[Math.min(top,SCALE.length-1)]);[0,4,7,12].forEach((s,i)=>tone(r*Math.pow(2,s/12)/2,i*.05,.5,'triangle',.12));noise(0,.18,{f:600,q:.6,v:.12,type:'lowpass'})};
 const sStage=()=>{noise(0,2.2,{f:700,q:.4,v:.26,att:.5});noise(.1,1.8,{f:1800,q:.6,v:.08,att:.6});[0,4,7,12,16].forEach((s,i)=>tone(note(12+s),.05+i*.09,.35,'square',.06));tone(note(24),.55,.8,'square',.06)};
-const sLegend=()=>{for(let k=0;k<14;k++)noise(k*.06,.08,{f:200,v:.12+k*.008,type:'lowpass'});   // drum roll
- noise(.9,.5,{f:300,fEnd:3000,q:1,v:.2,att:.3});                                                           // the cloth comes off
- [0,4,7,12,16,19].forEach((s,i)=>{tone(note(s),1.2+i*.03,2.6,'sine',.07);tone(note(s+12),1.2+i*.03,2.6,'triangle',.03)});   // choir-ish chord
- [0,4,7,12,16,19,24].forEach((s,i)=>tone(note(24+s),1.3+i*.08,.3,'square',.04));
- for(let k=0;k<6;k++){noise(1.8+k*.45,.6,{f:2500,q:.5,v:.12,att:.005});tone(note(36+SCALE[k]),1.8+k*.45,.4,'sine',.05)}   // fireworks pops
- noise(1.2,3.2,{f:900,q:.3,v:.22,att:.8})};                                                                  // the crowd
+const sLegend=()=>{[0,7,12,16,19].forEach((x,i)=>{tone(note(x-12),.2+i*.12,4.5,'sine',.07);tone(note(x),.25+i*.12,4.2,'triangle',.025)});   // a slow, warm chord
+ noise(.4,5,{f:520,q:.5,v:.12,att:2.2});noise(.6,5,{f:900,q:.9,v:.05,att:2.6})};                                       // the crowd far away
 const sWhoosh=()=>noise(0,.45,{f:400,fEnd:4000,q:1.2,v:.16,type:'bandpass',att:.2});
 const sWrong=()=>{tone(220,0,.35,'sawtooth',.07,.6);tone(165,.18,.45,'sawtooth',.06,.55);noise(0,.12,{f:220,v:.2,type:'lowpass'})};
 const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch{}};
@@ -102,51 +98,82 @@ function update(dt){
    if(k>=1){uni.anim='land';uni.t=0;uni.sq=.78;sLand(run.ticks);dust(uni.x+10,8);buzz(14);ctr=run.to;run=null}}}
  // springs: squash back to 1, camera follows with a little lag
  uni.sq+=(1-uni.sq)*Math.min(1,dt*.012);uni.t+=dt;
- const tgt=uni.x-W*.38;cam+=(tgt-cam)*Math.min(1,dt*.006);
+ const tgt=legend?uni.x-W*.22:uni.x-W*.38;cam+=(tgt-cam)*Math.min(1,dt*.006);
  ctrShown+=(ctr-ctrShown)*Math.min(1,dt*.02);if(Math.abs(ctr-ctrShown)<.5)ctrShown=ctr;
  for(const q of parts){q.t+=dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=q.gr*dt}parts=parts.filter(q=>q.t<q.life);
- if(legend){legend.t+=dt;if(legend.t>1700&&legend.t<4600&&Math.floor(legend.t/450)!==Math.floor((legend.t-dt)/450))firework()}if(banner)banner.t+=dt;if(banner&&banner.t>2600)banner=null;shake*=.88;flash*=.9;
+ if(legend)legend.t+=dt;if(banner)banner.t+=dt;if(banner&&banner.t>2600)banner=null;shake*=.88;flash*=.9;
  if(uni.anim==='trip'&&uni.t>1100)uni.anim='idle'}
-function newStage(i){if(i===7){legend={t:0};sLegend();buzz([30,60,30,60,80]);return}banner={i,t:0};shake=6;flash=.5;sStage();buzz([15,30,15]);
- for(let k=0;k<40;k++)parts.push({x:uni.x+(rnd(k)-.5)*200,y:GROUND-200-rnd(k+9)*60,vx:(rnd(k+3)-.5)*.12,vy:-.05-rnd(k+5)*.1,gr:.0004,t:0,life:1800,c:['#ffd23f','#ff6fb5','#4fc3ff','#7dd8a8','#ffffff'][k%5],s:3})}
+function newStage(i){if(i===7){legend={t:0};sLegend();buzz([20,80,40]);return}banner={i,t:0};shake=6;flash=.5;sStage();buzz([15,30,15]);
+ for(let k=0;k<40;k++)parts.push({x:uni.x+(rnd(k)-.5)*200,y:FOOT-220-rnd(k+9)*60,vx:(rnd(k+3)-.5)*.12,vy:-.05-rnd(k+5)*.1,gr:.0004,t:0,life:1800,c:['#e6dcc0','#d9b45a','#bfb6a0'][k%3],s:3})}
 function firework(){const x=cam+80+Math.random()*(W-160),y=70+Math.random()*90,c=['#ffd23f','#ff6fb5','#4fc3ff','#7dd8a8','#ffffff'][Math.floor(Math.random()*5)];
  for(let k=0;k<26;k++){const a=k/26*Math.PI*2,v=.09+Math.random()*.05;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,gr:.00012,t:0,life:1100,c,s:3})}}
-function dust(x,n){for(let k=0;k<n;k++)parts.push({x,y:GROUND-3,vx:-.02-Math.random()*.06,vy:-.02-Math.random()*.05,gr:.0002,t:0,life:420,c:'rgba(240,230,210,.8)',s:3})}
-function pop(x){for(let k=0;k<8;k++)parts.push({x,y:GROUND-30,vx:(Math.random()-.5)*.14,vy:-.08-Math.random()*.08,gr:.0005,t:0,life:600,c:'#ffd23f',s:3})}
+function dust(x,n){for(let k=0;k<n;k++)parts.push({x,y:FOOT-3,vx:-.02-Math.random()*.06,vy:-.02-Math.random()*.05,gr:.0002,t:0,life:420,c:'rgba(240,230,210,.8)',s:3})}
+function pop(x){for(let k=0;k<8;k++)parts.push({x,y:FOOT-14,vx:(Math.random()-.5)*.14,vy:-.08-Math.random()*.08,gr:.0005,t:0,life:600,c:'#d9b45a',s:3})}
 
 // ── drawing ──
+// ── depth: the stands stop at GROUND; the unicorn runs on the pitch in front of them (FOOT), with a shadow, the scene's
+//    light on its coat, and things in the foreground passing in front of it ──
+const FOOT=356;
+// the light of each stage, laid over the unicorn (r,g,b,strength): grey morning, sunset, floodlights, night, gala reds, dawn
+const LIGHT=[[255,236,200,.05],[140,155,175,.20],[255,160,100,.12],[100,95,160,.18],[40,55,130,.28],[255,225,170,.06],[255,205,140,.12],[255,175,120,.14]];
+const TINT={};function lit(im,st,key){const k=key+'|'+st;if(TINT[k])return TINT[k];if(!im.complete||!im.naturalWidth)return im;
+ const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');x.drawImage(im,0,0);const[r,gg,b,a]=LIGHT[st];
+ x.globalCompositeOperation='source-atop';x.fillStyle=`rgba(${r},${gg},${b},${a})`;x.fillRect(0,0,c.width,c.height);
+ if(st===3||st===4){x.fillStyle='rgba(255,246,210,.18)';x.fillRect(0,0,c.width,c.height*.18)}                     // floodlight from above
+ return TINT[k]=c}
+function bronze(im){if(TINT.bronze)return TINT.bronze;if(!im.complete||!im.naturalWidth)return im;const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');
+ x.drawImage(im,0,0);x.globalCompositeOperation='saturation';x.fillStyle='#808080';x.fillRect(0,0,c.width,c.height);x.globalCompositeOperation='multiply';x.fillStyle='#8a5a2e';x.fillRect(0,0,c.width,c.height);
+ const hl=x.createLinearGradient(0,0,c.width*.7,c.height);hl.addColorStop(0,'rgba(255,225,170,.55)');hl.addColorStop(.45,'rgba(255,225,170,0)');hl.addColorStop(1,'rgba(30,18,8,.45)');x.globalCompositeOperation='source-atop';x.fillStyle=hl;x.fillRect(0,0,c.width,c.height);
+ x.globalCompositeOperation='destination-in';x.drawImage(im,0,0);return TINT.bronze=c}
+// the pitch between the stands and the bottom of the screen, in bands that get taller towards you (perspective)
+function pitch(i,x0,x1){const a=Math.max(-3,x0),b=Math.min(W+3,x1);if(b<=a)return;const c=SKY[i];let y=GROUND,h=3,k=0;
+ if(i===6){R(a,GROUND,b-a,H-GROUND,'#1c0c12');for(let yy=GROUND;yy<H;yy+=6)R(a,yy,b-a,3,'#22101a');R(a,FOOT-14,b-a,22,'#6e1220');R(a,FOOT-14,b-a,3,'#8a6a2a');R(a,FOOT+8,b-a,3,'#4a0c16');return}
+ if(i===7){R(a,GROUND,b-a,H-GROUND,'#5a5056');let yy=GROUND,hh=6;while(yy<H){R(a,yy,b-a,3,'#4a4248');for(let xx=Math.floor((a+cam)/30)*30-cam+((yy/hh)%2)*15;xx<b;xx+=30)R(xx,yy,3,hh,'#4a4248');yy+=hh;hh=Math.min(24,hh+3)}return}
+ while(y<H){R(a,y,b-a,h,k%2?c[3]:c[4]);y+=h;h=Math.min(18,h+2);k++}
+ if(i!==0&&i!==7){R(a,GROUND+6,b-a,3,'rgba(240,240,225,.75)')}                                                        // touchline
+ if(i===1)for(let m=0;m<14;m++){const mx=sx(STAGES[1][0])-cam+40+m*37,my=FOOT-6+(m%3)*14;if(mx>a&&mx<b)for(let d=0;d<10;d++)if((d+m)%2===0)R(mx+d*3,my+(d%3),3,3,'rgba(90,60,30,.55)')}   // mud
+ if(i===0)for(let m=0;m<30;m++){const mx=sx(0)-cam+m*23+(m%4)*5,my=GROUND+12+(m*7)%60;if(mx>a&&mx<b)R(mx,my,3,3,m%3?'#e8e0b0':'#f0f0f0')}                                              // daisies
+}
+// the foreground: dark shapes close to the camera that slide past faster than the unicorn
+function foreground(i,x0,x1){const par=1.35,o=cam*(par-1);g.save();g.beginPath();g.rect(x0,0,x1-x0,H);g.clip();const D='rgba(10,8,16,.92)';
+ const base=sx(STAGES[i][0])-cam*par;
+ for(let k=0;k<12;k++){const fx=base+k*150+((k*53)%40);if(fx<-120||fx>W+60)continue;
+  if(i===0||i===7){for(let t=0;t<7;t++)R(fx+t*6,H-12-((t*5)%4)*6,3,24,D)}                                             // tall grass
+  else if(i===1){R(fx,H-60,6,60,D);R(fx-30,H-48,60,3,D)}                                                               // fence post and rail
+  else if(i===2){R(fx,H-36,72,6,D);R(fx+6,H-30,3,30,D);R(fx+60,H-30,3,30,D)}                                           // the dugout roof
+  else if(i===3||i===4||i===5){if(k%2){R(fx,H-30,24,18,D);R(fx+24,H-27,15,9,D);R(fx+3,H-12,3,12,D);R(fx+18,H-12,3,12,D)}else{R(fx,H-24,18,24,D);R(fx+3,H-33,12,9,D);R(fx+15,H-27,12,6,D)}}   // TV camera, a photographer
+  else if(i===6){R(fx,H-42,3,42,D);R(fx-3,H-45,9,3,D);R(fx+3,H-36,100,3,'rgba(60,8,16,.92)');R(fx+40,H-24,18,24,D);R(fx+43,H-33,12,9,D)}}                // rope posts and guests
+ g.restore()}
 function draw(){
  const sh=shake>.3?(Math.random()-.5)*shake:0;g.save();g.translate(Math.round(sh),Math.round(sh*.6));
- // sky: blends between the stages around the camera
- const cp=(cam+W*.5)/PX_PER_PT,si=stageAt(cp),nx=STAGES[si+1],tb=nx?Math.max(0,Math.min(1,(cp-(nx[0]-18))/18)):0,A=SKY[si],B=SKY[Math.min(si+1,SKY.length-1)];
- const grd=g.createLinearGradient(0,0,0,GROUND);grd.addColorStop(0,mix(A[0],B[0],tb));grd.addColorStop(1,mix(A[1],B[1],tb));g.fillStyle=grd;g.fillRect(-10,-10,W+20,GROUND+10);
- if(si>=3&&si!==5&&si!==7)for(let i=0;i<40;i++){const x=((rnd(i)*900-cam*.05)%W+W)%W,y=rnd(i+40)*150;R(x,y,3,3,`rgba(255,255,255,${si===4?.9:.35})`)}   // stars
- // far layer (slow): what's behind you at each stage
- // clouds drift slowly behind everything (depth); each stage's backdrop sits between its gates
- for(let k=0;k<8;k++){const x=((rnd(k)*1400-cam*.15)%1400+1400)%1400-200,y=70+rnd(k+7)*70;R(x,y,48,9,'rgba(255,255,255,.35)');R(x+9,y-6,27,6,'rgba(255,255,255,.3)')}
+ const zoom=legend?1+.06*Math.min(1,legend.t/2500):1;if(zoom!==1){g.translate(W/2,FOOT);g.scale(zoom,zoom);g.translate(-W/2,-FOOT)}
+ const cp=(cam+W*.5)/PX_PER_PT,si=stageAt(cp);R(-10,-10,W+20,GROUND+10,SKY[si][0]);
  for(let i=0;i<STAGES.length;i++){const g0=sx(STAGES[i][0])-cam,g1=(STAGES[i+1]?sx(STAGES[i+1][0]):sx(640))-cam;if(g1<0||g0>W)continue;
-  g.save();g.beginPath();g.rect(g0,0,g1-g0,GROUND);g.clip();farScene(i,g0,g1);g.restore()}
- // ground
- for(let i=0;i<STAGES.length;i++){const x0=sx(STAGES[i][0])-cam,x1=(STAGES[i+1]?sx(STAGES[i+1][0]):sx(600))-cam;if(x1<0||x0>W)continue;const c=SKY[i];
-  R(Math.max(-3,x0),GROUND,Math.min(W+6,x1)-Math.max(-3,x0),H-GROUND,c[3]);
-  if(i===6){R(Math.max(0,x0),GROUND+12,Math.min(W,x1)-Math.max(0,x0),24,'#c2132d');R(Math.max(0,x0),GROUND+12,Math.min(W,x1)-Math.max(0,x0),3,'#ffd23f')}
-  else for(let s=Math.floor(Math.max(x0,0)/24);s*24<Math.min(x1,W);s++){const wx=s*24+((-cam)%24);if((Math.floor((wx+cam)/24))%2)R(wx,GROUND+3,24,H-GROUND,c[4])}}
- // stage gates: an arch you run through, with the stage's name
- for(let i=1;i<STAGES.length;i++){const x=sx(STAGES[i][0])-cam;if(x<-60||x>W+60)continue;R(x-3,GROUND-84,6,84,'#f6efd9');R(x+57,GROUND-84,6,84,'#f6efd9');R(x-6,GROUND-96,72,15,'#0b0812');R(x-3,GROUND-93,66,9,'#f2c230');
-  g.fillStyle='#0b0812';g.font='12px J,monospace';g.textAlign='center';g.fillText(STAGES[i][1].toUpperCase(),x+30,GROUND-86)}
- // markers every 25 points: small cones that pop when passed
- for(let m=1;m<=20;m++){const x=sx(m*25)-cam;if(x<-10||x>W+10)continue;const passed=m*25<=ctr;R(x-3,GROUND-9,6,9,passed?'#ffd23f':'rgba(255,255,255,.45)');R(x-6,GROUND-3,12,3,passed?'#e0a000':'rgba(255,255,255,.3)')}
- // the unicorn
- const stg=stageAt(uni.x/PX_PER_PT),kit=KITS_ON()?STAGES[stg][3]:null;
- const running=uni.anim==='run',f=running?Math.floor(uni.t/160)%2:(uni.anim==='land'&&uni.t<200?1:0),mood=uni.anim==='trip'?'hurt':uni.anim==='land'&&uni.t<700?'joy':'happy';
- const im=spr(f,kit,mood),ux=uni.x-cam,bob=running?Math.abs(Math.sin(uni.t/160*Math.PI))*-3:0;
- g.save();g.translate(Math.round(ux),GROUND+bob);
+  g.save();g.beginPath();g.rect(g0,0,g1-g0,GROUND);g.clip();farScene(i,g0,g1);g.restore();pitch(i,g0,g1)}
+ // rain on the Sunday-league morning
+ {const s0=sx(STAGES[1][0])-cam,s1=sx(STAGES[2][0])-cam;if(s1>0&&s0<W){const T=performance.now();for(let k=0;k<70;k++){const x=((hsh(k)*W*1.6+T*.06)%(W*1.6))-W*.3+s0*0,y=((hsh(k+90)*H+T*.35)%H);if(x>s0&&x<s1)R(x,y,3,9,'rgba(200,210,225,.35)')}}}
+ // the bronze statue outside the ground, part of the legend scene
+ {const stx=sx(500)+150-cam;if(stx>-120&&stx<W+120){R(stx-48,FOOT-54,96,54,'#4a3e38');R(stx-54,FOOT-60,108,9,'#5e524a');R(stx-24,FOOT-36,48,15,'#7a5a2a');
+   const im=spr(0,null,'happy');g.save();g.translate(stx,FOOT-60);g.drawImage(bronze(im),-76,-126,152,126);g.restore()}}
+ // gates: two steel posts and a dark plaque with the stage's name, standing on the pitch
+ for(let i=1;i<STAGES.length;i++){const x=sx(STAGES[i][0])-cam;if(x<-80||x>W+80)continue;R(x-3,FOOT-132,6,132,'#2a2a36');R(x+81,FOOT-132,6,132,'#2a2a36');R(x-6,FOOT-150,96,21,'#14121e');R(x-3,FOOT-147,90,15,'#1e1c2c');
+  g.fillStyle='#e6dcc0';g.font='14px J,monospace';g.textAlign='center';g.fillText(STAGES[i][1].toUpperCase(),x+42,FOOT-135)}
+ // markers every 25 points: small posts in the grass that light up when passed
+ for(let m=1;m<=20;m++){const x=sx(m*25)-cam;if(x<-10||x>W+10)continue;const passed=m*25<=ctr;R(x-2,FOOT-12,3,12,passed?'#d9b45a':'rgba(230,230,220,.35)');R(x-5,FOOT,9,3,'rgba(0,0,0,.25)')}
+ 
+ // the unicorn: shadow on the grass, the stage's light on its coat, a faint reflection on the gala floor
+ const stg=stageAt(uni.x/PX_PER_PT),running=uni.anim==='run',f=running?Math.floor(uni.t/160)%2:(uni.anim==='land'&&uni.t<200?1:0),mood=uni.anim==='trip'?'hurt':uni.anim==='land'&&uni.t<700?'joy':'happy';
+ const raw=spr(f,null,mood),im=lit(raw,stg,f+mood),ux=uni.x-cam,bob=running?Math.abs(Math.sin(uni.t/160*Math.PI))*-3:0;
+ {const sw=34+bob*2;for(let d=-sw;d<=sw;d+=3){const hh=Math.round(Math.sqrt(Math.max(0,1-(d/sw)**2))*3)*3;if(hh)R(ux+d-6,FOOT-hh/2,3,hh,'rgba(0,0,0,.28)')}}
+ if(stg===6&&im){g.save();g.globalAlpha=.16;g.translate(Math.round(ux),FOOT);g.scale(2-uni.sq,-uni.sq);g.drawImage(im,-54,-90,108,90);g.restore()}
+ g.save();g.translate(Math.round(ux),FOOT+bob);
  if(uni.anim==='trip'){const k=Math.min(1,uni.t/250);g.rotate(-.35*k*(uni.t<900?1:Math.max(0,1-(uni.t-900)/200)))}
- g.scale(2-uni.sq,uni.sq);                     // squash: wider when short, taller when stretched
- if(im.complete)g.drawImage(im,-54,-90,108,90);g.restore();
- if(uni.anim==='trip'&&uni.t<1000)for(let k=0;k<3;k++){const a=uni.t/150+k*2.1;R(ux+Math.cos(a)*22-2,GROUND-96+Math.sin(a)*6,6,6,'#ffd23f')}
- // particles
+ g.scale(2-uni.sq,uni.sq);if(im)g.drawImage(im,-54,-90,108,90);g.restore();
+ if(uni.anim==='trip'&&uni.t<1000)for(let k=0;k<3;k++){const a=uni.t/150+k*2.1;R(ux+Math.cos(a)*22-2,FOOT-96+Math.sin(a)*6,6,6,'#d9b45a')}
  for(const q of parts){g.globalAlpha=Math.max(0,1-q.t/q.life);R(q.x-cam,q.y,q.s,q.s,q.c)}g.globalAlpha=1;
+ for(let i=0;i<STAGES.length;i++){const g0=sx(STAGES[i][0])-cam,g1=(STAGES[i+1]?sx(STAGES[i+1][0]):sx(640))-cam;if(g1<0||g0>W)continue;foreground(i,g0,g1)}
+ // night stages: darker corners
+ if(stg===3||stg===4||stg===6){const v=g.createRadialGradient(W/2,H*.55,H*.35,W/2,H*.55,H*.85);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.35)');g.fillStyle=v;g.fillRect(0,0,W,H)}
  g.restore();
  // HUD: career counter and where you are
  R(0,0,W,42,'rgba(11,8,18,.72)');g.fillStyle='#f6efd9';g.font='16px V,monospace';g.textAlign='left';g.fillText('CAREER',12,17);
@@ -160,21 +187,10 @@ function draw(){
  if(legend)drawLegend();
  if(flash>.02){g.fillStyle=`rgba(255,255,255,${flash*.5})`;g.fillRect(0,0,W,H)}
 }
-function drawLegend(){const t=legend.t,k=Math.min(1,t/600);
- g.fillStyle=`rgba(10,6,20,${.55*k})`;g.fillRect(0,0,W,H);
- // spotlights sweep onto the plinth
- const cx=W*.62,base=GROUND;for(let i=0;i<2;i++){const a=Math.sin(t/700+i*2)*.25*(1-Math.min(1,t/1400)),sx0=i?W+20:-20;g.fillStyle='rgba(255,236,170,.13)';g.beginPath();g.moveTo(sx0,0);g.lineTo(cx-50+a*200,base);g.lineTo(cx+50+a*200,base);g.fill()}
- // plinth and the golden unicorn statue, twice the size
- R(cx-60,base-60,120,60,'#6a5a3a');R(cx-66,base-66,132,9,'#8a7a50');R(cx-50,base-40,100,6,'#4a3e28');
- const im=spr(0,'gold','happy');if(im.complete){g.save();g.translate(cx,base-66);g.drawImage(im,-81,-135,162,135);g.restore()}
- // the cloth: covers it, then slides down and away at 0.9 s
- const ct=Math.max(0,(t-900)/500);if(ct<1){const y=base-210+ct*ct*230;g.globalAlpha=1-ct*.6;R(cx-90,y,180,150,'#c2132d');R(cx-90,y+144,180,9,'#8a0f22');for(let i=0;i<4;i++)R(cx-78+i*48,y,6,150,'#a1102a');g.globalAlpha=1}
- // golden glow pulse once revealed
- if(t>1300){const p=.5+.5*Math.sin(t/220);g.fillStyle=`rgba(255,210,63,${.10+.08*p})`;g.beginPath();g.arc(cx,base-130,90,0,Math.PI*2);g.fill()}
- // LEGEND stamps in, letter by letter, each with a thud
- const word='LEGEND';g.textAlign='center';for(let i=0;i<word.length;i++){const lt=t-1500-i*130;if(lt<0)continue;if(lt<20&&!legend['s'+i]){legend['s'+i]=1;noise(0,.12,{f:160,v:.25,type:'lowpass'});shake=3}
-  const sc=lt<160?2.4-1.4*(lt/160):1;g.save();g.translate(W/2-110+i*44,104);g.scale(sc,sc);g.font='52px J,monospace';g.fillStyle='#0b0812';g.fillText(word[i],3,3);g.fillStyle='#ffd23f';g.fillText(word[i],0,0);g.restore()}
- if(t>2500){g.globalAlpha=Math.min(1,(t-2500)/500);g.font='18px V,monospace';g.fillStyle='#f6efd9';g.fillText('500 / 500 · A PERFECT CAREER',W/2,128);g.globalAlpha=1}}
+function drawLegend(){const t=legend.t,a=Math.min(1,Math.max(0,(t-1600)/1200));if(!a)return;
+ g.fillStyle=`rgba(12,8,6,${.55*a})`;g.fillRect(0,H-58,W,58);g.globalAlpha=a;g.textAlign='center';
+ g.fillStyle='#d9b45a';g.font='30px J,monospace';const word='L E G E N D';g.fillText(word,W/2,H-28);
+ g.fillStyle='#cfc6b0';g.font='17px V,monospace';g.fillText('500 / 500 · a perfect career',W/2,H-9);g.globalAlpha=1}
 // ── hand-placed pixel art: the top-flight stadium. One unit = 3 screen px, a 16-colour palette, nothing random-looking:
 //    a cantilever roof with its truss, lit boxes, a crowd drawn as heads and shoulders (aisles, empty seats, scarves),
 //    LED boards that scroll, floodlight towers with a dithered glow. The crowd near the unicorn stands up as it passes. ──
@@ -289,12 +305,14 @@ function stGala(ox,w){U(ox,0,18,w,82,'#2a0810');
  for(let k=0;k<7;k++){const x=6+k*(w/7|0);spr8(ox,x,92,['.kk.','ssss','scss','ssss','.pp.'],{k:'#1a1a1a',s:'#2a2a3a',c:'#8a8a9a',p:'#1a1a1a'});
   if(Math.floor(T/250+k*3)%9===0){U(ox,x-2,90,8,6,'rgba(255,255,255,.85)')}}}
 // 7 · legend: sunrise over the city, the stadium where it all happened far away
-function stLegend(ox,w){skyBands(ox,w,['#f08a5a','#f6a868','#fcc47a','#ffe0a0'],[0,30,48,64,100]);
- const sx0=w*.62;for(let r=4;r<22;r+=3)for(let a=0;a<60;a++){const ang=a/60*Math.PI,x=Math.round(sx0+Math.cos(ang)*r*1.4),y=Math.round(80-Math.sin(ang)*r);if((x+y)%2===0&&r>8)U(ox,x,y,1,1,'rgba(255,246,200,.35)')}
- for(let r=0;r<8;r++)U(ox,sx0-Math.round(Math.sqrt(64-r*r))*1.4,80-r,Math.round(Math.sqrt(64-r*r))*2.8,1,'#fff2c0');
- for(let x=0;x<w;x++){const b=Math.floor(hsh(Math.floor(x/7))*12);U(ox,x,80-b,1,b+20,'#b06a5a')}
- U(ox,w*.2|0,72,30,8,'#8a4a4a');U(ox,(w*.2|0)-2,70,34,2,'#a05a50');for(let k=0;k<4;k++)U(ox,(w*.2|0)+3+k*8,64,1,8,'#8a4a4a')
- for(let x=0;x<w;x++)U(ox,x,92,1,8,'#9a5a4a')}
+// 7 · legend: dawn outside the stadium where it all happened; the bronze statue stands on the plaza in front
+function stLegend(ox,w){skyBands(ox,w,['#2e2a44','#4e3e5a','#7e5462','#b07466','#d0957a'],[0,26,40,52,62,100]);
+ for(let k=0;k<6;k++)U(ox,Math.floor(hsh(k+300)*w),4+Math.floor(hsh(k+320)*20),1,1,'#8a82a0');
+ const top=46;U(ox,0,top,w,54,'#4a4250');for(let x=0;x<w;x+=8)U(ox,x,top,2,54,'#40384a');U(ox,0,top,w,2,'#5e5466');U(ox,0,top+12,w,1,'#3a3242');
+ for(let x=6;x<w-14;x+=22){U(ox,x,top+26,12,28,'#1c1822');for(let y=top+27;y<top+54;y+=3)U(ox,x+1,y,10,1,'#2a2430');U(ox,x-1,top+24,14,2,'#5e5466')}   // turnstile gates
+ const name='UNICORNER PARK',nx=Math.max(2,Math.round(w/2-name.length*2));U(ox,nx-3,top+3,name.length*4+5,8,'#2a2432');txt(ox,nx,top+4,name,'#c9b48a');
+ for(let x=14;x<w;x+=44){U(ox,x,top-20,1,20,'#2a2432');U(ox,x-1,top-22,3,2,'#2a2432');U(ox,x,top-21,1,1,'#f0d8a0')}                                  // lamps along the wall
+ U(ox,w-20,14,1,32,'#2a2432');U(ox,w-19,14,10,6,'#6a4a52')}
 const HANDS=[stPark,stSunday,stNonLeague,null,stUCL,stWC,stGala,stLegend];
 function farScene(i,x0,x1){const w=x1-x0,base=GROUND,c=SKY[i][2];
  if(window.HAND!==false){if(i===3)return stadium(x0,x1);if(HANDS[i])return HANDS[i](x0,Math.ceil((x1-x0)/3)+2)}
