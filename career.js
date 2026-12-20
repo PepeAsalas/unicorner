@@ -405,7 +405,7 @@ let SCL=1;const ZM=()=>parseFloat(getComputedStyle(document.documentElement).zoo
 let PB=0,HDR=0,VW0=0,VH0=0;
 function size(){if(!cv)return;if(innerWidth!==VW0){VW0=innerWidth;VH0=innerHeight}else VH0=Math.max(VH0,innerHeight);const Z=ZM(),A=Math.max(200,Math.round(VH0/Z));cv.style.top='0px';cv.style.height=A+'px';
  let pb=0,st=0;try{const c=document.querySelector('#screen .card:not(.result-screen)');if(c)pb=c.getBoundingClientRect().bottom/Z;st=(document.getElementById('screen')||document.body).getBoundingClientRect().top/Z}catch{}
- if(pb>PB)PB=pb;const k=Math.max(.7,Math.min(2.4,A/400,(A-PB-10)/170));SCL=k;HDR=Math.max(0,st/k);
+ if(pb>PB)PB=pb;const k=Math.max(.7,Math.min(2.4,A/400,cv.clientWidth/320,(A-PB-10)/170));SCL=k;   // one scale for both axes: never stretchedHDR=Math.max(0,st/k);
  const w=Math.max(320,Math.round(cv.clientWidth/k)),h=Math.max(400,Math.round(A/k));if(w===W&&h===H0)return;W=w;H0=h;OFFY=H0-400;cv.width=W;cv.height=H0;g=cv.getContext('2d');g.imageSmoothingEnabled=false;
  PX_PER_PT=Math.max(10,Math.min(22,W/40));window._oc=null;uni.x=sx(pts);cam=uni.x-W*.38}
 // while nothing is running the scene still breathes (flags, smoke, flashes) but at half rate, to spare older phones
