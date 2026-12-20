@@ -212,8 +212,92 @@ function stadium(x0,x1){const w=Math.ceil((x1-x0)/3)+2,T=performance.now();
  for(let x=0;x<w;x++){const p=(x+off)%len,ch=msg[Math.floor(p/cw)],cx=p%cw;if(cx>2)continue;const bits=F[ch]||F[' '];
   for(let r=0;r<5;r++)if(bits[r*3+cx]==='1')U(x0,x,91+r,1,1,(Math.floor((x+off)/len)%2)?TP.yel:TP.cyan)}
  U(x0,0,98,w,2,TP.dark)}
+// ── the other seven stages, same rules: units of 3 px, flat colours from a small palette, every shape placed on purpose ──
+const PF={A:'010101111101101',B:'110101110101110',C:'011100100100011',D:'110101101101110',E:'111100110100111',F:'111100110100100',G:'011100101101011',H:'101101111101101',I:'111010010010111',
+ J:'001001001101010',K:'101101110101101',L:'100100100100111',M:'101111111101101',N:'110101101101101',O:'010101101101010',P:'110101110100100',Q:'010101101110011',R:'110101110101101',
+ S:'011100010001110',T:'111010010010010',U:'101101101101111',V:'101101101101010',W:'101101111111101',X:'101101010101101',Y:'101101010010010',Z:'111001010100111',' ':'000000000000000',
+ "'":'010010000000000','·':'000000010000000','!':'010010010000010','0':'111101101101111','1':'010110010010111','2':'110001010100111','5':'111100110001110'};
+function txt(ox,x,y,s,c){for(let i=0;i<s.length;i++){const b=PF[s[i]]||PF[' '];for(let r=0;r<5;r++)for(let k=0;k<3;k++)if(b[r*3+k]==='1')U(ox,x+i*4+k,y+r,1,1,c)}}
+function spr8(ox,x,y,map,pal){map.forEach((row,r)=>{for(let k=0;k<row.length;k++){const c=pal[row[k]];if(c)U(ox,x+k,y+r,1,1,c)}})}
+function skyBands(ox,w,cols,edges){for(let k=0;k<cols.length;k++){const a=edges[k],b=edges[k+1];U(ox,0,a,w,b-a,cols[k]);if(k)for(let x=0;x<w;x++)if(x%2===0)U(ox,x,a,1,1,cols[k-1])}}
+// a crowd of little people (head over shirt); shirt(x,row,h) picks the colour; fans near the unicorn stand with an arm up
+function crowd(ox,L,Rr,y0,rows,shirt,{aisle=32,step=4,bg=TP.stand,empty=.06}={}){for(let row=0;row<rows;row++){const y=y0+row*5;U(ox,L,y,Rr-L,5,bg);U(ox,L,y+4,Rr-L,1,TP.dark);
+ for(let x=L+1+(row%2)*2;x<Rr-3;x+=step){const xi=x-L;if(aisle&&xi%aisle<3)continue;const h=hsh(x*31+row*977+y0);if(h<empty){U(ox,x,y+2,3,2,TP.seat);continue}
+  const sc=shirt(xi,row,h),sk=hsh(x*7+row)<.72?TP.skin:TP.skin2,up=Math.abs((uni.x-ox)/3-x)<12?1:0,yy=y-up;U(ox,x,yy+2,3,2,sc);U(ox,x+.5,yy,2,2,sk);if(hsh(x+row*5)<.55)U(ox,x+.5,yy,2,1,TP.hair);if(up&&h>.45)U(ox,x+3,yy-1,1,2,sk)}}
+ if(aisle)for(let a=L+1;a<Rr;a+=aisle)U(ox,a,y0,2,rows*5,TP.roof)}
+const TREE=['...gggg...','..gGGGgg..','.gGGGGGgg.','gGGGGGGGgg','gGGGGGGgGg','.gGGGgGgg.','..ggggggg.','....tt....','....tt....','....tt....','...tttt...'];
+const CLOUD=['..wwww....','.wwwwwww..','wwwwwwwwww','.ssssssss.'];
+const PERSON=['.k.','sss','sss','.p.','p.p'];
+// 0 · local park, a sunny morning: hills, trees, a bench, a lamp post, jumpers for goalposts, a dog walker
+function stPark(ox,w){skyBands(ox,w,['#6fb8ea','#8ccaf0','#a9daf4','#c9e8f8'],[0,40,58,72,100]);
+ for(let k=0;k<5;k++)spr8(ox,10+k*47+Math.floor(hsh(k)*10),24+Math.floor(hsh(k+9)*14),CLOUD,{w:'#ffffff',s:'#dbe9f2'});
+ for(let x=0;x<w;x++){const hy=78+Math.round(Math.sin(x/17)*4+Math.sin(x/7)*1.5);U(ox,x,hy,1,100-hy,'#7fb069');if(x%2)U(ox,x,hy,1,1,'#a9daf4')}
+ for(let x=0;x<w;x++){const hy=86+Math.round(Math.sin(x/11+2)*3);U(ox,x,hy,1,100-hy,'#5d9a4e')}
+ for(let k=6;k<w-10;k+=26)spr8(ox,k+Math.floor(hsh(k)*6),82-Math.floor(hsh(k+3)*3),TREE,{g:'#3f7f3a',G:'#56a048',t:'#6a4a2a'});
+ spr8(ox,w*.55|0,92,['bbbbbbbb','b......b','l......l'],{b:'#8a5a32',l:'#4a3020'});                                   // bench
+ U(ox,w*.8|0,74,1,26,'#2a2a3a');U(ox,(w*.8|0)-1,72,3,2,'#2a2a3a');U(ox,w*.8|0,73,1,1,'#fff6c0');                     // lamp post
+ spr8(ox,8,95,['rr.rr','rrrrr','.rrr.'],{r:'#c8473b'});spr8(ox,26,95,['bb.bb','bbbbb','.bbb.'],{b:'#3a6ad1'});        // jumpers for goalposts
+ spr8(ox,w*.33|0,95,PERSON,{k:TP.hair,s:'#e88a3a',p:'#2a2440'});spr8(ox,(w*.33|0)+4,98,['d.dd','dddd'],{d:'#8a6a4a'})}   // a dog walker and the dog
+// 1 · Sunday league, grey morning: terraced houses, a chain-link fence, a dozen people, a burger van
+const HOUSE=['....cc..........','rrrrrrrrrrrrrrrr','RRRRRRRRRRRRRRRR','bbbbbbbbbbbbbbbb','bwwbbbbbbbbwwbbb','bwwbbbbbbbbwwbbb','bbbbbbbbbbbbbbbb','bwwbbbddbbbwwbbb','bwwbbbddbbbwwbbb','bbbbbbddbbbbbbbb'];
+function stSunday(ox,w){skyBands(ox,w,['#8a96a6','#9aa5b3','#aeb7c2','#c2c9d1'],[0,40,60,76,100]);
+ for(let k=0;k<w;k+=16){const hue=['#9a5a44','#a8684c','#8a4e3c','#b07454'][(k/16|0)%4];spr8(ox,k,70,HOUSE,{c:'#6a4a3a',r:'#4a3a44',R:'#5a4a54',b:hue,w:hsh(k)>.3?'#e8d9a0':'#5a6a7a',d:'#3a2a30'})}
+ for(let x=0;x<w;x++){U(ox,x,86,1,1,'#7a8088');for(let y=87;y<98;y++)if((x+y)%3===0)U(ox,x,y,1,1,'rgba(120,128,136,.55)')}   // chain-link fence
+ for(let k=0;k<w;k+=40)U(ox,k,84,1,14,'#5a6068');
+ for(let k=0;k<12;k++){const x=14+k*9+Math.floor(hsh(k)*4);if(x>w-30)break;spr8(ox,x,93,PERSON,{k:hsh(k+2)<.5?TP.hair:'#c9a06a',s:['#2a5a3a','#c8473b','#3a3a5a','#8a8a8a'][k%4],p:'#2a2440'})}
+ const vx=Math.max(4,w-40);U(ox,vx,82,26,14,'#f6efd9');U(ox,vx,82,26,2,'#c8473b');U(ox,vx+3,86,14,5,'#3a2a30');U(ox,vx+3,86,14,1,'#ffd23f');U(ox,vx-1,74,31,8,'#2a2440');txt(ox,vx+1,75,'BURGERS',TP.yel);U(ox,vx+5,82,1,0,'#000');
+ U(ox,vx+3,96,4,3,'#1a1a1a');U(ox,vx+19,96,4,3,'#1a1a1a')}
+// 2 · non-league ground at sunset: a covered terrace with a corrugated roof, a clubhouse, two floodlight poles, local adverts
+function stNonLeague(ox,w){skyBands(ox,w,['#e8784a','#f09a5a','#f6b870','#ffd59a'],[0,36,54,70,100]);
+ U(ox,0,62,w,2,'#5a3a2a');for(let x=0;x<w;x++)if(x%3===0)U(ox,x,61,1,1,'#7a5a40');                                   // the corrugated roof edge
+ for(let x=10;x<w;x+=30)U(ox,x,63,1,12,'#3a2a2a');
+ crowd(ox,2,w-2,64,3,(xi,row,h)=>h<.6?'#1a5ad1':h<.85?'#f6efd9':'#f2c230',{aisle:0,step:5,bg:'#4a3a3a',empty:.22});
+ U(ox,0,79,w,6,'#6a5a5a');const ads=[['PIES','#c8473b'],['CAR WASH','#1a5ad1'],['BUILDERS','#2a7a3a'],['FISH','#a8754f']];
+ for(let k=0,x=2;x<w-10;k++){const[a,c]=ads[k%ads.length],len=a.length*4+3;U(ox,x,85,len,8,c);txt(ox,x+2,86,a,'#f6efd9');x+=len+3}
+ for(const fx of[8,w-14]){U(ox,fx,40,1,45,'#2a2440');U(ox,fx-3,36,7,4,'#2a2440');for(let c=0;c<3;c++)U(ox,fx-2+c*2,37,1,2,TP.lamp)}
+ U(ox,w*.42|0,70,0,0,'#000')}
+// 4 · Champions League night: two tiers, a starball made of cards in the crowd, the big screen
+function stUCL(ox,w){skyBands(ox,w,['#05071e','#0a0f30','#121a48','#1a2a6a'],[0,30,46,60,100]);
+ for(let k=0;k<24;k++)U(ox,Math.floor(hsh(k+50)*w),2+Math.floor(hsh(k+80)*44),1,1,k%3?'#7a86c0':'#ffffff');
+ U(ox,-2,40,w+4,3,TP.roof);U(ox,-2,40,w+4,1,TP.roofHi);U(ox,0,43,w,2,TP.dark);
+ const cx=w/2,cy=56;
+ crowd(ox,2,w-2,45,3,(xi,row,h)=>{const dx=(xi+2-cx)/1.6,dy=(row*5-8)/1,r=Math.hypot(dx,dy),a=Math.atan2(dy,dx),star=r<14+5*Math.cos(5*a);return star?'#f6efd9':'#1a2a6a'},{aisle:0,step:4,bg:'#0e1430',empty:0});
+ {const bw=56,bx=Math.round(cx-bw/2);U(ox,bx-1,43,bw+2,19,'#f6efd9');U(ox,bx,44,bw,17,'#0e1a5a');
+  const ST=['..w..','wwwww','.www.','w.w.w'];for(let k=0;k<8;k++){const a=k/8*Math.PI*2-Math.PI/2;spr8(ox,Math.round(cx-2+Math.cos(a)*14),Math.round(51+Math.sin(a)*6),ST,{w:'#f6efd9'})}
+  spr8(ox,Math.round(cx-3),49,['.www.','wbwbw','wwbww','wbwbw','.www.'],{w:'#f6efd9',b:'#0e1a5a'})}
+ U(ox,0,60,w,2,'#2a2a5a');
+ crowd(ox,2,w-2,62,5,(xi,row,h)=>h<.7?'#1a2a6a':h<.9?'#f6efd9':'#4fd7ff',{aisle:36,step:4,bg:TP.stand});
+ U(ox,0,87,w,3,TP.roof);U(ox,0,90,w,8,'#0b0812');for(let x=0;x<w;x+=10){for(let k=0;k<5;k++){const a=k/5*Math.PI*2-Math.PI/2;U(ox,x+4+Math.round(Math.cos(a)*2.5),93+Math.round(Math.sin(a)*2.5),1,1,'#f6efd9')}}
+ U(ox,0,98,w,2,TP.dark)}
+// 5 · World Cup, a summer evening: flags of many nations on the roof, a crowd in blocks of national colours, bunting
+const FLAGS=[['#c8473b','#f6efd9','#c8473b'],['#1a8a3a','#f6efd9','#c8473b'],['#f2c230','#1a5ad1','#f2c230'],['#1a5ad1','#f6efd9','#c8473b'],['#000000','#c8473b','#f2c230'],['#6ab4e8','#f6efd9','#6ab4e8'],['#1a8a3a','#f2c230','#1a5ad1']];
+function stWC(ox,w){skyBands(ox,w,['#2f8fe0','#58a8ea','#86c4f0','#b8e0f8'],[0,36,52,66,100]);
+ for(let k=0;k<4;k++)spr8(ox,12+k*60,26+Math.floor(hsh(k+5)*8),CLOUD,{w:'#ffffff',s:'#d8ecf8'});
+ U(ox,-2,48,w+4,3,'#d9d2c0');U(ox,-2,51,w+4,2,'#a8a090');
+ for(let k=0,x=6;x<w-8;k++,x+=18){U(ox,x,36,1,12,'#5a5a5a');const f=FLAGS[k%FLAGS.length],wv=Math.floor(performance.now()/300+k)%2;for(let r=0;r<6;r++)U(ox,x+1,36+r+(r>2?wv:0)*0,7,1,f[Math.floor(r/2)])}
+ crowd(ox,2,w-2,53,6,(xi,row,h)=>{const b=FLAGS[Math.floor(xi/36)%FLAGS.length];return h<.55?b[0]:h<.8?b[1]:b[2]},{aisle:36,step:4,bg:'#5a5450'});
+ for(let x=0;x<w;x++){const y=84+Math.round(Math.abs(Math.sin(x/6))*2);U(ox,x,y,1,1,'#3a3a3a');if(x%6===3)U(ox,x,y+1,2,2,FLAGS[(x/6|0)%7][0])}
+ U(ox,0,90,w,8,'#0b0812');txt(ox,4,91,'WORLD CUP · UNICORNER · WORLD CUP · UNICORNER · WORLD CUP',TP.yel);U(ox,0,98,w,2,TP.dark)}
+// 6 · Ballon d'Or gala: velvet curtains in folds, spotlights, the golden ball on a stand, photographers with flashes, rope barriers
+const BALL=['..yyyy..','.yYYyyy.','yYYyyyyy','yYyyyyoy','yyyyyyoy','yyyyyooy','.yyyooo.','..yyyy..','...bb...','..bbbb..','.bbbbbb.'];
+function stGala(ox,w){U(ox,0,18,w,82,'#2a0810');
+ for(let x=0;x<w;x++){const f=x%12;U(ox,x,18,1,74,f<4?'#5a0f1e':f<8?'#7a1426':f<10?'#3a0a14':'#4a0c18')}                 // curtain folds
+ for(let x=0;x<w;x++)U(ox,x,18+(x%12<6?(x%12)/2:(12-x%12)/2),1,2,'#c89a3a');                                          // gold swag
+ const T=performance.now();for(let k=0;k<3;k++){const bx=(w/4)*(k+1)+Math.sin(T/900+k*2)*12;for(let y=18;y<92;y++){const hw=(y-18)*.28;for(let x=Math.round(bx-hw);x<=bx+hw;x++)if((x+y)%2===0)U(ox,x,y,1,1,'rgba(255,236,170,.10)')}}
+ const cx=(w/2|0)-4;U(ox,cx-3,80,14,12,'#1a1020');U(ox,cx-3,80,14,1,'#c89a3a');spr8(ox,cx,68,BALL,{y:'#ffd23f',Y:'#fff6c0',o:'#c8901a',b:'#c89a3a'});
+ for(let k=0;k*16<w;k++){const x=k*16+4;U(ox,x,86,1,6,'#c89a3a');U(ox,x-1,85,3,1,'#c89a3a');if(k*16+20<w)for(let i=0;i<16;i++)U(ox,x+i,87+Math.round(Math.sin(i/16*Math.PI)*2),1,1,'#a1102a')}
+ for(let k=0;k<7;k++){const x=6+k*(w/7|0);spr8(ox,x,92,['.kk.','ssss','scss','ssss','.pp.'],{k:'#1a1a1a',s:'#2a2a3a',c:'#8a8a9a',p:'#1a1a1a'});
+  if(Math.floor(T/250+k*3)%9===0){U(ox,x-2,90,8,6,'rgba(255,255,255,.85)')}}}
+// 7 · legend: sunrise over the city, the stadium where it all happened far away
+function stLegend(ox,w){skyBands(ox,w,['#f08a5a','#f6a868','#fcc47a','#ffe0a0'],[0,30,48,64,100]);
+ const sx0=w*.62;for(let r=4;r<22;r+=3)for(let a=0;a<60;a++){const ang=a/60*Math.PI,x=Math.round(sx0+Math.cos(ang)*r*1.4),y=Math.round(80-Math.sin(ang)*r);if((x+y)%2===0&&r>8)U(ox,x,y,1,1,'rgba(255,246,200,.35)')}
+ for(let r=0;r<8;r++)U(ox,sx0-Math.round(Math.sqrt(64-r*r))*1.4,80-r,Math.round(Math.sqrt(64-r*r))*2.8,1,'#fff2c0');
+ for(let x=0;x<w;x++){const b=Math.floor(hsh(Math.floor(x/7))*12);U(ox,x,80-b,1,b+20,'#b06a5a')}
+ U(ox,w*.2|0,72,30,8,'#8a4a4a');U(ox,(w*.2|0)-2,70,34,2,'#a05a50');for(let k=0;k<4;k++)U(ox,(w*.2|0)+3+k*8,64,1,8,'#8a4a4a')
+ for(let x=0;x<w;x++)U(ox,x,92,1,8,'#9a5a4a')}
+const HANDS=[stPark,stSunday,stNonLeague,null,stUCL,stWC,stGala,stLegend];
 function farScene(i,x0,x1){const w=x1-x0,base=GROUND,c=SKY[i][2];
- if(i===3&&window.HAND!==false)return stadium(x0,x1);
+ if(window.HAND!==false){if(i===3)return stadium(x0,x1);if(HANDS[i])return HANDS[i](x0,Math.ceil((x1-x0)/3)+2)}
  if(i===0){for(let k=0;k*60<w;k++){const x=x0+k*60+rnd(k)*20;R(x,base-70,8,70,'#5a3a22');R(x-22,base-110,52,48,c);R(x-14,base-126,36,20,c)}R(x0+w*.5,base-30,10,30,'#ffffff');R(x0+w*.5+40,base-30,10,30,'#ffffff')}            // trees, jumpers-for-posts
  else if(i===1){for(let k=0;k*70<w;k++){const x=x0+k*70;R(x,base-54,56,54,'#8a7a6a');R(x-4,base-66,64,14,'#6a4a3a');R(x+20,base-38,12,16,'#3a3040')}R(x0+40,base-26,40,26,'#ffffff');R(x0+46,base-22,28,10,'#d12a2a')}  // houses, burger van
  else if(i===2){R(x0+20,base-60,w-40,60,'#4a4060');for(let k=0;k*12<w-60;k++)R(x0+30+k*12,base-52+(k%2)*4,6,6,['#d12a2a','#f6efd9','#1a2a6a'][k%3]);for(const fx of[x0+10,x1-20]){R(fx,base-150,6,150,'#2a2440');R(fx-12,base-162,30,12,'#fff6c0')}}
