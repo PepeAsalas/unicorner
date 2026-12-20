@@ -190,13 +190,21 @@ function draw(){
  // banner when a new stage begins
  // the banner sits just under the question panel (measured every frame: the panel slides in), in the sky over the stadium;
  // no room there (a tall panel on desktop): no banner, the panel already says it
- let by=OFFY+70;if(banner){try{const c=document.querySelector('#screen .card'),r=cv.getBoundingClientRect();if(c)by=Math.max(by,(c.getBoundingClientRect().bottom-r.top)/ZM()/SCL+8)}catch{}}
- if(banner&&STAGES[banner.i][2]&&by<OFFY+GROUND-110){g.save();g.translate(0,by-120);const t=banner.t,y=t<240?-50+170*(1-Math.pow(1-t/240,3)):t>2200?120-(t-2200)*.35:120;R(20,y,W-40,46,'#0b0812');R(24,y+4,W-48,38,'#f2c230');
-  g.fillStyle='#0b0812';g.font='24px "Jersey 10",monospace';g.textAlign='center';g.fillText(zname(banner.i).toUpperCase(),W/2,y+31);g.restore()}
+ let by=Math.max(OFFY+70,Math.round(HDR)+10);if(banner){try{const c=document.querySelector('#screen .card'),r=cv.getBoundingClientRect();if(c&&!c.classList.contains('scn-wait'))by=Math.max(by,(c.getBoundingClientRect().bottom-r.top)/ZM()/SCL+8)}catch{}}   // while the panel waits (hidden) the band can use its space
+ if(banner&&STAGES[banner.i][2]&&by<OFFY+GROUND-110){promo(banner.t,by);}
  if(legend)drawLegend();
  if(HDR>4){const sg=g.createLinearGradient(0,0,0,HDR*1.3);sg.addColorStop(0,'rgba(11,8,18,.62)');sg.addColorStop(1,'rgba(11,8,18,0)');g.fillStyle=sg;g.fillRect(0,0,W,HDR*1.3)}
  if(flash>.02){g.fillStyle=`rgba(255,255,255,${flash*.5})`;g.fillRect(0,0,W,H0)}
 }
+// a new level: a band opens from the middle, PROMOTED in small gold letters, then the level's name rises in
+function promo(t,y){const out=t>2250?Math.max(0,1-(t-2250)/300):1;if(!out)return;const o=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);
+ const hw=Math.round(W/2*o(t/280)),h=60;g.save();g.globalAlpha=out;
+ R(W/2-hw,y,hw*2,h,'rgba(11,8,18,.8)');R(W/2-hw,y,hw*2,2,'#c9a23a');R(W/2-hw,y+h-2,hw*2,2,'#c9a23a');
+ const a=o((t-140)/260);if(a>0){g.globalAlpha=out*a;g.textAlign='center';g.textBaseline='alphabetic';
+  const lab=(typeof L==='function'?L('PROMOTED','ASCENSO','PROMOVIDO'):'PROMOTED').split('').join(' ');g.font='15px VT323,monospace';g.fillStyle='#f2c230';g.fillText(lab,W/2,y+18);
+  const tw=g.measureText(lab).width;R(W/2-tw/2-14,y+12,3,3,'#c9a23a');R(W/2+tw/2+11,y+12,3,3,'#c9a23a');
+  const ny=y+47+Math.round(6*(1-o((t-200)/320)));g.font='30px "Jersey 10",monospace';g.fillStyle='#0b0812';g.fillText(zname(banner.i).toUpperCase(),W/2+2,ny+2);g.fillStyle='#f6efd9';g.fillText(zname(banner.i).toUpperCase(),W/2,ny)}
+ g.restore()}
 // the AAAAAH! bubble beside its open mouth (pops in, holds, then goes)
 function screamBubble(ux){const t=uni.t;if(t<150||t>2250)return;const txt=(typeof L==='function'?L('AAAAAH!','¡AAAAAH!','AAAAAH!'):'AAAAAH!');
  g.save();g.font='30px "Jersey 10",monospace';const tw=Math.ceil(g.measureText(txt).width),bw=tw+24,bh=36;let x=Math.round(ux+66),y=FOOT-150;if(x+bw>W-6)x=Math.max(6,W-6-bw);
@@ -404,7 +412,7 @@ let SCL=1;const ZM=()=>parseFloat(getComputedStyle(document.documentElement).zoo
 // never re-scales when the keyboard opens or closes (the bottom just goes behind the keyboard for a moment)
 let PB=0,HDR=0,VW0=0,VH0=0;
 function size(){if(!cv)return;if(innerWidth!==VW0){VW0=innerWidth;VH0=innerHeight}else VH0=Math.max(VH0,innerHeight);const Z=ZM(),A=Math.max(200,Math.round(VH0/Z));cv.style.top='0px';cv.style.height=A+'px';
- let pb=0,st=0;try{const c=document.querySelector('#screen .card:not(.result-screen)');if(c)pb=c.getBoundingClientRect().bottom/Z;st=(document.getElementById('screen')||document.body).getBoundingClientRect().top/Z}catch{}
+ let pb=0,st=0;try{const c=document.querySelector('#screen .card:not(.result-screen)');if(c){const m=c.querySelector('#msg');pb=(c.getBoundingClientRect().bottom-(m?m.getBoundingClientRect().height:0))/Z}st=(document.getElementById('screen')||document.body).getBoundingClientRect().top/Z}catch{}
  if(pb>PB)PB=pb;const k=Math.max(.7,Math.min(2.4,A/400,cv.clientWidth/320,(A-PB-10)/170));SCL=k;   // one scale for both axes: never stretchedHDR=Math.max(0,st/k);
  const w=Math.max(320,Math.round(cv.clientWidth/k)),h=Math.max(400,Math.round(A/k));if(w===W&&h===H0)return;W=w;H0=h;OFFY=H0-400;cv.width=W;cv.height=H0;g=cv.getContext('2d');g.imageSmoothingEnabled=false;
  PX_PER_PT=Math.max(10,Math.min(22,W/40));window._oc=null;uni.x=sx(pts);cam=uni.x-W*.38}
