@@ -57,7 +57,8 @@ const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch{}};
 
 // ── answering: anticipation (crouch) → run with rising ticks → skid and land exactly on the mark ──
 let onLand=null;
-function answer(p,cb){if(run)finishRun();onLand=cb||null;qn++;gainShow=null;
+function answer(p,cb){if(run)finishRun();onLand=cb||null;qn++;gainShow=null;for(const m of p>=100?['joy','scream']:['joy','hurt'])for(const f of[0,1])spr(f,null,m);   // decode the landing faces before they're needed
+ 
  if(!p){uni.anim='trip';uni.t=0;sWrong();buzz([20,40,20]);setTimeout(()=>{const f=onLand;onLand=null;f&&f()},REDUCED?0:900);return}
  const from=pts,to=Math.min(500,pts+p),dur=REDUCED?1:1300+p*24;run={from,to,p,t:REDUCED?0:-320,dur,ticks:0,steps:0,marks:0,stage:stageAt(from)};pts=to;
  uni.anim='crouch';uni.t=0;if(p>=85)sWhoosh()}
@@ -73,14 +74,14 @@ function update(dt){
    const ns=Math.floor(uni.x/56);if(ns!==run.steps){run.steps=ns;sStep();dust(uni.x-14,2)}
    const mk=Math.floor(cur/25);if(mk>Math.floor(run.from/25)+run.marks){run.marks++;sBell(mk);buzz(8);pop(sx(mk*25))}
    const st=stageAt(cur);if(st!==run.stage){run.stage=st;newStage(st)}
-   if(k>=1){uni.anim='land';uni.t=0;uni.sq=.78;sLand(run.ticks);dust(uni.x+10,8);buzz(14);ctr=run.to;run=null;const f=onLand;onLand=null;f&&f()}}}
+   if(k>=1){uni.anim='land';uni.t=0;uni.sq=.78;if(run.p>=100&&!REDUCED){uni.anim='scream';shake=7;flash=.3;try{window.playSfx&&playSfx(100)}catch{}buzz([30,40,30,40,60])}sLand(run.ticks);dust(uni.x+10,8);buzz(14);ctr=run.to;run=null;const f=onLand;onLand=null;f&&f()}}}
  // springs: squash back to 1, camera follows with a little lag
  uni.sq+=(1-uni.sq)*Math.min(1,dt*.012);uni.t+=dt;
  const tgt=legend?uni.x-W*.22:uni.x-W*.38;cam+=(tgt-cam)*Math.min(1,dt*.0045);
  ctrShown+=(ctr-ctrShown)*Math.min(1,dt*.02);if(Math.abs(ctr-ctrShown)<.5)ctrShown=ctr;
  for(const q of parts){q.t+=dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=q.gr*dt}parts=parts.filter(q=>q.t<q.life);
  if(legend)legend.t+=dt;if(gainShow&&!run)gainShow.t+=dt;if(banner)banner.t+=dt;if(banner&&banner.t>2600)banner=null;shake*=.88;flash*=.9;
- if(uni.anim==='trip'&&uni.t>1100)uni.anim='idle'}
+ if(uni.anim==='trip'&&uni.t>1100)uni.anim='idle';if(uni.anim==='scream'&&uni.t>2400){uni.anim='land';uni.t=700}}
 function newStage(i){if(i===7){legend={t:0};sLegend();buzz([20,80,40]);return}
  // the banner goes just under the question panel, in the sky over the stadium; no room there (a tall panel on desktop): no banner, the panel already says it
  banner={i,t:0};shake=6;flash=.5;sStage();buzz([15,30,15]);
@@ -124,6 +125,12 @@ function foreground(i,x0,x1){const par=1.35,o=cam*(par-1);g.save();g.beginPath()
   else if(i===3||i===4||i===5){if(k%2){R(fx,H-30,24,18,D);R(fx+24,H-27,15,9,D);R(fx+3,H-12,3,12,D);R(fx+18,H-12,3,12,D)}else{R(fx,H-24,18,24,D);R(fx+3,H-33,12,9,D);R(fx+15,H-27,12,6,D)}}   // TV camera, a photographer
   else if(i===6){R(fx,H-42,3,42,D);R(fx-3,H-45,9,3,D);R(fx+3,H-36,100,3,'rgba(60,8,16,.92)');R(fx+40,H-24,18,24,D);R(fx+43,H-33,12,9,D)}}                // rope posts and guests
  g.restore()}
+// ordered-dither mask for the sky blend: full strength (50%) at the boundary, nothing BL px away, and nothing below
+// the top of the stands (fading out over the 36 px above it); cells of 3 px like the rest of the art
+const SKYCUT=126,BAYER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];let _mk=null;
+function ditherMask(BL){const hgt=OFFY+SKYCUT;if(_mk&&_mk.width===BL&&_mk.height===hgt)return _mk;const c=document.createElement('canvas');c.width=BL;c.height=hgt;const x=c.getContext('2d');x.fillStyle='#000';
+ for(let cx=0;cx<BL;cx+=3){const t=cx/BL,e=t*t*(3-2*t),ax=.5*(1-e);for(let cy=0;cy<hgt;cy+=3){const wy=cy-OFFY,ay=wy<SKYCUT-36?1:Math.max(0,(SKYCUT-wy)/36);
+  if(ax*ay>(BAYER[((cy/3)%4)*4+(cx/3)%4]+.5)/16)x.fillRect(cx,cy,3,3)}}return _mk=c}
 function draw(){
  const sh=shake>.3?(Math.random()-.5)*shake:0;g.save();g.translate(Math.round(sh),Math.round(sh*.6)+OFFY);
  const zoom=legend?1+.06*Math.min(1,legend.t/2500):1;if(zoom!==1){g.translate(W/2,FOOT);g.scale(zoom,zoom);g.translate(-W/2,-FOOT)}
@@ -134,8 +141,12 @@ function draw(){
  const paint=(ctx,i,c0,c1)=>{const[g0,g1]=rng(i),keep=g;g=ctx;ctx.save();ctx.beginPath();ctx.rect(c0,-OFFY,c1-c0,H+OFFY);ctx.clip();ctx.fillStyle=STOP[i];ctx.fillRect(c0,-OFFY,c1-c0,OFFY+2);farScene(i,g0-BL,g1+BL);pitch(i,c0,c1);ctx.restore();g=keep};
  for(let i=0;i<STAGES.length;i++){const[g0,g1]=rng(i);if(g1<-BL||g0>W+BL)continue;paint(g,i,g0,g1)}
  for(let i=1;i<STAGES.length;i++){const b=rng(i)[0];if(b<-BL||b>W+BL)continue;
-  for(const[k,c0,c1,a0,a1]of[[i-1,b,b+BL,.5,0],[i,b-BL,b,0,.5]])   /* half and half at the boundary, each fading out over BL */{oc.clearRect(0,-OFFY,W,H0);paint(oc,k,c0,c1);const gr=oc.createLinearGradient(c0,0,c1,0);for(let q=0;q<=8;q++){const t=q/8,e=t*t*(3-2*t);gr.addColorStop(t,`rgba(0,0,0,${a0+(a1-a0)*e})`)}
-   oc.globalCompositeOperation='destination-in';oc.fillStyle=gr;oc.fillRect(c0,-OFFY,c1-c0,H0);oc.globalCompositeOperation='source-over';g.drawImage(OC,0,-OFFY)}}
+  // only the sky and skyline blend (pixel-dithered, half and half at the boundary); stands, boards and pitch cut cleanly at the stage post
+  const bb=Math.round(b),M=ditherMask(BL);
+  for(const[k,c0,c1,flip]of[[i-1,bb,bb+BL,0],[i,bb-BL,bb,1]]){oc.clearRect(0,-OFFY,W,H0);paint(oc,k,c0,c1);
+   oc.globalCompositeOperation='destination-in';if(flip){oc.save();oc.translate(c1,0);oc.scale(-1,1);oc.drawImage(M,0,-OFFY);oc.restore()}else oc.drawImage(M,c0,-OFFY);
+   oc.globalCompositeOperation='source-over';g.drawImage(OC,0,-OFFY)}
+  R(bb-3,SKYCUT-48,6,GROUND-SKYCUT+48,'#100c18');R(bb-3,SKYCUT-48,6,3,'#2a2236')}
  // rain on the Sunday-league morning
  {const s0=sx(STAGES[0][0])-cam-BL,s1=sx(STAGES[1][0])-cam;if(s1>0&&s0<W){const T=performance.now();for(let k=0;k<70;k++){const x=((hsh(k)*W*1.6+T*.06)%(W*1.6))-W*.3+s0*0,y=((hsh(k+90)*H+T*.35)%H);if(x>s0&&x<s1)R(x,y,3,9,'rgba(200,210,225,.35)')}}}
  // the bronze statue outside the ground, part of the legend scene
@@ -151,14 +162,15 @@ function draw(){
  }
  if(!ART){
  // the unicorn: shadow on the grass, the stage's light on its coat, a faint reflection on the gala floor
- const stg=stageAt(uni.x/PX_PER_PT),running=uni.anim==='run',f=running?Math.floor(uni.t/160)%2:(uni.anim==='land'&&uni.t<200?1:0),mood=uni.anim==='trip'?'hurt':uni.anim==='land'&&uni.t<700?'joy':'happy';
+ const stg=stageAt(uni.x/PX_PER_PT),running=uni.anim==='run',f=running?Math.floor(uni.t/160)%2:uni.anim==='scream'?Math.floor(uni.t/90)%2:(uni.anim==='land'&&uni.t<200?1:0),mood=uni.anim==='scream'?'scream':uni.anim==='trip'?'hurt':uni.anim==='land'&&uni.t<700?'joy':'happy';
  const raw=spr(f,null,mood),im=lit(raw,stg,f+mood),ux=uni.x-cam,bob=running?Math.abs(Math.sin(uni.t/160*Math.PI))*-3:0;
  {const sw=34+bob*2;for(let d=-sw;d<=sw;d+=3){const hh=Math.round(Math.sqrt(Math.max(0,1-(d/sw)**2))*3)*3;if(hh)R(ux+d-6,FOOT-hh/2,3,hh,'rgba(0,0,0,.28)')}}
  if(stg===6&&im){g.save();g.globalAlpha=.16;g.translate(Math.round(ux),FOOT);g.scale(2-uni.sq,-uni.sq);g.drawImage(im,-54,-90,108,90);g.restore()}
  g.save();g.translate(Math.round(ux),FOOT+bob);
  if(uni.anim==='trip'){const k=Math.min(1,uni.t/250);g.rotate(-.35*k*(uni.t<900?1:Math.max(0,1-(uni.t-900)/200)))}
+ if(uni.anim==='scream'){const k=uni.t,sc=k<250?1+.35*Math.ceil(k/250*3)/3:1.35;g.translate(k<1350?(Math.floor(k/90)%2?3:-3):0,0);g.scale(sc,sc)}   // the scream: bigger in three steps, then shaking
  g.scale(2-uni.sq,uni.sq);if(im)g.drawImage(im,-54,-90,108,90);g.restore();
- gain(ux);
+ gain(ux);if(uni.anim==='scream')screamBubble(ux);
  if(uni.anim==='trip'&&uni.t<1000)for(let k=0;k<3;k++){const a=uni.t/150+k*2.1;R(ux+Math.cos(a)*22-2,FOOT-96+Math.sin(a)*6,6,6,'#d9b45a')}
  }
  for(const q of parts){g.globalAlpha=Math.max(0,1-q.t/q.life);R(q.x-cam,q.y,q.s,q.s,q.c)}g.globalAlpha=1;
@@ -185,6 +197,12 @@ function draw(){
  if(HDR>4){const sg=g.createLinearGradient(0,0,0,HDR*1.3);sg.addColorStop(0,'rgba(11,8,18,.62)');sg.addColorStop(1,'rgba(11,8,18,0)');g.fillStyle=sg;g.fillRect(0,0,W,HDR*1.3)}
  if(flash>.02){g.fillStyle=`rgba(255,255,255,${flash*.5})`;g.fillRect(0,0,W,H0)}
 }
+// the AAAAAH! bubble beside its open mouth (pops in, holds, then goes)
+function screamBubble(ux){const t=uni.t;if(t<150||t>2250)return;const txt=(typeof L==='function'?L('AAAAAH!','¡AAAAAH!','AAAAAH!'):'AAAAAH!');
+ g.save();g.font='30px "Jersey 10",monospace';const tw=Math.ceil(g.measureText(txt).width),bw=tw+24,bh=36;let x=Math.round(ux+66),y=FOOT-150;if(x+bw>W-6)x=Math.max(6,W-6-bw);
+ const k=Math.min(1,(t-150)/150),s=t>2100?Math.max(0,1-(t-2100)/150):Math.ceil(k*3)/3;g.translate(x,y+bh);g.scale(s,s);g.translate(0,-bh);
+ R(0,0,bw,bh,'#000');R(3,3,bw-6,bh-6,'#fff27a');R(6,bh,9,9,'#000');R(9,bh-3,3,9,'#fff27a');R(5,bh+6,3,3,'#000');
+ g.fillStyle='#1d1a2b';g.textAlign='left';g.textBaseline='alphabetic';g.fillText(txt,12,bh-9);g.restore()}
 // the points of this answer, climbing over the unicorn's head while it runs, with the tier it has reached so far
 let gainShow=null;const TIERX=[[100,'Screamer','#f2c230'],[85,'Bicycle kick','#ff8fc8'],[60,'Volley','#b48cff'],[30,'Header','#7dd8a8'],[10,'Tap-in','#cfd8e6']];
 function gain(ux){const a=run&&run.t>=0?{v:ctr-run.from,t:0}:gainShow;if(run&&run.t>=0)gainShow={v:run.to-run.from,t:0,end:true};if(!a)return;
@@ -382,16 +400,18 @@ let SCL=1;const ZM=()=>parseFloat(getComputedStyle(document.documentElement).zoo
 // the canvas fills the whole window (behind the header too); its scale is chosen so the unicorn and the
 // counter above its head always stand below the question panel, whatever the panel's height (PB: the lowest
 // the panel has reached this game, so the scene doesn't jump in scale between the question and the answer)
-let PB=0,HDR=0;
-function size(){if(!cv)return;const Z=ZM(),A=Math.max(200,Math.round(innerHeight/Z));cv.style.top='0px';cv.style.height=A+'px';
- let pb=0,st=0;try{const c=document.querySelector('#screen .card');if(c)pb=c.getBoundingClientRect().bottom/Z;st=(document.getElementById('screen')||document.body).getBoundingClientRect().top/Z}catch{}
+// the phone keyboard shrinks the window while you type: keep the tallest height seen at this width, so the scene
+// never re-scales when the keyboard opens or closes (the bottom just goes behind the keyboard for a moment)
+let PB=0,HDR=0,VW0=0,VH0=0;
+function size(){if(!cv)return;if(innerWidth!==VW0){VW0=innerWidth;VH0=innerHeight}else VH0=Math.max(VH0,innerHeight);const Z=ZM(),A=Math.max(200,Math.round(VH0/Z));cv.style.top='0px';cv.style.height=A+'px';
+ let pb=0,st=0;try{const c=document.querySelector('#screen .card:not(.result-screen)');if(c)pb=c.getBoundingClientRect().bottom/Z;st=(document.getElementById('screen')||document.body).getBoundingClientRect().top/Z}catch{}
  if(pb>PB)PB=pb;const k=Math.max(.7,Math.min(2.4,A/400,(A-PB-10)/170));SCL=k;HDR=Math.max(0,st/k);
  const w=Math.max(320,Math.round(cv.clientWidth/k)),h=Math.max(400,Math.round(A/k));if(w===W&&h===H0)return;W=w;H0=h;OFFY=H0-400;cv.width=W;cv.height=H0;g=cv.getContext('2d');g.imageSmoothingEnabled=false;
  PX_PER_PT=Math.max(10,Math.min(22,W/40));window._oc=null;uni.x=sx(pts);cam=uni.x-W*.38}
 // while nothing is running the scene still breathes (flags, smoke, flashes) but at half rate, to spare older phones
 let fr=0,szc=0;function loop(now){const dt=Math.min(50,now-last);last=now;if(!run&&++szc%30===0)size();update(dt);const idle=!run&&!banner&&!legend&&!parts.length&&uni.anim==='idle';if(!idle||(fr++&1)){draw();if(legend)drawLegend()}raf=on?requestAnimationFrame(loop):0}
 function mount(){if(cv)return;cv=document.createElement('canvas');cv.id='uc-scene';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);
- g=cv.getContext('2d');addEventListener('resize',()=>on&&size());cv.addEventListener('pointerdown',()=>finishRun());document.addEventListener('pointerdown',e=>{if(run&&!e.target.closest('button,a,input,dialog'))finishRun()},true)}
+ g=cv.getContext('2d');addEventListener('resize',()=>on&&!run&&size());cv.addEventListener('pointerdown',()=>finishRun());document.addEventListener('pointerdown',e=>{if(run&&!e.target.closest('button,a,input,dialog'))finishRun()},true)}
 window.UCScene={
  // show or hide the scene (Daily 5 questions and answers only)
  show(v){mount();if(v===on)return;on=v;document.body.classList.toggle('scene-on',v);if(v){PB=0;size();last=performance.now();if(!raf)raf=requestAnimationFrame(loop)}},

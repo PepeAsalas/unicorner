@@ -2144,23 +2144,28 @@ html body #screen .result-screen .rsA #dist{background:#fbf6e8!important;color:#
 body.scene-on #uc-scene{display:block}
 body.scene-on .wrap{position:relative;z-index:1}
 body.scene-on #screen::before,body.scene-on #screen::after{display:none!important}
-html body.scene-on #screen .card.card,html body.scene-on.playing #screen>.card.card,html body.scene-on.inf-mode #screen .card.card{background:rgba(11,8,18,.76)!important;border:3px solid rgba(11,8,18,.92)!important;box-shadow:0 0 0 1px rgba(255,255,255,.14),4px 4px 0 rgba(0,0,0,.35)!important}
+html body.scene-on #screen .card.card:not(.result-screen),html body.scene-on.playing #screen>.card.card,html body.scene-on.inf-mode #screen .card.card:not(.result-screen){background:rgba(11,8,18,.76)!important;border:3px solid rgba(11,8,18,.92)!important;box-shadow:0 0 0 1px rgba(255,255,255,.14),4px 4px 0 rgba(0,0,0,.35)!important}
 html body.scene-on #screen .card .answer-row{display:flex!important;flex-direction:row!important;gap:8px}
 html body.scene-on #screen .card .answer-row input{flex:1;min-width:0}
 html body.scene-on #screen .card .answer-row .submitbtn{width:auto!important;margin:0!important;padding-left:18px!important;padding-right:18px!important}
 body.scene-on #screen .card.rv{transition:opacity .3s ease,transform .3s cubic-bezier(.23,1,.32,1)}body.scene-on #screen .card.rv.scn-wait{opacity:0;transform:translateY(-10px);pointer-events:none}
-@media (min-width:760px){html body.scene-on #screen .card.card{max-width:620px;margin-left:auto;margin-right:auto}}
+@media (min-width:760px){html body.scene-on #screen .card.card:not(.result-screen){max-width:620px;margin-left:auto;margin-right:auto}}
 body.scene-on .card.rv #gauge,body.scene-on .card.rv .reveal-top .sprite,body.scene-on .card.rv .scream-bubble{display:none!important}
 /* compact panel while the scene plays, so the unicorn stands below it and nothing scrolls */
 html body.scene-on{overflow-x:hidden}
 #uc-scene{top:0}
-html body.scene-on #screen .card.card{padding:14px 18px!important}
+html body.scene-on #screen .card.card:not(.result-screen){padding:14px 18px!important}
 html body.scene-on #screen .card.card .prompt{font-size:clamp(21px,2.1vw,28px)!important;line-height:1.12!important;margin:8px 0 8px!important}
 html body.scene-on #screen .card.card .q-sub{font-size:14px!important;line-height:1.35!important;padding:6px 10px!important;margin:0 0 8px!important}
 html body.scene-on #screen .card.card .timer{margin:6px 0!important}
 html body.scene-on #screen .card.card .skiprow{margin-top:4px!important}
 html body.scene-on #screen .card.rv .rlv{display:none!important}
-@media (min-width:760px){html body.scene-on #screen .card.card{max-width:560px}}
+/* the end: the results slide up over the last scene, which dims a little behind them */
+#uc-scene{transition:filter .6s ease}body.scene-on.results-view #uc-scene{filter:saturate(.7) brightness(.62)}
+body.scene-on.results-view #screen .rs-frame{animation:rs-over .6s cubic-bezier(.23,1,.32,1) both}
+@keyframes rs-over{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){body.scene-on.results-view #screen .rs-frame{animation:none}}
+@media (min-width:760px){html body.scene-on #screen .card.card:not(.result-screen){max-width:560px}}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9034426912596924" crossorigin="anonymous"></script>
 <style id="horacio-games">/* Horacio's games: Rosco + Millions in one panel beside the daily game; Horacio stands in the left strip */
 .hg{background:#fbf6e8;color:#1d1a2b;border:3px solid #1d1a2b;box-shadow:0 4px 0 #1d1a2b;min-width:0;display:flex;flex-direction:column}
@@ -2928,7 +2933,7 @@ let INF_SUB=null;
 async function infSub(force){if(!window.ucSignedIn?.())return{active:false,signed:false};if(INF_SUB&&!force)return INF_SUB;
  try{const r=await window.ucRpc('infinity_status');INF_SUB={...(r||{}),signed:true}}catch{return{active:false,signed:true,err:true}}
  try{INF_SUB.active?localStorage.setItem('uc-inf-sub','1'):localStorage.removeItem('uc-inf-sub')}catch{}window.infMemberCls?.();return INF_SUB}
-async function startInfinity(o={}){if(INF)return;INF={Q,qi,score,results};document.body.classList.add('inf-mode');document.body.classList.remove('landing');window.scrollTo({top:0});
+async function startInfinity(o={}){if(INF)return;window.UCScene&&UCScene.show(false);INF={Q,qi,score,results};document.body.classList.add('inf-mode');document.body.classList.remove('landing');window.scrollTo({top:0});
  swap(`<div class="card inf-load"><div class="inf-big">∞</div><p>${L('Opening the Archive…','Abriendo el Archivo…',"Abrindo o Arquivo…")}</p></div>`);
  const sub=await infSub(o.fresh);if(sub.active)return infEndless();if(o.buy)return infBuy();if(o.wall)return infWall(false);
  // freemium: the Archive itself opens first; pick any game's free taste from there. Each taste ends at the paywall,
@@ -2949,7 +2954,7 @@ const gameHref=(g,d)=>`${PT?'/pt/':ES?'/es/':'/'}${INF_ARCH[g].page}?day=${d}`;
 async function infTaste5(){if(infDone())return infHub();swap(`<div class="card inf-load"><div class="inf-big">∞</div><p>${L('Loading…','Cargando…',"Carregando…")}</p></div>`);
  let qs=[];try{qs=(await infPool()).slice(0,5)}catch{}if(qs.length<5)qs=INF_SET.map((b,i)=>toGame({...b,_id:'inf-'+i}));
  Q=qs;qi=0;score=0;results=[];lvlLast=-1;setMeter();track('archive_taster',{step:'q5'});ask()}
-function infHub(o={}){document.body.classList.remove('playing');window.scrollTo({top:0});const steps=tasteSteps(),next=steps.find(x=>!x.done),price=INF_PAY.price;
+function infHub(o={}){window.UCScene&&UCScene.show(false);document.body.classList.remove('playing');window.scrollTo({top:0});const steps=tasteSteps(),next=steps.find(x=>!x.done),price=INF_PAY.price;
  const go=next?(next.k==='q5'?`<button type="button" class="cta" id="ih-next">${L('Play 5 free questions','Jugar 5 preguntas gratis',"Jogar 5 perguntas grátis")} ▶</button>`
    :`<a class="cta" id="ih-next" href="${gameHref(next.k,freeDay(next.k))}" data-free="${next.k}" data-d="${freeDay(next.k)}">${tastePlay(next.k)} ▶</a>`)
    :`<button type="button" class="cta ip-buy" id="ih-unlock">${L(`Unlock the whole Archive for ${price}`,`Desbloquea todo el Archivo por ${price}`,`Desbloqueie o Arquivo inteiro por ${price}`)}</button>`;
@@ -3011,7 +3016,7 @@ function strengthsHTML(){const s=infStats(),all=Object.entries(s),tot=all.reduce
   <p class="ib-best">${L('You know','Dominas',"Você conhece")} <b>${catL(best[0])}</b> ${L('best','sobre todo',"melhor")}${worst&&worst[1]<best[1]?`. ${L('Weak spot','Punto débil',"Ponto fraco")}: <b>${catL(worst[0])}</b>`:''}.</p>
   <div class="ib-bars">${rows.slice(0,6).map(([c,a,n],i)=>`<div class="ib-bar"><span>${catL(c)}</span><span class="ib-track"><i style="--w:${Math.min(1,a/100)};background:${TIER_COLS[a>=85?3:a>=60?2:a>=30?1:0]};animation-delay:${200+i*60}ms"></i></span><b>${a}</b></div>`).join('')}</div>
   <span class="ib-note">${L('Average points per answer','Puntos medios por respuesta',"Média de pontos por resposta")}</span></div>`}
-function infBatch(){document.body.classList.remove('playing');const b=Math.floor(qi/5),from=b*5,rs=results.slice(from,qi+1).filter(Boolean),bs=rs.reduce((t,r)=>t+r.pts,0),avg=Math.round(bs/Math.max(1,rs.length)),[vt,vc]=verdict(avg);
+function infBatch(){window.UCScene&&UCScene.show(false);document.body.classList.remove('playing');const b=Math.floor(qi/5),from=b*5,rs=results.slice(from,qi+1).filter(Boolean),bs=rs.reduce((t,r)=>t+r.pts,0),avg=Math.round(bs/Math.max(1,rs.length)),[vt,vc]=verdict(avg);
  track('infinity_batch',{batch:b+1,score:bs});
  swap(`<div class="card inf-batch"><span class="ib-eye">${L('BATCH','TANDA',"RODADA")} ${b+1} · ${L('QUESTIONS','PREGUNTAS',"PERGUNTAS")} ${from+1}–${qi+1}</span>
   <div class="ib-top"><div><b class="ib-score" id="ib-sc">0</b><span>${L('points this batch','puntos en esta tanda',"pontos nesta rodada")}</span></div><span class="ib-verdict" style="--vc:${vc}">${vt}</span></div>
@@ -3020,7 +3025,7 @@ function infBatch(){document.body.classList.remove('playing');const b=Math.floor
   ${strengthsHTML()}
   <button type="button" class="cta" id="ib-next">${L('Next batch','Siguiente tanda',"Próxima rodada")} ▸</button>
   <button type="button" class="ib-end" data-inf-exit>${L('End run','Terminar partida',"Encerrar partida")}</button></div>`,()=>{countUp(document.getElementById('ib-sc'),bs,700,'');document.getElementById('ib-next').onclick=()=>{qi++;playSfx('whoosh');ask(true)}})}
-function infSummary(){document.body.classList.remove('playing');const rs=results.filter(Boolean),n=rs.length,avg=Math.round(score/Math.max(1,n)),best=[...rs].sort((a,b)=>b.pts-a.pts)[0],hits=rs.filter(r=>r.ans).length,[vt,vc]=verdict(avg);
+function infSummary(){window.UCScene&&UCScene.show(false);document.body.classList.remove('playing');const rs=results.filter(Boolean),n=rs.length,avg=Math.round(score/Math.max(1,n)),best=[...rs].sort((a,b)=>b.pts-a.pts)[0],hits=rs.filter(r=>r.ans).length,[vt,vc]=verdict(avg);
  track('infinity_run_end',{score,questions:n});
  swap(`<div class="card inf-batch inf-sum"><span class="ib-eye">${L('RUN OVER','FIN DE LA PARTIDA',"FIM DE PARTIDA")}</span>
   <div class="ib-top"><div><b class="ib-score" id="ib-sc">0</b><span>${L('points in','puntos en',"pontos em")} ${n} ${L('questions','preguntas',"perguntas")}</span></div><span class="ib-verdict" style="--vc:${vc}">${vt}</span></div>
@@ -3080,7 +3085,7 @@ async function infBuy(){const msg=document.getElementById('inf-msg');if(IN_APP)r
  const uid=await window.ucUserId?.();if(!uid||!INF_PAY.link){if(msg)msg.textContent=L('Something went wrong. Sign out and in again, then try once more.','Algo ha fallado. Cierra sesión, vuelve a entrar e inténtalo otra vez.',"Algo deu errado. Saia e entre de novo, depois tente mais uma vez.");else infWall(true);return}
  const monthly=INF_PAY.monthly&&infPlan==='month';track('infinity_checkout',{plan:monthly?'month':'once'});const u=new URL(monthly?INF_PAY.monthly:INF_PAY.link);u.searchParams.set('client_reference_id',uid);const em=window.ucSignedEmail?.();if(em)u.searchParams.set('prefilled_email',em);location.href=u.toString()}
 // back from Stripe: the webhook usually lands within seconds, so check a few times before opening the door
-async function infPaid(){if(INF)return;INF={Q,qi,score,results};document.body.classList.add('inf-mode');document.body.classList.remove('landing');window.scrollTo({top:0});
+async function infPaid(){if(INF)return;window.UCScene&&UCScene.show(false);INF={Q,qi,score,results};document.body.classList.add('inf-mode');document.body.classList.remove('landing');window.scrollTo({top:0});
  if(!window.ucSignedIn?.()){track('infinity_paid_guest',{});return swap(`<div class="card inf-wall"><div class="inf-big">∞</div><h2>${L('Payment received!','¡Pago recibido!',"Pagamento recebido!")}</h2><p>${L('Last step: sign in with the <b>same email you used to pay</b>. The Archive unlocks right away, on every device.','Último paso: inicia sesión con el <b>mismo email con el que pagaste</b>. El Archivo se desbloquea al momento, en todos tus dispositivos.',"Último passo: entre com o <b>mesmo email que você usou para pagar</b>. O Arquivo é liberado na hora, em todos os seus aparelhos.")}</p>
   <button type="button" class="cta" id="inf-claim">${L('Sign in to unlock','Iniciar sesión y desbloquear',"Entrar e desbloquear")}</button><div class="row"><button type="button" class="ghost" data-inf-exit>${L('Back to home','Volver al inicio',"Voltar ao início")}</button></div></div>`,()=>{document.getElementById('inf-claim').onclick=()=>{track('infinity_claim_signin',{});INF=null;document.body.classList.remove('inf-mode');window.ucInfLogin?.()}})}
  swap(`<div class="card inf-load"><div class="inf-big">∞</div><p>${L('Unlocking the Archive…','Desbloqueando el Archivo…',"Desbloqueando o Arquivo…")}</p></div>`);
@@ -3106,7 +3111,7 @@ function infEnd(){if(INF&&INF.endless){track('infinity_all_done',{score});docume
  try{localStorage.setItem(infKey(),String(score))}catch{}track('infinity_finish',{score});
  swap(`<div class="card inf-load"><div class="inf-big">∞</div><p>${L('Nice! Opening the Archive…','¡Bien! Abriendo el Archivo…',"Boa! Abrindo o Arquivo…")}</p></div>`,()=>setTimeout(()=>infWall(false),900))}
 const infCta=()=>infPlan==='month'&&INF_PAY.monthly?L(`Start monthly · ${INF_PAY.priceM}`,`Empezar al mes · ${INF_PAY.priceM}`,`Começar mensal · ${INF_PAY.priceM}`):L(`Unlock forever · ${INF_PAY.price}`,`Desbloquear para siempre · ${INF_PAY.price}`,`Desbloquear pra sempre · ${INF_PAY.price}`);
-function infWall(again){document.body.classList.remove('playing');const signed=!!window.ucSignedIn?.(),ready=!!INF_PAY.link,k=KITS.find(x=>x.id==='shadow');
+function infWall(again){window.UCScene&&UCScene.show(false);document.body.classList.remove('playing');const signed=!!window.ucSignedIn?.(),ready=!!INF_PAY.link,k=KITS.find(x=>x.id==='shadow');
  swap(`<div class="card inf-wall inf-pay"><div class="ip-hero"><i class="ip-uni" style="background-image:${spriteDraw('wow',0,false,k).replace(/"/g,"'")}"></i><span class="ip-orbit" aria-hidden="true">∞</span></div>
   <span class="ip-eye">${again?L("TODAY'S TASTE IS DONE",'YA HAS JUGADO LA PRUEBA DE HOY',"A AMOSTRA DE HOJE ACABOU"):L('THAT WAS YOUR TASTE OF THE ARCHIVE','ESA FUE TU PRUEBA DEL ARCHIVO',"ESSA FOI SUA AMOSTRA DO ARQUIVO")}${again||!score?'':` · ${L('YOUR RUN','TU PARTIDA',"SUA PARTIDA")} ${score}`}</span>
   <h2>${INF_PAY.paused?L('The Archive is coming','El Archivo llega pronto',"O Arquivo está chegando"):L('Unlock the whole Archive','Desbloquea todo el Archivo',"Desbloqueie o Arquivo inteiro")}</h2>
@@ -3331,7 +3336,7 @@ const n=nx;if(INF&&INF.endless&&(qi+1)%5===0&&qi+1<Q.length)n.textContent=L('See
 
 /* result screen social loop */
 function end(restored){
- document.body.classList.add('results-view');window.UCScene&&UCScene.show(false);
+ document.body.classList.add('results-view');if(window.UCScene){if(SCN()){UCScene.show(true);if(!UCScene.busy&&UCScene.at!==score)UCScene.place(score)}else UCScene.show(false)}   // the scene stays behind the results until you go home
  document.body.classList.remove('playing');
  if(!restored)track('game_finish',{score,question_count:Q.length,correct:results.filter(r=>r.ans).length,missed:results.filter(r=>!r.ans).length,screamers:results.filter(r=>r.pts===100).length,tiers:results.map(r=>r.pts),set_id:dailySetId()});
  fillReport();
