@@ -175,7 +175,45 @@ function drawLegend(){const t=legend.t,k=Math.min(1,t/600);
  const word='LEGEND';g.textAlign='center';for(let i=0;i<word.length;i++){const lt=t-1500-i*130;if(lt<0)continue;if(lt<20&&!legend['s'+i]){legend['s'+i]=1;noise(0,.12,{f:160,v:.25,type:'lowpass'});shake=3}
   const sc=lt<160?2.4-1.4*(lt/160):1;g.save();g.translate(W/2-110+i*44,104);g.scale(sc,sc);g.font='52px J,monospace';g.fillStyle='#0b0812';g.fillText(word[i],3,3);g.fillStyle='#ffd23f';g.fillText(word[i],0,0);g.restore()}
  if(t>2500){g.globalAlpha=Math.min(1,(t-2500)/500);g.font='18px V,monospace';g.fillStyle='#f6efd9';g.fillText('500 / 500 · A PERFECT CAREER',W/2,128);g.globalAlpha=1}}
+// ── hand-placed pixel art: the top-flight stadium. One unit = 3 screen px, a 16-colour palette, nothing random-looking:
+//    a cantilever roof with its truss, lit boxes, a crowd drawn as heads and shoulders (aisles, empty seats, scarves),
+//    LED boards that scroll, floodlight towers with a dithered glow. The crowd near the unicorn stands up as it passes. ──
+const TP={sky:['#1b1238','#26194a','#3a2460','#5c3070','#8a4a74'],dark:'#120e1c',stand:'#231d36',roof:'#3a3354',roofHi:'#6e6890',truss:'#4c4568',
+ red:'#c8473b',redD:'#8f2f2a',white:'#e8e0d0',yel:'#f2c230',skin:'#e0b48a',skin2:'#a8754f',hair:'#3a2418',seat:'#2a3a6a',box:'#ffd98a',led:'#0b0812',cyan:'#4fd7ff',lamp:'#fff6c0'};
+function U(ox,x,y,w,h,c){g.fillStyle=c;g.fillRect(Math.round(ox+x*3),y*3,w*3,h*3)}   // draw in units of 3 px
+const hsh=n=>{n=(n^61)^(n>>>16);n=n+(n<<3);n=n^(n>>>4);n=Math.imul(n,0x27d4eb2d);n=n^(n>>>15);return(n>>>0)/4294967296};
+function stadium(x0,x1){const w=Math.ceil((x1-x0)/3)+2,T=performance.now();
+ // sky in bands with a dithered seam between them (no smooth gradient)
+ const bands=[[0,26],[26,40],[40,50],[50,58],[58,100]];bands.forEach(([a,b],k)=>{U(x0,0,a,w,b-a,TP.sky[k]);if(k)for(let x=0;x<w;x++)if(x%2===0)U(x0,x,a,1,1,TP.sky[k-1])});
+ for(let k=0;k<14;k++){const x=Math.floor(hsh(k+3)*w),y=2+Math.floor(hsh(k+40)*30);U(x0,x,y,1,1,k%4?'#8a7ab0':'#f6efd9')}
+ // floodlight towers every 70 units, standing above the roof: lattice mast, a bank of lamps, a dithered glow
+ for(let fx=24;fx<w-6;fx+=70){for(let y=26;y<44;y++){U(x0,fx,y,1,1,TP.truss);U(x0,fx+2,y,1,1,TP.truss);if(y%3===0)U(x0,fx+1,y,1,1,TP.truss)}
+  U(x0,fx-3,20,9,6,TP.truss);for(let r=0;r<2;r++)for(let c=0;c<4;c++)U(x0,fx-2+c*2,21+r*2,1,1,TP.lamp);
+  for(let rr=6;rr<15;rr+=3)for(let a=0;a<36;a++){const ang=a/36*Math.PI*2,gx=Math.round(fx+1+Math.cos(ang)*rr),gy=Math.round(23+Math.sin(ang)*rr*.6);if((gx+gy)%2===0&&gy<44&&gy>19)U(x0,gx,gy,1,1,'rgba(255,246,192,'+(0.3-rr*0.016)+')')}}
+ // the stand: back wall with lit boxes, roof on top
+ const L=2,Rr=w-2;U(x0,L,52,Rr-L,10,TP.dark);for(let x=L+3;x<Rr-3;x+=6)U(x0,x,56,3,2,hsh(x)>.25?TP.box:'#5a4a30');
+ U(x0,L-4,44,Rr-L+8,3,TP.roof);U(x0,L-4,44,Rr-L+8,1,TP.roofHi);U(x0,L-2,47,Rr-L+4,3,TP.dark);
+ for(let x=L-2;x<Rr+2;x++)U(x0,x,47+((x>>1)%2?1:0),1,1,TP.truss);
+ for(let x=L+20;x<Rr;x+=40)U(x0,x,47,1,15,TP.truss);
+ // the crowd: clear little people (head over shirt, a gap between them), mostly home red, an away pocket in white,
+ // aisles every 32 units, the odd empty seat; the ones near the unicorn jump up with an arm in the air
+ for(let row=0;row<5;row++){const y=62+row*5;U(x0,L,y,Rr-L,5,TP.stand);U(x0,L,y+4,Rr-L,1,TP.dark);
+  for(let x=L+1+(row%2)*2;x<Rr-3;x+=4){const xi=x-L;if(xi%32<3)continue;const h=hsh(x*31+row*977);
+   if(h<.06){U(x0,x,y+2,3,2,TP.seat);continue}
+   const away=Math.floor(xi/32)%5===3,shirt=away?(h<.8?TP.white:TP.redD):(h<.86?TP.red:h<.95?TP.white:TP.yel),skin=hsh(x*7+row)<.72?TP.skin:TP.skin2;
+   const d=Math.abs((uni.x-x0)/3-x),up=d<12?1:0,yy=y-up;
+   U(x0,x,yy+2,3,2,shirt);U(x0,x+0.5,yy,2,2,skin);if(hsh(x+row*5)<.55)U(x0,x+0.5,yy,2,1,TP.hair);
+   if(up&&h>.45)U(x0,x+3,yy-1,1,2,skin)}}
+ for(let a=L+1;a<Rr;a+=32)U(x0,a,62,2,25,TP.roof);                                                    // the aisles
+ // front wall and the LED boards: "UNICORNER" in a 3x5 pixel font, scrolling
+ U(x0,L-4,87,Rr-L+8,3,TP.roof);U(x0,0,90,w,8,TP.led);
+ const F={U:'101101101101111',N:'111101101101101',I:'111010010010111',C:'111100100100111',O:'111101101101111',R:'110101110101101',E:'111100110100111',' ':'000000000000000','·':'000000010000000'};
+ const msg='UNICORNER · ',cw=4,len=msg.length*cw,off=Math.floor(performance.now()/90)%len;
+ for(let x=0;x<w;x++){const p=(x+off)%len,ch=msg[Math.floor(p/cw)],cx=p%cw;if(cx>2)continue;const bits=F[ch]||F[' '];
+  for(let r=0;r<5;r++)if(bits[r*3+cx]==='1')U(x0,x,91+r,1,1,(Math.floor((x+off)/len)%2)?TP.yel:TP.cyan)}
+ U(x0,0,98,w,2,TP.dark)}
 function farScene(i,x0,x1){const w=x1-x0,base=GROUND,c=SKY[i][2];
+ if(i===3&&window.HAND!==false)return stadium(x0,x1);
  if(i===0){for(let k=0;k*60<w;k++){const x=x0+k*60+rnd(k)*20;R(x,base-70,8,70,'#5a3a22');R(x-22,base-110,52,48,c);R(x-14,base-126,36,20,c)}R(x0+w*.5,base-30,10,30,'#ffffff');R(x0+w*.5+40,base-30,10,30,'#ffffff')}            // trees, jumpers-for-posts
  else if(i===1){for(let k=0;k*70<w;k++){const x=x0+k*70;R(x,base-54,56,54,'#8a7a6a');R(x-4,base-66,64,14,'#6a4a3a');R(x+20,base-38,12,16,'#3a3040')}R(x0+40,base-26,40,26,'#ffffff');R(x0+46,base-22,28,10,'#d12a2a')}  // houses, burger van
  else if(i===2){R(x0+20,base-60,w-40,60,'#4a4060');for(let k=0;k*12<w-60;k++)R(x0+30+k*12,base-52+(k%2)*4,6,6,['#d12a2a','#f6efd9','#1a2a6a'][k%3]);for(const fx of[x0+10,x1-20]){R(fx,base-150,6,150,'#2a2440');R(fx-12,base-162,30,12,'#fff6c0')}}
