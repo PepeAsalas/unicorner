@@ -28,7 +28,6 @@
 <meta name="twitter:description" content="Horacio tiene una regla secreta en la puerta del club más exclusivo del fútbol. Nombra futbolistas, mira quién entra y demuestra la regla en la puerta. Gratis cada día.">
 <meta name="twitter:image" content="https://unicornergame.lol/og-inout-es.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Dentro o Fuera","url":"https://unicornergame.lol/es/inout.html","description":"Horacio tiene una regla secreta en la puerta del club más exclusivo del fútbol. Nombra futbolistas, mira quién entra y demuestra la regla en la puerta. Gratis cada día.","inLanguage":"es","genre":["Trivia","Quiz","Sports"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","isAccessibleForFree":true,"image":"https://unicornergame.lol/og-inout-es.jpg","publisher":{"@id":"https://unicornergame.lol/#org"},"isPartOf":{"@id":"https://unicornergame.lol/#website"},"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Unicorner","item":"https://unicornergame.lol/es/"},{"@type":"ListItem","position":2,"name":"Dentro o Fuera","item":"https://unicornergame.lol/es/inout.html"}]}]}</script><!--/seo-->
-<meta name="robots" content="noindex">
 <link rel="icon" href="/favicon-32.png" sizes="32x32">
 <link rel="preload" href="/fonts/jersey10.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
@@ -271,7 +270,7 @@ html,body{height:100%}body{background:#0b0a16;overflow:hidden}
 document.body.dataset.chatTop='9%';   // chat.js: on phones the CHAT tab sits up in the street, clear of the game
 const LANG=location.pathname.startsWith('/es/')?'es':location.pathname.startsWith('/pt/')?'pt':'en',ES=LANG==='es',PT=LANG==='pt';
 const L=(en,es,pt)=>PT?pt:ES?es:en,$=id=>document.getElementById(id),{norm,understand,byId}=InOut;
-const TODAY=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Amsterdam'}),FIRST='2026-12-21';   // the Archive starts five days before launch (26 Dec), so it has five nights on day one
+const TODAY=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Amsterdam'}),FIRST='2026-12-16';   // the Archive starts five days before launch (21 Dec), so it has five nights on day one
 const QS=new URLSearchParams(location.search),TEST=QS.get('test')==='1'&&/^\d{4}-\d{2}-\d{2}$/.test(QS.get('day')||'');
 // ?day= replays a past day (archive); ?day=…&test=1 opens any built day, future ones too, for testing (no leaderboard)
 const ARCH=(d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'')&&(TEST||d>=FIRST&&d<TODAY)?d:null)(QS.get('day')),DAY=ARCH||TODAY,KEY='uc-inout-'+(TEST?'test-':'')+DAY;

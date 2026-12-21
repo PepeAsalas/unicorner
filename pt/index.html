@@ -3060,12 +3060,12 @@ async function infEndless(){INF.endless=true;let qs=[];try{qs=await infPool()}ca
   document.querySelectorAll('.ih-day').forEach(a=>a.onclick=()=>track('infinity_archive_open',{game:a.dataset.g,day:a.dataset.d}))})}
 // ── archives: every past Rosco and Millions, newest first, with what you scored on the ones you've played ──
 // Horacio's Games: a grid of tiles (2 per row), from the In or Out launch. Add a game here; NEW shows for 14 days after `from`.
-const GRID_FROM='2026-12-26';
+const GRID_FROM='2026-12-21';
 const HG_GAMES=[
  {id:'rosco',page:'rosco.html',art:'/rosco/host/think.png',bg:'#1d4486',name:()=>'Rosco',sub:()=>`${L('No.','n.º',"Nº")} ${Math.max(1,Math.round((Date.parse(amsterdamDay())-Date.parse('2026-10-30'))/864e5)+1)} · ${L('24 letters','24 letras',"24 letras")}`},
  {id:'millon',page:'millon.html',art:'/rosco/host/happy-talk.png',bg:'#c8473b',name:()=>L('Millions','Millones',"Milhões"),sub:()=>L('Start with 1,000,000','Con 1.000.000 €',"Comece com 1.000.000")},
  {id:'stablehand',page:'stablehand.html',art:'/blackjack/art/horacio-deal.png',bg:'#2f9a62',name:()=>L('Stable Hand','Mano de Cuadra',"Stable Hand"),sub:()=>L('Football blackjack','Blackjack',"Vinte-e-um do futebol")},
- {id:'inout',page:'inout.html',art:'/inout/host/welcome.webp',bg:'#111834',from:'2026-12-26',name:()=>L('In or Out','Dentro o Fuera',"Dentro ou Fora"),sub:()=>L('Crack the secret rule','Descubre la regla secreta',"Descubra a regra secreta")},
+ {id:'inout',page:'inout.html',art:'/inout/host/welcome.webp',bg:'#111834',from:'2026-12-21',name:()=>L('In or Out','Dentro o Fuera',"Dentro ou Fora"),sub:()=>L('Crack the secret rule','Descubre la regla secreta',"Descubra a regra secreta")},
 ];
 function gamesGrid(){const d=amsterdamDay(),pre=PT?'/pt/':ES?'/es/':'/',add=(x,n)=>{const t=new Date(x+'T12:00:00Z');t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)};
  // Horacio's games as a list: pixel icon, name, today's line; a played game gets a tick and steps back
@@ -3080,7 +3080,7 @@ const INF_ARCH={rosco:{first:'2026-10-30',name:['Rosco archive','Archivo del Ros
   st:d=>{try{const k='millon-'+d+(d==='2026-11-03'?'-r1':'');let s=JSON.parse(localStorage.getItem(k));if(!s||!s.done)s=JSON.parse(localStorage.getItem(k+'-prev'));if(!s||!s.done)return null;const b=s.bank;return{done:1,t:b>=1e6?'1M':b>=1e3?Math.round(b/1e3)+'k':String(b)}}catch{return null}}},
  stablehand:{first:'2026-11-10',name:['Stable Hand archive','Archivo de Mano de Cuadra'],page:'stablehand.html',
   st:d=>{try{let S=JSON.parse(localStorage.getItem('uc-rb-'+d));if(!S||!S.done){const P=JSON.parse(localStorage.getItem('uc-rb-'+d+'-prev'));if(P&&P.done)S=P}if(!S||!(S.hand||[]).length)return null;const t=S.hand.reduce((a,c)=>a+(+c.p||0),0);return S.done?{done:1,t:S.t&&t>S.t?L('Bust','Te pasaste',"Estourou"):String(t)}:{t:L('Resume','Seguir',"Retomar")}}catch{return null}}},
- inout:{first:'2026-12-21',open:'2026-12-26',name:['In or Out archive','Archivo de Dentro o Fuera','Arquivo do Dentro ou Fora'],page:'inout.html',
+ inout:{first:'2026-12-16',open:'2026-12-21',name:['In or Out archive','Archivo de Dentro o Fuera','Arquivo do Dentro ou Fora'],page:'inout.html',
   st:d=>{try{let S=JSON.parse(localStorage.getItem('uc-inout-'+d));if(!S||!S.done){const P=JSON.parse(localStorage.getItem('uc-inout-'+d+'-prev'));if(P&&P.done)S=P}if(!S||!(S.tried||[]).length)return null;return S.done?{done:1,t:S.gaveUp?L('Gave up','Rendido',"Desistiu"):String(S.score)}:{t:L('Playing','Jugando',"Jogando")}}catch{return null}}}};
 function infArchive(g,member=true){const A=INF_ARCH[g],today=amsterdamDay(),days=[];if(A.open&&today<A.open)return'';for(const d=new Date(A.first+'T12:00:00Z');;d.setUTCDate(d.getUTCDate()+1)){const k=d.toISOString().slice(0,10);if(k>=today)break;days.push(k)}
  if(!days.length)return'';const fmtD=k=>new Date(k+'T12:00:00Z').toLocaleDateString(PT?'pt-BR':ES?'es-ES':'en-GB',{day:'numeric',month:'short',timeZone:'UTC'}).replace('.','');

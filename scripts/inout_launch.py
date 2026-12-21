@@ -1,4 +1,4 @@
-"""In or Out launch day (26 December 2026): open the game to search engines.
+"""In or Out launch day (21 December 2026): open the game to search engines.
 
 Run once, on launch day, from the repo root, then rebuild:
     python3 scripts/inout_launch.py && python3 scripts/build_es.py
@@ -11,7 +11,7 @@ It is safe to run twice (each step checks whether it was already done):
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DAY = '2026-12-26'
+DAY = '2026-12-21'
 
 
 def edit(path, fn):

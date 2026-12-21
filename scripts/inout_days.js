@@ -28,19 +28,20 @@ for (let i = 0; i < N; i++) {
   const day = addDays(today, i), f = path.join(DIR, day + '.json');
   if (fs.existsSync(f)) continue;
   const recent = [...Array(60)].map((_, k) => past(addDays(day, -(k + 1)))).filter(Boolean);
-  const kinds = recent.slice(0, 7).map(kind);
+  const ahead = [...Array(40)].map((_, k) => past(addDays(day, k + 1)));   // days already built after this one (filling in a gap)
+  const kinds = recent.slice(0, 7).map(kind), next = ahead[0] && kind(ahead[0]);
   const rnd = rng(day);
   // the pool is small (about 30 rules), so no rule can wait 60 days: the one that has waited longest wins, never
   // yesterday's kind, and a kind already seen this week counts against it (a little randomness breaks ties)
-  const since = id => { const k = recent.indexOf(id); return k < 0 ? 40 : Math.min(k + 1, 40) };
-  const score = r => since(r.id) + rnd() * 4 - (kind(r.id) === kinds[0] ? 100 : 0) - 7 * kinds.slice(0, 6).filter(k => k === kind(r.id)).length;
+  const since = id => { const k = recent.indexOf(id), f = ahead.indexOf(id); return Math.min(k < 0 ? 40 : k + 1, f < 0 ? 40 : f + 1, 40) };
+  const score = r => since(r.id) + rnd() * 4 - (kind(r.id) === kinds[0] || kind(r.id) === next ? 100 : 0) - 7 * kinds.slice(0, 6).filter(k => k === kind(r.id)).length;
   const rule = POOL.map(r => [score(r), r]).sort((a, b) => b[0] - a[0])[0][1];
   // the free players: famous (the list is ordered by fame), one In and one Out
   const famous = P.slice(0, 150).filter(p => !COACH.has(p[0])), ins = famous.filter(rule.test), outs = famous.filter(p => !rule.test(p));
   // two In and one Out, chosen so the clue isn't the answer: as many other rules as possible must still fit all three
   // (two English players who both played in England and for neither of the same clubs leave nation and league open)
   const rivals = POOL.concat(I.RULES.filter(r => CONCRETE(r) && !POOL.includes(r))).filter(r => r.id !== rule.id);
-  const seen = new Set([...Array(10)].flatMap((_, k) => { try { return JSON.parse(fs.readFileSync(path.join(DIR, addDays(day, -(k + 1)) + '.json'), 'utf8')).free || [] } catch { return [] } }));   // fresh faces: nobody free twice in ten days
+  const seen = new Set([...Array(20)].flatMap((_, k) => { try { return JSON.parse(fs.readFileSync(path.join(DIR, addDays(day, k < 10 ? -(k + 1) : k - 9) + '.json'), 'utf8')).free || [] } catch { return [] } }));   // fresh faces: nobody free twice in ten days
   const I2 = ins.filter(p => !seen.has(p[0])).slice(0, 30), O2 = outs.filter(p => !seen.has(p[0])).slice(0, 30);
   let best = null, bs = -1;
   for (let x = 0; x < I2.length; x++) for (let y = x + 1; y < I2.length; y++) for (let z = 0; z < O2.length; z++) {
