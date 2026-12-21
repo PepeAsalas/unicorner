@@ -9,10 +9,10 @@
     const blocks = [...main.children].filter(e => e.offsetHeight > 0 && !/^(SCRIPT|STYLE|NAV|HEADER|FOOTER)$/.test(e.tagName));
     const H = main.offsetHeight, top = main.getBoundingClientRect().top + scrollY;
     // part-way: before the first block that starts a third of the way down (at least 700 px in), on pages over 1600 px
-    if (H > 1600) { const at = blocks.find(e => e.getBoundingClientRect().top + scrollY - top > Math.max(700, H * .33)); if (at && at !== blocks[0]) { const b = UCAds.box(main, '6459386468', 'uc-ad-mid', at); if (b) b.style.gridColumn = '1/-1' } }
+    if (H > 1600) { const at = blocks.find(e => e.getBoundingClientRect().top + scrollY - top > Math.max(700, H * .33)); if (at && at !== blocks[0]) { const b = UCAds.box(main, UCAds.slot('content-mid'), 'uc-ad-mid', at); if (b) b.style.gridColumn = '1/-1' } }
     // the end of the content
-    const end = UCAds.box(main, '6459386468', 'uc-ad-foot'); if (end) end.style.gridColumn = '1/-1';
-    UCAds.rails('1377742334');
+    const end = UCAds.box(main, UCAds.slot('content-end'), 'uc-ad-foot'); if (end) end.style.gridColumn = '1/-1';
+    UCAds.rails(UCAds.slot('side'));
   };
   if (document.readyState === 'complete') setTimeout(go, 300); else addEventListener('load', () => setTimeout(go, 300));
 })();

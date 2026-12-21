@@ -609,7 +609,7 @@ const rpc=async(fn,args)=>{if(args&&isBot(args.p_code))return botRpc(fn,args);co
  const t=await r.text();if(!r.ok){let m=t;try{m=JSON.parse(t).message||t}catch{}throw new Error(m||('HTTP '+r.status))}return t?JSON.parse(t):null};
 let curScr=null;const SCR_RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let adPushed=false;
-const show=(id,dir)=>{if(window.UCAds&&UCAds.on&&!adPushed){if(id==='s-inbox'){adPushed=true;const bx=document.querySelector('#s-inbox .ad-box');if(bx){bx.remove();setTimeout(()=>UCAds.box(document.getElementById('s-inbox'),'8893978111','uc-ad-inbox'),300)}}}if(window.UCAds&&UCAds.on&&id==='s-wait')setTimeout(()=>UCAds.box(document.getElementById('s-wait'),'8893978111','uc-ad-wait'),300);for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!==id;window.ucSplashLift&&ucSplashLift();document.body.classList.toggle('playing',id==='s-play');document.body.classList.toggle('in-battle',id==='s-battle');document.body.classList.toggle('paper',!['s-play','s-battle','s-inbox'].includes(id));scrollTo(0,0);
+const show=(id,dir)=>{if(window.UCAds&&UCAds.on&&!adPushed){if(id==='s-inbox'){adPushed=true;const bx=document.querySelector('#s-inbox .ad-box');if(bx){bx.remove();setTimeout(()=>UCAds.box(document.getElementById('s-inbox'),UCAds.slot('duel-list'),'uc-ad-inbox'),300)}}}if(window.UCAds&&UCAds.on&&id==='s-wait')setTimeout(()=>UCAds.box(document.getElementById('s-wait'),UCAds.slot('duel-wait'),'uc-ad-wait'),300);for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!==id;window.ucSplashLift&&ucSplashLift();document.body.classList.toggle('playing',id==='s-play');document.body.classList.toggle('in-battle',id==='s-battle');document.body.classList.toggle('paper',!['s-play','s-battle','s-inbox'].includes(id));scrollTo(0,0);
  const el=document.getElementById(id);if(el&&curScr!==id&&el.animate){if(!dir)try{dir=sessionStorage.getItem('uc-duel-dir');sessionStorage.removeItem('uc-duel-dir')}catch{}
   el.animate(SCR_RM?[{opacity:0},{opacity:1}]:[{opacity:0,transform:`translateX(${dir==='back'?-24:24}px)`},{opacity:1,transform:'none'}],{duration:SCR_RM?160:240,easing:'cubic-bezier(.32,.72,0,1)'})}
  curScr=id};
@@ -943,7 +943,7 @@ async function ansAll(A,B,n,me,rv){const box=$('ans-all');if(!box.hidden)return;
  box.hidden=false;track('duel_answers_shown',{code,questions:n})}
 $('ans-tog').onclick=()=>{const l=$('ans-list'),o=l.hidden;l.hidden=!o;$('ans-tog').setAttribute('aria-expanded',String(o));$('ans-tog').textContent=o?'Hide the answers':'See your answers';if(o)track('duel_answers_open',{code})};
 // during and after the battle replay: one ad under the buttons (ads.js; never for members)
-function batAd(on){if(!on||!window.UCAds||!UCAds.on)return;const sec=document.getElementById('s-battle');UCAds.box(sec,'8893978111','uc-ad-bat',document.getElementById('ans-all'))}
+function batAd(on){if(!on||!window.UCAds||!UCAds.on)return;const sec=document.getElementById('s-battle');UCAds.box(sec,UCAds.slot('duel-replay'),'uc-ad-bat',document.getElementById('ans-all'))}
 // feedback on the finished duel, shown once the battle ends
 let fbFor=null,fbRate=null;
 for(const b of document.querySelectorAll('[data-fb]'))b.onclick=()=>{fbRate=b.dataset.fb;for(const x of document.querySelectorAll('[data-fb]'))x.classList.toggle('on',x===b);$('fb-send').hidden=false;track('duel_feedback',{code:fbFor,rating:fbRate})};

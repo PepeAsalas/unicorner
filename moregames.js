@@ -117,8 +117,10 @@
     const over = q('.uc-taste-over'); if (over) cols.before(over); // the end of an Archive taste stays right under the result
     [q('.uc-sc'), ek, row, lb, recap, ans].forEach(x => { if (x) ca.appendChild(x) });
     [more, fb].forEach(x => { if (x) cb.appendChild(x) });
-    // one ad at most (ads.js; never for members): in the left column under sharing when there are two columns, else at the very bottom
-    if (window.UCAds && UCAds.on) { const two = getComputedStyle(cols).display === 'grid'; UCAds.box(two ? ca : cols, '5338088514', 'uc-ad-end'); UCAds.rails('1377742334') }
+    // one ad at most (ads.js; never for members): in the left column under sharing when there are two columns; on a phone
+    // right after the score, sharing and Next, above the feedback (where people still look, not at the very bottom)
+    if (window.UCAds && UCAds.on) { const two = getComputedStyle(cols).display === 'grid', sl = UCAds.slot('end-' + here);
+      if (two) UCAds.box(ca, sl, 'uc-ad-end'); else UCAds.box(cb, sl, 'uc-ad-end', fb && fb.parentNode === cb ? fb : null); UCAds.rails(UCAds.slot('side')) }
     // what opens from the links sits right under them
     [lb, recap].forEach(x => { if (x) row.after(x) });
   }

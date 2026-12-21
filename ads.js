@@ -11,6 +11,11 @@
 (() => {
   if (window.UCAds) return;
   const PUB = 'ca-pub-9034426912596924', H5_LIVE = false;
+  // one ad unit per spot, so AdSense reports show which spot earns. Units made so far are shared; a new unit only needs its id here.
+  const SLOTS = { home: '6459386468', 'home-foot': '6459386468', 'd5-results': '5338088514', 'end-rosco': '5338088514', 'end-millon': '5338088514',
+    'end-stablehand': '5338088514', 'end-inout': '5338088514', side: '1377742334', 'content-mid': '6459386468', 'content-end': '6459386468',
+    'duel-list': '8893978111', 'duel-wait': '8893978111', 'duel-replay': '8893978111' };
+  const slot = k => SLOTS[k] || '6459386468';
   const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v) } catch { return null } };
   const q = new URLSearchParams(location.search);
   if (q.get('adtest') === '1') ls('uc-adtest', '1'); if (q.get('adtest') === '0') ls('uc-adtest', null);
@@ -30,6 +35,7 @@
   css.textContent = `.uc-ad{box-sizing:border-box;overflow:hidden;width:100%;max-width:336px;margin:14px auto 6px;padding:6px;background:#fbf6e8;border:3px solid #1d1a2b;box-shadow:4px 4px 0 rgba(0,0,0,.35)}
 .uc-ad ins{max-width:100%}.uc-ad>span{display:block;font:400 12px/1 VT323,monospace;letter-spacing:1px;text-transform:uppercase;color:#5b5070;margin:0 0 4px}.uc-rail{position:fixed;top:110px;z-index:3;width:172px;box-sizing:border-box;padding:6px;background:#fbf6e8;border:3px solid #1d1a2b;box-shadow:4px 4px 0 rgba(0,0,0,.35)}.uc-rail-l{right:calc(50% + 560px)}.uc-rail-r{left:calc(50% + 560px)}
 .uc-rail>span{display:block;font:400 12px/1 VT323,monospace;letter-spacing:1px;text-transform:uppercase;color:#5b5070;margin:0 0 4px}.uc-rail:not(:has(ins[data-ad-status=filled])){visibility:hidden}body.playing .uc-rail{display:none}
+.ad-hold.ad-hold{height:auto!important;min-height:290px;padding:6px!important;border:3px solid #1d1a2b!important;margin-top:14px!important;margin-bottom:6px!important;overflow:hidden!important}
 .uc-ad:not(:has(ins[data-ad-status=filled])){height:0;padding:0;margin:0;border:0;box-shadow:none;overflow:hidden}   /* nothing until Google fills it (no empty frames with an ad blocker) */
 body.playing .uc-ad,body.playing .ad-side{display:none!important}
 .uc-rw{box-sizing:border-box;max-width:100%;display:flex;gap:12px;align-items:center;text-align:left;background:#1d1a2b;color:#fbf6e8;border:3px solid #000;box-shadow:4px 4px 0 rgba(0,0,0,.4);padding:10px 12px;margin:10px 0;font:400 18px/1.2 VT323,monospace}
@@ -89,9 +95,28 @@ body.playing .uc-ad,body.playing .ad-side{display:none!important}
       if (ok) { ls('uc-adpass', GAME + '|' + day + '|' + TODAY); ls('uc-adpass-day', TODAY); track('ad_reward_done', { kind: 'archive', game: GAME }); location.reload() }
       else { b.disabled = false; b.textContent = L('No ad right now · try again', 'Ahora no hay anuncio · prueba otra vez', 'Sem anúncio agora · tente de novo') } }
   }
-  const scan = () => document.querySelectorAll('.uc-lock').forEach(lockOffer);
+  // ── measuring each spot (one visitor in four reports): did Google fill it, and was a filled ad really seen (half of it on
+  //    screen for a second)? Events ad_slot {spot, status, ms} and ad_seen {spot} in Supabase ──
+  const SB = 'https://yujhjepukzdahsppntua.supabase.co', SBK = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl1amhqZXB1a3pkYWhzcHBudHVhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk2NDMzNDcsImV4cCI6MjEwNTIxOTM0N30.YIOdtL7tJnNLPFPy19QuXe6w3Dcnz6Xedw0tFGdV_CE';
+  const VIS = ls('uc-visitor') || 'anon', SAMPLE = [...VIS].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % 4 === 0;
+  const send = (name, data) => { if (!SAMPLE) return; try { fetch(SB + '/rest/v1/events', { method: 'POST', keepalive: true, headers: { apikey: SBK, Authorization: 'Bearer ' + SBK, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+    body: JSON.stringify({ name, visitor: VIS, seconds: 0, game_day: TODAY, event_version: 2, data: { language: LANG, page: location.pathname, wide: innerWidth >= 1460, ...data } }) }).catch(() => {}) } catch {} };
+  const spotOf = ins => { const c = ins.closest('.uc-ad,.ad-box,.ad-side,.uc-rail'); return c ? (c.id || [...c.classList].pop()) : 'other' };
+  const seenIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
+    const c = e.target; clearTimeout(c._seenT); if (e.isIntersecting && !c._seen) c._seenT = setTimeout(() => { if (c.querySelector('ins[data-ad-status=filled]')) { c._seen = 1; seenIO.unobserve(c); send('ad_seen', { spot: c._spot }) } }, 1000) }), { threshold: .5 }) : null;
+  function watch(ins) {
+    if (ins._w) return; ins._w = 1; const c = ins.closest('.uc-ad,.ad-box,.ad-side,.uc-rail'), spot = spotOf(ins), t0 = performance.now();
+    // a box that would push what is on screen keeps its place while Google decides (no jump); one further down stays folded until filled
+    const r = c && c.getBoundingClientRect(); if (c && r.top < innerHeight && !c.classList.contains('ad-side') && !c.classList.contains('uc-rail')) c.classList.add('ad-hold');
+    const done = st => { if (ins._d) return; ins._d = 1; if (c) c.classList.remove('ad-hold'); send('ad_slot', { spot, status: st, ms: Math.round(performance.now() - t0) }); if (st === 'filled' && c && seenIO) { c._spot = spot; seenIO.observe(c) } };
+    if (ins.dataset.adStatus) return done(ins.dataset.adStatus);
+    new MutationObserver((m, o) => { if (ins.dataset.adStatus) { o.disconnect(); done(ins.dataset.adStatus) } }).observe(ins, { attributes: true, attributeFilter: ['data-ad-status'] });
+    setTimeout(() => done('none'), 6000);   // no answer at all: an ad blocker, or the script never loaded
+  }
+  const scanAds = () => { if (ON) document.querySelectorAll('ins.adsbygoogle').forEach(watch) };
+  const scan = () => { document.querySelectorAll('.uc-lock').forEach(lockOffer); scanAds() };
   const start = () => { scan(); new MutationObserver(scan).observe(document.body, { childList: true, subtree: true }) };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 
-  window.UCAds = { on: ON, rewardOn: REWARD, test: TEST, box, rails, reward, today: TODAY };
+  window.UCAds = { on: ON, rewardOn: REWARD, test: TEST, box, rails, reward, slot, today: TODAY };
 })();

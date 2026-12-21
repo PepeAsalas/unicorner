@@ -5392,12 +5392,12 @@ const ADS_ON=!!(window.UCAds&&UCAds.on); // ads.js: AdSense; never for Archive m
  const put=(after,slot,id)=>{if(!after||document.getElementById(id))return;const w=document.createElement('div');w.className='ad-box';w.id=id;
   w.innerHTML=`<span>Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-client="${C}" data-ad-slot="${slot}" data-ad-format="auto" data-full-width-responsive="false"></ins>`;
   after.after(w);try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch{}};
- const scan=()=>{if(document.body.classList.contains('playing'))return;put(document.querySelector('.modes:not(.res-modes)'),'6459386468','ad-home');put(document.querySelector('.res-modes'),'5338088514','ad-res');
-  const lw=document.querySelector('.landing-wrap');if(lw&&lw.offsetWidth&&lw.lastElementChild&&!document.getElementById('ad-foot'))put(lw.lastElementChild,'6459386468','ad-foot')};
+ const scan=()=>{if(document.body.classList.contains('playing'))return;put(document.querySelector('.modes:not(.res-modes)'),UCAds.slot('home'),'ad-home');put(document.querySelector('.res-modes'),UCAds.slot('d5-results'),'ad-res');
+  const lw=document.querySelector('.landing-wrap');if(lw&&lw.offsetWidth&&lw.lastElementChild&&!document.getElementById('ad-foot'))put(lw.lastElementChild,UCAds.slot('home-foot'),'ad-foot')};
  new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});scan()})();
 // desktop only: one tall ad in the empty space on each side of the landing page (wide screens, never while playing)
 (()=>{if(!ADS_ON||!matchMedia('(min-width:1460px)').matches)return;for(const side of['l','r']){const w=document.createElement('div');w.className='ad-side ad-side-'+side;
- w.innerHTML='<span>Advertisement</span><ins class="adsbygoogle" style="display:inline-block;width:160px;height:600px" data-ad-client="ca-pub-9034426912596924" data-ad-slot="1377742334"></ins>';
+ w.innerHTML='<span>Advertisement</span><ins class="adsbygoogle" style="display:inline-block;width:160px;height:600px" data-ad-client="ca-pub-9034426912596924" data-ad-slot="'+UCAds.slot('side')+'"></ins>';
  document.body.appendChild(w);try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch{}}})();
 </script>
 <style>.ad-box,.ad-side{overflow:hidden}.ad-box ins,.ad-side ins{max-width:100%}#ad-foot{grid-column:1/-1;justify-self:center;width:100%;max-width:1060px;margin:10px auto 22px;box-sizing:border-box}.ad-box{margin:6px 0 22px;padding:6px;background:#fbf6e8;border:3px solid #1d1a2b;box-shadow:4px 4px 0 rgba(0,0,0,.35)}.ad-box span{display:block;font:700 9px/1 Silkscreen,monospace;letter-spacing:1px;color:#5b5070;margin:0 0 4px}.ad-box:not(:has(ins[data-ad-status=filled])){height:0;padding:0;margin:0;border:0;box-shadow:none;overflow:hidden}.ad-side:not(:has(ins[data-ad-status=filled])){visibility:hidden}.ad-side{position:fixed;top:120px;z-index:1;width:172px;padding:6px;background:#fbf6e8;border:3px solid #1d1a2b;box-shadow:4px 4px 0 rgba(0,0,0,.35)}.ad-side span{display:block;font:700 9px/1 Silkscreen,monospace;letter-spacing:1px;color:#5b5070;margin:0 0 4px}
