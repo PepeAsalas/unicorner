@@ -1,12 +1,12 @@
 -- Which pages bring new players: visits that arrive from another site (Google above all), by the page they land on,
 -- and how many of those visitors play a game within a day. Read-only. Paste into Supabase -> SQL Editor -> Run.
--- 'landing' is sent by landing.js (from 22 December 2026), once per visit, only for visits from outside the site.
+-- 'landing' is sent by landing.js (from the batch 2 deploy on 21 December 2026, see docs/seo-changes.md), once per visit, only for visits from outside the site.
 -- Light on the database: every part reads events by name and date (the events_name_created index), never the whole table.
 -- "new" = no earlier visit or game seen from that visitor in the 90 days before (page views, landings and game starts).
 with landings as (
   select visitor, created_at, data->>'path' as page, data->>'ref' as ref
   from public.events
-  where name = 'landing' and created_at >= now() - interval '28 days' and coalesce(data->>'member', 'false') <> 'true'
+  where name = 'landing' and created_at >= now() - interval '28 days'
 ), seen_before as (
   select visitor, min(created_at) as first_seen
   from public.events

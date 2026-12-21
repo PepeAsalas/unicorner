@@ -101,6 +101,8 @@ def build():
     sub_re(r'<meta property="og:image:alt" content="[^"]*">', '<meta property="og:image:alt" content="Unicorner: ¿Cuánto sabes de fútbol? Trivia de fútbol diaria.">')
     sub('<meta property="og:locale" content="en_GB">\n<meta property="og:locale:alternate" content="es_ES">',
         '<meta property="og:locale" content="es_ES">\n<meta property="og:locale:alternate" content="en_GB">')
+    sub('<h1 class="lp-title"><span class="lp-kick">Free daily football quiz</span> <span class="lp-lead">How deep is your </span><span class="uni-word">ball knowledge</span><span class="lp-qm">?</span></h1>',
+        '<h1 class="lp-title"><span class="lp-kick">Quiz de fútbol diario y gratis</span> <span class="lp-lead">¿Cuánto sabes </span><span class="es-end"><span class="uni-word">de fútbol</span><span class="lp-qm">?</span></span></h1>')   # the home heading in the page's own HTML
     for en, es in TEXT.items():
         sub(en, es)
     faq = {'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': 'es',

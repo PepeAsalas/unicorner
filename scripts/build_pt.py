@@ -68,6 +68,8 @@ def build():
     sub('<a class="privacy-link lang-link2" href="/pt/" hreflang="pt-BR">Português</a>', '<a class="privacy-link lang-link2" href="/es/" hreflang="es">Español</a>')
     s = re.sub(r'<a class="privacy-link ft-g" href="/([\w.]*)">', r'<a class="privacy-link ft-g" href="/pt/\1">', s)  # footer game links
 
+    sub('<h1 class="lp-title"><span class="lp-kick">Free daily football quiz</span> <span class="lp-lead">How deep is your </span><span class="uni-word">ball knowledge</span><span class="lp-qm">?</span></h1>',
+        '<h1 class="lp-title"><span class="lp-kick">Quiz de futebol diário e grátis</span> <span class="lp-lead">Quanto você entende </span><span class="es-end"><span class="uni-word">de futebol</span><span class="lp-qm">?</span></span></h1>')   # the home heading in the page's own HTML
     s = bake(s, pt)
     for en_href, pt_href in (('/answers/', '/pt/respostas/'), ('/football-trivia-questions/', '/pt/perguntas-futebol/'), ('/football-trivia-mistakes/', '/pt/erros-futebol/')):
         s = s.replace(f'<a class="privacy-link" href="{en_href}">', f'<a class="privacy-link" href="{pt_href}">', 1)

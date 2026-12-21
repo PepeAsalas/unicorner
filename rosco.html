@@ -45,7 +45,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .exit.snd{cursor:pointer;font-size:16px;padding:0}
 .exit{width:36px;height:36px;display:grid;place-items:center;font:400 22px/1 var(--disp);color:var(--ink);background:var(--paper);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);text-decoration:none}
 .exit:active{transform:translate(2px,2px);box-shadow:none}
-.tag{font:20px var(--mono);background:var(--ink);padding:2px 8px;border:2px solid var(--paper)}
+.tag{font:20px var(--mono);background:var(--ink);padding:2px 8px;border:2px solid var(--paper)}h1.tag{margin:0;color:var(--paper);text-shadow:none;text-transform:uppercase;white-space:nowrap}@media (max-width:480px){.tag-a{display:none}}@media (max-width:360px){h1.tag{font-size:16px;padding:2px 6px}}   /* phones: the Archive banner above already says it */
 .card{background:var(--marine);border:3px solid var(--ink);box-shadow:4px 4px 0 rgba(0,0,0,.35);padding:14px}
 .btn{height:52px;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);font:400 24px var(--disp);color:var(--ink);transition:transform 120ms var(--ease),box-shadow 120ms var(--ease)}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
@@ -98,7 +98,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .var{min-height:22px;margin:-4px 0 0;font:19px/1.1 var(--mono);color:var(--gold);text-align:center}
 .rules{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;font-size:15px}.rules li{display:flex;gap:10px;align-items:flex-start}
 .rules b{flex:none;width:30px;height:30px;display:grid;place-items:center;font:400 20px var(--disp);border:2px solid var(--ink);color:var(--ink)}
-h1{font:400 44px/1 var(--disp);margin:0;color:var(--gold);text-shadow:3px 3px 0 var(--ink)}
+h2.how-h{font:400 44px/1 var(--disp);margin:0;color:var(--gold);text-shadow:3px 3px 0 var(--ink)}
 .note{font:18px var(--mono);color:var(--sand);text-align:center;margin:0}
 .grid{font:13px/1 monospace;white-space:nowrap;overflow:hidden;background:var(--ink);padding:8px;text-align:center}
 .ans{list-style:none;margin:0;padding:0;display:grid;gap:6px}
@@ -139,7 +139,7 @@ return function(n){return xm?'/rosco/host/xmas/'+n+'.png':'/rosco/host/'+n+'.png
 <style>html.xm-host img[src*="/blackjack/art/xmas/"]{image-rendering:auto}
 /* the game keeps its space while it loads, so the guide link below never jumps (layout shift) */
 #s-load{min-height:calc(100svh - 140px)}</style></head><body><main>
-<div class="top"><a class="logo" href="/">UNICORNER</a><span class="top-r"><span class="tag" id="tag">ROSCO</span><button type="button" class="exit snd" id="snd" aria-label="Sound" title="Sound"></button><a class="exit" id="exit" href="/" aria-label="Back to Unicorner" title="Back to Unicorner">✕</a></span></div>
+<div class="top"><a class="logo" href="/">UNICORNER</a><span class="top-r"><h1 class="tag" id="tag"><span data-es="Rosco de fútbol" data-pt="Rosco de futebol">Football Rosco</span> <span id="tag-n"></span></h1><button type="button" class="exit snd" id="snd" aria-label="Sound" title="Sound"></button><a class="exit" id="exit" href="/" aria-label="Back to Unicorner" title="Back to Unicorner">✕</a></span></div>
 
 <section id="s-load"><p class="note" data-es="Cargando el Rosco de hoy…" data-pt="Carregando o Rosco de hoje…">Loading today's Rosco…</p></section>
 
@@ -150,7 +150,7 @@ return function(n){return xm?'/rosco/host/xmas/'+n+'.png':'/rosco/host/'+n+'.png
  <button class="btn grass" id="go" style="width:100%" data-es="Empezar el Rosco" data-pt="Começar o Rosco">Start the Rosco</button>
  <p class="note" id="avg0"></p>
  <p class="note" id="sync0" hidden><a id="syncA" href="/" data-es="Inicia sesión (en la clasificación) para guardar tu Rosco en todos tus dispositivos." data-pt="Entre (no ranking) para guardar seu Rosco em todos os seus aparelhos.">Sign in (on the leaderboard) to keep your Rosco on all your devices.</a></p>
- <div class="card"><h1 data-es="Cómo se juega" data-pt="Como se joga">How it works</h1><ul class="rules">
+ <div class="card"><h2 class="how-h" data-es="Cómo se juega" data-pt="Como se joga">How it works</h2><ul class="rules">
   <li><b class="gold">A</b><span data-es="Una pista por letra. El <strong>nombre o el apellido</strong> de la respuesta empieza por esa letra (en clubes y selecciones, el nombre). Lionel Messi vale para la L y para la M. Algunas letras, marcadas en <strong style=&quot;color:#b48cff&quot;>morado</strong>, dicen <strong>«contiene»</strong>: ahí vale cualquier respuesta que lleve esa letra en lo que escribes." data-pt="Uma pista por letra. O <strong>nome ou o sobrenome</strong> da resposta começa com essa letra (em clubes e seleções, o nome). Lionel Messi vale para o L e para o M. Algumas letras, marcadas em <strong style=&quot;color:#b48cff&quot;>roxo</strong>, dizem <strong>«contém»</strong>: aí vale qualquer resposta que tenha essa letra no que você digita.">One clue per letter. The answer's <strong>first name or surname</strong> starts with that letter (for clubs and countries, the name). Lionel Messi works for L and for M. A few letters, marked <strong style="color:#b48cff">purple</strong>, say <strong>"contains"</strong>: then any answer counts as long as what you type has that letter in it.</span></li>
   <li><b class="paper">»</b><span data-es="<strong>Pasapalabra</strong> salta una letra. Vuelve en la siguiente vuelta." data-pt="<strong>Passa</strong> pula uma letra. Ela volta na próxima volta."><strong>Pass</strong> skips a letter. It comes back on the next lap.</span></li>
   <li><b style="background:var(--clay);color:#fff">✕</b><span data-es="Una respuesta incorrecta bloquea esa letra. No hay segundas oportunidades." data-pt="Uma resposta errada trava essa letra. Não tem segunda chance.">A wrong answer locks that letter. No second tries.</span></li>
@@ -336,7 +336,7 @@ async function dayAvg(mine){try{const r=await fetch(SB_URL+'/rest/v1/rpc/rosco_d
  const t=ARCH?(j&&j.players>=5?L(`Average that day: ${j.avg} (${j.players} players)`,`Media de ese día: ${j.avg} (${j.players} jugadores)`,`Média naquele dia: ${j.avg} (${j.players} jogadores)`)+(mine!=null?L(` · you: ${mine}`,` · tú: ${mine}`,` · você: ${mine}`):''):''):j&&j.players>=5?L(`Today's average: ${j.avg} (${j.players} players)`,`Media de hoy: ${j.avg} (${j.players} jugadores)`,`Média de hoje: ${j.avg} (${j.players} jogadores)`)+(mine!=null?L(` · you: ${mine}`,` · tú: ${mine}`,` · você: ${mine}`):''):L("Be one of the first to play today's Rosco.",'Sé de los primeros en jugar el Rosco de hoy.',"Seja um dos primeiros a jogar o Rosco de hoje.");
  ['avg0','avg2'].forEach(id=>{if($(id))$(id).textContent=t})}catch{}}
 async function load(){if(ARCH&&ls('uc-inf-sub')!=='1'&&ls('uc-taste-rosco')!==DAY&&ls('uc-adpass')!=='rosco|'+DAY+'|'+new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Amsterdam'})){$('s-load').innerHTML=`<div class="uc-lock"><span class="e">${L('THE ARCHIVE','EL ARCHIVO','O ARQUIVO')}</span><b>${L('Every past Rosco is in here','Todos los Roscos anteriores están aquí','Todos os Roscos anteriores estão aqui')}</b><a href="${PT?'/pt/':ES?'/es/':'/'}?inf=open">${L('Open the Archive','Abrir el Archivo','Abrir o Arquivo')} ▶</a></div>`;track('rosco_archive_locked',{});return}let r;try{r=await fetch(`/rosco/${DAY}.json`,{cache:'no-cache'});if(!r.ok)throw 0;R=await r.json()}catch{$('s-load').innerHTML=`<p class="note">${L('No Rosco today yet. Come back soon!','Aún no hay Rosco hoy. ¡Vuelve pronto!',"Ainda não tem Rosco hoje. Volte daqui a pouco!")}</p>`;return}
- $('tag').textContent=`ROSCO #${NO}`+(ARCH?' · '+L('ARCHIVE','ARCHIVO',"ARQUIVO"):'');try{S=JSON.parse(ls(KEY)||'null')}catch{S=null}
+ $('tag-n').innerHTML=`#${NO}`+(ARCH?'<span class="tag-a"> · '+L('ARCHIVE','ARCHIVO',"ARQUIVO")+'</span>':'');try{S=JSON.parse(ls(KEY)||'null')}catch{S=null}
  await fromCloud();
  // friend challenge (challenge.js): "beat my score on today's Rosco"
  const n0=R.letters.length;CH=window.ucChallenge&&!ARCH?ucChallenge({game:'rosco',day:DAY,max:n0,es:ES,track,played:()=>S&&S.done?counts().ok:null,fmt:v=>`${v}/${n0}`,
