@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en"><head><style id="uc-zoom">html{zoom:.9}</style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mock-up: In or Out door check</title>
+<meta name="description" content="Horacio has a secret rule. Name footballers, see who gets In and who stays Out, and crack today's rule in as few names as you can. Free, new every day.">
+<meta name="robots" content="noindex">
+<meta property="og:image" content="https://unicornergame.lol/inout/card.jpg"><meta property="og:title" content="In or Out | Unicorner"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon-32.png" sizes="32x32">
+<link rel="preload" href="/fonts/jersey10.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/inout/ds.css">
+<style>
+
+main{max-width:720px}
+[hidden]{display:none!important}
+.top{display:flex;align-items:flex-end;gap:12px;padding:22px 0 12px}
+.top h1{font:400 clamp(40px,10vw,56px)/.9 var(--f-display);margin:0;text-shadow:3px 3px 0 var(--ink);text-transform:uppercase}
+.top h1 em{font-style:normal;color:var(--gold)}
+.tag{display:inline-block;margin:8px 6px 0 0;font:400 18px/1 var(--f-display);padding:5px 8px 4px;border:2px solid var(--ink);background:var(--clay);color:var(--chalk);letter-spacing:.05em}.tag.t{background:var(--gold);color:var(--ink)}
+.top p{margin:6px 0 0;color:var(--sand);font-size:19px}
+.host{align-items:center;margin:4px 0 14px}
+.host img{width:128px;height:128px;flex:none;margin:-8px -6px -4px -10px}
+.host img.pop{animation:pop 220ms var(--ease-out)}@keyframes pop{from{transform:scale(.94)}}
+@media (prefers-reduced-motion:reduce){.host img.pop{animation:none}}
+.host .bubble{margin-bottom:0;flex:1;min-height:52px;display:flex;align-items:center}
+.bubble::after{bottom:auto;top:18px}
+
+/* the try box */
+.try{padding:14px;display:grid;gap:10px;position:relative}
+.try-row{display:flex;gap:8px}
+.try input{flex:1;min-width:0;height:52px;border:var(--line);background:var(--chalk);font:22px var(--f-body);padding:0 12px;color:var(--ink);border-radius:0;-webkit-appearance:none}
+.try input:focus{outline:3px solid var(--gold);outline-offset:0}
+.try .btn{min-height:52px}
+.meta{display:flex;justify-content:space-between;gap:10px;font-size:18px;color:#5d566b}
+.meta b{font:400 22px/1 var(--f-display);color:var(--ink)}
+.sug{position:absolute;left:14px;right:14px;top:66px;z-index:5;background:var(--paper);border:var(--line);box-shadow:var(--shadow);max-height:240px;overflow:auto}
+.sug button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;width:100%;padding:10px 12px;font-size:20px;cursor:pointer;border-top:2px solid var(--sand)}
+.sug button:first-child{border-top:0}
+.sug button[aria-selected=true],.sug button:hover{background:var(--gold)}
+.sug small{color:#5d566b;font-size:16px}
+.err{min-height:22px;margin:0;color:var(--clay);font-size:18px}
+
+/* the two sides */
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.side{min-height:180px;display:grid;grid-template-rows:auto 1fr}
+.side h2{margin:0;font:400 26px/1 var(--f-display);padding:10px 12px 8px;color:var(--chalk);display:flex;justify-content:space-between;align-items:center;border-bottom:var(--line)}
+.side.in h2{background:var(--grass)}.side.out h2{background:var(--clay)}
+.side h2 b{font-weight:400}.side h2 span{font-size:20px;opacity:.85}
+.list{list-style:none;margin:0;padding:6px;display:flex;flex-direction:column;gap:6px}
+.list li{background:var(--cream);border:2px solid var(--ink);padding:6px 8px;font-size:19px;line-height:1.1;display:flex;justify-content:space-between;gap:6px}
+.list li small{color:#5d566b;font-size:15px;white-space:nowrap}
+.list li.free{border-style:dashed}
+.list li.new{animation:drop 260ms var(--ease-out) both}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}}
+.side.flash{animation:flash 420ms var(--ease-out)}
+@keyframes flash{30%{box-shadow:0 0 0 4px var(--gold),var(--shadow)}}
+
+.guessbar{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.guessbar p{margin:0;font-size:18px;color:var(--sand);justify-self:start;background:rgba(17,24,52,.88);padding:4px 10px}
+
+/* the guess sheet */
+.gform{display:grid;gap:10px;padding:14px}.gform input{height:52px;border:var(--line);background:var(--chalk);font:22px var(--f-body);padding:0 12px;color:var(--ink);border-radius:0;-webkit-appearance:none}
+.gform input:focus{outline:3px solid var(--gold)}.gsug{display:flex;flex-wrap:wrap;gap:6px}.gsug:empty{display:none}
+.gsug button{all:unset;box-sizing:border-box;cursor:pointer;padding:8px 10px;border:2px solid var(--ink);background:var(--cream);font-size:18px;line-height:1.1;box-shadow:2px 2px 0 var(--ink);transition:transform var(--t-press) var(--ease-out),box-shadow var(--t-press) var(--ease-out)}
+.gsug button:active{transform:translate(2px,2px);box-shadow:none}.gsug button[disabled]{opacity:.45;text-decoration:line-through;box-shadow:none;cursor:default}
+.gex{margin:0;font-size:17px;color:#5d566b}.gmsg{min-height:22px;margin:0;font-size:18px;color:var(--clay)}
+.wrongs{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px}.wrongs span{font-size:16px;padding:2px 8px;border:2px solid var(--ink);background:var(--sand);text-decoration:line-through}
+dialog{border:0;padding:0;background:none;max-width:min(560px,calc(100vw - 24px));width:100%}
+dialog::backdrop{background:rgba(15,21,48,.7)}
+dialog[open]{animation:sheet var(--t-panel) var(--ease-out)}
+@keyframes sheet{from{opacity:0;transform:translateY(12px)}}
+.opts{display:grid;gap:8px;padding:14px}
+.opt{all:unset;box-sizing:border-box;padding:12px 14px;border:var(--line);background:var(--cream);font-size:21px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform var(--t-press) var(--ease-out),box-shadow var(--t-press) var(--ease-out)}
+.opt:active{transform:translate(3px,3px);box-shadow:var(--shadow-down)}
+.opt[disabled]{opacity:.45;text-decoration:line-through;cursor:default;box-shadow:none}
+.opt.right{background:var(--grass);color:var(--chalk)}
+.sheet-foot{display:flex;justify-content:space-between;align-items:center;padding:0 14px 14px;font-size:18px;color:#5d566b}
+
+/* the win card */
+.win{margin:0 0 14px;padding:18px;text-align:center;display:grid;gap:10px;justify-items:center}
+.win .big{font:400 64px/.9 var(--f-display)}
+.win .rule{font:400 28px/1.05 var(--f-display);background:var(--gold);border:var(--line);padding:8px 12px}
+.trail{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.trail i{width:22px;height:22px;border:2px solid var(--ink)}
+.trail i.y{background:var(--grass)}.trail i.n{background:var(--clay)}.trail i.x{background:var(--ink)}
+.board{width:100%;max-width:420px;display:grid;gap:4px;text-align:left}
+.board h3{margin:4px 0 2px;font:400 24px/1 var(--f-display);text-align:center}
+.board ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.board li{display:flex;justify-content:space-between;gap:8px;padding:5px 10px;border:2px solid var(--ink);background:var(--cream);font-size:19px}
+.board li.me{background:var(--gold)}.board li b{font:400 22px/1 var(--f-display)}
+.board p{margin:0;text-align:center;font-size:18px}
+.win .row2{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+
+
+.logo img{width:32px;height:32px;image-rendering:pixelated}
+.note{color:var(--sand);font-size:20px;text-align:center;padding:30px 0}
+.rulebox{display:grid;gap:6px;justify-items:center}
+.ex{font-size:17px;color:#5d566b;max-width:520px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:80;background:var(--ink);color:var(--gold);border:2px solid var(--gold);padding:10px 16px;font:400 22px/1 var(--f-display)}
+.toast[hidden]{display:block;visibility:hidden;opacity:0}
+/* ── the door check (mock-up) ── */
+.guessbar .gu{font-size:16px;color:var(--sand);background:none;border:0;text-decoration:underline;cursor:pointer;padding:4px;grid-column:1/-1;justify-self:end;font-family:var(--f-body)}
+.door{position:fixed;inset:0;z-index:60;background:#0f1530;display:grid;place-items:center;overflow:hidden}
+.door[hidden]{display:none}
+.door.on{animation:door-in .45s var(--ease-out)}@keyframes door-in{from{opacity:0}}
+.stage{position:relative;container-type:size;aspect-ratio:16/9;width:min(100vw,calc(100vh*16/9));background:url(/inout/bg-wide.webp) center/cover;image-rendering:pixelated;overflow:hidden}
+@media (max-aspect-ratio:1/1){.stage{aspect-ratio:9/16;width:min(100vw,calc(100vh*9/16));background-image:url(/inout/bg-tall.webp)}}
+/* layout knobs: where the rope is, where Horacio stands */
+.stage{--gx:78%;--gy:91%;--gh:36cqh}
+@media (max-aspect-ratio:1/1){.stage{--gx:50%;--gy:93%;--gh:30cqh}}
+.glow{position:absolute;left:var(--gx);top:calc(var(--gy) - 34cqh);width:22cqh;height:30cqh;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,214,120,.75),rgba(255,214,120,0));opacity:0;pointer-events:none}
+.glow.on{animation:glow .7s var(--ease-out)}@keyframes glow{20%{opacity:1}}
+.dhost{position:absolute;left:3%;bottom:0;height:62cqh;display:flex;align-items:flex-end}
+.dhost img{height:100%;width:auto;filter:drop-shadow(0 0 0 #000)}
+.dsay{position:absolute;left:4%;top:6cqh;max-width:42%;background:var(--paper);color:var(--ink);border:var(--line);box-shadow:var(--shadow);padding:1.4cqh 2cqh;font:3.4cqh/1.15 var(--f-body)}
+@media (max-aspect-ratio:1/1){.dhost{left:0;top:9cqh;bottom:auto;height:26cqh}.dsay{left:auto;right:4%;top:11cqh;max-width:54%;font-size:2.4cqh}}
+.dtop{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:2cqh 3cqh;font:400 3.6cqh/1 var(--f-display);color:var(--paper);text-shadow:2px 2px 0 var(--ink)}
+@media (max-aspect-ratio:1/1){.dtop{font-size:2.6cqh}}
+.pips{display:flex;gap:1cqh}.pips i{width:2.6cqh;height:2.6cqh;border:2px solid var(--ink);background:rgba(251,246,232,.25)}
+.pips i.done{background:var(--paper)}.pips i.cur{background:var(--gold);animation:pip 1s steps(2) infinite}@keyframes pip{50%{background:rgba(242,194,48,.4)}}
+.pips i.y{background:var(--grass)}.pips i.n{background:var(--clay)}
+.dx{all:unset;cursor:pointer;color:var(--paper);font:3cqh var(--f-body);text-decoration:underline}
+/* the guest: a figure in the shadows holding a name card */
+.guest{position:absolute;left:var(--gx);top:var(--gy);height:var(--gh);aspect-ratio:14/22;transform:translate(-50%,-100%);touch-action:none;cursor:grab;user-select:none}
+.guest svg{width:100%;height:100%;display:block;shape-rendering:crispEdges}
+.guest .tag{position:absolute;left:50%;top:44%;transform:translateX(-50%) rotate(-2deg);background:var(--paper);color:var(--ink);border:3px solid var(--ink);box-shadow:3px 3px 0 rgba(0,0,0,.5);padding:.8cqh 1.6cqh .5cqh;font:400 4.4cqh/1 var(--f-display);white-space:nowrap;text-align:center}
+.guest .tag small{display:block;font:2.2cqh/1 var(--f-body);color:#5d566b;margin-bottom:.4cqh;letter-spacing:.08em}
+@media (max-aspect-ratio:1/1){.guest .tag{font-size:3.4cqh}}
+.guest.enter{animation:walk-in .75s cubic-bezier(.25,.8,.3,1) both}
+@keyframes walk-in{0%{transform:translate(-50%,-100%) translateX(-70cqw)}20%{transform:translate(-50%,-100%) translateX(-52cqw) translateY(-1.2cqh)}40%{transform:translate(-50%,-100%) translateX(-34cqw)}60%{transform:translate(-50%,-100%) translateX(-18cqw) translateY(-1.2cqh)}80%{transform:translate(-50%,-100%) translateX(-6cqw)}100%{transform:translate(-50%,-100%)}}
+.guest.go-in{animation:go-in .5s cubic-bezier(.5,0,.75,0) both}
+@keyframes go-in{to{transform:translate(-50%,-112%) scale(.55);opacity:0;filter:brightness(1.8)}}
+.guest.go-out{animation:go-out .42s cubic-bezier(.5,0,.75,0) both}
+@keyframes go-out{to{transform:translate(-50%,-100%) translateX(-70cqw) rotate(-6deg);opacity:0}}
+.dbtns{position:absolute;left:34%;right:34%;bottom:4cqh;display:grid;grid-template-columns:1fr 1fr;gap:2cqh}
+@media (max-aspect-ratio:1/1){.dbtns{left:3%;right:3%;bottom:2.2cqh;gap:42%}}
+.dbtns button{all:unset;box-sizing:border-box;text-align:center;cursor:pointer;padding:1.6cqh 1cqh 1.2cqh;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font:400 4.4cqh/1 var(--f-display);color:var(--chalk);transition:transform var(--t-press) var(--ease-out),box-shadow var(--t-press) var(--ease-out)}
+@media (max-aspect-ratio:1/1){.dbtns button{font-size:3cqh;padding:1.4cqh .6cqh 1cqh}}
+.dbtns .o{background:var(--clay)}.dbtns .i{background:var(--grass)}
+.dbtns button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.dbtns small{display:block;font:2.2cqh var(--f-body);opacity:.85;margin-top:.4cqh}
+@media (max-aspect-ratio:1/1){.dbtns small{font-size:1.7cqh}}
+.dbtns[aria-disabled=true]{pointer-events:none;opacity:.5}
+/* Horacio's list: the verdict */
+.list5{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88%,70cqh);background:var(--paper);color:var(--ink);border:var(--line);box-shadow:6px 6px 0 rgba(0,0,0,.55);padding:2.4cqh 3cqh}
+@media (max-aspect-ratio:1/1){.list5{width:90%;top:46%}}
+.list5{animation:clip-in .4s var(--ease-out)}@keyframes clip-in{from{opacity:0;transform:translate(-50%,-46%)}}
+.list5 h3{margin:0 0 1.6cqh;font:400 4.4cqh/1 var(--f-display);display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid var(--ink);padding-bottom:1cqh}
+.list5 h3 small{font:2.4cqh var(--f-body);color:#5d566b}
+.list5 ol{list-style:none;margin:0;padding:0;display:grid;gap:1cqh}
+.list5 li{display:grid;grid-template-columns:1fr auto 4.6cqh;gap:1.4cqh;align-items:center;font:3.2cqh/1.05 var(--f-body);padding:.6cqh 0;border-bottom:2px dashed var(--sand)}
+.list5 li em{font-style:normal;font:400 2.8cqh/1 var(--f-display);padding:.5cqh 1cqh .3cqh;border:2px solid var(--ink);color:var(--chalk)}
+.list5 li em.i{background:var(--grass)}.list5 li em.o{background:var(--clay)}
+.list5 li b{width:4.6cqh;height:4.6cqh;display:grid;place-items:center;font:400 3.6cqh/1 var(--f-display);opacity:0}
+.list5 li b.y{color:var(--grass)}.list5 li b.n{color:var(--clay)}
+.list5 li b.on{animation:stamp .26s steps(3) forwards}@keyframes stamp{0%{opacity:0;transform:scale(1.9) rotate(-12deg)}100%{opacity:1;transform:scale(1) rotate(-6deg)}}
+.list5 li.bad{background:rgba(200,71,59,.1)}
+.list5 li.bad span::after{content:attr(data-was);display:block;font-size:2.4cqh;color:var(--clay)}
+.list5 .foot{margin-top:2cqh;display:flex;justify-content:space-between;align-items:center;gap:2cqh;font:2.8cqh var(--f-body)}
+.list5 .btn{font-size:3.4cqh;min-height:0;padding:1.2cqh 2cqh 1cqh}
+/* the plaque: tonight's rule */
+.plaque{text-align:center}
+.plaque .pl{margin:1cqh auto 2cqh;padding:2.4cqh 3cqh 2cqh;background:linear-gradient(#f5d572,#d9a92a);border:4px solid var(--ink);box-shadow:inset 0 0 0 3px #fff3c0,6px 6px 0 rgba(0,0,0,.5);font:400 5.4cqh/1 var(--f-display);color:var(--ink);animation:plaque .5s cubic-bezier(.34,1.56,.64,1) both}
+.plaque .pl small{display:block;font:2.4cqh var(--f-body);letter-spacing:.12em;margin-bottom:1cqh}
+@keyframes plaque{from{transform:translateY(-6cqh) scale(.9);opacity:0}}
+.plaque .sc{font:400 9cqh/.9 var(--f-display)}.plaque p{margin:.6cqh 0 0;font:2.8cqh/1.2 var(--f-body);color:#5d566b}
+.guest{aspect-ratio:36/30;--gh:26cqh}
+@media (max-aspect-ratio:1/1){.guest{--gh:22cqh}}
+.guest img{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;filter:drop-shadow(0 .8cqh 0 rgba(0,0,0,.35))}
+.guest .u1{visibility:hidden}.guest.enter .u0{animation:legs .18s steps(1) 4}.guest.enter .u1{animation:legs2 .18s steps(1) 4}
+@keyframes legs{50%{visibility:hidden}}@keyframes legs2{50%{visibility:visible}}
+.guest .tag{top:-34%;transform:translateX(-50%) rotate(-2deg)}
+@media (prefers-reduced-motion:reduce){.guest.enter,.guest.go-in,.guest.go-out,.list5,.plaque .pl{animation-duration:1ms}}
+</style></head>
+<body>
+<header class="hdr"><div class="wrap">
+  <a class="logo" id="home" href="/"><img src="/favicon-32.png" alt="">Unicorner</a><span class="sp"></span>
+</div></header>
+
+<div style="background:#c8473b;color:#fff;font:17px VT323,monospace;padding:6px 12px;text-align:center">MOCK-UP · door check · <span id="mkday"></span> · <a href="#" id="mkreset" style="color:#fff">start over</a> · other days: add ?day=2026-12-27</div>
+<main class="wrap">
+  <section class="top">
+    <div><h1 id="h1">In <em>or</em> Out</h1><p id="sub"></p></div>
+  </section>
+  <div class="host"><img id="hor" src="/inout/host/idle.webp" alt="Horacio" width="128" height="128"><div class="bubble" id="say">…</div></div>
+  <p class="note" id="load"></p>
+  <div id="result"></div>
+  <div id="game" hidden>
+    <section class="card try" id="trybox">
+      <div class="try-row"><input id="q" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn go" id="go" type="button"></button></div>
+      <p class="err" id="err" role="status"></p>
+      <div class="meta"><span id="l-n"></span><span id="l-w"></span></div>
+      <div class="sug" id="sug" hidden role="listbox"></div>
+    </section>
+    <div class="sides">
+      <section class="card side in"><h2><b id="h-in">IN</b> <span id="cin">0</span></h2><ul class="list" id="lin"></ul></section>
+      <section class="card side out"><h2><b id="h-out">OUT</b> <span id="cout">0</span></h2><ul class="list" id="lout"></ul></section>
+    </div>
+    <div class="guessbar"><p id="l-gb"></p><button class="btn go" id="guess" type="button"></button><button class="gu" id="giveup" type="button"></button></div>
+  </div>
+</main>
+
+<div class="door" id="door" hidden><div class="stage">
+  <div class="glow" id="glow"></div>
+  <div class="dhost"><img id="dhimg" src="/inout/host/suspicious.webp" alt="Horacio"></div><div class="dsay" id="dsay"></div>
+  <div class="dtop"><div class="pips" id="pips"></div><button class="dx" id="dclose" type="button">✕</button></div>
+  <div class="guest" id="guest" hidden></div>
+  <div class="dbtns" id="dbtns"><button class="o" id="d-out" type="button"></button><button class="i" id="d-in" type="button"></button></div>
+  <div id="dlist" hidden></div>
+</div></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="/inout/rules.js"></script><script src="/duel/sprites.js"></script>
+<script>
+const LANG=location.pathname.startsWith('/es/')?'es':location.pathname.startsWith('/pt/')?'pt':'en',ES=LANG==='es',PT=LANG==='pt';
+const L=(en,es,pt)=>PT?pt:ES?es:en,$=id=>document.getElementById(id),{norm,understand,byId}=InOut;
+const TODAY=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Amsterdam'}),FIRST='2026-12-07';
+const QS=new URLSearchParams(location.search),TEST=true,ARCH=/^\d{4}-\d{2}-\d{2}$/.test(QS.get('day')||'')?QS.get('day'):null,DAY=ARCH||TODAY,KEY='uc-inout-door-'+DAY;
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{return null}};
+let P=[],D=null,S=null,sel=-1;
+const save=()=>ls(KEY,JSON.stringify(S));
+// Horacio the bouncer: idle, idle-blink (pleased), shrug (gave up), check, welcome (In), stop (Out), check, suspicious, laugh, impressed, celebrate
+const H=(pose,t)=>{const i=$('hor');i.src='/inout/host/'+pose+'.webp';i.classList.remove('pop');void i.offsetWidth;i.classList.add('pop');$('say').textContent=t};
+['welcome','stop','shrug','check','suspicious','laugh','impressed','celebrate','idle-blink'].forEach(n=>{new Image().src='/inout/host/'+n+'.webp'});
+const rule=()=>byId[D.rule],label=r=>r.label[LANG]||r.label.en;
+const score=()=>S.tried.length+S.wrong.length*3;
+let toastT;function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,1600)}
+
+// text
+document.title=L('In or Out – Daily Football Rule Game | Unicorner','Dentro o Fuera – El juego diario de la regla secreta | Unicorner','Dentro ou Fora – O jogo diário da regra secreta | Unicorner');
+$('h1').innerHTML=L('In <em>or</em> Out','Dentro <em>o</em> Fuera','Dentro <em>ou</em> Fora');
+$('sub').textContent=L('Horacio has a secret rule. Name players to crack it.','Horacio tiene una regla secreta. Nombra jugadores para descubrirla.','O Horacio tem uma regra secreta. Cite jogadores para descobrir.');
+$('load').textContent=L("Loading today's rule…",'Cargando la regla de hoy…','Carregando a regra de hoje…');
+$('q').placeholder=L('Name a player…','Nombra un jugador…','Cite um jogador…');$('go').textContent=L('Try','Probar','Testar');
+$('l-gb').textContent=L("Think you've cracked it? Prove it at the door. Get one wrong and it's +3.",'¿Crees que la tienes? Demuéstralo en la puerta. Si fallas uno, +3.','Acha que descobriu? Prove na porta. Errou um, +3.');
+$('d-out').innerHTML=L('OUT<small>← back to the street</small>','FUERA<small>← a la calle</small>','FORA<small>← pra rua</small>');$('d-in').innerHTML=L('IN<small>through the door →</small>','DENTRO<small>adentro →</small>','DENTRO<small>pra dentro →</small>');
+$('guess').textContent=L("I've cracked it",'La tengo','Descobri');
+$('giveup').textContent=L('Give up','Rendirse','Desistir');
+if(ES||PT)$('home').href=ES?'/es/':'/pt/';
+$('h-in').textContent=L('IN','DENTRO','DENTRO');$('h-out').textContent=L('OUT','FUERA','FORA');
+function counts(){$('l-n').innerHTML=L('Players tried: ','Jugadores probados: ','Jogadores testados: ')+`<b>${S.tried.length}</b>`;$('l-w').innerHTML=L('Failed door checks: ','Puertas falladas: ','Portas erradas: ')+`<b>${S.wrong.length}</b>`;$('cin').textContent=$('lin').children.length;$('cout').textContent=$('lout').children.length}
+
+// players
+const find=s=>{const k=norm(s);if(!k)return null;return P.find(p=>p.k[0]===k)||P.find(p=>p.k.includes(k))||null};
+function place(p,free,fresh,door){const ok=rule().test(p.r),li=document.createElement('li');li.className=(free?'free ':'')+(fresh?'new':'');
+  li.innerHTML=`<span></span>${free?`<small>${L('free','gratis','grátis')}</small>`:door?`<small>${L('door','puerta','porta')}</small>`:''}`;li.firstChild.textContent=p.n;(ok?$('lin'):$('lout')).prepend(li);
+  if(fresh){const side=(ok?$('lin'):$('lout')).closest('.side');side.classList.remove('flash');void side.offsetWidth;side.classList.add('flash')}return ok}
+const IN=[L("He's in. Come on through.",'Dentro. Pasa, pasa.','Dentro. Pode entrar.'),L('In you go.','Adentro.','Pra dentro.'),L('On the list!','¡Está en la lista!','Está na lista!'),L('Welcome in.','Bienvenido.','Bem-vindo.')];
+const OUT=[L('Not tonight, mate.','Hoy no, amigo.','Hoje não, parceiro.'),L('Not on my list.','No está en mi lista.','Não está na minha lista.'),L("Sorry, he's out.",'Lo siento, fuera.','Desculpa, está fora.'),L('Nope. Next!','No. ¡Siguiente!','Não. Próximo!')];
+function tryName(picked){if(S.done)return;const v=$('q').value,p=picked||find(v);closeSug();if(!v.trim())return;
+  if(!p){$('err').textContent=L("Horacio doesn't know that player. Pick one from the list.",'Horacio no conoce a ese jugador. Elige uno de la lista.','O Horacio não conhece esse jogador. Escolha um da lista.');return}
+  if(D.free.includes(p.n)||S.tried.includes(p.n)){$('err').textContent=L(`${p.n} is already up there.`,`${p.n} ya está arriba.`,`${p.n} já está lá em cima.`);return}
+  $('err').textContent='';S.tried.push(p.n);save();const ok=place(p,false,true);counts();$('q').value='';
+  H(ok?'welcome':'stop',`${p.n}? ${(ok?IN:OUT)[S.tried.length%4]}`)}
+function sug(){const k=norm($('q').value),box=$('sug');if(k.length<2){closeSug();return}
+  const used=new Set([...D.free,...S.tried]),m=[];for(const p of P){if(used.has(p.n))continue;if(p.k.some(x=>x.startsWith(k)||x.includes(' '+k))){m.push(p);if(m.length>=6)break}}
+  if(!m.length){closeSug();return}sel=-1;box.innerHTML='';m.forEach(p=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','option');b.dataset.n=p.n;b.innerHTML='<span></span>';b.firstChild.textContent=p.n;b.onclick=()=>{$('q').value=p.n;tryName(p);$('q').focus()};box.appendChild(b)});box.hidden=false}
+function closeSug(){$('sug').hidden=true;$('sug').innerHTML=''}
+$('q').addEventListener('input',sug);
+$('q').addEventListener('keydown',e=>{const bs=[...$('sug').querySelectorAll('button')];
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!bs.length)return;e.preventDefault();sel=(sel+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length;bs.forEach((b,i)=>b.setAttribute('aria-selected',i===sel))}
+  else if(e.key==='Enter'){e.preventDefault();const pk=sel>=0&&bs[sel]?bs[sel]:!find($('q').value)&&bs.length?bs[0]:null;if(pk){$('q').value=pk.dataset.n;tryName(P.find(x=>x.n===pk.dataset.n))}else tryName()}
+  else if(e.key==='Escape')closeSug()});
+$('go').onclick=()=>{const bs=$('sug').querySelectorAll('button');if(!find($('q').value)&&bs.length){$('q').value=bs[0].dataset.n;tryName(P.find(x=>x.n===bs[0].dataset.n))}else tryName()};
+document.addEventListener('click',e=>{if(!e.target.closest('.try'))closeSug()});
+
+// ── the door check: you're the bouncer now ──
+// Five guests walk up to the rope; you send each one IN or OUT. All five right: you've cracked it.
+// One wrong: +3, and the ones you got wrong join the board on their real side.
+// The guests are picked to catch near-misses: the rules that still fit everything on the board but aren't tonight's.
+// best known as coaches: never at the door (same list as the day builder)
+const COACH=new Set(['José Mourinho','Arsène Wenger','Rafael Benítez','Louis van Gaal','André Villas-Boas','Maurizio Sarri','Jürgen Klopp','Erik ten Hag','Joachim Löw','Sven-Göran Eriksson','Fabio Capello','Marcelo Bielsa']);
+const onBoard=()=>new Set([...D.free,...S.tried,...(S.door||[])]);
+function seeded(seed){let x=2166136261;for(const c of seed)x=Math.imul(x^c.charCodeAt(0),16777619);return()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return(x>>>0)/4294967296}}
+function pickGuests(){const R=rule(),used=onBoard(),B=[...used].map(n=>P.find(p=>p.n===n)).filter(Boolean),tr=p=>R.test(p.r);
+  const others=InOut.RULES.filter(r=>r.id!==R.id);
+  let riv=others.filter(r=>B.every(p=>r.test(p.r)===tr(p)));     // rules you could still believe
+  if(riv.length<3)riv=riv.concat(others.filter(r=>!riv.includes(r)).map(r=>({r,a:B.filter(p=>r.test(p.r)===tr(p)).length})).sort((a,b)=>b.a-a.a).slice(0,6).map(x=>x.r));
+  const rand=seeded(DAY+'|door|'+S.wrong.length),N=P.length;
+  const pool=P.map((p,i)=>({p,i,in:tr(p),j:rand()})).filter(c=>!used.has(c.p.n)&&!COACH.has(c.p.n));
+  const out=[],unc=new Set(riv.map(r=>r.id));let nIn=0;
+  for(let k=0;k<5;k++){let best=null,bs=-1;
+    for(const c of pool){if(out.includes(c))continue;if(c.in&&nIn>=3)continue;if(!c.in&&k-nIn>=3)continue;
+      let sc=0;for(const r of riv)if(r.test(c.p.r)!==c.in)sc+=unc.has(r.id)?3:.35;
+      sc+=(1-c.i/N)*3+c.j*1.2;            // famous players first, a little variety
+      if(sc>bs){bs=sc;best=c}}
+    if(!best)break;out.push(best);if(best.in)nIn++;for(const r of riv)if(r.test(best.p.r)!==best.in)unc.delete(r.id)}
+  return out.sort((a,b)=>a.j-b.j).map(c=>c.p.n)}
+
+// sound: footsteps, the door, the shove, the pen
+let AC=null;const snd=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch{return null}};
+function tone(f,t0,d,type='square',v=.04,f2){const a=snd();if(!a)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+t0;o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.02)}
+function noise(t0,d,v=.08,f=600){const a=snd();if(!a)return;const b=a.createBuffer(1,a.sampleRate*d,a.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*(1-i/x.length);const s=a.createBufferSource(),bp=a.createBiquadFilter(),g=a.createGain();bp.type='bandpass';bp.frequency.value=f;s.buffer=b;g.gain.value=v;s.connect(bp).connect(g).connect(a.destination);s.start(a.currentTime+t0)}
+const sSteps=()=>[0,.18,.36,.54].forEach((t,i)=>noise(t,.05,.05,300+i*20)),sIn=()=>{noise(0,.35,.06,900);tone(392,.05,.18,'triangle',.05);tone(587,.14,.26,'triangle',.05)},
+  sOut=()=>{noise(0,.12,.09,220);tone(160,0,.16,'square',.035,90)},sPen=y=>{noise(0,.04,.07,2400);y?tone(880,.04,.12,'square',.03):tone(140,.04,.16,'square',.04)},
+  sWin=()=>[523,659,784,1046].forEach((f,i)=>tone(f,i*.1,.3,'square',.04)),sLose=()=>{tone(300,0,.2,'square',.04,200);tone(200,.2,.35,'square',.04,120)};
+
+const GSVG=(()=>{const m=['.....####.....','....######....','....######....','....######....','.....####.....','......##......','..##########..','.############.','##############','##############','##############','##############','##############','##############','.############.','.############.','..##########..','..####..####..','..####..####..','..####..####..','..####..####..','.#####..#####.'];
+  let r='';m.forEach((row,y)=>{const last=row.lastIndexOf('#');for(let x=0;x<row.length;x++)if(row[x]==='#')r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${x===last?(y<5?'#d8a54a':'#8a6a2e'):'#161b38'}"/>`});
+  return `<svg viewBox="0 0 14 22" aria-hidden="true">${r}</svg>`})();
+const CALM=['classic','og','stripes','hoops','ref','sash','keeper','halves','night','pin','quarters','checks','dots','shadow','camo','mud','tartan'];
+function uniSrc(n,f){let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))|0;const id=CALM[Math.abs(h)%CALM.length],kit=(typeof KITS!=='undefined'&&KITS.find(k=>k.id===id))||null;try{return spriteDraw('happy',f,false,kit).slice(5,-2)}catch{return ''}}
+let DR=null,lock=false;
+const dsay=(pose,t)=>{$('dhimg').src='/inout/host/'+pose+'.webp';$('dsay').textContent=t};
+function pips(){$('pips').innerHTML=DR.g.map((_,k)=>`<i class="${k<DR.picks.length?'done':k===DR.picks.length?'cur':''}"></i>`).join('')}
+function openDoor(){if(S.done)return;DR=S.cur||{g:pickGuests(),picks:[]};S.cur=DR;save();$('door').hidden=false;$('door').classList.remove('on');void $('door').offsetWidth;$('door').classList.add('on');
+  $('dlist').innerHTML='';$('dlist').hidden=true;$('dbtns').hidden=false;
+  dsay('suspicious',DR.picks.length?L("Back on the door. Carry on.",'De vuelta a la puerta. Sigue.','De volta à porta. Continue.'):L("You reckon you've got it? Then it's your door. Five at the rope. I'm watching.",'¿Crees que la tienes? Pues la puerta es tuya. Cinco en la cuerda. Te estoy mirando.','Acha que sabe? Então a porta é sua. Cinco na corda. Estou de olho.'));
+  setTimeout(nextGuest,600)}
+function nextGuest(){pips();if(DR.picks.length>=DR.g.length)return verdict();const n=DR.g[DR.picks.length],gu=$('guest');
+  gu.innerHTML=`<img class="u0" src="${uniSrc(n,0)}" alt=""><img class="u1" src="${uniSrc(n,1)}" alt=""><div class="tag"><small>${L('GUEST','INVITADO','CONVIDADO')} ${DR.picks.length+1}/5</small></div>`;gu.querySelector('.tag').append(n);
+  gu.hidden=false;gu.style.transform='';gu.className='guest';void gu.offsetWidth;gu.classList.add('enter');sSteps();lock=false;$('dbtns').setAttribute('aria-disabled','false');
+  if(DR.picks.length)dsay('check',[L('Next.','Siguiente.','Próximo.'),L('Your call.','Tú decides.','Você decide.'),L('Well?','¿Y bien?','E aí?'),L('Careful with this one.','Cuidado con este.','Cuidado com esse.')][DR.picks.length%4])}
+function call(isIn){if(lock||!DR||DR.picks.length>=DR.g.length)return;lock=true;$('dbtns').setAttribute('aria-disabled','true');DR.picks.push(isIn);save();
+  const gu=$('guest');gu.classList.remove('enter');gu.style.transform='';void gu.offsetWidth;gu.classList.add(isIn?'go-in':'go-out');
+  if(isIn){sIn();const gl=$('glow');gl.classList.remove('on');void gl.offsetWidth;gl.classList.add('on')}else sOut();
+  setTimeout(nextGuest,isIn?560:460)}
+$('d-out').onclick=()=>call(false);$('d-in').onclick=()=>call(true);
+document.addEventListener('keydown',e=>{if($('door').hidden||!$('dlist').hidden)return;if(e.key==='ArrowLeft')call(false);if(e.key==='ArrowRight')call(true)});
+// swipe the guest: left to the street, right through the door
+{let x0=null;const gu=$('guest');gu.addEventListener('pointerdown',e=>{if(lock)return;x0=e.clientX;gu.setPointerCapture(e.pointerId);gu.classList.remove('enter')});
+ gu.addEventListener('pointermove',e=>{if(x0==null)return;const dx=e.clientX-x0;gu.style.transform=`translate(-50%,-100%) translateX(${dx}px) rotate(${dx/18}deg)`});
+ const up=e=>{if(x0==null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>60)call(dx>0);else{gu.style.transition='transform .2s var(--ease-out)';gu.style.transform='';setTimeout(()=>gu.style.transition='',220)}};
+ gu.addEventListener('pointerup',up);gu.addEventListener('pointercancel',up)}
+// Horacio goes down his list, one name at a time
+function verdict(){$('guest').hidden=true;$('dbtns').hidden=true;const R=rule(),truth=DR.g.map(n=>R.test(P.find(p=>p.n===n).r));
+  dsay('check',L('Let me check my list…','A ver mi lista…','Deixa eu ver a lista…'));
+  const box=$('dlist');box.className='list5';box.hidden=false;
+  box.innerHTML=`<h3>${L("HORACIO'S LIST",'LA LISTA DE HORACIO','A LISTA DO HORACIO')}<small>${L('your calls','tus decisiones','suas decisões')}</small></h3><ol>${DR.g.map((n,k)=>`<li><span></span><em class="${DR.picks[k]?'i':'o'}">${DR.picks[k]?L('IN','DENTRO','DENTRO'):L('OUT','FUERA','FORA')}</em><b class="${DR.picks[k]===truth[k]?'y':'n'}">${DR.picks[k]===truth[k]?'✓':'✗'}</b></li>`).join('')}</ol><div class="foot"></div>`;
+  [...box.querySelectorAll('li span')].forEach((s,k)=>s.textContent=DR.g[k]);
+  const rows=[...box.querySelectorAll('li')];let k=0;const ok=DR.picks.every((p,i)=>p===truth[i]);
+  const tick=()=>{if(k<rows.length){const ok1=DR.picks[k]===truth[k];rows[k].querySelector('b').classList.add('on');sPen(ok1);if(!ok1){rows[k].classList.add('bad');rows[k].querySelector('span').dataset.was=truth[k]?L('He was IN','Estaba DENTRO','Estava DENTRO'):L('He was OUT','Estaba FUERA','Estava FORA')}k++;setTimeout(tick,520)}else setTimeout(()=>ok?win():lose(truth),450)};
+  setTimeout(tick,700);document.querySelectorAll('#pips i').forEach((p,i)=>setTimeout(()=>p.className=DR.picks[i]===truth[i]?'y':'n',700+i*520))}
+function lose(truth){const bad=DR.g.filter((n,k)=>DR.picks[k]!==truth[k]);S.wrong.push('door');S.door=(S.door||[]).concat(bad);S.cur=null;save();sLose();
+  dsay('laugh',bad.length===1?L(`Ha! ${bad[0]} fooled you. That's +3.`,`¡Ja! ${bad[0]} te ha engañado. +3.`,`Rá! ${bad[0]} te enganou. +3.`):L(`Ha! ${bad.length} of them fooled you. That's +3.`,`¡Ja! ${bad.length} te han engañado. +3.`,`Rá! ${bad.length} te enganaram. +3.`));
+  const f=$('dlist').querySelector('.foot');f.innerHTML=`<span>${L('They go on the board where they belong.','Van al tablero donde corresponde.','Eles vão para o quadro onde pertencem.')}</span><button class="btn go" type="button">${L('Back to it','Volver','Voltar')}</button>`;
+  f.querySelector('button').onclick=()=>{$('door').hidden=true;bad.forEach(n=>{const p=P.find(x=>x.n===n);if(p)place(p,false,true,true)});counts();H('laugh',L('Back to the queue then. Try more players.','A la cola entonces. Prueba más jugadores.','De volta à fila então. Teste mais jogadores.'))}}
+function win(){S.cur=null;finish(false);sWin();dsay('celebrate',L("Spot on. You'd make a good bouncer.",'Clavado. Serías un buen portero de discoteca.','Na mosca. Você seria um ótimo segurança.'));
+  const sc=S.score,f=$('dlist');f.className='list5 plaque';
+  f.innerHTML=`<div class="pl"><small>${L("TONIGHT'S RULE",'LA REGLA DE ESTA NOCHE','A REGRA DE HOJE')}</small></div><div class="sc">${sc}</div><p>${(n=>L(`${n} ${n===1?'player':'players'} + ${S.wrong.length} failed door ${S.wrong.length===1?'check':'checks'} × 3. Lower is better.`,`${n} ${n===1?'jugador':'jugadores'} + ${S.wrong.length} ${S.wrong.length===1?'puerta fallada':'puertas falladas'} × 3. Cuanto menos, mejor.`,`${n} ${n===1?'jogador':'jogadores'} + ${S.wrong.length} ${S.wrong.length===1?'porta errada':'portas erradas'} × 3. Quanto menos, melhor.`))(S.tried.length)}</p><div class="foot" style="justify-content:center"><button class="btn go" type="button">${L('Done','Hecho','Pronto')}</button></div>`;
+  f.querySelector('.pl').append(label(rule()));f.querySelector('button').onclick=()=>{$('door').hidden=true}}
+$('guess').onclick=openDoor;$('dclose').onclick=()=>{$('door').hidden=true};
+$('giveup').onclick=()=>{if(confirm(L('Give up and see the rule?','¿Rendirse y ver la regla?','Desistir e ver a regra?')))finish(true)};
+
+// the end
+function finish(gaveUp){S.done=true;S.gaveUp=gaveUp;S.score=gaveUp?null:score();save();end(true)}
+
+// the leaderboard (signed-in players; supabase/inout.sql)
+const SB_URL="https://yujhjepukzdahsppntua.supabase.co",SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl1amhqZXB1a3pkYWhzcHBudHVhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk2NDMzNDcsImV4cCI6MjEwNTIxOTM0N30.YIOdtL7tJnNLPFPy19QuXe6w3Dcnz6Xedw0tFGdV_CE";
+async function tok(){try{let s=JSON.parse(localStorage.getItem('uc-player-session')||'null');if(!s||!s.access_token)return null;
+ if(s.exp<Date.now()+60000){const r=await fetch(SB_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:s.refresh_token})});const j=await r.json();if(!r.ok||!j.access_token)return null;
+  s={...s,access_token:j.access_token,refresh_token:j.refresh_token||s.refresh_token,exp:Date.now()+Math.max(60,(+j.expires_in||3600))*1000};localStorage.setItem('uc-player-session',JSON.stringify(s))}return s.access_token}catch{return null}}
+async function rpc(fn,body,anon){const t=await tok();if(!t&&!anon)return undefined;const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+(t||SB_KEY),'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw 0;return r.json()}
+async function board(){const el=$('board');if(!el)return;let signed=false;
+  try{if(S.done&&!S.synced){const r=await rpc('inout_save',{p_day:DAY,p_tried:S.tried.length,p_wrong:S.wrong.length,p_gave_up:!!S.gaveUp});if(r!==undefined){S.synced=true;save()}}signed=!!(await tok())}catch{}
+  let g=null;try{g=await rpc('inout_board',{p_day:DAY},true)}catch{}
+  el.innerHTML='';const h=document.createElement('h3');h.textContent=L("Today's board",'Ranking de hoy','Ranking de hoje');
+  if(g&&g.rows&&g.rows.length){el.appendChild(h);const ol=document.createElement('ol');g.rows.slice(0,5).forEach(x=>{const li=document.createElement('li');if(x.me)li.className='me';li.innerHTML='<span></span><b></b>';li.firstChild.textContent=`${x.rank}. ${x.nickname||L('Player','Jugador','Jogador')}`;li.lastChild.textContent=x.score;ol.appendChild(li)});el.appendChild(ol)}
+  const p=document.createElement('p');
+  if(!signed){p.innerHTML=`<a href="${PT?'/pt/#signin':ES?'/es/#signin':'/#signin'}"></a>`;p.firstChild.textContent=L('Sign in to get on the board','Inicia sesión para entrar en el ranking','Entre para aparecer no ranking')}
+  else if(g&&g.me)p.innerHTML=L(`🏆 You're <b>#${g.me.rank}</b> of ${g.players} today`,`🏆 Vas <b>${g.me.rank}º</b> de ${g.players} hoy`,`🏆 Você está em <b>#${g.me.rank}</b> de ${g.players} hoje`);
+  else if(S.gaveUp)p.textContent=L('Gave-ups don’t go on the board.','Las rendiciones no entran en el ranking.','Desistências não entram no ranking.');
+  if(p.textContent)el.appendChild(p)}
+function end(fresh){$('game').hidden=true;const r=rule(),sc=S.score;
+  const ex=P.filter(p=>r.test(p.r)).slice(0,6).map(p=>p.n).join(', ');
+  H(S.gaveUp?'shrug':S.score<=4?'impressed':'celebrate',S.gaveUp?L('Unlucky! Come back tomorrow for a new rule.','¡Mala suerte! Vuelve mañana para una regla nueva.','Que azar! Volte amanhã para uma regra nova.'):`${L('Cracked it!','¡La has sacado!','Descobriu!')} ${sc<=4?L('Ball knowledge off the charts.','Sabes muchísimo.','Você entende muito.'):sc<=8?L('Very good.','Muy bien.','Muito bem.'):L('Got there in the end.','Al final lo lograste.','Chegou lá no fim.')}`);
+  const trail=S.tried.map(n=>`<i class="${rule().test(P.find(p=>p.n===n)?.r||[])?'y':'n'}"></i>`).join('')+'<i class="x"></i>'.repeat(S.wrong.length);
+  $('result').innerHTML=`<section class="card win enter"><span class="muted">${S.gaveUp?L('The rule was','La regla era','A regra era'):L("Today's rule",'La regla de hoy','A regra de hoje')}</span>
+    <div class="rulebox"><span class="rule"></span><span class="ex"></span></div>
+    ${S.gaveUp?'':`<span class="big">${sc}</span><span class="muted">${(n=>L(`${n} ${n===1?'player':'players'} + ${S.wrong.length} failed door ${S.wrong.length===1?'check':'checks'} × 3. Lower is better.`,`${n} ${n===1?'jugador':'jugadores'} + ${S.wrong.length} ${S.wrong.length===1?'fallo':'fallos'} × 3. Cuanto menos, mejor.`,`${n} ${n===1?'jogador':'jogadores'} + ${S.wrong.length} ${S.wrong.length===1?'erro':'erros'} × 3. Quanto menos, melhor.`))(S.tried.length)}</span>`}
+    <div class="trail">${trail}</div>
+    <div class="row2"><button class="btn go" id="share" type="button">${L('Share','Compartir','Compartilhar')}</button>${ARCH?`<button class="btn" id="again" type="button">${L('↻ Play again','↻ Jugar otra vez','↻ Jogar de novo')}</button>`:''}<a class="btn quiet" href="${ES?'/es/':PT?'/pt/':'/'}">${L('More games','Más juegos','Mais jogos')}</a></div><div class="uc-arch" data-g="inout" data-first="${FIRST}"></div><div class="uc-more" data-g="inout"></div></section>`;
+  $('result').querySelector('.rule').textContent=label(r);$('result').querySelector('.ex').textContent=L('For example: ','Por ejemplo: ','Por exemplo: ')+ex;
+  $('share').onclick=async()=>{const n=Math.round((Date.parse(DAY)-Date.parse(FIRST))/864e5)+1;
+    const t=`${L('In or Out','Dentro o Fuera','Dentro ou Fora')} #${n} ${S.gaveUp?'🏳️':'· '+sc}\n${S.tried.map(nm=>rule().test(P.find(p=>p.n===nm)?.r||[])?'🟩':'🟥').join('')}${'⬛'.repeat(S.wrong.length)}\nunicornergame.lol/${ES?'es/':PT?'pt/':''}inout.html`;
+    try{if(navigator.share)await navigator.share({text:t});else{await navigator.clipboard.writeText(t);toast(L('Copied!','¡Copiado!','Copiado!'))}}catch{}};
+  
+  if($('again'))$('again').onclick=()=>{ls(KEY+'-prev',ls(KEY));ls(KEY,null);location.reload()}}
+
+// start
+$('mkday').textContent=DAY;$('mkreset').onclick=e=>{e.preventDefault();ls(KEY,null);location.reload()};
+(async()=>{try{
+  const [pl,day]=await Promise.all([fetch('/inout/players.json').then(r=>r.json()),fetch('/inout/days/'+DAY+'.json').then(r=>{if(!r.ok)throw 0;return r.json()})]);
+  P=pl.map(r=>{const n=r[0],k=new Set([norm(n),...r[1].map(norm)]);return{n,r,k:[...k]}});D=day;
+  if(!byId[D.rule])throw 0;
+  const tags=[];if(byId[D.rule].hard)tags.push(['',L('HARD DAY','DÍA DIFÍCIL','DIA DIFÍCIL')]);if(TEST)tags.push(['t',L('TEST','PRUEBA','TESTE')+' · '+DAY]);
+  tags.forEach(([c,t])=>{const e=document.createElement('span');e.className='tag '+c;e.textContent=t;$('sub').after(e)});
+  try{S=JSON.parse(ls(KEY)||'null')}catch{S=null}S=S||{tried:[],wrong:[],done:false};
+  $('load').hidden=true;$('game').hidden=false;
+  D.free.forEach(n=>{const p=P.find(x=>x.n===n);if(p)place(p,true,false)});S.tried.forEach(n=>{const p=P.find(x=>x.n===n);if(p)place(p,false,false)});(S.door||[]).forEach(n=>{const p=P.find(x=>x.n===n);if(p)place(p,false,false,true)});counts();
+  if(S.done)end(false);else H('idle',L("I'm on the door tonight. Only players who fit my rule get in. Two freebies to start.",'Hoy estoy en la puerta. Solo entran los que cumplen mi regla. Dos gratis para empezar.','Hoje estou na porta. Só entra quem cumpre a minha regra. Dois de graça para começar.'));
+ }catch{$('load').textContent=L("Today's rule isn't ready yet. Try again later.",'La regla de hoy aún no está lista. Vuelve luego.','A regra de hoje ainda não está pronta. Volte mais tarde.')}})();
+</script>
+</body></html>
