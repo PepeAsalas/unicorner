@@ -36,6 +36,7 @@ def main():
     zoom()
     preload_fonts()
     ios_script()
+    content_ads()
 
 
 # the whole site 10% smaller (the owner's call, 11 Dec 2026): one style right after <head> on every page
@@ -116,6 +117,33 @@ def ios_script():
         n += 1
     if n:
         print(f'ios-app.js added to {n} page(s)')
+
+
+
+# the content pages (people read them, they don't play on them) get ads: ads.js + ads-content.js (never for members)
+CONTENT = ('answers/', 'questions/', 'guides/', 'football-quiz/', 'football-trivia-questions/', 'football-trivia-mistakes/',
+           'champions-league-quiz/', 'la-liga-quiz/', 'premier-league-quiz/', 'world-cup-quiz/', 'games-like-football-wordle/',
+           'football-krillion/', 'how-to-play.html',
+           'es/respuestas/', 'es/preguntas/', 'es/preguntas-futbol/', 'es/errores-futbol/', 'es/quiz-', 'es/como-jugar.html',
+           'pt/respostas/', 'pt/perguntas/', 'pt/perguntas-futebol/', 'pt/erros-futebol/', 'pt/quiz-', 'pt/como-jogar.html')
+ADS = '<script src="/ads.js" defer></script><script src="/ads-content.js" defer></script>'
+
+
+def content_ads():
+    n = 0
+    for path in glob.glob(os.path.join(ROOT, '**', '*.html'), recursive=True):
+        rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
+        if not rel.startswith(CONTENT):
+            continue
+        s = open(path, encoding='utf-8').read()
+        if 'ads-content.js' in s or '</body>' not in s:
+            continue
+        i = s.rindex('</body>')
+        s = s[:i] + ADS + s[i:]
+        open(path, 'w', encoding='utf-8').write(s)
+        n += 1
+    if n:
+        print(f'content ads added to {n} page(s)')
 
 
 if __name__ == '__main__':
