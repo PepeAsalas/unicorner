@@ -3064,8 +3064,8 @@ const GRID_FROM='2026-12-21';
 const HG_GAMES=[
  {id:'rosco',page:'rosco.html',art:'/rosco/host/think.png',bg:'#1d4486',name:()=>'Rosco',sub:()=>`${L('No.','n.º',"Nº")} ${Math.max(1,Math.round((Date.parse(amsterdamDay())-Date.parse('2026-10-30'))/864e5)+1)} · ${L('24 letters','24 letras',"24 letras")}`},
  {id:'millon',page:'millon.html',art:'/rosco/host/happy-talk.png',bg:'#c8473b',name:()=>L('Millions','Millones',"Milhões"),sub:()=>L('Start with 1,000,000','Con 1.000.000 €',"Comece com 1.000.000")},
- {id:'stablehand',page:'stablehand.html',art:'/blackjack/art/horacio-deal.png',bg:'#2f9a62',name:()=>L('Stable Hand','Mano de Cuadra',"Stable Hand"),sub:()=>L('Football blackjack','Blackjack',"Vinte-e-um do futebol")},
- {id:'inout',page:'inout.html',art:'/inout/host/welcome.webp',bg:'#111834',from:'2026-12-21',name:()=>L('In or Out','Dentro o Fuera',"Dentro ou Fora"),sub:()=>L('Crack the secret rule','Descubre la regla secreta',"Descubra a regra secreta")},
+ {id:'stablehand',page:'stablehand.html',art:'/blackjack/art/horacio-deal-thumb.png',bg:'#2f9a62',name:()=>L('Stable Hand','Mano de Cuadra',"Stable Hand"),sub:()=>L('Football blackjack','Blackjack',"Vinte-e-um do futebol")},
+ {id:'inout',page:'inout.html',art:'/inout/host/welcome.webp',bg:'#6b2a7a',from:'2026-12-21',name:()=>L('In or Out','Dentro o Fuera',"Dentro ou Fora"),sub:()=>L('Crack the secret rule','Descubre la regla secreta',"Descubra a regra secreta")},
 ];
 function gamesGrid(){const d=amsterdamDay(),pre=PT?'/pt/':ES?'/es/':'/',add=(x,n)=>{const t=new Date(x+'T12:00:00Z');t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)};
  // Horacio's games as a list: pixel icon, name, today's line; a played game gets a tick and steps back
