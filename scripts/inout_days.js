@@ -38,11 +38,22 @@ for (let i = 0; i < N; i++) {
   const rule = cands[Math.floor(rnd() * cands.length)];
   // the free players: famous (the list is ordered by fame), one In and one Out
   const famous = P.slice(0, 150).filter(p => !COACH.has(p[0])), ins = famous.filter(rule.test), outs = famous.filter(p => !rule.test(p));
-  const pick = a => a[Math.floor(rnd() * Math.min(a.length, 25))];
-  const a = pick(ins), b = pick(ins.filter(p => p !== a)), c = pick(outs);   // two In and one Out to start
-  const free = [a, b, c].filter(Boolean).map(p => p[0]);
+  // two In and one Out, chosen so the clue isn't the answer: as many other rules as possible must still fit all three
+  // (two English players who both played in England and for neither of the same clubs leave nation and league open)
+  const rivals = POOL.concat(I.RULES.filter(r => CONCRETE(r) && !POOL.includes(r))).filter(r => r.id !== rule.id);
+  const seen = new Set([...Array(10)].flatMap((_, k) => { try { return JSON.parse(fs.readFileSync(path.join(DIR, addDays(day, -(k + 1)) + '.json'), 'utf8')).free || [] } catch { return [] } }));   // fresh faces: nobody free twice in ten days
+  const I2 = ins.filter(p => !seen.has(p[0])).slice(0, 30), O2 = outs.filter(p => !seen.has(p[0])).slice(0, 30);
+  let best = null, bs = -1;
+  for (let x = 0; x < I2.length; x++) for (let y = x + 1; y < I2.length; y++) for (let z = 0; z < O2.length; z++) {
+    const a = I2[x], b = I2[y], c = O2[z];
+    const open = rivals.filter(r => r.test(a) && r.test(b) && !r.test(c)).length;
+    const sc = Math.min(open, 4) * 10 - (x + y + z) * .15 + rnd() * 3;   // up to four rules left open, then the most famous
+    if (sc > bs) { bs = sc; best = [a, b, c] }
+  }
+  const free = (best || []).map(p => p[0]);
   fs.writeFileSync(f, JSON.stringify({ date: day, rule: rule.id, free }) + '\n');
-  console.log(day, rule.id.padEnd(22), (share(rule) * 100).toFixed(0) + '%', free.join(' / '));
+  const left = rivals.filter(r => best && r.test(best[0]) && r.test(best[1]) && !r.test(best[2])).map(r => r.id);
+  console.log(day, rule.id.padEnd(22), (share(rule) * 100).toFixed(0) + '%', free.join(' / '), '| still open:', left.join(' '));
   made++;
 }
 console.log(made, 'new day(s)');
