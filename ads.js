@@ -32,8 +32,8 @@
   if (REWARD) window.adsbygoogle.push({ preloadAdBreaks: 'on', sound: 'on' });   // adConfig
 
   const css = document.createElement('style');
-  css.textContent = `.uc-ad{box-sizing:border-box;overflow:hidden;width:100%;max-width:336px;margin:14px auto 6px;padding:6px;background:#fbf6e8;border:3px solid #1d1a2b;box-shadow:4px 4px 0 rgba(0,0,0,.35)}
-.uc-ad ins{max-width:100%}.uc-ad>span{display:block;font:400 12px/1 VT323,monospace;letter-spacing:1px;text-transform:uppercase;color:#5b5070;margin:0 0 4px}.uc-rail{position:fixed;top:110px;z-index:3;width:172px;box-sizing:border-box;padding:6px;background:#fbf6e8;border:3px solid #1d1a2b;box-shadow:4px 4px 0 rgba(0,0,0,.35)}.uc-rail-l{right:calc(50% + 560px)}.uc-rail-r{left:calc(50% + 560px)}
+  css.textContent = `.uc-ad{box-sizing:border-box;overflow:hidden;width:100%;max-width:354px;margin:14px auto 6px;padding:6px;text-align:center;background:#fbf6e8;border:3px solid #1d1a2b;box-shadow:4px 4px 0 rgba(0,0,0,.35)}
+.uc-ad ins{max-width:100%}.uc-ad>span{display:block;text-align:left;font:400 12px/1 VT323,monospace;letter-spacing:1px;text-transform:uppercase;color:#5b5070;margin:0 0 4px}.uc-rail{position:fixed;top:110px;z-index:3;width:172px;box-sizing:border-box;padding:6px;background:#fbf6e8;border:3px solid #1d1a2b;box-shadow:4px 4px 0 rgba(0,0,0,.35)}.uc-rail-l{right:calc(50% + 560px)}.uc-rail-r{left:calc(50% + 560px)}
 .uc-rail>span{display:block;font:400 12px/1 VT323,monospace;letter-spacing:1px;text-transform:uppercase;color:#5b5070;margin:0 0 4px}.uc-rail:not(:has(ins[data-ad-status=filled])){visibility:hidden}body.playing .uc-rail{display:none}
 .ad-hold.ad-hold{height:auto!important;min-height:290px;padding:6px!important;border:3px solid #1d1a2b!important;margin-top:14px!important;margin-bottom:6px!important;overflow:hidden!important}
 .uc-ad:not(:has(ins[data-ad-status=filled])){height:0;padding:0;margin:0;border:0;box-shadow:none;overflow:hidden}   /* nothing until Google fills it (no empty frames with an ad blocker) */
@@ -46,13 +46,23 @@ body.playing .uc-ad,body.playing .ad-side{display:none!important}
 @media (max-width:560px){.uc-rw{flex-wrap:wrap}.uc-rw>span:nth-child(2){flex:1 1 calc(100% - 50px)}.uc-rw button{flex:1 1 100%}}`;
   document.head.appendChild(css);
 
+  // On a phone Google's responsive ads come out as wide as the screen and get cut off by the frame, so narrow spaces ask
+  // for a fixed size that fits (336x280 or 300x250, the two that earn most); wide spaces stay responsive.
+  function ins(slot, avail) {
+    const t = TEST ? ' data-adtest="on"' : '';
+    if (avail >= 600) return `<ins class="adsbygoogle"${t} style="display:block" data-ad-client="${PUB}" data-ad-slot="${slot}" data-ad-format="auto" data-full-width-responsive="false"></ins>`;
+    const [w, h] = avail >= 336 ? [336, 280] : avail >= 300 ? [300, 250] : [250, 250];
+    return `<ins class="adsbygoogle"${t} style="display:inline-block;width:${w}px;height:${h}px" data-ad-client="${PUB}" data-ad-slot="${slot}"></ins>`;
+  }
+
   function box(parent, slot, id, before) {
     if (!ON || !parent || (id && document.getElementById(id))) return null;
     // a box in a hidden screen (the end screen is in the page from the start) waits until it is shown: Google can't fill a box with no width
     if (!parent.offsetWidth) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting && e.target.offsetWidth)) { io.disconnect(); box(parent, slot, id, before) } }); io.observe(parent); return null }
     const w = document.createElement('div'); w.className = 'uc-ad'; if (id) w.id = id;
-    w.innerHTML = `<span>${L('Advertisement', 'Publicidad', 'Publicidade')}</span><ins class="adsbygoogle" style="display:block" data-ad-client="${PUB}" data-ad-slot="${slot}" data-ad-format="auto" data-full-width-responsive="false"></ins>`;
+    w.innerHTML = `<span>${L('Advertisement', 'Publicidad', 'Publicidade')}</span>`;
     before ? parent.insertBefore(w, before) : parent.appendChild(w);
+    w.insertAdjacentHTML('beforeend', ins(slot, w.clientWidth - 12));
     try { window.adsbygoogle.push({}) } catch {}
     return w
   }
@@ -61,7 +71,7 @@ body.playing .uc-ad,body.playing .ad-side{display:none!important}
   function rails(slot) {
     if (!ON || document.getElementById('uc-rail-l') || !matchMedia('(min-width:1460px) and (min-height:700px)').matches) return;
     for (const sd of ['l', 'r']) { const w = document.createElement('div'); w.className = 'uc-rail uc-rail-' + sd; w.id = 'uc-rail-' + sd;
-      w.innerHTML = `<span>${L('Advertisement', 'Publicidad', 'Publicidade')}</span><ins class="adsbygoogle" style="display:inline-block;width:160px;height:600px" data-ad-client="${PUB}" data-ad-slot="${slot}"></ins>`;
+      w.innerHTML = `<span>${L('Advertisement', 'Publicidad', 'Publicidade')}</span><ins class="adsbygoogle"${TEST ? ' data-adtest="on"' : ''} style="display:inline-block;width:160px;height:600px" data-ad-client="${PUB}" data-ad-slot="${slot}"></ins>`;
       document.body.appendChild(w); try { window.adsbygoogle.push({}) } catch {} }
   }
   // a rewarded ad: resolves true only if the player watched it to the end
@@ -118,5 +128,5 @@ body.playing .uc-ad,body.playing .ad-side{display:none!important}
   const start = () => { scan(); new MutationObserver(scan).observe(document.body, { childList: true, subtree: true }) };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 
-  window.UCAds = { on: ON, rewardOn: REWARD, test: TEST, box, rails, reward, slot, today: TODAY };
+  window.UCAds = { on: ON, rewardOn: REWARD, test: TEST, ins, box, rails, reward, slot, today: TODAY };
 })();
