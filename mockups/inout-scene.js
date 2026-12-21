@@ -115,28 +115,48 @@
     if (car) out.push({ x: car.x, y: GY - 6, z: 70, I: 1.6 * car.a, fam: 'cool', r: 160 });
     return out }
   // light reaching a point (x,y) with 3-D height z and normal; returns [cool, warm, red]
-  function lightAt(L, x, y, z, nX, nY, nZ, ground) {
+  function lightAt(L, x, y, z, nX, nY, nZ, ground, omni) {
     let c = .14, w = 0, r = 0;
     for (const l of L) { const dx = l.x - x, dy = l.y - y, dz = l.z - z;
-      const d = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1, nl = (dx * nX + dy * nY + dz * nZ) / d; if (nl <= 0) continue;
+      const d = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1, nl = omni ? .75 : (dx * nX + dy * nY + dz * nZ) / d; if (nl <= 0) continue;
       const att = l.dir ? 1 : 1 / (1 + (d / l.r) * (d / l.r) * 2.2), v = l.I * att * (.35 + .65 * nl);
       if (l.door && ground && Math.abs(x - DX) > 9 + z * .42) continue;     // the doorway throws a wedge, not a ball
       if (l.fam === 'cool') c += v; else if (l.fam === 'warm') w += v; else r += v }
     return [c, w, r] }
 
-  // ── the guests: unicorns from the site's own sprite, each in a calm kit ──
-  const CALM = ['classic', 'og', 'stripes', 'hoops', 'ref', 'sash', 'keeper', 'halves', 'night', 'pin', 'quarters', 'checks', 'dots', 'shadow', 'camo', 'mud', 'tartan'];
+  // ── the guests: footballers dressed for a night out, side-on, drawn in code (14 × 32, two walking frames) ──
+  const SKIN = [0xf1c9a5, 0xe3b28c, 0xc68863, 0x9a6444, 0x6b4430], HAIR = [0x1d1a2b, 0x3b2a20, 0x6b4a2a, 0xb48a4a, 0x8a8a90, 0x2a2030],
+    JACK = [0x1d2436, 0x232328, 0x44444e, 0x7a5a3a, 0x324a3e, 0x55262e, 0x2a3550], SHIRT = [0xe9e4d8, 0x1d1a2b, 0xc9d1e0, 0xe9e4d8],
+    TROU = [0x1e1e26, 0x2a2f40, 0x3a3a42, 0x2f4a7a, 0x1e1e26], SHOE = [0x111116, 0xe9e4d8, 0x4a2a1a, 0x111116];
   const SPR = {};
   function sprite(seed, f) { const key = seed + '|' + f; if (SPR[key]) return SPR[key];
-    const id = CALM[Math.abs(seed) % CALM.length], kit = (window.KITS || []).find(k => k.id === id) || null, im = new Image(), o = { w: 0, h: 0, px: null };
-    try { im.src = spriteDraw('happy', f, false, kit).slice(5, -2) } catch { }
-    im.onload = () => { const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; const x = c.getContext('2d'); x.drawImage(im, 0, 0);
-      const d = x.getImageData(0, 0, c.width, c.height).data, sc = Math.max(1, Math.round(c.width / 36)), w = Math.round(c.width / sc), h = Math.round(c.height / sc), px = new Float32Array(w * h * 4);
-      for (let yy = 0; yy < h; yy++) for (let xx = 0; xx < w; xx++) { const s = ((yy * sc) * c.width + xx * sc) * 4, q = (yy * w + xx) * 4; px[q + 3] = d[s + 3] > 128 ? 1 : 0;
-        const l = lin((d[s] << 16) | (d[s + 1] << 8) | d[s + 2]); px[q] = l[0]; px[q + 1] = l[1]; px[q + 2] = l[2] }
-      o.w = w; o.h = h; o.px = px };
-    return SPR[key] = o }
-  const QX = k => DX - 70 - k * 30, QY = () => GY + 9;                  // the queue along the wall
+    const r = k => hsh(seed * 0.0137 + k * 7.31), pick = (a, k) => a[Math.floor(r(k) * a.length) % a.length];
+    const w = 14, h = 32, px = new Float32Array(w * h * 4), set = (x, y, hex) => { if (x < 0 || y < 0 || x >= w || y >= h) return; const c = lin(hex), q = (y * w + x) * 4; px[q] = c[0]; px[q + 1] = c[1]; px[q + 2] = c[2]; px[q + 3] = 1 };
+    const rect = (x0, y0, x1, y1, hex) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) set(x, y, hex) };
+    const skin = pick(SKIN, 1), hair = pick(HAIR, 2), jack = pick(JACK, 3), shirt = pick(SHIRT, 4), trou = pick(TROU, 5), shoe = pick(SHOE, 6);
+    const style = Math.floor(r(7) * 6), coat = r(8) > .72, puffer = !coat && r(9) > .8, beard = r(10) > .7, tie = !puffer && shirt !== 0x1d1a2b && r(11) > .55;
+    const dk = (hex, a = .72) => { const c = [(hex >> 16) & 255, (hex >> 8) & 255, hex & 255].map(v => Math.round(v * a)); return (c[0] << 16) | (c[1] << 8) | c[2] };
+    // legs (back leg darker); frame 1 opens the stride
+    const st = f ? 2 : 0, legTop = 20, legBot = 30;
+    rect(5 - st, legTop, 6 - st, legBot, dk(trou, .7)); rect(5 - st, 31, 7 - st, 31, dk(shoe, .8));
+    rect(7 + st, legTop, 8 + st, legBot, trou); rect(7 + st, 31, 10 + st, 31, shoe);
+    // body: a suit jacket, a long coat or a puffer
+    const bodyBot = coat ? 25 : 20; rect(4, 11, 10, bodyBot, jack);
+    if (puffer) for (let y = 12; y <= bodyBot; y += 3) rect(4, y, 10, y, dk(jack, .8));
+    if (!puffer) { rect(9, 11, 10, 14, shirt); if (tie) rect(10, 12, 10, 17, dk(jack, .55)); rect(8, 11, 8, 15, dk(jack, .8)) }   // collar, shirt, lapel
+    // arm: swings with the step
+    const ax = f ? 1 : 0; rect(6 + ax, 12, 7 + ax, 20, dk(jack, .82)); rect(6 + ax, 21, 7 + ax, 22, skin);
+    // neck and head
+    rect(6, 9, 8, 10, dk(skin, .85)); rect(4, 2, 9, 8, skin); set(10, 5, skin); set(10, 6, dk(skin, .85)); set(8, 4, 0x1d1a2b); set(5, 5, dk(skin, .8));
+    // hair by style: buzz, short, quiff, curls, long, bald with beard
+    if (style === 0) rect(4, 1, 9, 2, hair), rect(4, 3, 4, 4, hair);
+    else if (style === 1) rect(4, 1, 9, 2, hair), rect(3, 2, 4, 6, hair), set(9, 3, hair);
+    else if (style === 2) rect(4, 0, 10, 2, hair), rect(3, 1, 4, 5, hair), set(10, 1, hair);
+    else if (style === 3) { rect(3, 0, 10, 2, hair); rect(2, 2, 4, 7, hair); for (const [x, y] of [[3, -1 + 1], [6, 0], [9, 0], [10, 2], [2, 4]]) set(x, y, dk(hair, 1.25)) }
+    else if (style === 4) rect(4, 1, 9, 2, hair), rect(2, 2, 4, 11, hair);
+    if (beard || style === 5) rect(6, 7, 9, 8, style === 5 ? HAIR[0] : hair), set(10, 7, style === 5 ? HAIR[0] : hair);
+    return SPR[key] = { w, h, px } }
+  const QX = k => DX - 58 - k * 19, QY = () => GY + 9;                  // the queue along the wall
   const ROPE = () => ({ x: DX, y: GY + 15 });   // the spot in front of the rope
 
   // ── a frame ──
@@ -239,15 +259,15 @@
   function shadePut(d, lum, x, y, m, L, a, b) { if (x < 0 || y < 0 || x >= W || y >= H) return; const z = Math.max(0, (y - GY) * 2.2), k = shade(lightAt(L, x, y, z, a, b, 1), m, x, y), i = y * W + x; d[i * 4] = k[0]; d[i * 4 + 1] = k[1]; d[i * 4 + 2] = k[2]; lum[i] = (k[0] + k[1] + k[2]) / 765 }
   function drawGuest(d, lum, gu, L, t, inside) { const f = gu.walk ? Math.floor(gu.walk / 140) % 2 : 0, s = sprite(gu.seed, f); if (!s.px) return;
     const x0 = Math.round(gu.x - s.w / 2), y0 = Math.round(gu.y - s.h), z = Math.max(0, (gu.y - GY) * 2.2), bob = gu.walk && f ? -1 : 0;
-    const lt = lightAt(L, gu.x, gu.y - 12, z + 4, 0, 0, 1), rim = lightAt(L, gu.x, gu.y - 12, z, gu.x < DX ? 1 : -1, 0, .3);
+    const lt = lightAt(L, gu.x, gu.y - 16, z, 0, 0, 1, false, true), rim = lightAt(L, gu.x, gu.y - 12, z, gu.x < DX ? 1 : -1, 0, .3);
     // shadow on the ground
     for (let k = -10; k <= 10; k++) { const xx = Math.round(gu.x) + k, yy = Math.round(gu.y); if (xx >= 0 && xx < W && yy < H && yy > 0) px(d, xx, yy, [8, 8, 16], .45 * gu.alpha * (1 - Math.abs(k) / 11)) }
     for (let yy = 0; yy < s.h; yy++) for (let xx = 0; xx < s.w; xx++) { const q = (yy * s.w + (gu.face < 0 ? s.w - 1 - xx : xx)) * 4; if (!s.px[q + 3]) continue;
       const X = x0 + xx, Y = y0 + yy + bob; if (X < 0 || Y < 0 || X >= W || Y >= H) continue;
       if (gu.inDoor && !(inside(X, Y) && Y < GY + 1)) continue;   // walking into the doorway: only the part inside the arch shows
       const edge = !s.px[q + 3 + (gu.face < 0 ? -4 : 4)] || xx === s.w - 1, li = [lt[0] + (edge ? rim[0] * .6 : 0), lt[1] + (edge ? rim[1] * .8 : 0), lt[2]];
-      const tl = li[0] + li[1] + li[2] + 1e-6, v = Math.min(1.15, .3 + tl * .75); let c = [0, 1, 2].map(i => s.px[q + i] * v * (.55 + .45 * (li[0] * LC.cool[i] + li[1] * LC.warm[i] * 1.2 + li[2] * LC.red[i]) / tl));
-      const b = BAY[(Y & 3) * 4 + (X & 3)]; c = c.map(v => Math.round(Math.min(1, v) * 12) / 12);
+      const tl = li[0] + li[1] + li[2] + 1e-6, v = Math.round(Math.min(1.1, .32 + tl * .7) * 8) / 8; let c = [0, 1, 2].map(i => s.px[q + i] * v * (.84 + .16 * (li[0] * LC.cool[i] + li[1] * LC.warm[i] * 1.3 + li[2] * LC.red[i]) / tl));
+      const b = BAY[(Y & 3) * 4 + (X & 3)]; c = c.map(v => Math.min(1, v));
       const i = (Y * W + X) * 4, a = gu.alpha; d[i] = d[i] + (srgb(c[0]) - d[i]) * a; d[i + 1] = d[i + 1] + (srgb(c[1]) - d[i + 1]) * a; d[i + 2] = d[i + 2] + (srgb(c[2]) - d[i + 2]) * a; lum[Y * W + X] = (c[0] + c[1] + c[2]) / 3 * .6 } }
 
   // ── size: whole-number scale, short side about 180 art px ──
@@ -259,7 +279,7 @@
     if (onStep) onStep() }
 
   // a queue of waiting guests (they shuffle forward)
-  function fillQueue() { const q = guests.filter(g => g.q != null); for (let k = q.length; k < 4; k++) { const seed = Math.floor(hsh(k + q.length * 17 + performance.now()) * 9999); guests.push({ name: '', seed, x: QX(k) - 40, y: QY(), tx: QX(k), ty: QY(), face: 1, walk: 0, alpha: 1, q: k }) } }
+  function fillQueue() { const q = guests.filter(g => g.q != null); for (let k = q.length; k < 7; k++) { const seed = Math.floor(hsh(k + q.length * 17 + performance.now()) * 9999); guests.push({ name: '', seed, x: QX(k) - 40, y: QY() + (k % 2), tx: QX(k), ty: QY(), face: 1, walk: 0, alpha: 1, q: k }) } }
   function shuffle() { guests.filter(g => g.q != null).forEach((g, k) => { g.q = k; g.tx = QX(k) }); fillQueue() }
 
   const API = {
@@ -275,9 +295,9 @@
       return new Promise(res => setTimeout(() => { gu.tx = DX; gu.ty = GY + 1; gu.fast = 1.2; gu.arrive = () => { gu.inDoor = true; gu.ty = GY - 4; gu.fade = true; setTimeout(() => { doorTarget = 0; ropeTarget = 0; dj(false); res() }, 650) } }, 380)) },
     // out: they turn and walk off into the rain
     refuse() { const gu = API.cur; if (!gu) return Promise.resolve(); API.cur = null; gu.face = 1; gu.tx = W + 50; gu.ty = KERB - 4; gu.fast = 1.4; gu.fade = false; return new Promise(res => setTimeout(res, 700)) },
-    cur: null,
+    cur: null, _sprite: (s, f) => sprite(s, f),
     // the guest at the rope (or walking up), in CSS px: the name card goes over their head
-    guestPos() { const gu = API.cur || API.last; if (!gu) return null; return { x: gu.x * S, y: (gu.y - 30) * S, S, alpha: gu.alpha } },
+    guestPos() { const gu = API.cur || API.last; if (!gu) return null; return { x: gu.x * S, y: (gu.y - 35) * S, S, alpha: gu.alpha } },
     // where Horacio stands: just left of the left post
     hostPos() { return { x: (DX - 41) * S, y: (GY + 15) * S, h: 40 * S } }
   };

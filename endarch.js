@@ -19,7 +19,7 @@
   };
 const INF = `<svg viewBox="0 0 9 5" width="30" height="17" shape-rendering="crispEdges" aria-hidden="true"><path fill="#f2c230" d="M1 0h2v1H1zM6 0h2v1H6zM0 1h1v3H0zM3 1h1v1H3zM5 1h1v1H5zM8 1h1v3H8zM4 2h1v1H4zM3 3h1v1H3zM5 3h1v1H5zM1 4h2v1H1zM6 4h2v1H6z"/></svg>`;
   // each game's Archive teaser: one fixed past day, the best rated by players (feedback ratings, Nov-Dec 2026)
-  const TEASER = { rosco: '2026-12-01', millon: '2026-11-24', stablehand: '2026-11-15', inout: '2026-12-26' };
+  const TEASER = { rosco: '2026-12-01', millon: '2026-11-24', stablehand: '2026-11-15', inout: '2026-12-23' };   // In or Out opens on 26 Dec with five past nights (from 21 Dec) in the Archive
   const CSS = `.uc-arch{display:block}.uc-arch:empty{display:none}
 .uc-more a.r.ar .i{background:#2a2350}.uc-more a.r.ar .i svg{display:block;filter:drop-shadow(1px 1px 0 #000)}
 .uc-archbar{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:8px 12px;background:#0b0728;border:3px solid #5ef0ff;box-shadow:0 0 12px rgba(94,240,255,.45),4px 4px 0 #000;color:#fbf6e8;text-decoration:none;box-sizing:border-box;width:100%}

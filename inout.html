@@ -7,10 +7,28 @@
   gtag('js', new Date());
 </script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>In or Out – Daily Football Rule Game | Unicorner</title>
-<meta name="description" content="Horacio has a secret rule. Name footballers, see who gets In and who stays Out, and crack today's rule in as few names as you can. Free, new every day.">
+<!--seo--><title>In or Out – Daily Football Rule Game | Unicorner</title>
+<meta name="description" content="Horacio has a secret rule on the door of football's most exclusive club. Name footballers, see who gets in, then prove the rule at the door. Free, new every day.">
+<link rel="canonical" href="https://unicornergame.lol/inout.html">
+<link rel="alternate" hreflang="en" href="https://unicornergame.lol/inout.html">
+<link rel="alternate" hreflang="es" href="https://unicornergame.lol/es/inout.html">
+<link rel="alternate" hreflang="pt-BR" href="https://unicornergame.lol/pt/inout.html">
+<link rel="alternate" hreflang="x-default" href="https://unicornergame.lol/inout.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Unicorner">
+<meta property="og:url" content="https://unicornergame.lol/inout.html">
+<meta property="og:title" content="In or Out – Daily Football Rule Game | Unicorner">
+<meta property="og:description" content="Horacio has a secret rule on the door of football's most exclusive club. Name footballers, see who gets in, then prove the rule at the door. Free, new every day.">
+<meta property="og:image" content="https://unicornergame.lol/og-inout.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="In or Out – Daily Football Rule Game | Unicorner">
+<meta name="twitter:description" content="Horacio has a secret rule on the door of football's most exclusive club. Name footballers, see who gets in, then prove the rule at the door. Free, new every day.">
+<meta name="twitter:image" content="https://unicornergame.lol/og-inout.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"In or Out","url":"https://unicornergame.lol/inout.html","description":"Horacio has a secret rule on the door of football's most exclusive club. Name footballers, see who gets in, then prove the rule at the door. Free, new every day.","inLanguage":"en","genre":["Trivia","Quiz","Sports"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","isAccessibleForFree":true,"image":"https://unicornergame.lol/og-inout.jpg","publisher":{"@id":"https://unicornergame.lol/#org"},"isPartOf":{"@id":"https://unicornergame.lol/#website"},"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Unicorner","item":"https://unicornergame.lol/"},{"@type":"ListItem","position":2,"name":"In or Out","item":"https://unicornergame.lol/inout.html"}]}]}</script><!--/seo-->
 <meta name="robots" content="noindex">
-<meta property="og:image" content="https://unicornergame.lol/inout/card.jpg"><meta property="og:title" content="In or Out | Unicorner"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon-32.png" sizes="32x32">
 <link rel="preload" href="/fonts/jersey10.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
@@ -104,21 +122,125 @@ dialog[open]{animation:sheet var(--t-panel) var(--ease-out)}
 .ex{font-size:17px;color:#5d566b;max-width:520px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:80;background:var(--ink);color:var(--gold);border:2px solid var(--gold);padding:10px 16px;font:400 22px/1 var(--f-display)}
 .toast[hidden]{display:block;visibility:hidden;opacity:0}
-</style></head>
-<body>
-<header class="hdr"><div class="wrap">
-  <a class="logo" id="home" href="/"><img src="/favicon-32.png" alt="">Unicorner</a><span class="sp"></span>
-</div></header>
+/* ── v2: the game plays in front of the club door ── */
+html,body{height:100%}body{background:#0b0a16;overflow:hidden}
+.uc-door{position:fixed;left:0;top:0;image-rendering:pixelated;z-index:0}
+.hdr{position:fixed;left:0;right:0;top:0;z-index:5;background:linear-gradient(rgba(11,10,22,.85),rgba(11,10,22,0));border:0}
+.mk{position:fixed;left:50%;transform:translateX(-50%);top:6px;z-index:6;background:#c8473b;color:#fff;font:15px VT323,monospace;padding:2px 10px;white-space:nowrap}.mk a{color:#fff}
+#hor{position:fixed;z-index:2;width:auto;image-rendering:pixelated;pointer-events:none;transform-origin:50% 100%;filter:drop-shadow(0 6px 0 rgba(0,0,0,.35))}
+#hor.pop{animation:hpop .22s var(--ease-out)}@keyframes hpop{from{transform:scale(.96)}}
+#say{position:fixed;z-index:4;max-width:min(300px,70vw);background:var(--paper);color:var(--ink);border:var(--line);box-shadow:var(--shadow);padding:8px 12px 7px;font:19px/1.15 var(--f-body);pointer-events:none;transition:opacity .2s}
+#say::after{content:'';position:absolute;left:22px;bottom:-11px;border:8px solid transparent;border-top-color:var(--ink);border-bottom:0}
+#say:empty{opacity:0}
+.ntag{position:fixed;z-index:3;transform:translate(-50%,-100%) rotate(-2deg);background:var(--paper);color:var(--ink);border:3px solid var(--ink);box-shadow:3px 3px 0 rgba(0,0,0,.5);padding:4px 10px 3px;font:400 22px/1 var(--f-display);white-space:nowrap;pointer-events:none;transition:opacity .25s}
+.ntag small{display:block;font:13px/1 var(--f-body);color:#5d566b;letter-spacing:.08em;margin-bottom:2px;text-align:center}
+.ntag.in{background:var(--grass);color:var(--chalk)}.ntag.out{background:var(--clay);color:var(--chalk)}.ntag.in small,.ntag.out small{color:rgba(255,255,255,.8)}
+/* the panel: left on wide screens, a sheet on tall ones */
+#panel{position:fixed;z-index:4;display:flex;flex-direction:column;gap:10px;background:rgba(11,10,22,.82);border:3px solid #050409;box-shadow:6px 6px 0 rgba(0,0,0,.45);padding:14px;color:var(--chalk);overflow:hidden}
+@media (min-aspect-ratio:1/1){#panel{left:24px;top:76px;bottom:24px;width:min(400px,36vw)}}
+@media (max-aspect-ratio:1/1){#panel{left:0;right:0;bottom:0;border-width:3px 0 0;padding:12px 12px calc(12px + env(safe-area-inset-bottom))}}
+#panel.away{opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .25s,transform .25s}
+#panel h1{margin:0;font:400 34px/.9 var(--f-display);text-transform:uppercase;text-shadow:3px 3px 0 var(--ink)}#panel h1 em{font-style:normal;color:var(--gold)}
+#panel #sub{margin:2px 0 0;color:var(--sand);font-size:17px}
+@media (max-aspect-ratio:1/1){#panel .ttl{display:none}}
+.try{background:none;border:0;box-shadow:none;padding:0}.try .meta{color:var(--sand)}.try .meta b{color:var(--chalk)}.err{color:#ff9c8f}
+.try input:disabled{opacity:.6}
+.sides{flex:1;min-height:0;margin:0;overflow:auto}.side{min-height:0}
+.guessbar p{background:none;padding:0;color:var(--sand);font-size:16px}
+/* the door check */
+#pips{position:fixed;z-index:5;left:50%;top:52px;transform:translateX(-50%);display:flex;gap:6px}#pips:empty{display:none}
+#pips i{width:16px;height:16px;border:2px solid var(--ink);background:rgba(251,246,232,.25)}#pips i.done{background:var(--paper)}#pips i.cur{background:var(--gold);animation:pip 1s steps(2) infinite}@keyframes pip{50%{background:rgba(242,194,48,.4)}}
+#pips i.y{background:var(--grass)}#pips i.n{background:var(--clay)}
+#dbtns{position:fixed;z-index:5;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (min-aspect-ratio:1/1){#dbtns{left:24px;width:min(400px,36vw);bottom:28px}}
+@media (max-aspect-ratio:1/1){#dbtns{left:12px;right:12px;bottom:calc(18px + env(safe-area-inset-bottom))}}
+#dbtns[hidden]{display:none}
+#dbtns button{all:unset;box-sizing:border-box;text-align:center;cursor:pointer;padding:16px 8px 12px;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font:400 34px/1 var(--f-display);color:var(--chalk);transition:transform var(--t-press) var(--ease-out),box-shadow var(--t-press) var(--ease-out)}
+#dbtns .o{background:var(--clay)}#dbtns .i{background:var(--grass)}#dbtns button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+#dbtns small{display:block;font:15px var(--f-body);opacity:.85;margin-top:3px}#dbtns[aria-disabled=true]{pointer-events:none;opacity:.55}
+#dclose{position:fixed;z-index:6;right:16px;top:50px;all:unset;cursor:pointer;color:var(--paper);font:22px var(--f-body);text-decoration:underline}
+#dclose{position:fixed;right:16px;top:50px;z-index:6}
+#dlist{position:fixed;z-index:7;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,460px);background:var(--paper);color:var(--ink);border:var(--line);box-shadow:8px 8px 0 rgba(0,0,0,.55);padding:18px 20px;animation:clip-in .4s var(--ease-out)}
+@keyframes clip-in{from{opacity:0;transform:translate(-50%,-46%)}}
+#dlist h3{margin:0 0 12px;font:400 30px/1 var(--f-display);display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid var(--ink);padding-bottom:8px}#dlist h3 small{font:16px var(--f-body);color:#5d566b}
+#dlist ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+#dlist li{display:grid;grid-template-columns:1fr auto 30px;gap:10px;align-items:center;font:21px/1.05 var(--f-body);padding:4px 0;border-bottom:2px dashed var(--sand)}
+#dlist li em{font-style:normal;font:400 18px/1 var(--f-display);padding:4px 7px 2px;border:2px solid var(--ink);color:var(--chalk)}#dlist li em.i{background:var(--grass)}#dlist li em.o{background:var(--clay)}
+#dlist li b{width:30px;height:30px;display:grid;place-items:center;font:400 26px/1 var(--f-display);opacity:0}#dlist li b.y{color:var(--grass)}#dlist li b.n{color:var(--clay)}
+#dlist li b.on{animation:stamp .26s steps(3) forwards}@keyframes stamp{0%{opacity:0;transform:scale(1.9) rotate(-12deg)}100%{opacity:1;transform:scale(1) rotate(-6deg)}}
+#dlist li.bad{background:rgba(200,71,59,.1)}#dlist li.bad span::after{content:attr(data-was);display:block;font-size:16px;color:var(--clay)}
+#dlist .foot{margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;font:18px var(--f-body)}
+#dlist.plaque{text-align:center}
+#dlist .pl{margin:4px auto 14px;padding:16px 18px 14px;background:linear-gradient(#f5d572,#d9a92a);border:4px solid var(--ink);box-shadow:inset 0 0 0 3px #fff3c0,6px 6px 0 rgba(0,0,0,.5);font:400 36px/1 var(--f-display);animation:plaque .5s cubic-bezier(.34,1.56,.64,1) both}
+#dlist .pl small{display:block;font:16px var(--f-body);letter-spacing:.12em;margin-bottom:6px}@keyframes plaque{from{transform:translateY(-30px) scale(.9);opacity:0}}
+#dlist .sc{font:400 64px/.9 var(--f-display)}#dlist.plaque p{margin:4px 0 0;font:18px/1.2 var(--f-body);color:#5d566b}
+#dlist:not([hidden]) ~ #result{display:none}
+#pips{top:58px}
+@media (max-aspect-ratio:1/1){#pips{left:16px;transform:none;top:56px}#panel{gap:6px}.guessbar p{display:none}.guessbar{grid-template-columns:auto 1fr;align-items:center}.guessbar .gu{grid-column:auto;justify-self:start;order:-1}.guessbar{grid-template-columns:auto auto 1fr}
+ .sides{gap:8px;margin:0}.side h2{font-size:20px;padding:6px 8px 4px}.list{padding:4px;gap:4px}.list li{font-size:16px;padding:3px 6px}.err{min-height:0}.err:empty{display:none}.try{gap:6px}.try input,.try .btn{height:46px;min-height:46px}}
+#result{position:fixed;z-index:6;inset:auto 0 0 0;max-height:70vh;overflow:auto;padding:0 12px 16px}
+@media (min-aspect-ratio:1/1){#result{left:24px;right:auto;bottom:24px;width:min(400px,36vw)}}
+@media (prefers-reduced-motion:reduce){#dlist,#dlist .pl{animation:none}}
+/* how to play (the booklet), the feedback box, the FAQ */
+.hbtn{all:unset;white-space:nowrap;cursor:pointer;font:16px var(--f-body);color:var(--sand);text-decoration:underline}
+.bk{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(11,10,22,.72)}.bk[hidden]{display:none}
+.bk-book{width:100%;max-width:400px;background:var(--paper);color:var(--ink);border:3px solid #000;box-shadow:6px 6px 0 #000;overflow:hidden;animation:clip-in2 .3s var(--ease-out)}@keyframes clip-in2{from{opacity:0;transform:translateY(10px)}}
+.bk-top{display:flex;align-items:center;gap:10px;background:var(--night);color:var(--paper);border-bottom:3px solid #000;padding:6px 6px 6px 12px;font:400 18px/1 var(--f-display);letter-spacing:.06em}.bk-top span:first-child{flex:1}.bk-top #bk-n{color:var(--gold)}
+.bk-x{all:unset;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border:2px solid #000;background:var(--paper);color:var(--ink);font:400 18px/1 var(--f-display)}
+.bk-page{padding:12px 18px 6px;min-height:330px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.bk-page img{width:132px;height:132px;image-rendering:pixelated}.bk-page h2{font:400 32px/1 var(--f-display);margin:4px 0 8px}.bk-page p{margin:0 0 8px;font-size:20px;line-height:1.18}.bk-page b{font-weight:400;font-family:var(--f-display);color:var(--clay)}
+.bk-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px 12px}.bk-dots{display:flex;gap:5px}.bk-dots i{width:9px;height:9px;border:2px solid var(--ink)}.bk-dots i.on{background:var(--ink)}
+.fb{margin-top:6px;text-align:left;background:var(--paper);color:var(--ink);border:3px solid #000;box-shadow:4px 4px 0 #000;padding:12px;display:grid;gap:10px;width:100%;max-width:420px}
+.fb-q{margin:0;font-size:19px;line-height:1.15}.fb-q b{font:400 22px/1 var(--f-display);display:block;margin-bottom:2px}
+.r10{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}.r10 button{all:unset;box-sizing:border-box;text-align:center;cursor:pointer;height:38px;line-height:38px;font:400 20px/38px var(--f-display);background:#fff;border:2px solid #000;transition:transform var(--t-press) var(--ease-out)}.r10 button:active{transform:scale(.92)}.r10 button.on{background:var(--gold)}
+.r10-l{display:flex;justify-content:space-between;font-size:15px;color:#6b6478;margin-top:-6px}
+.fb textarea{width:100%;border:3px solid #000;background:#fff;color:var(--ink);font:18px/1.2 var(--f-body);padding:8px;border-radius:0;resize:vertical;-webkit-appearance:none}
+.fb .btn{justify-self:start}.fb-ok{margin:0;font:400 22px var(--f-display);color:var(--grass)}
+.hdr .wrap{display:flex;align-items:center}.g-fold{flex:none;margin-left:auto}.g-fold>summary{font-size:15px!important;list-style:none;cursor:pointer;text-align:center;font:16px var(--f-body);color:var(--sand);text-decoration:underline;padding:2px}.g-fold>summary::-webkit-details-marker{display:none}
+.g-fold[open]{position:fixed;inset:0;z-index:62;background:rgba(11,10,22,.88);overflow:auto;padding:60px 16px 30px}.g-fold[open]>summary{position:fixed;top:14px;right:16px;color:var(--gold);z-index:2}
+.g-fold[open]>summary::after{content:' ✕'}.g-body{max-width:640px;margin:0 auto;background:var(--night);border:3px solid #000;box-shadow:4px 4px 0 rgba(0,0,0,.5);padding:20px 18px;color:var(--paper)}
+.g-body h2{font:400 32px/1 var(--f-display);margin:0 0 10px}.g-body h3{font:400 24px/1 var(--f-display);color:var(--gold);margin:18px 0 6px}.g-body p,.g-body li{font-size:19px;line-height:1.3}.g-body .lede{color:var(--sand)}
+.g-body details{background:var(--paper);color:var(--ink);border:3px solid #000;margin:0 0 8px}.g-body details summary{cursor:pointer;padding:8px 12px;font:400 20px/1.1 var(--f-display)}.g-body details p{margin:0;padding:0 12px 10px}
+@media (min-aspect-ratio:1/1){.hbtn.ph{display:none}}@media (max-aspect-ratio:1/1){.hbtn.ph{order:-1;font-size:15px}}
+.ttl{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+</style>
 
-<main class="wrap">
-  <section class="top">
-    <div><h1 id="h1">In <em>or</em> Out</h1><p id="sub"></p></div>
-  </section>
-  <div class="host"><img id="hor" src="/inout/host/idle.webp" alt="Horacio" width="128" height="128"><div class="bubble" id="say">…</div></div>
-  <p class="note" id="load"></p>
-  <div id="result"></div>
-  <div id="game" hidden>
-    <section class="card try" id="trybox">
+<header class="hdr"><div class="wrap"><a class="logo" id="home" href="/"><img src="/favicon-32.png" alt="">Unicorner</a><span class="sp"></span><details class="g-fold" id="gfold">
+<summary data-es="Cómo se juega, consejos y preguntas" data-pt="Como jogar, dicas e perguntas">How to play, tips and FAQ</summary>
+<div class="g-body">
+<h2 data-es="Cómo jugar a Dentro o Fuera" data-pt="Como jogar o Dentro ou Fora">How to play In or Out</h2>
+<p class="lede" data-es="Dentro o Fuera es el juego diario de lógica futbolera de Horacio. Está en la puerta del club más exclusivo del fútbol con una regla secreta: los jugadores que la cumplen entran y los demás se quedan fuera. Nombra futbolistas, mira quién entra y descubre la regla con los menos nombres posibles." data-pt="Dentro ou Fora é o jogo diário de lógica do futebol do Horacio. Ele está na porta do clube mais exclusivo do futebol com uma regra secreta: os jogadores que cumprem a regra entram e o resto fica de fora. Cite jogadores, veja quem entra e descubra a regra com o mínimo de nomes.">In or Out is Horacio's daily football logic game. He's on the door of the most exclusive club in football with a secret rule: players who fit it get in, everyone else stays out. Name footballers, watch who gets in, and crack the rule in as few names as you can.</p>
+<h3 data-es="Cómo se juega" data-pt="Como jogar">How to play</h3>
+<ol>
+<li data-es="Dos jugadores vienen gratis: uno dentro y uno fuera." data-pt="Dois jogadores vêm de graça: um dentro e um fora.">Two players come free: one In, one Out.</li>
+<li data-es="Nombra a cualquier futbolista. Llega a la cuerda y Horacio lo deja entrar o lo deja fuera. Cada nombre cuesta 1." data-pt="Cite qualquer jogador. Ele chega na corda e o Horacio deixa entrar ou barra. Cada nome custa 1.">Name any footballer. He walks up to the rope and Horacio lets him In or turns him Out. Each name costs 1.</li>
+<li data-es="Busca el patrón: un club, una liga, una nacionalidad, una posición, la edad, la altura o las letras del nombre." data-pt="Procure o padrão: um clube, uma liga, uma nacionalidade, uma posição, a idade, a altura ou as letras do nome.">Spot the pattern: a club, a league, a nationality, a position, an age, a height or the letters in a name.</li>
+<li data-es="¿Crees que la tienes? Demuéstralo en la puerta: llegan cinco invitados y tú decides si cada uno entra o se queda fuera." data-pt="Acha que descobriu? Prove na porta: chegam cinco convidados e você decide se cada um entra ou fica de fora.">Think you've cracked it? Prove it at the door: five guests walk up and you send each one In or Out.</li>
+<li data-es="Si aciertas los cinco, has descubierto la regla. Cada puerta fallada suma 3, y los que fallaste pasan al tablero." data-pt="Acertou os cinco, descobriu a regra. Cada porta errada soma 3, e os que você errou vão para o quadro.">All five right and you've cracked it. A failed door check adds 3, and the guests you got wrong join the board.</li>
+</ol>
+<h3 data-es="Consejos" data-pt="Dicas">Tips</h3>
+<ul>
+<li data-es="Prueba una idea cada vez. Si crees que son los españoles, prueba con un español que nunca jugó en España." data-pt="Teste uma ideia de cada vez. Se acha que são os espanhóis, tente um espanhol que nunca jogou na Espanha.">Test one idea at a time. If you think it's Spanish players, try a Spaniard who never played in Spain.</li>
+<li data-es="Mira también los de fuera: quién se queda en la calle dice tanto como quién entra." data-pt="Olhe também os de fora: quem fica na rua diz tanto quanto quem entra.">Look at the Out side too. Who gets turned away tells you as much as who gets in.</li>
+<li data-es="No corras a la puerta. Unos nombres más salen más baratos que una puerta fallada." data-pt="Não corra para a porta. Alguns nomes a mais saem mais baratos que uma porta errada.">Don't rush the door. A few more names cost less than a failed door check.</li>
+</ul>
+<h3 data-es="Preguntas frecuentes" data-pt="Perguntas frequentes">FAQ</h3>
+<details><summary data-es="¿Dentro o Fuera es gratis?" data-pt="O Dentro ou Fora é grátis?">Is In or Out free?</summary><p data-es="Sí. Una regla nueva cada día, gratis y sin registro." data-pt="Sim. Uma regra nova todo dia, grátis e sem cadastro.">Yes. A new rule every day, free and with no sign-up.</p></details>
+<details><summary data-es="¿Cuándo sale una regla nueva?" data-pt="Quando sai uma regra nova?">When is there a new rule?</summary><p data-es="Cada día a medianoche, hora de Ámsterdam." data-pt="Todo dia à meia-noite, horário de Amsterdã.">Every day at midnight, Amsterdam time.</p></details>
+<details><summary data-es="¿Qué tipo de reglas hay?" data-pt="Que tipo de regras existem?">What kind of rules are there?</summary><p data-es="Clubes y ligas en los que ha jugado, nacionalidad, posición, cuándo nació, altura y las letras de su nombre. Los viernes son más difíciles." data-pt="Clubes e ligas em que jogou, nacionalidade, posição, quando nasceu, altura e as letras do nome. As sextas são mais difíceis.">Clubs and leagues a player has played in, nationality, position, when they were born, height and the letters in their name. Fridays are harder.</p></details>
+<details><summary data-es="¿Cómo funciona la puntuación?" data-pt="Como funciona a pontuação?">How does the score work?</summary><p data-es="Cuanto menos, mejor: 1 por cada jugador que nombras y 3 por cada puerta fallada." data-pt="Quanto menos, melhor: 1 por cada jogador citado e 3 por cada porta errada.">Lower is better: 1 for every player you name, plus 3 for every failed door check.</p></details>
+<details><summary data-es="¿Puedo jugar días anteriores?" data-pt="Posso jogar dias anteriores?">Can I play past days?</summary><p data-es="Sí, en el Archivo." data-pt="Sim, no Arquivo.">Yes, in the Archive.</p></details>
+<details><summary data-es="Horacio no conoce a mi jugador." data-pt="O Horacio não conhece meu jogador.">Horacio doesn't know my player.</summary><p data-es="Elige de las sugerencias mientras escribes: hay más de mil jugadores. Si falta alguien, avísanos en el recuadro de comentarios del final." data-pt="Escolha nas sugestões enquanto digita: são mais de mil jogadores. Se faltar alguém, avise no quadro de comentários no final.">Pick from the suggestions as you type: there are over 1,000 players. If someone's missing, tell us in the feedback box at the end.</p></details>
+</div></details></div></header>
+<img id="hor" src="/inout/host/idle.webp" alt="Horacio"><div id="say"></div>
+<div id="pips"></div><button id="dclose" type="button" hidden>✕</button>
+<div id="dbtns" hidden><button class="o" id="d-out" type="button"></button><button class="i" id="d-in" type="button"></button></div>
+<div id="dlist" hidden></div>
+<div id="panel">
+  <div class="ttl"><div><h1 id="h1">In <em>or</em> Out</h1><p id="sub"></p></div><button class="hbtn" type="button"></button></div>
+  <p class="note" id="load" style="padding:10px 0"></p>
+  <div id="game" hidden style="display:flex;flex-direction:column;gap:10px;min-height:0;flex:1">
+    <section class="try" id="trybox">
       <div class="try-row"><input id="q" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn go" id="go" type="button"></button></div>
       <p class="err" id="err" role="status"></p>
       <div class="meta"><span id="l-n"></span><span id="l-w"></span></div>
@@ -128,23 +250,19 @@ dialog[open]{animation:sheet var(--t-panel) var(--ease-out)}
       <section class="card side in"><h2><b id="h-in">IN</b> <span id="cin">0</span></h2><ul class="list" id="lin"></ul></section>
       <section class="card side out"><h2><b id="h-out">OUT</b> <span id="cout">0</span></h2><ul class="list" id="lout"></ul></section>
     </div>
-    <div class="guessbar"><p id="l-gb"></p><button class="btn" id="guess" type="button"></button></div>
+    <div class="guessbar"><p id="l-gb"></p><button class="btn go" id="guess" type="button"></button><button class="gu" id="giveup" type="button"></button><button class="hbtn ph" type="button"></button></div>
   </div>
-</main>
 
-<dialog id="sheet"><div class="card">
-  <div class="card-bar"><span id="l-what"></span><button class="btn quiet" style="color:var(--gold);min-height:0" type="button" id="close" aria-label="Close">✕</button></div>
-  <form class="gform" id="gform"><input id="gq" autocomplete="off" spellcheck="false"><div class="gsug" id="gsug"></div><button class="btn go" type="submit" id="l-check"></button><p class="gmsg" id="gmsg" role="status"></p><p class="gex" id="gex"></p></form>
-  <div class="wrongs" id="wrongs"></div>
-  <div class="sheet-foot"><span id="l-cost"></span><button class="btn quiet" type="button" id="giveup"></button></div>
-</div></dialog>
+
+</div>
+<div id="result"></div>
+<div class="bk" id="bk" hidden role="dialog" aria-modal="true"><div class="bk-book"><div class="bk-top"><span id="bk-t">HOW TO PLAY</span><span id="bk-n"></span><button type="button" class="bk-x" id="bk-x" aria-label="Close">✕</button></div><div class="bk-page" id="bk-page"></div><div class="bk-nav"><button type="button" class="btn quiet" id="bk-prev">Back</button><span class="bk-dots" id="bk-dots"></span><button type="button" class="btn go" id="bk-next">Next</button></div></div></div>
 <div class="toast" id="toast" role="status" hidden></div>
-
-<script src="/inout/rules.js"></script>
+<script src="/inout/rules.js"></script><script src="/inout/scene.js"></script>
 <script>
 const LANG=location.pathname.startsWith('/es/')?'es':location.pathname.startsWith('/pt/')?'pt':'en',ES=LANG==='es',PT=LANG==='pt';
 const L=(en,es,pt)=>PT?pt:ES?es:en,$=id=>document.getElementById(id),{norm,understand,byId}=InOut;
-const TODAY=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Amsterdam'}),FIRST='2026-12-26';
+const TODAY=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Amsterdam'}),FIRST='2026-12-21';   // the Archive starts five days before launch (26 Dec), so it has five nights on day one
 const QS=new URLSearchParams(location.search),TEST=QS.get('test')==='1'&&/^\d{4}-\d{2}-\d{2}$/.test(QS.get('day')||'');
 // ?day= replays a past day (archive); ?day=…&test=1 opens any built day, future ones too, for testing (no leaderboard)
 const ARCH=(d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'')&&(TEST||d>=FIRST&&d<TODAY)?d:null)(QS.get('day')),DAY=ARCH||TODAY,KEY='uc-inout-'+(TEST?'test-':'')+DAY;
@@ -152,7 +270,7 @@ const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v==null?loc
 let P=[],D=null,S=null,sel=-1;
 const save=()=>ls(KEY,JSON.stringify(S));
 // Horacio the bouncer: idle, idle-blink (pleased), shrug (gave up), check, welcome (In), stop (Out), check, suspicious, laugh, impressed, celebrate
-const H=(pose,t)=>{const i=$('hor');i.src='/inout/host/'+pose+'.webp';i.classList.remove('pop');void i.offsetWidth;i.classList.add('pop');$('say').textContent=t};
+let H=(pose,t)=>{const i=$('hor');i.src='/inout/host/'+pose+'.webp';i.classList.remove('pop');void i.offsetWidth;i.classList.add('pop');$('say').textContent=t};
 ['welcome','stop','shrug','check','suspicious','laugh','impressed','celebrate','idle-blink'].forEach(n=>{new Image().src='/inout/host/'+n+'.webp'});
 const rule=()=>byId[D.rule],label=r=>r.label[LANG]||r.label.en;
 const score=()=>S.tried.length+S.wrong.length*3;
@@ -164,27 +282,21 @@ $('h1').innerHTML=L('In <em>or</em> Out','Dentro <em>o</em> Fuera','Dentro <em>o
 $('sub').textContent=L('Horacio has a secret rule. Name players to crack it.','Horacio tiene una regla secreta. Nombra jugadores para descubrirla.','O Horacio tem uma regra secreta. Cite jogadores para descobrir.');
 $('load').textContent=L("Loading today's rule…",'Cargando la regla de hoy…','Carregando a regra de hoje…');
 $('q').placeholder=L('Name a player…','Nombra un jugador…','Cite um jogador…');$('go').textContent=L('Try','Probar','Testar');
-$('l-gb').textContent=L("Think you've got it? A wrong guess costs 3.",'¿Crees que la tienes? Un fallo cuesta 3.','Acha que sabe? Um erro custa 3.');
-$('guess').textContent=L('I know the rule','Sé la regla','Sei a regra');$('l-what').textContent=L("What's the rule?",'¿Cuál es la regla?','Qual é a regra?');
-$('gq').placeholder=L('Type the rule…','Escribe la regla…','Escreva a regra…');$('l-check').textContent=L('Check','Comprobar','Conferir');
-$('gex').textContent=L('Say it any way you like: "played for Chelsea", "Brazilian", "born in the 90s", "goalkeepers", "no letter E"…','Dilo como quieras: «jugó en el Chelsea», «brasileño», «nacido en los 90», «porteros», «sin la letra E»…','Diga do seu jeito: "jogou no Chelsea", "brasileiro", "nasceu nos anos 90", "goleiros", "sem a letra E"…');
-$('l-cost').textContent=L('Wrong rule = +3','Regla equivocada = +3','Regra errada = +3');$('giveup').textContent=L('Give up','Rendirse','Desistir');
+$('l-gb').textContent=L("Think you've cracked it? Prove it at the door. Get one wrong and it's +3.",'¿Crees que la tienes? Demuéstralo en la puerta. Si fallas uno, +3.','Acha que descobriu? Prove na porta. Errou um, +3.');
+$('d-out').innerHTML=L('OUT<small>← back to the street</small>','FUERA<small>← a la calle</small>','FORA<small>← pra rua</small>');$('d-in').innerHTML=L('IN<small>through the door →</small>','DENTRO<small>adentro →</small>','DENTRO<small>pra dentro →</small>');
+$('guess').textContent=L("I've cracked it",'La tengo','Descobri');
+$('giveup').textContent=L('Give up','Rendirse','Desistir');
 if(ES||PT)$('home').href=ES?'/es/':'/pt/';
 $('h-in').textContent=L('IN','DENTRO','DENTRO');$('h-out').textContent=L('OUT','FUERA','FORA');
-function counts(){$('l-n').innerHTML=L('Players tried: ','Jugadores probados: ','Jogadores testados: ')+`<b>${S.tried.length}</b>`;$('l-w').innerHTML=L('Wrong rules: ','Reglas falladas: ','Regras erradas: ')+`<b>${S.wrong.length}</b>`;$('cin').textContent=$('lin').children.length;$('cout').textContent=$('lout').children.length}
+function counts(){$('l-n').innerHTML=L('Players tried: ','Jugadores probados: ','Jogadores testados: ')+`<b>${S.tried.length}</b>`;$('l-w').innerHTML=L('Failed door checks: ','Puertas falladas: ','Portas erradas: ')+`<b>${S.wrong.length}</b>`;$('cin').textContent=$('lin').children.length;$('cout').textContent=$('lout').children.length}
 
 // players
 const find=s=>{const k=norm(s);if(!k)return null;return P.find(p=>p.k[0]===k)||P.find(p=>p.k.includes(k))||null};
-function place(p,free,fresh){const ok=rule().test(p.r),li=document.createElement('li');li.className=(free?'free ':'')+(fresh?'new':'');
-  li.innerHTML=`<span></span>${free?`<small>${L('free','gratis','grátis')}</small>`:''}`;li.firstChild.textContent=p.n;(ok?$('lin'):$('lout')).prepend(li);
+function place(p,free,fresh,door){const ok=rule().test(p.r),li=document.createElement('li');li.className=(free?'free ':'')+(fresh?'new':'');
+  li.innerHTML=`<span></span>${free?`<small>${L('free','gratis','grátis')}</small>`:door?`<small>${L('door','puerta','porta')}</small>`:''}`;li.firstChild.textContent=p.n;(ok?$('lin'):$('lout')).prepend(li);
   if(fresh){const side=(ok?$('lin'):$('lout')).closest('.side');side.classList.remove('flash');void side.offsetWidth;side.classList.add('flash')}return ok}
 const IN=[L("He's in. Come on through.",'Dentro. Pasa, pasa.','Dentro. Pode entrar.'),L('In you go.','Adentro.','Pra dentro.'),L('On the list!','¡Está en la lista!','Está na lista!'),L('Welcome in.','Bienvenido.','Bem-vindo.')];
 const OUT=[L('Not tonight, mate.','Hoy no, amigo.','Hoje não, parceiro.'),L('Not on my list.','No está en mi lista.','Não está na minha lista.'),L("Sorry, he's out.",'Lo siento, fuera.','Desculpa, está fora.'),L('Nope. Next!','No. ¡Siguiente!','Não. Próximo!')];
-function tryName(picked){if(S.done)return;const v=$('q').value,p=picked||find(v);closeSug();if(!v.trim())return;
-  if(!p){$('err').textContent=L("Horacio doesn't know that player. Pick one from the list.",'Horacio no conoce a ese jugador. Elige uno de la lista.','O Horacio não conhece esse jogador. Escolha um da lista.');return}
-  if(D.free.includes(p.n)||S.tried.includes(p.n)){$('err').textContent=L(`${p.n} is already up there.`,`${p.n} ya está arriba.`,`${p.n} já está lá em cima.`);return}
-  $('err').textContent='';S.tried.push(p.n);save();const ok=place(p,false,true);counts();$('q').value='';
-  H(ok?'welcome':'stop',`${p.n}? ${(ok?IN:OUT)[S.tried.length%4]}`)}
 function sug(){const k=norm($('q').value),box=$('sug');if(k.length<2){closeSug();return}
   const used=new Set([...D.free,...S.tried]),m=[];for(const p of P){if(used.has(p.n))continue;if(p.k.some(x=>x.startsWith(k)||x.includes(' '+k))){m.push(p);if(m.length>=6)break}}
   if(!m.length){closeSug();return}sel=-1;box.innerHTML='';m.forEach(p=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','option');b.dataset.n=p.n;b.innerHTML='<span></span>';b.firstChild.textContent=p.n;b.onclick=()=>{$('q').value=p.n;tryName(p);$('q').focus()};box.appendChild(b)});box.hidden=false}
@@ -197,30 +309,106 @@ $('q').addEventListener('keydown',e=>{const bs=[...$('sug').querySelectorAll('bu
 $('go').onclick=()=>{const bs=$('sug').querySelectorAll('button');if(!find($('q').value)&&bs.length){$('q').value=bs[0].dataset.n;tryName(P.find(x=>x.n===bs[0].dataset.n))}else tryName()};
 document.addEventListener('click',e=>{if(!e.target.closest('.try'))closeSug()});
 
-// guessing the rule
-function drawWrongs(){$('wrongs').innerHTML='';S.wrong.forEach(id=>{const s=document.createElement('span');s.textContent=label(byId[id]);$('wrongs').appendChild(s)})}
-$('guess').onclick=()=>{$('gsug').innerHTML='';H('suspicious',L('Go on then. What is it?','A ver. ¿Cuál es?','Vai lá. Qual é?'));$('gmsg').textContent='';$('gq').value='';drawWrongs();$('sheet').showModal();$('gq').focus()};
-$('close').onclick=()=>$('sheet').close();
-// rules that fit what they're typing: the ones Horacio understands first, then rules whose words match
-const RW=InOut.RULES.map(x=>({id:x.id,w:norm(label(x)+' '+x.label.en+' '+(x.say||[]).join(' '))}));
-const STOP=new Set('the and has have had with who are was for his their them they players player that this los las del con que son una uno jugador jugadores han ser sus com dos das nos nas jogador jogadores tem sao foi'.split(' '));
-function ruleSug(t){const k=norm(t);if(k.length<2)return[];const u=understand(t),ws=k.split(' ').filter(w=>w.length>=3&&!STOP.has(w));
-  const sc=RW.map(x=>({id:x.id,s:(u.includes(x.id)?100:0)+ws.filter(w=>(' '+x.w).includes(' '+w)).length})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s);
-  const top=sc.length?sc[0].s:0;return sc.filter(x=>x.s>=Math.min(top,Math.max(1,ws.length-1))).slice(0,6).map(x=>x.id)}
-function drawRuleSug(){const box=$('gsug');box.innerHTML='';ruleSug($('gq').value).forEach(id=>{const b=document.createElement('button');b.type='button';b.textContent=label(byId[id]);if(S.wrong.includes(id))b.disabled=true;b.onclick=()=>checkRule(id);box.appendChild(b)})}
-$('gq').addEventListener('input',()=>{$('gmsg').textContent='';drawRuleSug()});
-function checkRule(id){
-  if(id===D.rule){$('sheet').close();finish(false);return}
-  if(S.wrong.includes(id)){$('gmsg').textContent=L(`You already tried "${label(byId[id])}".`,`Ya probaste «${label(byId[id])}».`,`Você já tentou "${label(byId[id])}".`);return}
-  S.wrong.push(id);save();counts();drawWrongs();$('gq').value='';$('gsug').innerHTML='';
-  $('gmsg').textContent=L(`"${label(byId[id])}"? Not that one. +3`,`¿«${label(byId[id])}»? No es esa. +3`,`"${label(byId[id])}"? Não é essa. +3`);
-  H('laugh',L('Ha! Not even close. Keep trying.','¡Ja! Ni de cerca. Sigue probando.','Rá! Nem perto. Continue tentando.'))}
-const ABOUT=()=>L("Horacio's rules are about clubs, leagues, nationality, position, age, height, career and the letters in names. Try one of those.",'Las reglas de Horacio van de clubes, ligas, nacionalidad, posición, edad, altura, carrera y las letras del nombre. Prueba con eso.','As regras do Horacio são sobre clubes, ligas, nacionalidade, posição, idade, altura, carreira e as letras do nome. Tente uma dessas.');
-$('gform').onsubmit=e=>{e.preventDefault();const t=$('gq').value;if(!t.trim())return;const m=understand(t);
-  if(m.length===1){checkRule(m[0]);return}
-  const sg=ruleSug(t);drawRuleSug();
-  $('gmsg').textContent=m.length>1?L('That could be a few rules. Tap the one you mean.','Eso puede ser varias reglas. Toca la que quieres decir.','Isso pode ser várias regras. Toque na que você quer dizer.'):sg.length?L('Did you mean one of these? Tap it.','¿Quieres decir una de estas? Tócala.','Você quis dizer uma destas? Toque nela.'):ABOUT()};
-$('giveup').onclick=()=>{$('sheet').close();finish(true)};
+// ── events (anonymous: a random visitor id), the same table as the other games ──
+const VISITOR=(()=>{try{let v=localStorage.getItem('uc-visitor');if(!v){v=(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now().toString(36));localStorage.setItem('uc-visitor',v)}return v}catch{return null}})();
+function track(name,data){if(TEST)return;if(ARCH)data={...(data||{}),archive:true};try{fetch(SB_URL+'/rest/v1/events',{method:'POST',keepalive:true,headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({name,visitor:VISITOR,seconds:0,game_day:DAY,event_version:2,data:{language:LANG,page:'inout',...(data||{})}})}).catch(()=>{})}catch{}}
+// ── how to play: a four-page booklet; opens by itself the first time ──
+const PAGES=[
+ ['welcome',L("Horacio's on the door",'Horacio está en la puerta','O Horacio está na porta'),L("Tonight he has a <b>secret rule</b>. Players who fit it get <b>in</b>. Everyone else stays <b>out</b>.",'Esta noche tiene una <b>regla secreta</b>. Los jugadores que la cumplen <b>entran</b>. Los demás se quedan <b>fuera</b>.','Hoje ele tem uma <b>regra secreta</b>. Quem cumpre a regra <b>entra</b>. O resto fica de <b>fora</b>.')],
+ ['check',L('Name players','Nombra jugadores','Cite jogadores'),L("Type any footballer. He walks up to the rope and Horacio lets him in or turns him away. <b>Two come free.</b>",'Escribe cualquier futbolista. Llega a la cuerda y Horacio lo deja pasar o lo echa. <b>Dos vienen gratis.</b>','Digite qualquer jogador. Ele chega na corda e o Horacio deixa entrar ou barra. <b>Dois vêm de graça.</b>')],
+ ['suspicious',L('Prove it at the door','Demuéstralo en la puerta','Prove na porta'),L("Think you've cracked it? Tap <b>I've cracked it</b>. Five guests come to the rope and <b>you</b> decide: in or out.",'¿Crees que la tienes? Toca <b>La tengo</b>. Llegan cinco invitados y <b>tú</b> decides: dentro o fuera.','Acha que descobriu? Toque em <b>Descobri</b>. Chegam cinco convidados e <b>você</b> decide: dentro ou fora.')],
+ ['celebrate',L('Lowest score wins','Gana la puntuación más baja','Vence a menor pontuação'),L("All five right and the rule is yours. You score <b>1 per player</b> you name and <b>3 per failed door</b>. A new rule every night.",'Aciertas los cinco y la regla es tuya. Sumas <b>1 por jugador</b> nombrado y <b>3 por puerta fallada</b>. Una regla nueva cada noche.','Acertou os cinco, a regra é sua. Você soma <b>1 por jogador</b> citado e <b>3 por porta errada</b>. Uma regra nova toda noite.')]];
+let bkI=0,bkBack=null;
+function bkShow(i){bkI=Math.max(0,Math.min(PAGES.length-1,i));const[img,h,p]=PAGES[bkI];$('bk-page').innerHTML=`<img src="/inout/host/${img}.webp" alt=""><h2></h2><p>${p}</p>`;$('bk-page').querySelector('h2').textContent=h;
+  $('bk-n').textContent=`${bkI+1}/${PAGES.length}`;$('bk-dots').innerHTML=PAGES.map((_,k)=>`<i class="${k===bkI?'on':''}"></i>`).join('');$('bk-prev').style.visibility=bkI?'visible':'hidden';$('bk-next').textContent=bkI===PAGES.length-1?L("Let's play",'A jugar','Vamos jogar'):L('Next','Siguiente','Próximo')}
+function bkOpen(){bkBack=document.activeElement;$('bk').hidden=false;bkShow(0);track('inout_howto')}
+function bkClose(){ls('uc-inout-guide','1');$('bk').hidden=true;if(bkBack&&bkBack.focus)bkBack.focus()}
+$('bk-t').textContent=L('HOW TO PLAY','CÓMO SE JUEGA','COMO JOGAR');$('bk-prev').textContent=L('Back','Atrás','Voltar');
+$('bk-x').onclick=bkClose;$('bk-prev').onclick=()=>bkShow(bkI-1);$('bk-next').onclick=()=>bkI===PAGES.length-1?bkClose():bkShow(bkI+1);
+$('bk').addEventListener('click',e=>{if(e.target===$('bk'))bkClose()});document.addEventListener('keydown',e=>{if($('bk').hidden)return;if(e.key==='Escape')bkClose();else if(e.key==='ArrowRight')bkShow(bkI+1);else if(e.key==='ArrowLeft')bkShow(bkI-1)});
+document.querySelectorAll('.hbtn').forEach(b=>{b.textContent=L('How to play','Cómo se juega','Como jogar');b.onclick=bkOpen});
+// the SEO fold speaks the page's language
+if(ES||PT)document.querySelectorAll('#gfold [data-es]').forEach(e=>e.innerHTML=PT?e.dataset.pt:e.dataset.es);
+// ── feedback after the game: 1-10 and an optional note, once per day (event inout_feedback, read by the weekly feedback digest) ──
+function feedback(){if(ARCH||TEST)return;const k='uc-inout-fb-'+DAY,box=$('fb');if(!box||ls(k))return;let rating=0;box.hidden=false;
+ box.innerHTML=`<p class="fb-q"><b>${L("How was tonight's rule?",'¿Qué tal la regla de esta noche?','O que achou da regra de hoje?')}</b></p>
+  <div class="r10" id="r10" role="group" aria-label="${L('Rating from 1 to 10','Nota del 1 al 10','Nota de 1 a 10')}">${Array.from({length:10},(_,n)=>`<button type="button" data-r="${n+1}" aria-label="${n+1}">${n+1}</button>`).join('')}</div>
+  <div class="r10-l"><span>${L('Not for me','No es para mí','Não é pra mim')}</span><span>${L('Loved it','Me encanta','Adorei')}</span></div>
+  <textarea id="fb-t" maxlength="500" rows="2" placeholder="${L('Too hard? Too easy? A player missing? An idea? (optional)','¿Muy difícil? ¿Muy fácil? ¿Falta un jugador? ¿Una idea? (opcional)','Difícil demais? Fácil demais? Falta um jogador? Uma ideia? (opcional)')}"></textarea>
+  <button type="button" class="btn go" id="fb-send" disabled>${L('Send','Enviar','Enviar')}</button>`;
+ $('r10').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;rating=+b.dataset.r;$('r10').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('fb-send').disabled=false};
+ $('fb-send').onclick=()=>{if(!rating)return;const txt=$('fb-t').value.trim().slice(0,500);track('inout_feedback',{rating,text:txt||null,score:S.score,tried:S.tried.length,doors:S.wrong.length,gave_up:!!S.gaveUp,rule:D.rule});ls(k,'1');
+  box.innerHTML=`<p class="fb-ok">${L('Thanks! Horacio has noted it down.','¡Gracias! Horacio lo ha apuntado.','Valeu! O Horacio anotou.')}</p>`;H('impressed',L('Gracias, amigo! I read every note.','¡Gracias, amigo! Leo todas las notas.','Gracias, amigo! Eu leio cada recado.'))}}
+// ── v2: everything happens at the door (inout-scene.js draws and lights it) ──
+const COACH=new Set(['José Mourinho','Arsène Wenger','Rafael Benítez','Louis van Gaal','André Villas-Boas','Maurizio Sarri','Jürgen Klopp','Erik ten Hag','Joachim Löw','Sven-Göran Eriksson','Fabio Capello','Marcelo Bielsa']);
+const seedOf=n=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)};
+let busy=false,tag=null;
+// Horacio stands by the left post; his bubble above him; the name card above the guest at the rope
+function placeHost(){const hp=UCDoor.hostPos(),h=$('hor');h.style.height=hp.h+'px';h.style.left=(hp.x-hp.h/2)+'px';h.style.top=(hp.y-hp.h)+'px';
+  const b=$('say'),bw=b.offsetWidth;b.style.left=Math.max(8,Math.min(innerWidth-bw-8,hp.x-hp.h*.35))+'px';b.style.top=Math.max(54,hp.y-hp.h-b.offsetHeight-10)+'px';
+  if(innerHeight>innerWidth){const lo=UCDoor.layout();$('panel').style.top=Math.round(lo.GY+lo.S*30)+'px'}}
+H=(pose,t)=>{const i=$('hor');i.src='/inout/host/'+pose+'.webp';i.classList.remove('pop');void i.offsetWidth;i.classList.add('pop');$('say').textContent=t;requestAnimationFrame(placeHost)};
+(function follow(){const p=window.UCDoor&&UCDoor.guestPos();if(tag&&p){tag.style.left=p.x+'px';tag.style.top=p.y+'px';tag.style.opacity=p.alpha}requestAnimationFrame(follow)})();
+function showTag(name,small,cls){if(!tag){tag=document.createElement('div');tag.className='ntag';document.body.appendChild(tag)}tag.className='ntag '+(cls||'');tag.innerHTML=small?`<small></small><span></span>`:'<span></span>';if(small)tag.firstChild.textContent=small;tag.lastChild.textContent=name;tag.style.opacity=1}
+function hideTag(){if(tag)tag.style.opacity=0}
+// trying a player: they walk up from the queue, Horacio decides, the door opens or they walk off into the rain
+async function tryName(picked){if(S.done||busy)return;const v=$('q').value,p=picked||find(v);closeSug();if(!v.trim())return;
+  if(!p){$('err').textContent=L("Horacio doesn't know that player. Pick one from the list.",'Horacio no conoce a ese jugador. Elige uno de la lista.','O Horacio não conhece esse jogador. Escolha um da lista.');return}
+  if(onBoard().has(p.n)){$('err').textContent=L(`${p.n} is already up there.`,`${p.n} ya está arriba.`,`${p.n} já está lá em cima.`);return}
+  $('err').textContent='';S.tried.push(p.n);save();counts();$('q').value='';busy=true;$('q').disabled=true;
+  const ok=rule().test(p.r);showTag(p.n);H('check',L('Name?','¿Nombre?','Nome?'));
+  await UCDoor.arrive(p.n,seedOf(p.n));
+  H(ok?'welcome':'stop',`${p.n}? ${(ok?IN:OUT)[S.tried.length%4]}`);showTag(p.n,ok?L('IN','DENTRO','DENTRO'):L('OUT','FUERA','FORA'),ok?'in':'out');sfx(ok);
+  await wait(550);await (ok?UCDoor.admit():UCDoor.refuse());hideTag();place(p,false,true);counts();busy=false;$('q').disabled=false;if(innerWidth>700)$('q').focus()}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let AC=null;const snd=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch{return null}};
+function tone(f,t0,d,type='square',v=.04,f2){const a=snd();if(!a)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+t0;o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.02)}
+const sfx=ok=>ok?(tone(523,0,.12,'square',.035),tone(784,.08,.2,'square',.035)):tone(220,0,.22,'square',.035,140),sPen=y=>y?tone(880,.02,.1,'square',.03):tone(140,.02,.16,'square',.04),
+  sWin=()=>[523,659,784,1046].forEach((f,i)=>tone(f,i*.1,.3,'square',.04)),sLose=()=>{tone(300,0,.2,'square',.04,200);tone(200,.2,.35,'square',.04,120)};
+
+// ── the door check: five guests, your call ──
+const onBoard=()=>new Set([...D.free,...S.tried,...(S.door||[])]);
+function seeded(seed){let x=2166136261;for(const c of seed)x=Math.imul(x^c.charCodeAt(0),16777619);return()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return(x>>>0)/4294967296}}
+function pickGuests(){const R=rule(),used=onBoard(),B=[...used].map(n=>P.find(p=>p.n===n)).filter(Boolean),tr=p=>R.test(p.r);
+  const others=InOut.RULES.filter(r=>r.id!==R.id);let riv=others.filter(r=>B.every(p=>r.test(p.r)===tr(p)));
+  if(riv.length<3)riv=riv.concat(others.filter(r=>!riv.includes(r)).map(r=>({r,a:B.filter(p=>r.test(p.r)===tr(p)).length})).sort((a,b)=>b.a-a.a).slice(0,6).map(x=>x.r));
+  const rand=seeded(DAY+'|door|'+S.wrong.length),N=P.length,pool=P.map((p,i)=>({p,i,in:tr(p),j:rand()})).filter(c=>!used.has(c.p.n)&&!COACH.has(c.p.n));
+  const out=[],unc=new Set(riv.map(r=>r.id));let nIn=0;
+  for(let k=0;k<5;k++){let best=null,bs=-1;for(const c of pool){if(out.includes(c))continue;if(c.in&&nIn>=3)continue;if(!c.in&&k-nIn>=3)continue;
+      let sc=0;for(const r of riv)if(r.test(c.p.r)!==c.in)sc+=unc.has(r.id)?3:.35;sc+=(1-c.i/N)*3+c.j*1.2;if(sc>bs){bs=sc;best=c}}
+    if(!best)break;out.push(best);if(best.in)nIn++;for(const r of riv)if(r.test(best.p.r)!==best.in)unc.delete(r.id)}
+  return out.sort((a,b)=>a.j-b.j).map(c=>c.p.n)}
+let DR=null;
+function pips(truth){$('pips').innerHTML=DR?DR.g.map((_,k)=>`<i class="${truth&&k<DR.picks.length?(DR.picks[k]===truth[k]?'y':'n'):k<DR.picks.length?'done':k===DR.picks.length?'cur':''}"></i>`).join(''):''}
+function openDoor(){if(S.done||busy)return;DR=S.cur||{g:pickGuests(),picks:[]};S.cur=DR;save();$('panel').classList.add('away');$('dclose').hidden=false;
+  
+  H('suspicious',DR.picks.length?L('Back on the door. Carry on.','De vuelta a la puerta. Sigue.','De volta à porta. Continue.'):L("You reckon you've got it? Then it's your door tonight. Five at the rope. I'm watching.",'¿Crees que la tienes? Pues esta noche la puerta es tuya. Cinco en la cuerda. Te estoy mirando.','Acha que sabe? Então hoje a porta é sua. Cinco na corda. Estou de olho.'));
+  setTimeout(nextGuest,700)}
+async function nextGuest(){pips();if(DR.picks.length>=DR.g.length)return verdict();const n=DR.g[DR.picks.length];busy=true;$('dbtns').hidden=false;$('dbtns').setAttribute('aria-disabled','true');
+  showTag(n,L('GUEST','INVITADO','CONVIDADO')+' '+(DR.picks.length+1)+'/5');await UCDoor.arrive(n,seedOf(n));busy=false;$('dbtns').setAttribute('aria-disabled','false');
+  if(DR.picks.length)H('check',[L('Next.','Siguiente.','Próximo.'),L('Your call.','Tú decides.','Você decide.'),L('Well?','¿Y bien?','E aí?'),L('Careful with this one.','Cuidado con este.','Cuidado com esse.')][DR.picks.length%4])}
+async function call(isIn){if(busy||!DR||DR.picks.length>=DR.g.length||$('dbtns').hidden)return;busy=true;$('dbtns').setAttribute('aria-disabled','true');DR.picks.push(isIn);S.cur=DR;save();sfx(isIn);
+  showTag(DR.g[DR.picks.length-1],isIn?L('IN','DENTRO','DENTRO'):L('OUT','FUERA','FORA'),isIn?'in':'out');await wait(250);await (isIn?UCDoor.admit():UCDoor.refuse());hideTag();busy=false;nextGuest()}
+$('d-out').onclick=()=>call(false);$('d-in').onclick=()=>call(true);
+document.addEventListener('keydown',e=>{if($('dbtns').hidden||!$('dlist').hidden)return;if(e.key==='ArrowLeft')call(false);if(e.key==='ArrowRight')call(true)});
+function verdict(){$('dbtns').hidden=true;const R=rule(),truth=DR.g.map(n=>R.test(P.find(p=>p.n===n).r));H('check',L('Let me check my list…','A ver mi lista…','Deixa eu ver a lista…'));
+  const box=$('dlist');box.className='';box.hidden=false;
+  box.innerHTML=`<h3>${L("HORACIO'S LIST",'LA LISTA DE HORACIO','A LISTA DO HORACIO')}<small>${L('your calls','tus decisiones','suas decisões')}</small></h3><ol>${DR.g.map((n,k)=>`<li><span></span><em class="${DR.picks[k]?'i':'o'}">${DR.picks[k]?L('IN','DENTRO','DENTRO'):L('OUT','FUERA','FORA')}</em><b class="${DR.picks[k]===truth[k]?'y':'n'}">${DR.picks[k]===truth[k]?'✓':'✗'}</b></li>`).join('')}</ol><div class="foot"></div>`;
+  [...box.querySelectorAll('li span')].forEach((s,k)=>s.textContent=DR.g[k]);const rows=[...box.querySelectorAll('li')],ok=DR.picks.every((p,i)=>p===truth[i]);let k=0;
+  const tick=()=>{if(k<rows.length){const ok1=DR.picks[k]===truth[k];rows[k].querySelector('b').classList.add('on');sPen(ok1);if(!ok1){rows[k].classList.add('bad');rows[k].querySelector('span').dataset.was=truth[k]?L('He was IN','Estaba DENTRO','Estava DENTRO'):L('He was OUT','Estaba FUERA','Estava FORA')}k++;$('pips').children[k-1].className=ok1?'y':'n';setTimeout(tick,520)}else setTimeout(()=>ok?win():lose(truth),450)};
+  setTimeout(tick,700)}
+function lose(truth){const bad=DR.g.filter((n,k)=>DR.picks[k]!==truth[k]);S.wrong.push('door');S.door=(S.door||[]).concat(bad);S.cur=null;save();sLose();
+  H('laugh',bad.length===1?L(`Ha! ${bad[0]} fooled you. That's +3.`,`¡Ja! ${bad[0]} te ha engañado. +3.`,`Rá! ${bad[0]} te enganou. +3.`):L(`Ha! ${bad.length} of them fooled you. That's +3.`,`¡Ja! ${bad.length} te han engañado. +3.`,`Rá! ${bad.length} te enganaram. +3.`));
+  const f=$('dlist').querySelector('.foot');f.innerHTML=`<span>${L('They go on the board where they belong.','Van al tablero donde corresponden.','Eles vão para o quadro onde pertencem.')}</span><button class="btn go" type="button">${L('Back to it','Volver','Voltar')}</button>`;
+  f.querySelector('button').onclick=()=>{closeDoor();bad.forEach(n=>{const p=P.find(x=>x.n===n);if(p)place(p,false,true,true)});counts();H('idle',L('Back to the queue then. Try more players.','A la cola entonces. Prueba más jugadores.','De volta à fila então. Teste mais jogadores.'))}}
+function win(){S.cur=null;finish(false);sWin();H('celebrate',L("Spot on. You'd make a good bouncer.",'Clavado. Serías un buen portero de discoteca.','Na mosca. Você seria um ótimo segurança.'));
+  const sc=S.score,f=$('dlist');f.className='plaque';
+  f.innerHTML=`<div class="pl"><small>${L("TONIGHT'S RULE",'LA REGLA DE ESTA NOCHE','A REGRA DE HOJE')}</small></div><div class="sc">${sc}</div><p>${(n=>L(`${n} ${n===1?'player':'players'} + ${S.wrong.length} failed door ${S.wrong.length===1?'check':'checks'} × 3. Lower is better.`,`${n} ${n===1?'jugador':'jugadores'} + ${S.wrong.length} ${S.wrong.length===1?'puerta fallada':'puertas falladas'} × 3. Cuanto menos, mejor.`,`${n} ${n===1?'jogador':'jogadores'} + ${S.wrong.length} ${S.wrong.length===1?'porta errada':'portas erradas'} × 3. Quanto menos, melhor.`))(S.tried.length)}</p><div class="foot" style="justify-content:center"><button class="btn go" type="button">${L('Done','Hecho','Pronto')}</button></div>`;
+  f.querySelector('.pl').append(label(rule()));f.querySelector('button').onclick=()=>{$('dlist').hidden=true;$('pips').innerHTML='';$('dclose').hidden=true}}
+function closeDoor(){$('dlist').hidden=true;$('dbtns').hidden=true;$('pips').innerHTML='';$('dclose').hidden=true;$('panel').classList.remove('away');hideTag();if(UCDoor.cur)UCDoor.refuse()}
+$('guess').onclick=openDoor;$('dclose').onclick=()=>{if(!busy)closeDoor()};
+$('giveup').onclick=()=>{if(confirm(L('Give up and see the rule?','¿Rendirse y ver la regla?','Desistir e ver a regra?')))finish(true)};
+UCDoor.mount(document.body);UCDoor.onLayout(()=>requestAnimationFrame(placeHost));addEventListener('resize',()=>requestAnimationFrame(placeHost));
 
 // the end
 function finish(gaveUp){S.done=true;S.gaveUp=gaveUp;S.score=gaveUp?null:score();save();end(true)}
@@ -247,13 +435,15 @@ function end(fresh){$('game').hidden=true;const r=rule(),sc=S.score;
   const trail=S.tried.map(n=>`<i class="${rule().test(P.find(p=>p.n===n)?.r||[])?'y':'n'}"></i>`).join('')+'<i class="x"></i>'.repeat(S.wrong.length);
   $('result').innerHTML=`<section class="card win enter"><span class="muted">${S.gaveUp?L('The rule was','La regla era','A regra era'):L("Today's rule",'La regla de hoy','A regra de hoje')}</span>
     <div class="rulebox"><span class="rule"></span><span class="ex"></span></div>
-    ${S.gaveUp?'':`<span class="big">${sc}</span><span class="muted">${(n=>L(`${n} ${n===1?'player':'players'} + ${S.wrong.length} wrong ${S.wrong.length===1?'guess':'guesses'} × 3. Lower is better.`,`${n} ${n===1?'jugador':'jugadores'} + ${S.wrong.length} ${S.wrong.length===1?'fallo':'fallos'} × 3. Cuanto menos, mejor.`,`${n} ${n===1?'jogador':'jogadores'} + ${S.wrong.length} ${S.wrong.length===1?'erro':'erros'} × 3. Quanto menos, melhor.`))(S.tried.length)}</span>`}
+    ${S.gaveUp?'':`<span class="big">${sc}</span><span class="muted">${(n=>L(`${n} ${n===1?'player':'players'} + ${S.wrong.length} failed door ${S.wrong.length===1?'check':'checks'} × 3. Lower is better.`,`${n} ${n===1?'jugador':'jugadores'} + ${S.wrong.length} ${S.wrong.length===1?'fallo':'fallos'} × 3. Cuanto menos, mejor.`,`${n} ${n===1?'jogador':'jogadores'} + ${S.wrong.length} ${S.wrong.length===1?'erro':'erros'} × 3. Quanto menos, melhor.`))(S.tried.length)}</span>`}
     <div class="trail">${trail}</div>${ARCH?'':'<div class="board" id="board"></div>'}
-    <div class="row2"><button class="btn go" id="share" type="button">${L('Share','Compartir','Compartilhar')}</button>${ARCH?`<button class="btn" id="again" type="button">${L('↻ Play again','↻ Jugar otra vez','↻ Jogar de novo')}</button>`:''}<a class="btn quiet" href="${ES?'/es/':PT?'/pt/':'/'}">${L('More games','Más juegos','Mais jogos')}</a></div><div class="uc-arch" data-g="inout" data-first="${FIRST}"></div><div class="uc-more" data-g="inout"></div></section>`;
+    <div class="row2"><button class="btn go" id="share" type="button">${L('Share','Compartir','Compartilhar')}</button>${ARCH?`<button class="btn" id="again" type="button">${L('↻ Play again','↻ Jugar otra vez','↻ Jogar de novo')}</button>`:''}<a class="btn quiet" href="${ES?'/es/':PT?'/pt/':'/'}">${L('More games','Más juegos','Mais jogos')}</a></div><div class="uc-arch" data-g="inout" data-first="${FIRST}"></div><div class="uc-more" data-g="inout"></div><div class="fb" id="fb" hidden></div><button class="hbtn" type="button">${L('How to play','Cómo se juega','Como jogar')}</button></section>`;
+  $('panel').classList.add('away');$('result').querySelector('.hbtn').onclick=bkOpen;if(fresh)track('inout_finish',{score:S.score,tried:S.tried.length,doors:S.wrong.length,gave_up:!!S.gaveUp,rule:D.rule});feedback();
   $('result').querySelector('.rule').textContent=label(r);$('result').querySelector('.ex').textContent=L('For example: ','Por ejemplo: ','Por exemplo: ')+ex;
   $('share').onclick=async()=>{const n=Math.round((Date.parse(DAY)-Date.parse(FIRST))/864e5)+1;
     const t=`${L('In or Out','Dentro o Fuera','Dentro ou Fora')} #${n} ${S.gaveUp?'🏳️':'· '+sc}\n${S.tried.map(nm=>rule().test(P.find(p=>p.n===nm)?.r||[])?'🟩':'🟥').join('')}${'⬛'.repeat(S.wrong.length)}\nunicornergame.lol/${ES?'es/':PT?'pt/':''}inout.html`;
     try{if(navigator.share)await navigator.share({text:t});else{await navigator.clipboard.writeText(t);toast(L('Copied!','¡Copiado!','Copiado!'))}}catch{}};
+  
   setTimeout(board,fresh?600:0);
   if($('again'))$('again').onclick=()=>{ls(KEY+'-prev',ls(KEY));ls(KEY,null);location.reload()}}
 
@@ -268,7 +458,8 @@ function end(fresh){$('game').hidden=true;const r=rule(),sc=S.score;
   tags.forEach(([c,t])=>{const e=document.createElement('span');e.className='tag '+c;e.textContent=t;$('sub').after(e)});
   try{S=JSON.parse(ls(KEY)||'null')}catch{S=null}S=S||{tried:[],wrong:[],done:false};
   $('load').hidden=true;$('game').hidden=false;
-  D.free.forEach(n=>{const p=P.find(x=>x.n===n);if(p)place(p,true,false)});S.tried.forEach(n=>{const p=P.find(x=>x.n===n);if(p)place(p,false,false)});counts();
+  D.free.forEach(n=>{const p=P.find(x=>x.n===n);if(p)place(p,true,false)});S.tried.forEach(n=>{const p=P.find(x=>x.n===n);if(p)place(p,false,false)});(S.door||[]).forEach(n=>{const p=P.find(x=>x.n===n);if(p)place(p,false,false,true)});counts();
+  if(!S.done&&!ls('uc-inout-guide'))setTimeout(bkOpen,600);
   if(S.done)end(false);else H('idle',L("I'm on the door tonight. Only players who fit my rule get in. Two freebies to start.",'Hoy estoy en la puerta. Solo entran los que cumplen mi regla. Dos gratis para empezar.','Hoje estou na porta. Só entra quem cumpre a minha regra. Dois de graça para começar.'));
  }catch{$('load').textContent=L("Today's rule isn't ready yet. Try again later.",'La regla de hoy aún no está lista. Vuelve luego.','A regra de hoje ainda não está pronta. Volte mais tarde.')}})();
 </script><script src="/endarch.js" defer></script><script src="/moregames.js" defer></script><script src="/music.js" defer></script>

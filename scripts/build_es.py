@@ -128,6 +128,16 @@ def build():
 # ── SEO for the side games (Rosco, Millions): title, description, canonical, hreflang, share tags and structured
 # data, written into the English source and its Spanish copy. Rewritten on every build, so edit it here. ──
 SEO = {
+    'inout': {
+        'en': ('In or Out – Daily Football Rule Game | Unicorner',
+               "Horacio has a secret rule on the door of football's most exclusive club. Name footballers, see who gets in, then prove the rule at the door. Free, new every day.",
+               'In or Out'),
+        'es': ('Dentro o Fuera – El juego diario de la regla secreta | Unicorner',
+               'Horacio tiene una regla secreta en la puerta del club más exclusivo del fútbol. Nombra futbolistas, mira quién entra y demuestra la regla en la puerta. Gratis cada día.',
+               'Dentro o Fuera'),
+        'pt': ('Dentro ou Fora – O jogo diário da regra secreta | Unicorner',
+               'O Horacio tem uma regra secreta na porta do clube mais exclusivo do futebol. Cite jogadores, veja quem entra e prove a regra na porta. Grátis todo dia.',
+               'Dentro ou Fora')},
     'stablehand': {
         'en': ('Stable Hand – Daily Football Blackjack Quiz | Unicorner',
                "Horacio's daily football blackjack: every answer is a card worth its rarity, from 10 to 100. Beat the house without going bust. Free, new every day.",
@@ -190,7 +200,7 @@ def seo_block(game, lang):
 
 
 def seo_games():
-    for game in ('rosco', 'millon', 'stablehand'):
+    for game in ('rosco', 'millon', 'stablehand', 'inout'):
         for lang, path in (('en', SRC.parent / f'{game}.html'), ('es', SRC.parent / 'es' / f'{game}.html'), ('pt', SRC.parent / 'pt' / f'{game}.html')):
             h = path.read_text(encoding='utf-8')
             if '<!--seo-->' in h:
@@ -257,6 +267,9 @@ if __name__ == '__main__':
         x = io.replace('<html lang="en">', f'<html lang="{code}">', 1)
         x = re.sub(r'<title>[^<]*</title>', f'<title>{title}</title>', x, count=1)
         x = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{desc}">', x, count=1)
+        import html as _h
+        x = re.sub(r'<(\w+)((?:\s+[\w-]+="[^"]*")*?) data-es="([^"]*)" data-pt="([^"]*)"((?:\s+[\w-]+="[^"]*")*)\s*>(.*?)</\1>',
+                   lambda m: f'<{m.group(1)}{m.group(2)} data-es="{m.group(3)}" data-pt="{m.group(4)}"{m.group(5)}>{_h.unescape(m.group(3) if lang == "es" else m.group(4))}</{m.group(1)}>', x, flags=re.S)
         (SRC.parent / lang / 'inout.html').write_text(x, encoding='utf-8')
     seo_games()
     import add_gtag  # Google tag on every page, regenerated ones included
