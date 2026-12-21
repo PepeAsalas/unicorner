@@ -32,7 +32,8 @@ const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
 // ── state ──
 let legend=null,pts=0,cam=0,uni={x:0,y:0,vx:0,anim:'idle',t:0,sq:1,trip:0},run=null,parts=[],banner=null,shake=0,flash=0,ctr=0,ctrShown=0,last=performance.now(),qn=0;
 const SND=()=>{try{return soundOn()}catch{return false}},VOLM=()=>{try{return VOL.sfx}catch{return 1}};
-const IMG={};const spr=(f,kit,mood)=>{const kk=kit===null?null:UC_KIT,k=f+'|'+(kk?kk.id:'classic')+'|'+mood;if(!IMG[k]){const i=new Image();i.src=sprite(mood||'happy',f,false,kk).slice(5,-2);IMG[k]=i}return IMG[k]};
+// the unicorn wears the player's own skin (UC_KIT from index.html; null is the default look)
+const IMG={};const spr=(f,kit,mood)=>{const kk=typeof UC_KIT!=='undefined'?UC_KIT:null,k=f+'|'+(kk?kk.id:'classic')+'|'+mood;if(!IMG[k]){const i=new Image();i.src=sprite(mood||'happy',f,false,kk).slice(5,-2);IMG[k]=i}return IMG[k]};
 
 // ── sound: WebAudio, all synthesised. Steps thud; a pluck every 5 points climbing a major scale; a bell at each
 //    marker; the landing resolves on the home note ("just right"); a new stage = crowd swell + fanfare ──
