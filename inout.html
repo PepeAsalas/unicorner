@@ -194,7 +194,13 @@ body.e2-on::after{content:'';position:fixed;inset:0;z-index:5;background:rgba(11
 .e2-ex{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;max-width:560px}.e2-ex span{font-size:16px;color:var(--sand);margin-right:2px}
 .e2-ex i{font-style:normal;font-size:16px;line-height:1;padding:4px 8px 3px;border:2px solid #000;background:var(--cream);color:var(--ink);box-shadow:2px 2px 0 #000}
 .e2-score{display:grid;justify-items:center;gap:6px}.e2-score .big{font:400 104px/.8 var(--f-display);color:var(--gold);text-shadow:3px 3px 0 #000}.e2-sub{font-size:16px;color:var(--sand);text-align:center}
-#result.e2 .trail i{border-color:#000}#result.e2 .board p,#result.e2 .board h3{color:var(--chalk)}#result.e2 .board p a{color:var(--gold)}#result.e2 .hbtn{color:var(--sand)}
+#result.e2 .trail i{border-color:#000}#result.e2 .board li{color:var(--ink)}#result.e2 .board li.me{color:var(--ink)}
+/* the shared end-of-game pieces (feedback, challenge, archive) come in Barlow, the other games' body font: here everything is pixel */
+.fb-q,.fb-q b,.uc-fbc,.uc-ch-banner,.uc-ch-vs,.uc-ch small,.uc-ch-name label,.uc-taste-over p,.uc-lock b,.fb textarea,.fb input{font-family:var(--f-body)!important;font-weight:400!important}
+#result #fb .fb-q,#result #fb .fb-q b,#result #fb .uc-fbc{font-family:var(--f-body)!important;font-weight:400!important;font-size:20px!important}.uc-ch-banner,.uc-ch-vs{font-size:18px!important}
+#result{scrollbar-width:thin;scrollbar-color:rgba(251,246,232,.25) transparent}#result::-webkit-scrollbar{width:6px}#result::-webkit-scrollbar-thumb{background:rgba(251,246,232,.25)}
+/* back to the landing page, like the other games */
+.xo{flex:none;width:36px;height:36px;display:grid;place-items:center;margin-left:10px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);text-decoration:none;font:400 20px/1 var(--f-display)}.xo:active{transform:translate(2px,2px);box-shadow:none}#result.e2 .board p,#result.e2 .board h3{color:var(--chalk)}#result.e2 .board p a{color:var(--gold)}#result.e2 .hbtn{color:var(--sand)}
 #result.e2 .uc-ch-name label,#result.e2 .uc-ch small{color:var(--sand)}
 @media (min-aspect-ratio:1/1){#result.e2{left:50%;right:auto;bottom:auto;top:64px;transform:translateX(-50%);width:min(880px,92vw);max-height:calc(100% - 84px);padding:0}
  #result.e2 .uc-cols{display:grid!important;grid-template-columns:1fr 1fr;gap:22px;align-items:start;text-align:left}}
@@ -251,7 +257,7 @@ body.e2-on::after{content:'';position:fixed;inset:0;z-index:5;background:rgba(11
 <details><summary data-es="¿Cómo funciona la puntuación?" data-pt="Como funciona a pontuação?">How does the score work?</summary><p data-es="Cuanto menos, mejor: 1 por cada jugador que nombras y 3 por cada puerta fallada." data-pt="Quanto menos, melhor: 1 por cada jogador citado e 3 por cada porta errada.">Lower is better: 1 for every player you name, plus 3 for every failed door check.</p></details>
 <details><summary data-es="¿Puedo jugar días anteriores?" data-pt="Posso jogar dias anteriores?">Can I play past days?</summary><p data-es="Sí, en el Archivo." data-pt="Sim, no Arquivo.">Yes, in the Archive.</p></details>
 <details><summary data-es="Horacio no conoce a mi jugador." data-pt="O Horacio não conhece meu jogador.">Horacio doesn't know my player.</summary><p data-es="Elige de las sugerencias mientras escribes: hay más de mil jugadores. Si falta alguien, avísanos en el recuadro de comentarios del final." data-pt="Escolha nas sugestões enquanto digita: são mais de mil jogadores. Se faltar alguém, avise no quadro de comentários no final.">Pick from the suggestions as you type: there are over 1,000 players. If someone's missing, tell us in the feedback box at the end.</p></details>
-</div></details></div></header>
+</div></details><a class="xo" id="x-out" href="/" aria-label="Back to Unicorner" title="Back to Unicorner">✕</a></div></header>
 <img id="hor" src="/inout/host/idle.webp" alt="Horacio"><div id="say"></div>
 <div id="pips"></div><button id="dclose" type="button" hidden>✕</button>
 <div id="dbtns" hidden><button class="o" id="d-out" type="button"></button><button class="i" id="d-in" type="button"></button></div>
@@ -308,7 +314,7 @@ $('l-gb').textContent=L("Think you've cracked it? Prove it at the door. Get one 
 $('d-out').innerHTML=L('OUT<small>← back to the street</small>','FUERA<small>← a la calle</small>','FORA<small>← pra rua</small>');$('d-in').innerHTML=L('IN<small>through the door →</small>','DENTRO<small>adentro →</small>','DENTRO<small>pra dentro →</small>');
 $('guess').textContent=L("I've cracked it",'La tengo','Descobri');
 $('giveup').textContent=L('Give up','Rendirse','Desistir');
-if(ES||PT)$('home').href=ES?'/es/':'/pt/';
+if(ES||PT)$('home').href=$('x-out').href=ES?'/es/':'/pt/';if(ES||PT)$('x-out').title=$('x-out').ariaLabel=ES?'Volver a Unicorner':'Voltar ao Unicorner';
 $('h-in').textContent=L('IN','DENTRO','DENTRO');$('h-out').textContent=L('OUT','FUERA','FORA');
 function counts(){$('l-n').innerHTML=L('Players tried: ','Jugadores probados: ','Jogadores testados: ')+`<b>${S.tried.length}</b>`;$('l-w').innerHTML=L('Failed door checks: ','Puertas falladas: ','Portas erradas: ')+`<b>${S.wrong.length}</b>`;$('cin').textContent=$('lin').children.length;$('cout').textContent=$('lout').children.length}
 
