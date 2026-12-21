@@ -107,7 +107,7 @@
 
   // ── lights ──
   function lights(t) {
-    const fl = s => .86 + .1 * Math.sin(t / 97 + s * 3) + .06 * Math.sin(t / 41 + s * 7) + (hsh(Math.floor(t / 70) + s) > .93 ? -.18 : 0);
+    const fl = s => .9 + .06 * Math.sin(t / 420 + s * 3) + .03 * Math.sin(t / 170 + s * 7) + (hsh(Math.floor(t / 90) + s) > .992 ? -.12 : 0);
     const out = [{ x: 0, y: -400, z: 300, I: .3, fam: 'cool', r: 1e9, dir: true },             // moonlight from the upper left
       { ...lantern(-1), z: 9, I: 1.35 * fl(1), fam: 'warm', r: 46 }, { ...lantern(1), z: 9, I: 1.35 * fl(2), fam: 'warm', r: 46 }];
     if (neonOn > .05) out.push({ x: DX, y: neonY(), z: 7, I: .7 * neonOn, fam: 'red', r: 34 });
@@ -179,24 +179,24 @@
     { const k = dt / 16; ropeV += ((ropeTarget - ropeOpen) * .045 - ropeV * .12) * k; ropeOpen = Math.max(-.15, Math.min(1.18, ropeOpen + ropeV * k));
       doorV += ((doorTarget - doorOpen) * .03 - doorV * .2) * k; doorOpen = Math.max(0, Math.min(1.06, doorOpen + doorV * k)) }
     // dust in the doorway's light
-    if (doorOpen > .3 && motes.length < 40 && hsh(t) > .5) motes.push({ x: DX + (hsh(t + 1) - .5) * 26, y: GY - 2 - hsh(t + 2) * 40, vx: (hsh(t + 3) - .5) * .01, vy: -.004 - hsh(t + 4) * .006, t: 0, life: 1800 });
+    if (doorOpen > .3 && motes.length < 18 && hsh(t) > .82) motes.push({ x: DX + (hsh(t + 1) - .5) * 26, y: GY - 2 - hsh(t + 2) * 40, vx: (hsh(t + 3) - .5) * .01, vy: -.004 - hsh(t + 4) * .006, t: 0, life: 1800 });
     for (const m of motes) { m.t += dt; m.x += m.vx * dt; m.y += m.vy * dt } while (motes.length && motes[0].t > motes[0].life) motes.shift();
-    neonNext -= dt; if (neonNext < 0) { neonOn = neonOn > .5 ? (hsh(t) > .5 ? .15 : 0) : 1; neonNext = neonOn > .5 ? 4000 + hsh(t + 1) * 9000 : 60 + hsh(t + 2) * 160 }
-    carNext -= dt; if (!car && carNext < 0) { car = { x: W + 120, a: 0 }; carNext = 16000 + hsh(t) * 14000 }
-    if (car) { car.x -= dt * .16; car.a = Math.min(1, Math.max(0, 1 - Math.abs(car.x - W / 2) / (W * .9))); if (car.x < -140) car = null }
+    neonNext -= dt; if (neonNext < 0) { neonOn = neonOn > .5 ? (hsh(t) > .5 ? .15 : 0) : 1; neonNext = neonOn > .5 ? 12000 + hsh(t + 1) * 18000 : 70 + hsh(t + 2) * 120 }
+    carNext -= dt; if (!car && carNext < 0) { car = { x: W + 120, a: 0 }; carNext = 38000 + hsh(t) * 30000 }
+    if (car) { car.x -= dt * .11; car.a = Math.min(1, Math.max(0, 1 - Math.abs(car.x - W / 2) / (W * .9))); if (car.x < -140) car = null }
     // rain
-    const want = Math.round(W * H / 420); while (rain.length < want) rain.push({ x: hsh(rain.length * 3.3 + t) * W, y: hsh(rain.length + t) * H, s: 3 + hsh(rain.length) * 2, z: hsh(rain.length * 9) });
-    for (const d of rain) { d.y += d.s * dt / 33; d.x -= .4 * dt / 33; const floor = GY + 2 + d.z * (H - GY - 2);
-      if (d.y > floor) { if (d.y < H) splash.push({ x: Math.round(d.x), y: Math.round(floor), t: 0, ring: d.z > .55 && d.z < .75 }); d.y = -4 - hsh(d.x + t) * 30; d.x = hsh(d.x * 7 + t) * (W + 40) } }
+    const want = Math.round(W * H / 950); while (rain.length < want) rain.push({ x: hsh(rain.length * 3.3 + t) * W, y: hsh(rain.length + t) * H, s: 1.8 + hsh(rain.length) * 1.2, z: hsh(rain.length * 9) });
+    for (const d of rain) { d.y += d.s * dt / 33; d.x -= .25 * dt / 33; const floor = GY + 2 + d.z * (H - GY - 2);
+      if (d.y > floor) { if (d.y < H) splash.push({ x: Math.round(d.x), y: Math.round(floor), t: 0, ring: d.z > .6 && d.z < .67 }); d.y = -4 - hsh(d.x + t) * 30; d.x = hsh(d.x * 7 + t) * (W + 40) } }
     for (const s of splash) s.t += dt; for (let i = splash.length - 1; i >= 0; i--) if (splash[i].t > (splash[i].ring ? 520 : 180)) splash.splice(i, 1);
     // moths round each lantern
-    while (moths.length < 4) moths.push({ s: moths.length < 2 ? -1 : 1, a: hsh(moths.length) * 6, r: 6 + hsh(moths.length + 4) * 5 });
-    for (const m of moths) m.a += dt * (.004 + m.r * .0002);
+    while (moths.length < 2) moths.push({ s: moths.length < 2 ? -1 : 1, a: hsh(moths.length) * 6, r: 6 + hsh(moths.length + 4) * 5 });
+    for (const m of moths) m.a += dt * (.0016 + m.r * .00008);
     // guests walk in whole pixels
     for (const gu of guests) { const dx = gu.tx - gu.x, dy = gu.ty - gu.y, d = Math.hypot(dx, dy);
-      if (d > .6) { const sp = Math.min(d, dt * .034 * (gu.fast || 1)); gu.x += dx / d * sp; gu.y += dy / d * sp; gu.face = Math.abs(dx) > .3 ? Math.sign(dx) : gu.face; gu.walk += dt; gu.dist = (gu.dist || 0) + sp } else { gu.walk = 0; if (gu.arrive) { const f = gu.arrive; gu.arrive = null; f() } }
-      gu.actT = (gu.actT || 0) - dt; if (gu.actT <= 0) { const k = hsh(gu.seed + t * .001); gu.act = gu.walk ? null : k < .3 ? 'phone' : k < .5 ? 'look' : null; gu.actT = gu.act === 'phone' ? 2600 + k * 2000 : 900 + k * 2600 }
-      gu.blinkT = (gu.blinkT || 2000 + hsh(gu.seed) * 3000) - dt; if (gu.blinkT < -130) gu.blinkT = 2200 + hsh(gu.seed + t) * 3500;
+      if (d > .6) { const sp = Math.min(d, dt * .025 * (gu.fast || 1)); gu.x += dx / d * sp; gu.y += dy / d * sp; gu.face = Math.abs(dx) > .3 ? Math.sign(dx) : gu.face; gu.walk += dt; gu.dist = (gu.dist || 0) + sp } else { gu.walk = 0; if (gu.arrive) { const f = gu.arrive; gu.arrive = null; f() } }
+      gu.actT = (gu.actT || 0) - dt; if (gu.actT <= 0) { const k = hsh(gu.seed + t * .001); gu.act = gu.walk ? null : k < .14 ? 'phone' : k < .22 ? 'look' : null; gu.actT = gu.act === 'phone' ? 3500 + k * 3000 : 3500 + k * 6000 }
+      gu.blinkT = (gu.blinkT || 2000 + hsh(gu.seed) * 3000) - dt; if (gu.blinkT < -130) gu.blinkT = 3500 + hsh(gu.seed + t) * 5000;
       if (gu.fade) gu.alpha = Math.max(0, gu.alpha - dt * .004) }
     for (let i = guests.length - 1; i >= 0; i--) if (guests[i].alpha <= 0 || guests[i].x < -60 || guests[i].x > W + 60) guests.splice(i, 1) }
 
@@ -259,7 +259,7 @@
   // the neon: "IN OR OUT" in 3×5 tube letters on the plate; a letter stutters now and then
   const FONT = { I: '111010010010111', N: '10011101101110011001', O: '111101101101111', R: '110101110101101', U: '101101101101111', T: '111010010010010', ' ': '000000000000000' };
   function neon(d, lum, t) { const s = 'IN OR OUT', y0 = neonY() - 5; let x = DX - 35;
-    for (let k = 0; k < s.length; k++) { const b = FONT[s[k]]; if (s[k] === ' ') { x += 4; continue } const dead = k === 7 && hsh(Math.floor(t / 180)) > .8, on = neonOn * (dead ? .2 : 1);
+    for (let k = 0; k < s.length; k++) { const b = FONT[s[k]]; if (s[k] === ' ') { x += 4; continue } const dead = k === 7 && hsh(Math.floor(t / 240)) > .975, on = neonOn * (dead ? .2 : 1);
       const cw = b.length / 5; for (let i = 0; i < b.length; i++) if (b[i] === '1') { const xx = x + (i % cw) * 2, yy = y0 + ((i / cw) | 0) * 2;
         const hot = on > .5, c = hot ? [1, .3, .32] : [.22, .05, .07], core = hot ? [1, .78, .72] : c;
         put4(d, xx, yy, c, lum); put4(d, xx + 1, yy, c, lum); put4(d, xx, yy + 1, core, lum); put4(d, xx + 1, yy + 1, c, lum); if (hot && yy >= 0) EM[yy * W + xx] = 1 }
@@ -293,7 +293,7 @@
   // ── size: whole-number scale, short side about 180 art px ──
   function size() { const vw = innerWidth, vh = innerHeight; tall = vh > vw; S = Math.max(1, Math.round(tall ? vw / 132 : vh / (window.UC_DOOR_BASE || 150)));   // a small window (a landing-page tile) can ask for a closer view
     const w = Math.ceil(vw / S), h = Math.ceil(vh / S); if (w === W && h === H) return; W = w; H = h;
-    DX = tall ? Math.round(W * .4) : Math.round(W * .6); GY = tall ? Math.round(H * .5) : H - Math.round(H * .25);
+    DX = tall ? Math.round(W * .4) : Math.min(W - 72, Math.round(W * .74)); GY = tall ? Math.round(H * .5) : H - Math.round(H * .25);
     cv.width = W; cv.height = H; cv.style.width = W * S + 'px'; cv.style.height = H * S + 'px'; g = cv.getContext('2d'); img = g.createImageData(W, H); build();
     guests.forEach((gu, k) => { if (gu.q != null) { gu.x = gu.tx = QX(gu.q); gu.y = gu.ty = QY() } });
     if (onStep) onStep() }
@@ -309,12 +309,12 @@
     onLayout(f) { onStep = f },
     // the front of the queue walks up to the rope; resolves when it's there
     arrive(name, seed) { return new Promise(res => { let gu = guests.find(g => g.q === 0); if (!gu) { fillQueue(); gu = guests.find(g => g.q === 0) }
-      gu.q = null; gu.name = name; gu.fast = 2.2; if (seed != null) gu.seed = seed; const p = ROPE(); gu.tx = p.x - 2; gu.ty = p.y + 11; gu.arrive = () => { gu.face = 1; res(gu) }; API.cur = gu; API.last = gu; shuffle() }) },
+      gu.q = null; gu.name = name; gu.fast = 1.7; if (seed != null) gu.seed = seed; const p = ROPE(); gu.tx = p.x - 2; gu.ty = p.y + 11; gu.arrive = () => { gu.face = 1; res(gu) }; API.cur = gu; API.last = gu; shuffle() }) },
     // in: the rope swings open, the door opens, the guest walks in, all closes behind them
     admit() { const gu = API.cur; if (!gu) return Promise.resolve(); API.cur = null; ropeTarget = 1; doorTarget = 1; dj(true); gu.mood = 'cheer';
       return new Promise(res => setTimeout(() => { gu.mood = null; gu.tx = DX; gu.ty = GY + 1; gu.fast = 1.2; gu.arrive = () => { gu.inDoor = true; gu.ty = GY - 4; gu.fade = true; setTimeout(() => { doorTarget = 0; ropeTarget = 0; dj(false); res() }, 650) } }, 380)) },
     // out: they turn and walk off into the rain
-    refuse() { const gu = API.cur; if (!gu) return Promise.resolve(); API.cur = null; gu.mood = 'slump'; gu.fade = false; return new Promise(res => setTimeout(() => { gu.face = 1; gu.tx = W + 50; gu.ty = KERB - 4; gu.fast = .9; setTimeout(res, 500) }, 450)) },
+    refuse() { const gu = API.cur; if (!gu) return Promise.resolve(); API.cur = null; gu.mood = 'slump'; gu.fade = false; return new Promise(res => setTimeout(() => { gu.face = 1; gu.tx = W + 50; gu.ty = KERB - 4; gu.fast = .8; setTimeout(res, 500) }, 450)) },
     cur: null,
     // the guest at the rope (or walking up), in CSS px: the name card goes over their head
     guestPos() { const gu = API.cur || API.last; if (!gu) return null; return { x: gu.x * S, y: (gu.y - 35) * S, S, alpha: gu.alpha } },
