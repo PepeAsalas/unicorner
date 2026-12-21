@@ -117,6 +117,8 @@
     const over = q('.uc-taste-over'); if (over) cols.before(over); // the end of an Archive taste stays right under the result
     [q('.uc-sc'), ek, row, lb, recap, ans].forEach(x => { if (x) ca.appendChild(x) });
     [more, fb].forEach(x => { if (x) cb.appendChild(x) });
+    // one ad at most (ads.js; never for members): in the left column under sharing when there are two columns, else at the very bottom
+    if (window.UCAds && UCAds.on) { const two = getComputedStyle(cols).display === 'grid'; UCAds.box(two ? ca : cols, '5338088514', 'uc-ad-end') }
     // what opens from the links sits right under them
     [lb, recap].forEach(x => { if (x) row.after(x) });
   }

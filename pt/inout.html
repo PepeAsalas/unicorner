@@ -512,7 +512,7 @@ function end(fresh){$('game').hidden=true;const r=rule(),sc=S.score;
 // start
 (async()=>{try{
   // past days are in the Archive: members, or the one free taster day picked there (test mode is the owner's)
-  if(ARCH&&!TEST&&ls('uc-inf-sub')!=='1'&&ls('uc-taste-inout')!==DAY){$('load').innerHTML=`<div class="uc-lock"><span class="e">${L('THE ARCHIVE','EL ARCHIVO','O ARQUIVO')}</span><b>${L('Every past night at the door is in here','Todas las noches anteriores están aquí','Todas as noites anteriores estão aqui')}</b><a href="${PT?'/pt/':ES?'/es/':'/'}?inf=open">${L('Open the Archive','Abrir el Archivo','Abrir o Arquivo')} ▶</a></div>`;return}
+  if(ARCH&&!TEST&&ls('uc-inf-sub')!=='1'&&ls('uc-taste-inout')!==DAY&&ls('uc-adpass')!=='inout|'+DAY+'|'+new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Amsterdam'})){$('load').innerHTML=`<div class="uc-lock"><span class="e">${L('THE ARCHIVE','EL ARCHIVO','O ARQUIVO')}</span><b>${L('Every past night at the door is in here','Todas las noches anteriores están aquí','Todas as noites anteriores estão aqui')}</b><a href="${PT?'/pt/':ES?'/es/':'/'}?inf=open">${L('Open the Archive','Abrir el Archivo','Abrir o Arquivo')} ▶</a></div>`;return}
   const [pl,day]=await Promise.all([fetch('/inout/players.json').then(r=>r.json()),fetch('/inout/days/'+DAY+'.json').then(r=>{if(!r.ok)throw 0;return r.json()})]);
   P=pl.map(r=>{const n=r[0],k=new Set([norm(n),...r[1].map(norm)]);return{n,r,k:[...k]}});D=day;
   if(!byId[D.rule])throw 0;
@@ -532,5 +532,5 @@ function end(fresh){$('game').hidden=true;const r=rule(),sc=S.score;
  }catch{$('load').textContent=L("Today's rule isn't ready yet. Try again later.",'La regla de hoy aún no está lista. Vuelve luego.','A regra de hoje ainda não está pronta. Volte mais tarde.')}})();
 </script><script src="/chat.js" defer></script>
 <script src="/pixicons.js" defer></script>
-<script src="/lecture.js" defer></script><script src="/endarch.js" defer></script><script src="/moregames.js" defer></script><script src="/music.js" defer></script>
+<script src="/lecture.js" defer></script><script src="/endarch.js" defer></script><script src="/ads.js" defer></script><script src="/moregames.js" defer></script><script src="/music.js" defer></script>
 </body></html>

@@ -2166,7 +2166,7 @@ body.scene-on.results-view #screen .rs-frame{animation:rs-over .6s cubic-bezier(
 @keyframes rs-over{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){body.scene-on.results-view #screen .rs-frame{animation:none}}
 @media (min-width:760px){html body.scene-on #screen .card.card:not(.result-screen){max-width:560px}}
-</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9034426912596924" crossorigin="anonymous"></script>
+</style><script src="/ads.js"></script>
 <style id="horacio-games">/* Horacio's games: Rosco + Millions in one panel beside the daily game; Horacio stands in the left strip */
 .hg{background:#fbf6e8;color:#1d1a2b;border:3px solid #1d1a2b;box-shadow:0 4px 0 #1d1a2b;min-width:0;display:flex;flex-direction:column}
 .hg-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;background:#f2c230;border-bottom:3px solid #1d1a2b}
@@ -2775,13 +2775,16 @@ const getPlayed=()=>{try{return JSON.parse(localStorage.getItem(DAYKEY))}catch{r
  const picks=r.picks.map(x=>Array.isArray(x)?[x[0],x[1],newPts(x[2]),...x.slice(3)]:x);localStorage.setItem(DAYKEY,JSON.stringify({...r,picks,score:picks.reduce((a,x)=>a+(Array.isArray(x)?x[2]:0),0)}))}catch{}})();
 const setPlayed=v=>{try{localStorage.setItem(DAYKEY,JSON.stringify(v))}catch{}setTimeout(()=>pushPlayed(),0)};
 const previousGameDay=d=>{const [y,m,dd]=d.split('-').map(Number);return new Date(Date.UTC(y,m-1,dd)-864e5).toISOString().slice(0,10)};
-const currentStreak=()=>{try{let d=amsterdamDay(),n=0;while(localStorage.getItem('unicorner-played-'+d)){n++;d=previousGameDay(d)}return n}catch{return getPlayed()?1:0}};
+// a saved day (one missed day filled by watching an ad, at most once a week) keeps the streak going without counting as a game
+const savedDays=()=>{try{return JSON.parse(localStorage.getItem('uc-streak-saved')||'[]')}catch{return[]}};
+const savedOn=d=>savedDays().includes(d);
+const currentStreak=()=>{try{let d=amsterdamDay(),n=0;while(localStorage.getItem('unicorner-played-'+d)||savedOn(d)){if(localStorage.getItem('unicorner-played-'+d))n++;d=previousGameDay(d)}return n}catch{return getPlayed()?1:0}};
 // Streak as the ticket shows it: consecutive days up to today, or up to yesterday if today isn't played yet
 const signedOut=()=>{try{return!localStorage.getItem('uc-player-session')}catch{return true}};
 const playedOn=d=>{try{return!!localStorage.getItem('unicorner-played-'+d)}catch{return false}};
-const streakInfo=()=>{const today=amsterdamDay(),pt=playedOn(today);let d=pt?today:previousGameDay(today),n=0;while(playedOn(d)){n++;d=previousGameDay(d)}
+const streakInfo=()=>{const today=amsterdamDay(),pt=playedOn(today);let d=pt?today:previousGameDay(today),n=0;while(playedOn(d)||savedOn(d)){if(playedOn(d))n++;d=previousGameDay(d)}
  let ever=pt;try{ever=ever||Object.keys(localStorage).some(k=>k.startsWith('unicorner-played-'))}catch{}
- const week=[];let w=today;for(let i=0;i<7;i++){week.unshift({day:w,played:playedOn(w),today:w===today});w=previousGameDay(w)}
+ const week=[];let w=today;for(let i=0;i<7;i++){week.unshift({day:w,played:playedOn(w)||savedOn(w),today:w===today});w=previousGameDay(w)}
  return{count:n,playedToday:pt,ever,week}};
 const streakBoxes=info=>`<span class="tk-week" aria-hidden="true">${info.week.map(d=>`<i class="${d.played?'on':''}${d.today?' now':''}" title="${new Date(d.day+'T12:00:00Z').toLocaleDateString(LOC,{weekday:'long',timeZone:'UTC'})}"></i>`).join('')}</span>`;
 const streakLine=info=>{const n=info.count;
@@ -2798,6 +2801,14 @@ const streakLine=info=>{const n=info.count;
  if(info.ever)return 'Your streak ended — start a new one today';
  return 'Start a streak today — play every day to keep the flame lit'};
 // landing: someone who played on another phone can sign in to get today's score and streak back (synced by syncDays/syncScore)
+function streakOffer(){try{if(!(window.UCAds&&UCAds.rewardOn))return'';const today=amsterdamDay(),y=previousGameDay(today),yy=previousGameDay(y);
+ if(playedOn(y)||savedOn(y)||!(playedOn(yy)||savedOn(yy)))return'';let d=yy,n=0;while(playedOn(d)||savedOn(d)){if(playedOn(d))n++;d=previousGameDay(d)}if(n<2)return'';
+ const last=localStorage.getItem('uc-streak-saved-at');if(last&&(Date.parse(today)-Date.parse(last))/864e5<7)return'';
+ return`<div class="uc-rw" data-keepstreak="${n}"><span class="tv" aria-hidden="true"></span><span><b>${L(`Your ${n}-day streak broke yesterday`,`Tu racha de ${n} días se rompió ayer`,`Sua sequência de ${n} dias quebrou ontem`)}</b>${L("Watch a short ad and we'll fill in the missed day.",'Mira un anuncio corto y rellenamos el día que faltó.','Assista a um anúncio curto e a gente preenche o dia perdido.')}<small>${L('Once a week · only for yesterday','Una vez por semana · solo para ayer','Uma vez por semana · só para ontem')}</small></span><button type="button">${L('Keep it','Mantenla','Manter')} ▶</button></div>`}catch{return''}}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-keepstreak] button');if(!b||b.disabled)return;b.disabled=true;track('ad_reward_start',{kind:'streak'});
+ const ok=await UCAds.reward('streak');if(!ok){b.disabled=false;b.textContent=L('No ad right now · try again','Ahora no hay anuncio · prueba otra vez','Sem anúncio agora · tente de novo');return}
+ const y=previousGameDay(amsterdamDay());try{localStorage.setItem('uc-streak-saved',JSON.stringify([...savedDays(),y].slice(-30)));localStorage.setItem('uc-streak-saved-at',amsterdamDay())}catch{}
+ track('ad_reward_done',{kind:'streak',streak:+b.closest('[data-keepstreak]').dataset.keepstreak});location.reload()});
 const restoreLink=played=>{if(played)return'';try{if(localStorage.getItem('uc-player-session'))return''}catch{}
  return`<button type="button" class="tk-restore" data-restore>${L('Played on another phone? <u>Sign in</u> to get your score and streak back','¿Jugaste en otro móvil? <u>Inicia sesión</u> para recuperar tu puntuación y tu racha',"Jogou em outro celular? <u>Entre</u> para recuperar sua pontuação e sequência")}</button>`};
 document.addEventListener('click',e=>{if(!e.target.closest('[data-restore]'))return;track('restore_click',{});window.ucOpenLogin?.()});
@@ -2869,7 +2880,7 @@ function start(){calmDown();window.UCScene&&UCScene.show(false);if(INF){({Q,qi,s
    </div>
   </div>
   ${streakStrip(sInfo,'short')}
-  ${restoreLink(played)}
+  ${played?'':streakOffer()}${restoreLink(played)}
  </section></div>
  ${amsterdamDay()>=GRID_FROM?gamesGrid():`<div class="hz3"><div class="hz3-side"><b>${L("HORACIO'S<br>GAMES","LOS JUEGOS<br>DE HORACIO","OS JOGOS<br>DO HORACIO")}</b><img src="/rosco/host/point.png" alt="" width="128" height="128"></div><div class="hz3-rows"><a class="hz3-row" href="${PT?'/pt/rosco.html':ES?'/es/rosco.html':'/rosco.html'}" data-track="rosco_card"><span><b class="hz3-t">Rosco</b><small>${L('No.','n.º',"Nº")} ${Math.max(1,Math.round((Date.parse(amsterdamDay())-Date.parse('2026-10-30'))/864e5)+1)} · ${L('24 letters','24 letras',"24 letras")}</small></span><span class="hz3-go">${L('Play','Jugar',"Jogar")}</span></a><a class="hz3-row" href="${PT?'/pt/millon.html':ES?'/es/millon.html':'/millon.html'}" data-track="millon_card"><span><b class="hz3-t">${L('Millions','Millones',"Milhões")}</b><small>${L('Start with 1,000,000','Con 1.000.000 €',"Comece com 1.000.000")}</small></span><span class="hz3-go g">${L('Play','Jugar',"Jogar")}</span></a><a class="hz3-row" href="${PT?'/pt/stablehand.html':ES?'/es/stablehand.html':'/stablehand.html'}" data-track="stablehand_card"><span><b class="hz3-t hz3-long">${L('Stable Hand','Mano de Cuadra',"Stable Hand")}</b><small><em class="hz3-new">${L('New','Nuevo',"Novo")}</em> ${L('Football blackjack','Blackjack',"Vinte-e-um do futebol")}</small></span><span class="hz3-go">${L('Play','Jugar',"Jogar")}</span></a></div></div>`}
  </div>
@@ -4755,8 +4766,8 @@ const bgxEl=document.createElement('div');bgxEl.className='bgx';bgxEl.setAttribu
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v==null?localStorage.removeItem(k):localStorage.setItem(k,String(v))}catch{return null}};
 const scene=document.querySelector('.scene'),btn=document.getElementById('stadiumToggle');
 // longest run of consecutive played days ever (kept even after a streak breaks)
-function bestStreak(){let days=[];try{days=Object.keys(localStorage).filter(k=>k.startsWith('unicorner-played-')).map(k=>k.slice(17)).sort()}catch{}
- let best=0,run=0,prev=null;for(const d of days){run=prev&&previousGameDay(d)===prev?run+1:1;best=Math.max(best,run);prev=d}
+function bestStreak(){let days=[];try{days=Object.keys(localStorage).filter(k=>k.startsWith('unicorner-played-')).map(k=>k.slice(17))}catch{}const sv=new Set(savedDays());days=[...new Set([...days,...sv])].sort();
+ let best=0,run=0,prev=null;for(const d of days){const g=sv.has(d)&&!playedOn(d)?0:1;run=prev&&previousGameDay(d)===prev?run+g:g;best=Math.max(best,run);prev=d}
  best=Math.max(best,+(ls('uc-best-streak')||0));ls('uc-best-streak',best);return best}
 const unlocked=k=>{const t=LIST.find(x=>x[0]===k);if(t)return bestStreak()>=t[2];const x=typeof BGX!=='undefined'&&BGX.find(b=>b[0]===k);return!!x&&bgxReq(x[3])};
 // Kit goals come from the games already saved on this device
@@ -5389,7 +5400,7 @@ html.polish .pz-count{font-variant-numeric:tabular-nums}
  new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});setTimeout(scan,0);
  if(matchMedia('(min-width:1460px) and (min-height:700px)').matches)setTimeout(()=>{if(ADS_ON)return;['l','r'].forEach((sd,i)=>{const b=pick(i+2),a=document.createElement('a');a.className='hb-side hb-side-'+sd;a.href=b[1];a.target='_blank';a.rel='noopener';
   a.style.backgroundImage=`url(/banners/${b[0]}-tall.webp)`;a.innerHTML=`<span><img class="hb-logo" src="/banners/${b[0]}-logo.png" alt=""><b>${b[2]}</b><small>${b[3]} →</small></span>`;a.onclick=()=>go(b,'side-'+sd);document.body.appendChild(a);watch(a,b,'side-'+sd)})},0)})();
-const ADS_ON=false; // flip to true once AdSense has approved the site (the head script stays in for the review)
+const ADS_ON=!!(window.UCAds&&UCAds.on); // ads.js: AdSense approved; never for Archive members (they see the house banners)
 (()=>{if(!ADS_ON)return;const C='ca-pub-9034426912596924';
  const put=(after,slot,id)=>{if(!after||document.getElementById(id))return;const w=document.createElement('div');w.className='ad-box';w.id=id;
   w.innerHTML=`<span>Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-client="${C}" data-ad-slot="${slot}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;
@@ -5401,7 +5412,7 @@ const ADS_ON=false; // flip to true once AdSense has approved the site (the head
  w.innerHTML='<span>Advertisement</span><ins class="adsbygoogle" style="display:inline-block;width:160px;height:600px" data-ad-client="ca-pub-9034426912596924" data-ad-slot="1377742334"></ins>';
  document.body.appendChild(w);try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch{}}})();
 </script>
-<style>.ad-box{margin:6px 0 22px;padding:6px;background:#fbf6e8;border:3px solid #1d1a2b;box-shadow:4px 4px 0 rgba(0,0,0,.35)}.ad-box span{display:block;font:700 9px/1 Silkscreen,monospace;letter-spacing:1px;color:#5b5070;margin:0 0 4px}.ad-box:has(ins[data-ad-status=unfilled]){display:none}.ad-side{position:fixed;top:120px;z-index:1;width:172px;padding:6px;background:#fbf6e8;border:3px solid #1d1a2b;box-shadow:4px 4px 0 rgba(0,0,0,.35)}.ad-side span{display:block;font:700 9px/1 Silkscreen,monospace;letter-spacing:1px;color:#5b5070;margin:0 0 4px}
+<style>.ad-box{margin:6px 0 22px;padding:6px;background:#fbf6e8;border:3px solid #1d1a2b;box-shadow:4px 4px 0 rgba(0,0,0,.35)}.ad-box span{display:block;font:700 9px/1 Silkscreen,monospace;letter-spacing:1px;color:#5b5070;margin:0 0 4px}.ad-box:not(:has(ins[data-ad-status=filled])){height:0;padding:0;margin:0;border:0;box-shadow:none;overflow:hidden}.ad-side:not(:has(ins[data-ad-status=filled])){visibility:hidden}.ad-side{position:fixed;top:120px;z-index:1;width:172px;padding:6px;background:#fbf6e8;border:3px solid #1d1a2b;box-shadow:4px 4px 0 rgba(0,0,0,.35)}.ad-side span{display:block;font:700 9px/1 Silkscreen,monospace;letter-spacing:1px;color:#5b5070;margin:0 0 4px}
 .ad-side-l{right:calc(50% + 550px)}.ad-side-r{left:calc(50% + 550px)}
 body:not(.landing) .ad-side,body.playing .ad-side,.ad-side:has(ins[data-ad-status=unfilled]){display:none}
 @media (max-width:1299px),(max-height:700px){.ad-side{display:none}}

@@ -1,0 +1,88 @@
+/* Ads (Google AdSense). The rules: few of them, only where there is room, never while someone is playing, and never for
+   Archive members (they pay). Loaded in the <head> of the landing page and the Horacio games.
+
+   Display ads   UCAds.box(parent, slot, id)   one responsive box in a cream frame, hidden again if Google has no ad.
+   Rewarded ads  UCAds.reward(name)            -> Promise<true|false>: a short ad the player chose to watch (Ad Placement API,
+                                                 "H5 Games Ads"). Each reward needs its own tap, as Google's policy asks.
+     - keep your streak: the landing page offers it the day after a missed day (index.html)
+     - one more Archive game a day: offered on the lock card of a past game (below)
+   H5 Games Ads need their own approval from Google. Until H5_LIVE is true the two offers only show in test mode
+   (?adtest=1, remembered; ?adtest=0 turns it off), with Google's test ads. */
+(() => {
+  if (window.UCAds) return;
+  const PUB = 'ca-pub-9034426912596924', H5_LIVE = false;
+  const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v) } catch { return null } };
+  const q = new URLSearchParams(location.search);
+  if (q.get('adtest') === '1') ls('uc-adtest', '1'); if (q.get('adtest') === '0') ls('uc-adtest', null);
+  const TEST = ls('uc-adtest') === '1', MEMBER = ls('uc-inf-sub') === '1', ON = !MEMBER || TEST, REWARD = ON && (H5_LIVE || TEST);
+  const LANG = location.pathname.startsWith('/es/') ? 'es' : location.pathname.startsWith('/pt/') ? 'pt' : 'en', L = (en, es, pt) => LANG === 'es' ? es : LANG === 'pt' ? pt : en;
+  const TODAY = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Amsterdam' });
+
+  // the one AdSense script (members never load it)
+  if (ON && !document.querySelector('script[src*="adsbygoogle.js"]')) {
+    const s = document.createElement('script'); s.async = true; s.crossOrigin = 'anonymous'; s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + PUB;
+    s.setAttribute('data-ad-client', PUB); if (TEST && !H5_LIVE) s.setAttribute('data-adbreak-test', 'on'); document.head.appendChild(s)
+  }
+  window.adsbygoogle = window.adsbygoogle || [];
+  if (REWARD) window.adsbygoogle.push({ preloadAdBreaks: 'on', sound: 'on' });   // adConfig
+
+  const css = document.createElement('style');
+  css.textContent = `.uc-ad{box-sizing:border-box;width:100%;max-width:336px;margin:14px auto 6px;padding:6px;background:#fbf6e8;border:3px solid #1d1a2b;box-shadow:4px 4px 0 rgba(0,0,0,.35)}
+.uc-ad>span{display:block;font:400 12px/1 VT323,monospace;letter-spacing:1px;text-transform:uppercase;color:#5b5070;margin:0 0 4px}.uc-ad:not(:has(ins[data-ad-status=filled])){height:0;padding:0;margin:0;border:0;box-shadow:none;overflow:hidden}   /* nothing until Google fills it (no empty frames with an ad blocker) */
+body.playing .uc-ad,body.playing .ad-side{display:none!important}
+.uc-rw{box-sizing:border-box;max-width:100%;display:flex;gap:12px;align-items:center;text-align:left;background:#1d1a2b;color:#fbf6e8;border:3px solid #000;box-shadow:4px 4px 0 rgba(0,0,0,.4);padding:10px 12px;margin:10px 0;font:400 18px/1.2 VT323,monospace}
+.uc-rw>span:nth-child(2){flex:1 1 auto;min-width:0;overflow-wrap:anywhere}.uc-rw b{display:block;font:400 22px/1 "Jersey 10",monospace;color:#f2c230;margin-bottom:2px}.uc-rw small{display:block;color:#c9c2d6;font-size:15px;margin-top:2px}
+.uc-rw .tv{flex:none;width:34px;height:28px;background:#4fa3ff;border:3px solid #000;box-shadow:inset 0 0 0 3px #1d4486;position:relative}.uc-rw .tv:after{content:'';position:absolute;left:11px;top:6px;border:6px solid transparent;border-left:8px solid #fbf6e8;border-right:0}
+.uc-rw button{all:unset;box-sizing:border-box;flex:none;cursor:pointer;background:#f2c230!important;color:#1d1a2b!important;border:3px solid #000;box-shadow:0 3px 0 #000;padding:8px 12px;font:400 20px/1 "Jersey 10",monospace;white-space:nowrap;text-align:center}
+.uc-rw button:active{transform:translateY(2px);box-shadow:0 1px 0 #000}.uc-rw button[disabled]{opacity:.6;cursor:default}
+@media (max-width:560px){.uc-rw{flex-wrap:wrap}.uc-rw>span:nth-child(2){flex:1 1 calc(100% - 50px)}.uc-rw button{flex:1 1 100%}}`;
+  document.head.appendChild(css);
+
+  function box(parent, slot, id, before) {
+    if (!ON || !parent || (id && document.getElementById(id))) return null;
+    // a box in a hidden screen (the end screen is in the page from the start) waits until it is shown: Google can't fill a box with no width
+    if (!parent.offsetWidth) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting && e.target.offsetWidth)) { io.disconnect(); box(parent, slot, id, before) } }); io.observe(parent); return null }
+    const w = document.createElement('div'); w.className = 'uc-ad'; if (id) w.id = id;
+    w.innerHTML = `<span>${L('Advertisement', 'Publicidad', 'Publicidade')}</span><ins class="adsbygoogle" style="display:block" data-ad-client="${PUB}" data-ad-slot="${slot}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;
+    before ? parent.insertBefore(w, before) : parent.appendChild(w);
+    try { window.adsbygoogle.push({}) } catch {}
+    return w
+  }
+
+  // a rewarded ad: resolves true only if the player watched it to the end
+  function reward(name) {
+    return new Promise(res => {
+      if (!REWARD) return res(false);
+      let viewed = false, done = false, started = false; const root = document.documentElement, z0 = root.style.zoom;
+      const fin = v => { if (done) return; done = true; document.body.classList.remove('uc-ad-on'); root.style.zoom = z0; res(v) };
+      setTimeout(() => { if (!started) fin(false) }, 10000);   // no ad started (none available, blocked, offline); a playing ad is never cut short
+      try {
+        window.adsbygoogle.push({ type: 'reward', name,
+          beforeAd() { started = true; document.body.classList.add('uc-ad-on'); root.style.zoom = '1' },   // the site zooms pages to 90%: the ad gets the whole screen
+          afterAd() { root.style.zoom = z0; if (viewed) fin(true) },
+          beforeReward(show) { show() }, adDismissed() {}, adViewed() { viewed = true }, adBreakDone() { fin(viewed) } })
+      } catch { fin(false) }
+    })
+  }
+  const track = (n, d) => { try { window.ucTrack ? window.ucTrack(n, d) : 0 } catch {} };
+
+  // ── one more Archive game a day: the lock card of a past game offers a short ad (once a day, for the day you opened) ──
+  const GAME = (location.pathname.match(/(millon|rosco|stablehand|inout)\.html/) || [])[1];
+  function lockOffer(card) {
+    if (!REWARD || !GAME || card.dataset.rw) return; const day = new URLSearchParams(location.search).get('day'); if (!day) return;
+    card.dataset.rw = '1'; const used = ls('uc-adpass-day') === TODAY;
+    const el = document.createElement('div'); el.className = 'uc-rw';
+    el.innerHTML = `<span class="tv" aria-hidden="true"></span><span><b>${L('One more game today', 'Una partida más hoy', 'Mais uma partida hoje')}</b>${used ? L("You've had today's extra game. Come back tomorrow!", 'Ya jugaste tu partida extra de hoy. ¡Vuelve mañana!', 'Você já jogou a partida extra de hoje. Volte amanhã!') : L('Watch a short ad to play this one.', 'Mira un anuncio corto para jugar esta.', 'Assista a um anúncio curto para jogar esta.')}<small>${L('One a day · members never see ads', 'Una al día · los miembros nunca ven anuncios', 'Uma por dia · membros nunca veem anúncios')}</small></span>${used ? '' : `<button type="button">${L('Watch', 'Ver', 'Assistir')} ▶</button>`}`;
+    card.appendChild(el);
+    const b = el.querySelector('button'); if (!b) return;
+    b.onclick = async () => { b.disabled = true; track('ad_reward_start', { kind: 'archive', game: GAME });
+      const ok = await reward('archive-' + GAME);
+      if (ok) { ls('uc-adpass', GAME + '|' + day + '|' + TODAY); ls('uc-adpass-day', TODAY); track('ad_reward_done', { kind: 'archive', game: GAME }); location.reload() }
+      else { b.disabled = false; b.textContent = L('No ad right now · try again', 'Ahora no hay anuncio · prueba otra vez', 'Sem anúncio agora · tente de novo') } }
+  }
+  const scan = () => document.querySelectorAll('.uc-lock').forEach(lockOffer);
+  const start = () => { scan(); new MutationObserver(scan).observe(document.body, { childList: true, subtree: true }) };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+
+  window.UCAds = { on: ON, rewardOn: REWARD, test: TEST, box, reward, today: TODAY };
+})();
