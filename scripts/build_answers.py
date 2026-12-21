@@ -101,8 +101,8 @@ def clip(t, n=155):
 def en_page(latest, topics, prompts, days, body, nav):
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Unicorner answers, {latest.strftime("%-d %B %Y")}: every valid answer</title>
-<meta name="description" content="{e(clip(f'All answers to Unicorner, {latest.strftime("%-d %B")}: {prompts} Every valid answer from the last {len(days)} days.'))}">
+<title>Unicorner Answers ({latest.strftime("%-d %B %Y")}): All 5 Questions</title>
+<meta name="description" content="{e(clip(f'Unicorner answers for {latest.strftime("%-d %B")}, every valid one for all five questions: {prompts}'))}">
 <link rel="canonical" href="https://unicornergame.lol/answers/">
 <link rel="alternate" hreflang="en" href="https://unicornergame.lol/answers/"><link rel="alternate" hreflang="es" href="https://unicornergame.lol/es/respuestas/">
 <link rel="icon" href="/favicon-32.png" sizes="32x32">

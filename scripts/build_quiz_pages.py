@@ -56,11 +56,11 @@ LANG = {'en': 'en', 'es': 'es', 'pt': 'pt-BR'}
 T = {  # interface text
     'en': dict(show='Show the {n} answers', play="Play today's football quiz ▶", play2='Play ▶', bar='Think you know ball? Five new questions every day.',
                tag='free daily football quiz ▶ play now', more='More football quizzes', back='Back to Unicorner',
-               hub_title='Football Quiz Questions Today: 5 Free Questions | Unicorner',
-               hub_desc='Free football quiz, new every day: name a player, club or country, and the rarer your answer, the more it scores. Plus Rosco and Millions. No sign-up.',
+               hub_title='Football Quiz: Free Daily Questions With Answers | Unicorner',
+               hub_desc='A new football quiz every day, free and no sign-up: name any player, club or country that fits, and rarer answers score more. Plus quizzes with answers.',
                hub_h1='Football Quiz', hub_lead='A free football quiz that changes every day. Five questions, 30 seconds each, and you can name <b>any</b> right answer: the rarer it is, the more it scores. No sign-up, no app needed.',
                games='Today\'s football quizzes', samples='Try five questions', topics='Football quizzes by topic', faq='Questions',
-               topic_title='{t} – {n} Questions with Answers | Unicorner',
+               topic_title='{t}: {n} Questions With Answers | Unicorner',
                topic_desc='{n} {t} questions with every valid answer, from real Unicorner games. Play it with friends, then try today\'s free daily football quiz.',
                how='<b>How to play with friends:</b> read a question out loud and go round the group. Everyone names one valid answer, no repeats. Wrong or stuck for 5 seconds and you\'re out. Last one standing wins.'),
     'es': dict(show='Ver las {n} respuestas', play='Juega el quiz de fútbol de hoy ▶', play2='Jugar ▶', bar='¿Sabes de fútbol? Cinco preguntas nuevas cada día.',
@@ -87,31 +87,34 @@ GAMES = {  # the games on the hub: (path, name, line)
            ('rosco.html', 'Rosco', 'One football clue for every letter of the alphabet, against the clock.'),
            ('millon.html', 'Millions', 'Bet a million on football questions and try to keep it.'),
            ('stablehand.html', 'Stable Hand', 'Football blackjack: build a hand of answers without going bust.'),
+           ('inout.html', 'In or Out', 'Guess the secret rule on the door from who gets in.'),
            ('duel.html', 'Duels', 'Head-to-head football quiz against a friend or a stranger.')],
     'es': [('', 'Las 5 del día', 'Cinco preguntas de fútbol al día. Cuanto más rara tu respuesta correcta, más puntúa.'),
            ('rosco.html', 'Rosco', 'Una pista de fútbol por cada letra del abecedario, contra el reloj.'),
            ('millon.html', 'Millones', 'Apuesta un millón en preguntas de fútbol e intenta no perderlo.'),
            ('stablehand.html', 'Mano de Cuadra', 'Blackjack de fútbol: reúne respuestas sin pasarte.'),
+           ('inout.html', 'Dentro o Fuera', 'Adivina la regla secreta de la puerta viendo quién entra.'),
            ('duel.html', 'Duelos', 'Quiz de fútbol cara a cara contra un amigo o un desconocido.')],
     'pt': [('', 'Diário 5', 'Cinco perguntas de futebol por dia. Quanto mais rara a resposta certa, mais pontos.'),
            ('rosco.html', 'Rosco', 'Uma dica de futebol para cada letra do alfabeto, contra o relógio.'),
            ('millon.html', 'Milhões', 'Aposte um milhão em perguntas de futebol e tente não perder.'),
            ('stablehand.html', 'Stable Hand', 'Blackjack de futebol: junte respostas sem estourar.'),
+           ('inout.html', 'Dentro ou Fora', 'Descubra a regra secreta da porta vendo quem entra.'),
            ('duel.html', 'Duelos', 'Quiz de futebol cara a cara contra um amigo ou um desconhecido.')],
 }
 FAQ = {
     'en': [('Is the football quiz free?', 'Yes. Unicorner is free to play every day in your browser, with no sign-up and no app needed.'),
-           ('How often is there a new football quiz?', 'Every day. A new Daily 5, Rosco, Millions and Stable Hand go live at midnight (Amsterdam time).'),
+           ('How often is there a new football quiz?', 'Every day. A new Daily 5, Rosco, Millions, Stable Hand and In or Out go live at midnight (Amsterdam time).'),
            ('How does the scoring work?', 'Every right answer counts, but the more obvious it is, the fewer points it scores. A rare right answer (a Screamer) scores the most.'),
-           ('Can I play old quizzes?', 'Yes. Every past day is in the archive, and these pages have hundreds of past questions with all their answers.')],
+           ('Can I play old quizzes?', 'Yes. These pages have hundreds of past questions with all their answers, free. Archive members can also replay every past day of every game.')],
     'es': [('¿El quiz de fútbol es gratis?', 'Sí. Unicorner es gratis cada día en tu navegador, sin registro y sin descargar ninguna app.'),
-           ('¿Cada cuánto hay un quiz de fútbol nuevo?', 'Cada día. Un Las 5 del día, un Rosco, Millones y Mano de Cuadra nuevos a medianoche (hora de Ámsterdam).'),
+           ('¿Cada cuánto hay un quiz de fútbol nuevo?', 'Cada día. Las 5 del día, Rosco, Millones, Mano de Cuadra y Dentro o Fuera nuevos a medianoche (hora de Ámsterdam).'),
            ('¿Cómo se puntúa?', 'Vale cualquier respuesta correcta, pero cuanto más obvia, menos puntos. Una respuesta rara (un «Qué chicharro») puntúa más.'),
-           ('¿Puedo jugar quizzes anteriores?', 'Sí. Todos los días anteriores están en el archivo, y estas páginas tienen cientos de preguntas con sus respuestas.')],
+           ('¿Puedo jugar quizzes anteriores?', 'Sí. Estas páginas tienen cientos de preguntas anteriores con todas sus respuestas, gratis. Los miembros del Archivo pueden volver a jugar cualquier día de cualquier juego.')],
     'pt': [('O quiz de futebol é grátis?', 'Sim. O Unicorner é grátis todo dia no navegador, sem cadastro e sem baixar app.'),
-           ('Com que frequência sai um quiz de futebol novo?', 'Todo dia. Um Diário 5, um Rosco, Milhões e Stable Hand novos à meia-noite (horário de Amsterdã).'),
+           ('Com que frequência sai um quiz de futebol novo?', 'Todo dia. Diário 5, Rosco, Milhões, Stable Hand e Dentro ou Fora novos à meia-noite (horário de Amsterdã).'),
            ('Como funciona a pontuação?', 'Vale qualquer resposta certa, mas quanto mais óbvia, menos pontos. Uma resposta rara (um Golaço) pontua mais.'),
-           ('Posso jogar quizzes anteriores?', 'Sim. Todos os dias anteriores estão no arquivo, e estas páginas têm centenas de perguntas com as respostas.')],
+           ('Posso jogar quizzes anteriores?', 'Sim. Estas páginas têm centenas de perguntas anteriores com todas as respostas, grátis. Membros do Arquivo podem jogar de novo qualquer dia de qualquer jogo.')],
 }
 TOPIC_WORD = {'es': {'premier-league': 'la Premier League', 'world-cup': 'Mundiales', 'champions-league': 'la Champions', 'la-liga': 'LaLiga'},
               'pt': {'premier-league': 'Premier League', 'world-cup': 'Copa do Mundo', 'champions-league': 'Champions', 'la-liga': 'LaLiga'}}
@@ -181,6 +184,11 @@ def page(lang, slug, title, desc, h1, lead, body, alts, faq=None):
 '''
 
 
+def GAMES_HTML(lang):
+    # Duels has one page for every language (it reads the language itself): no /es/ or /pt/ copy exists
+    return ''.join(f'<a class="g" href="{"" if p == "duel.html" else PRE[lang]}/{p}"><b>{e(nm)}</b><span>{e(line)}</span></a>' for p, nm, line in GAMES[lang])
+
+
 def topic_links(lang, skip=None):
     out = [f'<a href="{PRE[lang]}/{HUB[lang]}/">{e(T[lang]["hub_h1"])}</a>'] if skip else []
     for key, _, per in TOPICS:
@@ -197,6 +205,7 @@ def build(lang):
     qs = [q for q in qs if 3 <= len(q['answers']) <= 40]
     t = T[lang]
     made = []
+    games = GAMES_HTML(lang)
     # topic pages
     for key, pat, per in TOPICS:
         rx = re.compile(pat, re.I)
@@ -208,13 +217,12 @@ def build(lang):
         tw = TOPIC_WORD.get(lang, {}).get(key, name)
         title = t['topic_title'].format(t=name, n=n)
         desc = t['topic_desc'].format(n=n, t=name, t2=tw)
-        body = f'<p class="how">{t["how"]}</p>' + ''.join(qcard(q, i, lang) for i, q in enumerate(pick, 1)) + f'<h2>{t["more"]}</h2>' + topic_links(lang, key)
+        body = f'<p class="how">{t["how"]}</p>' + ''.join(qcard(q, i, lang) for i, q in enumerate(pick, 1)) + f'<h2>{t["more"]}</h2>' + topic_links(lang, key) + f'<h2>{t["games"]}</h2><div class="gs">{games}</div>'
         alts = {l: url(l, p[0]) for l, p in per.items()}
         write(lang, slug, page(lang, slug, title, desc, h1, lead, body, alts))
         made.append(url(lang, slug))
     # the hub
-    # Duels has one page for every language (it reads the language itself): no /es/ or /pt/ copy exists
-    games = ''.join(f'<a class="g" href="{"" if p == "duel.html" else PRE[lang]}/{p}"><b>{e(nm)}</b><span>{e(line)}</span></a>' for p, nm, line in GAMES[lang])
+    games = GAMES_HTML(lang)
     samples = ''.join(qcard(q, i, lang) for i, q in enumerate(qs[:5], 1))
     faq = FAQ[lang]
     body = (f'<h2>{t["games"]}</h2><div class="gs">{games}</div>'

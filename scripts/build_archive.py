@@ -38,8 +38,8 @@ L = {
    q_title='{p}: all {n} answers | Unicorner', q_desc='{p}. All {n} valid answers{sub}, from the rarest Screamers to the obvious Tap-ins, plus the near misses that don\'t count.',
    d_title='Unicorner answers, {d}', d_desc='Every valid answer to the five Unicorner questions of {d}: {ps}',
    d_h1='Unicorner answers · {d}', d_lead='The five questions of the daily football trivia game on {d}, with every valid answer.',
-   idx_title='Football trivia questions with every answer | Unicorner archive', idx_h1='Question archive',
-   idx_desc='{n} football trivia questions from Unicorner\'s daily game, each with its complete list of valid answers: squads, clubs, managers, stadiums and countries.',
+   idx_title='{n} Football Trivia Questions With All Answers | Unicorner', idx_h1='Question archive',
+   idx_desc='Browse {n} football trivia questions, each with every valid answer, from the rarest picks to the obvious ones: squads, clubs, managers, stadiums, countries.',
    idx_lead='Every Daily 5 question from more than {k} days ago, with its full list of answers. Newer questions are in the Archive.',
    types={'player': 'Players', 'club': 'Clubs', 'manager': 'Managers', 'country': 'Countries', 'stadium': 'Stadiums'},
    prev='◀ Previous day', next='Next day ▶', archive='Question archive', back='Back to Unicorner'),
@@ -258,7 +258,7 @@ def main():
         path = f'{c["qdir"]}/'
         os.makedirs(os.path.join(ROOT, path), exist_ok=True)
         open(os.path.join(ROOT, path, 'index.html'), 'w', encoding='utf-8').write(
-            page(lang, path, c['idx_title'], c['idx_desc'].format(n=n), body, {k: f'{L[k]["qdir"]}/' for k in L}))
+            page(lang, path, c['idx_title'].format(n=n), c['idx_desc'].format(n=n), body, {k: f'{L[k]["qdir"]}/' for k in L}))
         urls.append((path, today))
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for path, d in urls:
