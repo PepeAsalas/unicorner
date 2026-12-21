@@ -12,9 +12,9 @@
   if (window.UCAds) return;
   const PUB = 'ca-pub-9034426912596924', H5_LIVE = false;
   // one ad unit per spot, so AdSense reports show which spot earns. Units made so far are shared; a new unit only needs its id here.
-  const SLOTS = { home: '6459386468', 'home-foot': '6459386468', 'd5-results': '5338088514', 'end-rosco': '5338088514', 'end-millon': '5338088514',
-    'end-stablehand': '5338088514', 'end-inout': '5338088514', side: '1377742334', 'content-mid': '6459386468', 'content-end': '6459386468',
-    'duel-list': '8893978111', 'duel-wait': '8893978111', 'duel-replay': '8893978111' };
+  const SLOTS = { home: '9974222502', 'home-foot': '3157532719', 'd5-results': '2185205707', 'end-rosco': '9531369373', 'end-millon': '8218287702',
+    'end-stablehand': '6905206036', 'end-inout': '4695818978', side: '4279042696', 'content-mid': '3382737302', 'content-end': '8912422272',
+    'duel-list': '8072791353', 'duel-wait': '6034977492', 'duel-replay': '3036087093' };
   const slot = k => SLOTS[k] || '6459386468';
   const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v) } catch { return null } };
   const q = new URLSearchParams(location.search);
