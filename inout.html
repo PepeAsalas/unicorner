@@ -130,6 +130,7 @@ html,body{height:100%}body{background:#0b0a16;overflow:hidden}
 #hor{position:fixed;z-index:2;width:auto;image-rendering:pixelated;pointer-events:none;transform-origin:50% 100%;filter:drop-shadow(0 6px 0 rgba(0,0,0,.35))}
 #hor.pop{animation:hpop .22s var(--ease-out)}@keyframes hpop{from{transform:scale(.96)}}
 #say{position:fixed;z-index:4;max-width:min(300px,70vw);background:var(--paper);color:var(--ink);border:var(--line);box-shadow:var(--shadow);padding:8px 12px 7px;font:19px/1.15 var(--f-body);pointer-events:none;transition:opacity .2s}
+#say.r::after{left:auto;right:30px}
 #say::after{content:'';position:absolute;left:22px;bottom:-11px;border:8px solid transparent;border-top-color:var(--ink);border-bottom:0}
 #say:empty{opacity:0}
 .ntag{position:fixed;z-index:3;transform:translate(-50%,-100%) rotate(-2deg);background:var(--paper);color:var(--ink);border:3px solid var(--ink);box-shadow:3px 3px 0 rgba(0,0,0,.5);padding:4px 10px 3px;font:400 22px/1 var(--f-display);white-space:nowrap;pointer-events:none;transition:opacity .25s}
@@ -345,7 +346,7 @@ const seedOf=n=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))|0;return Math
 let busy=false,tag=null;
 // Horacio stands by the left post; his bubble above him; the name card above the guest at the rope
 function placeHost(){const hp=UCDoor.hostPos(),h=$('hor');h.style.height=hp.h+'px';h.style.left=(hp.x-hp.h/2)+'px';h.style.top=(hp.y-hp.h)+'px';
-  const b=$('say'),bw=b.offsetWidth;b.style.left=Math.max(8,Math.min(innerWidth-bw-8,hp.x-hp.h*.35))+'px';b.style.top=Math.max(54,hp.y-hp.h-b.offsetHeight-10)+'px';
+  const b=$('say'),bw=b.offsetWidth;b.classList.toggle('r',hp.side>0);b.style.left=Math.max(8,Math.min(innerWidth-bw-8,hp.side>0?hp.x+hp.h*.3-bw:hp.x-hp.h*.35))+'px';b.style.top=Math.max(54,hp.y-hp.h-b.offsetHeight-10)+'px';
   if(innerHeight>innerWidth){const lo=UCDoor.layout();$('panel').style.top=Math.round(lo.GY+lo.S*30)+'px'}}
 H=(pose,t)=>{const i=$('hor');i.src='/inout/host/'+pose+'.webp';i.classList.remove('pop');void i.offsetWidth;i.classList.add('pop');$('say').textContent=t;requestAnimationFrame(placeHost)};
 (function follow(){const p=window.UCDoor&&UCDoor.guestPos();if(tag&&p){tag.style.left=p.x+'px';tag.style.top=p.y+'px';tag.style.opacity=p.alpha}requestAnimationFrame(follow)})();

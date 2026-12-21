@@ -36,7 +36,7 @@
   let mat, nx, ny, emi, er, eg, eb, sprA, unit;          // static buffers (rebuilt on resize)
   let dyn;                                        // per-frame material overlay (sprites, rope, door leaf)
   const rain = [], splash = [], moths = [];
-  let doorOpen = 0, doorTarget = 0, ropeOpen = 0, ropeTarget = 0, neonOn = 1, neonNext = 3000, car = null, carNext = 9000;
+  let doorOpen = 0, doorTarget = 0, ropeOpen = 0, ropeTarget = 0, ropeV = 0, doorV = 0, motes = [], neonOn = 1, neonNext = 3000, car = null, carNext = 9000;
   const guests = [];                              // {name, seed, x, y, tx, ty, face, walk, state, alpha}
   let onStep = null;
 
@@ -129,34 +129,46 @@
     JACK = [0x1d2436, 0x232328, 0x44444e, 0x7a5a3a, 0x324a3e, 0x55262e, 0x2a3550], SHIRT = [0xe9e4d8, 0x1d1a2b, 0xc9d1e0, 0xe9e4d8],
     TROU = [0x1e1e26, 0x2a2f40, 0x3a3a42, 0x2f4a7a, 0x1e1e26], SHOE = [0x111116, 0xe9e4d8, 0x4a2a1a, 0x111116];
   const SPR = {};
-  function sprite(seed, f) { const key = seed + '|' + f; if (SPR[key]) return SPR[key];
+  // poses: walk (4 frames: contact, passing, contact, passing), stand, phone (screen lights the face), look (up at the
+  // neon), cheer (fist up: let in), slump (head down: turned away); blink closes the eye for a moment
+  function sprite(seed, pose = 'stand', f = 0, blink = false) { const key = seed + '|' + pose + f + (blink ? 'b' : ''); if (SPR[key]) return SPR[key];
     const r = k => hsh(seed * 0.0137 + k * 7.31), pick = (a, k) => a[Math.floor(r(k) * a.length) % a.length];
-    const w = 14, h = 32, px = new Float32Array(w * h * 4), set = (x, y, hex) => { if (x < 0 || y < 0 || x >= w || y >= h) return; const c = lin(hex), q = (y * w + x) * 4; px[q] = c[0]; px[q + 1] = c[1]; px[q + 2] = c[2]; px[q + 3] = 1 };
+    const w = 16, h = 33, px = new Float32Array(w * h * 4), set = (x, y, hex, e) => { x += 1; if (x < 0 || y < 0 || x >= w || y >= h) return; const c = lin(hex), q = (y * w + x) * 4; px[q] = c[0]; px[q + 1] = c[1]; px[q + 2] = c[2]; px[q + 3] = e ? 2 : 1 };
     const rect = (x0, y0, x1, y1, hex) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) set(x, y, hex) };
     const skin = pick(SKIN, 1), hair = pick(HAIR, 2), jack = pick(JACK, 3), shirt = pick(SHIRT, 4), trou = pick(TROU, 5), shoe = pick(SHOE, 6);
-    const style = Math.floor(r(7) * 6), coat = r(8) > .72, puffer = !coat && r(9) > .8, beard = r(10) > .7, tie = !puffer && shirt !== 0x1d1a2b && r(11) > .55;
-    const dk = (hex, a = .72) => { const c = [(hex >> 16) & 255, (hex >> 8) & 255, hex & 255].map(v => Math.round(v * a)); return (c[0] << 16) | (c[1] << 8) | c[2] };
-    // legs (back leg darker); frame 1 opens the stride
-    const st = f ? 2 : 0, legTop = 20, legBot = 30;
-    rect(5 - st, legTop, 6 - st, legBot, dk(trou, .7)); rect(5 - st, 31, 7 - st, 31, dk(shoe, .8));
-    rect(7 + st, legTop, 8 + st, legBot, trou); rect(7 + st, 31, 10 + st, 31, shoe);
-    // body: a suit jacket, a long coat or a puffer
-    const bodyBot = coat ? 25 : 20; rect(4, 11, 10, bodyBot, jack);
-    if (puffer) for (let y = 12; y <= bodyBot; y += 3) rect(4, y, 10, y, dk(jack, .8));
-    if (!puffer) { rect(9, 11, 10, 14, shirt); if (tie) rect(10, 12, 10, 17, dk(jack, .55)); rect(8, 11, 8, 15, dk(jack, .8)) }   // collar, shirt, lapel
-    // arm: swings with the step
-    const ax = f ? 1 : 0; rect(6 + ax, 12, 7 + ax, 20, dk(jack, .82)); rect(6 + ax, 21, 7 + ax, 22, skin);
-    // neck and head
-    rect(6, 9, 8, 10, dk(skin, .85)); rect(4, 2, 9, 8, skin); set(10, 5, skin); set(10, 6, dk(skin, .85)); set(8, 4, 0x1d1a2b); set(5, 5, dk(skin, .8));
-    // hair by style: buzz, short, quiff, curls, long, bald with beard
-    if (style === 0) rect(4, 1, 9, 2, hair), rect(4, 3, 4, 4, hair);
-    else if (style === 1) rect(4, 1, 9, 2, hair), rect(3, 2, 4, 6, hair), set(9, 3, hair);
-    else if (style === 2) rect(4, 0, 10, 2, hair), rect(3, 1, 4, 5, hair), set(10, 1, hair);
-    else if (style === 3) { rect(3, 0, 10, 2, hair); rect(2, 2, 4, 7, hair); for (const [x, y] of [[3, -1 + 1], [6, 0], [9, 0], [10, 2], [2, 4]]) set(x, y, dk(hair, 1.25)) }
-    else if (style === 4) rect(4, 1, 9, 2, hair), rect(2, 2, 4, 11, hair);
-    if (beard || style === 5) rect(6, 7, 9, 8, style === 5 ? HAIR[0] : hair), set(10, 7, style === 5 ? HAIR[0] : hair);
+    const style = Math.floor(r(7) * 6), coat = r(8) > .72, puffer = !coat && r(9) > .8, beard = r(10) > .7, tie = !puffer && shirt !== 0x1d1a2b && r(11) > .55, scarf = r(12) > .82;
+    const dk = (hex, a = .72) => { const c = [(hex >> 16) & 255, (hex >> 8) & 255, hex & 255].map(v => Math.min(255, Math.round(v * a))); return (c[0] << 16) | (c[1] << 8) | c[2] };
+    const walk = pose === 'walk', up = walk && f % 2 ? 1 : 0, Y = y => y + 1 - up, hd = pose === 'slump' ? 1 : 0;   // the body rises on the passing frames
+    // legs: the stride opens on contact frames; the back leg is the darker one
+    let fx = 0, bx = 0; if (walk && f === 0) { fx = 2; bx = -2 } if (walk && f === 2) { fx = -1; bx = 1 }
+    if (walk && f % 2) { fx = 1; bx = 0 }
+    rect(5 + bx, Y(20), 6 + bx, 30, dk(trou, .66)); rect(5 + bx, 31, 7 + bx, 31, dk(shoe, .8));
+    rect(7 + fx, Y(20), 8 + fx, 30, trou); rect(7 + fx, 31, 10 + fx, 31, shoe); if (walk && f === 0) set(9 + fx, 30, shoe);
+    // body: suit jacket, long coat or puffer; a scarf on some
+    const bodyBot = coat ? 25 : 20; rect(4, Y(11), 10, Y(bodyBot), jack); rect(4, Y(11), 4, Y(bodyBot), dk(jack, .8));
+    if (puffer) for (let y = 12; y <= bodyBot; y += 3) rect(4, Y(y), 10, Y(y), dk(jack, .78));
+    if (!puffer) { rect(9, Y(11), 10, Y(14), shirt); if (tie) rect(10, Y(12), 10, Y(17), dk(jack, .55)); rect(8, Y(11), 8, Y(15), dk(jack, .78)) }
+    if (scarf) rect(6, Y(10 + hd), 10, Y(11 + hd), 0x7a2a2a), rect(9, Y(12), 10, Y(15), 0x7a2a2a);
+    // the near arm
+    const armc = dk(jack, .82);
+    if (pose === 'phone') { rect(6, Y(12), 7, Y(16), armc); rect(8, Y(15), 9, Y(16), armc); rect(9, Y(9), 10, Y(14), armc); set(10, Y(8), skin); rect(11, Y(5), 11, Y(9), 0x14141c); set(11, Y(6), 0xbfe6ff, true); set(11, Y(7), 0x9fd0ff, true) }
+    else if (pose === 'cheer') { rect(7, Y(3), 8, Y(13), armc); rect(7, Y(1), 8, Y(2), skin) }
+    else { const ax = walk ? [-2, 0, 2, 0][f] : 0; rect(6 + (ax > 0 ? 1 : 0), Y(12), 7 + (ax > 0 ? 1 : 0), Y(17), armc); rect(6 + ax, Y(18), 7 + ax, Y(20), armc); rect(6 + ax, Y(21), 7 + ax, Y(22), skin) }
+    // neck and head (head down when turned away, up at the neon when looking)
+    const hy = hd, hx = pose === 'slump' ? 1 : 0;
+    rect(6, Y(9), 8, Y(10), dk(skin, .85)); rect(4 + hx, Y(2 + hy), 9 + hx, Y(8 + hy), skin);
+    set(10 + hx, Y(5 + hy), skin); set(10 + hx, Y(6 + hy), dk(skin, .85)); set(5 + hx, Y(5 + hy), dk(skin, .8));
+    if (!blink) set(8 + hx, Y((pose === 'look' ? 3 : 4) + hy), 0x1d1a2b); else set(8 + hx, Y(4 + hy), dk(skin, .8));
+    if (pose === 'phone') { set(9, Y(4), 0xd8eaff); set(9, Y(5), 0xd8eaff) }    // the screen's glow on the cheek
+    const H2 = (x0, y0, x1, y1, c) => rect(x0 + hx, Y(y0 + hy), x1 + hx, Y(y1 + hy), c);
+    if (style === 0) H2(4, 1, 9, 2, hair), H2(4, 3, 4, 4, hair);
+    else if (style === 1) H2(4, 1, 9, 2, hair), H2(3, 2, 4, 6, hair), H2(9, 3, 9, 3, hair);
+    else if (style === 2) H2(4, 0, 10, 2, hair), H2(3, 1, 4, 5, hair), H2(10, 1, 10, 1, hair);
+    else if (style === 3) { H2(3, 0, 10, 2, hair); H2(2, 2, 4, 7, hair); for (const [x, y] of [[3, 0], [6, 0], [9, 0], [10, 2], [2, 4]]) H2(x, y, x, y, dk(hair, 1.3)) }
+    else if (style === 4) H2(4, 1, 9, 2, hair), H2(2, 2, 4, 11, hair);
+    if (beard || style === 5) H2(6, 7, 9, 8, style === 5 ? HAIR[0] : hair), H2(10, 7, 10, 7, style === 5 ? HAIR[0] : hair);
     return SPR[key] = { w, h, px } }
-  const QX = k => DX - 58 - k * 19, QY = () => GY + 9;                  // the queue along the wall
+  const QX = k => DX - (tall ? 36 : 56) - k * (tall ? 16 : 19), QY = () => GY + 9;                  // the queue along the wall
   const ROPE = () => ({ x: DX, y: GY + 15 });   // the spot in front of the rope
 
   // ── a frame ──
@@ -164,21 +176,27 @@
     raf = requestAnimationFrame(frame); if (now - last < 32) return; const dt = Math.min(100, now - last); last = now; const t = now - t0;
     step(dt, t); render(t) }
   function step(dt, t) {
-    doorOpen += (doorTarget - doorOpen) * Math.min(1, dt * .006); ropeOpen += (ropeTarget - ropeOpen) * Math.min(1, dt * .01);
+    { const k = dt / 16; ropeV += ((ropeTarget - ropeOpen) * .045 - ropeV * .12) * k; ropeOpen = Math.max(-.15, Math.min(1.18, ropeOpen + ropeV * k));
+      doorV += ((doorTarget - doorOpen) * .03 - doorV * .2) * k; doorOpen = Math.max(0, Math.min(1.06, doorOpen + doorV * k)) }
+    // dust in the doorway's light
+    if (doorOpen > .3 && motes.length < 40 && hsh(t) > .5) motes.push({ x: DX + (hsh(t + 1) - .5) * 26, y: GY - 2 - hsh(t + 2) * 40, vx: (hsh(t + 3) - .5) * .01, vy: -.004 - hsh(t + 4) * .006, t: 0, life: 1800 });
+    for (const m of motes) { m.t += dt; m.x += m.vx * dt; m.y += m.vy * dt } while (motes.length && motes[0].t > motes[0].life) motes.shift();
     neonNext -= dt; if (neonNext < 0) { neonOn = neonOn > .5 ? (hsh(t) > .5 ? .15 : 0) : 1; neonNext = neonOn > .5 ? 4000 + hsh(t + 1) * 9000 : 60 + hsh(t + 2) * 160 }
     carNext -= dt; if (!car && carNext < 0) { car = { x: W + 120, a: 0 }; carNext = 16000 + hsh(t) * 14000 }
     if (car) { car.x -= dt * .16; car.a = Math.min(1, Math.max(0, 1 - Math.abs(car.x - W / 2) / (W * .9))); if (car.x < -140) car = null }
     // rain
     const want = Math.round(W * H / 420); while (rain.length < want) rain.push({ x: hsh(rain.length * 3.3 + t) * W, y: hsh(rain.length + t) * H, s: 3 + hsh(rain.length) * 2, z: hsh(rain.length * 9) });
     for (const d of rain) { d.y += d.s * dt / 33; d.x -= .4 * dt / 33; const floor = GY + 2 + d.z * (H - GY - 2);
-      if (d.y > floor) { if (d.y < H) splash.push({ x: Math.round(d.x), y: Math.round(floor), t: 0 }); d.y = -4 - hsh(d.x + t) * 30; d.x = hsh(d.x * 7 + t) * (W + 40) } }
-    for (const s of splash) s.t += dt; while (splash.length && splash[0].t > 180) splash.shift();
+      if (d.y > floor) { if (d.y < H) splash.push({ x: Math.round(d.x), y: Math.round(floor), t: 0, ring: d.z > .55 && d.z < .75 }); d.y = -4 - hsh(d.x + t) * 30; d.x = hsh(d.x * 7 + t) * (W + 40) } }
+    for (const s of splash) s.t += dt; for (let i = splash.length - 1; i >= 0; i--) if (splash[i].t > (splash[i].ring ? 520 : 180)) splash.splice(i, 1);
     // moths round each lantern
     while (moths.length < 4) moths.push({ s: moths.length < 2 ? -1 : 1, a: hsh(moths.length) * 6, r: 6 + hsh(moths.length + 4) * 5 });
     for (const m of moths) m.a += dt * (.004 + m.r * .0002);
     // guests walk in whole pixels
     for (const gu of guests) { const dx = gu.tx - gu.x, dy = gu.ty - gu.y, d = Math.hypot(dx, dy);
-      if (d > .6) { const sp = Math.min(d, dt * .034 * (gu.fast || 1)); gu.x += dx / d * sp; gu.y += dy / d * sp; gu.face = Math.abs(dx) > .3 ? Math.sign(dx) : gu.face; gu.walk += dt } else { gu.walk = 0; if (gu.arrive) { const f = gu.arrive; gu.arrive = null; f() } }
+      if (d > .6) { const sp = Math.min(d, dt * .034 * (gu.fast || 1)); gu.x += dx / d * sp; gu.y += dy / d * sp; gu.face = Math.abs(dx) > .3 ? Math.sign(dx) : gu.face; gu.walk += dt; gu.dist = (gu.dist || 0) + sp } else { gu.walk = 0; if (gu.arrive) { const f = gu.arrive; gu.arrive = null; f() } }
+      gu.actT = (gu.actT || 0) - dt; if (gu.actT <= 0) { const k = hsh(gu.seed + t * .001); gu.act = gu.walk ? null : k < .3 ? 'phone' : k < .5 ? 'look' : null; gu.actT = gu.act === 'phone' ? 2600 + k * 2000 : 900 + k * 2600 }
+      gu.blinkT = (gu.blinkT || 2000 + hsh(gu.seed) * 3000) - dt; if (gu.blinkT < -130) gu.blinkT = 2200 + hsh(gu.seed + t) * 3500;
       if (gu.fade) gu.alpha = Math.max(0, gu.alpha - dt * .004) }
     for (let i = guests.length - 1; i >= 0; i--) if (guests[i].alpha <= 0 || guests[i].x < -60 || guests[i].x > W + 60) guests.splice(i, 1) }
 
@@ -186,7 +204,7 @@
     const L = lights(t), d = img.data, N = W * H, lum = new Float32Array(N); if (!EM || EM.length !== N) EM = new Uint8Array(N); else EM.fill(0);
     // overlay: the door leaf (opens inward, from the right hinge), the rope, the guests
     const ov = new Int16Array(N).fill(-1), ovn = [], ovc = [];
-    const leaf = Math.round(30 * (1 - doorOpen * .82)), dw = 15, top = GY - 52;
+    const leaf = Math.round(30 * (1 - Math.min(1, doorOpen) * .82)), dw = 15, top = GY - 52;
     const inside = (x, y) => { const dx = x - DX + .5; if (y >= top + dw) return Math.abs(dx) <= dw; const yy = top + dw - y; return dx * dx + yy * yy <= dw * dw };
     for (let i = 0; i < N; i++) { const m = mat[i]; let r = 0, gg = 0, b = 0; const x = i % W, y = (i / W) | 0;
       if (emi[i]) { if (y > GY - 150) EM[i] = 1; const tw = y < GY - 150 ? (hsh(i + Math.floor(t / 600)) > .97 ? .4 : 1) : 1; r = er[i] * tw; gg = eg[i] * tw; b = eb[i] * tw; d[i * 4] = srgb(r); d[i * 4 + 1] = srgb(gg); d[i * 4 + 2] = srgb(b); d[i * 4 + 3] = 255; lum[i] = (r + gg + b) / 3; continue }
@@ -225,7 +243,8 @@
     // rain: lit by whatever is near it; splashes on the stones
     for (const r of rain) { const x = Math.round(r.x), y = Math.round(r.y); if (x < 0 || x >= W) continue; const lt = lightAt(L, x, y, 10, 0, 0, 1), v = Math.min(1, .22 + lt[1] * .8 + lt[0] * .3 + lt[2] * .4);
       const c = [Math.round(150 * v + 40 * lt[1]), Math.round(165 * v + 20 * lt[1]), Math.round(200 * v)]; for (let k = 0; k < 3; k++) px(d, x, y + k, c, .6 + (r.z > .5 ? .3 : 0)) }
-    for (const s of splash) { const c = [150, 160, 190]; px(d, s.x - 1, s.y, c, .7); px(d, s.x + 1, s.y, c, .7); if (s.t < 80) px(d, s.x, s.y - 1, c, .7) }
+    for (const m of motes) { const a = Math.min(1, m.t / 300, (m.life - m.t) / 400) * doorOpen; if (a > .2) px(d, Math.round(m.x), Math.round(m.y), [255, 214, 150], a * .8) }
+    for (const s of splash) { if (s.ring) { const rr = 1 + s.t / 70; for (let k = 0; k < 12; k++) { const an = k / 12 * Math.PI * 2; px(d, Math.round(s.x + Math.cos(an) * rr * 2), Math.round(s.y + Math.sin(an) * rr * .6), [120, 132, 168], .5 * (1 - s.t / 520)) } continue } const c = [150, 160, 190]; px(d, s.x - 1, s.y, c, .7); px(d, s.x + 1, s.y, c, .7); if (s.t < 80) px(d, s.x, s.y - 1, c, .7) }
     for (const m of moths) { const Lp = lantern(m.s), x = Math.round(Lp.x + Math.cos(m.a) * m.r), y = Math.round(Lp.y + Math.sin(m.a * 1.3) * m.r * .6); px(d, x, y, [235, 220, 190], 1) }
     // a faint bloom round the strongest emitters: ordered-dither rings, not a smooth glow
     g.putImageData(img, 0, 0) }
@@ -257,14 +276,15 @@
       x = Math.round(xc + (xh - xc) * ropeOpen); y = Math.round(yc + (yh - yc) * ropeOpen);
       shadePut(d, lum, x, y, MID.velvet, L, 0, -.7); shadePut(d, lum, x, y + 1, MID.velvet, L, 0, .2); shadePut(d, lum, x, y + 2, MID.velvet, L, 0, .8) } }
   function shadePut(d, lum, x, y, m, L, a, b) { if (x < 0 || y < 0 || x >= W || y >= H) return; const z = Math.max(0, (y - GY) * 2.2), k = shade(lightAt(L, x, y, z, a, b, 1), m, x, y), i = y * W + x; d[i * 4] = k[0]; d[i * 4 + 1] = k[1]; d[i * 4 + 2] = k[2]; lum[i] = (k[0] + k[1] + k[2]) / 765 }
-  function drawGuest(d, lum, gu, L, t, inside) { const f = gu.walk ? Math.floor(gu.walk / 140) % 2 : 0, s = sprite(gu.seed, f); if (!s.px) return;
-    const x0 = Math.round(gu.x - s.w / 2), y0 = Math.round(gu.y - s.h), z = Math.max(0, (gu.y - GY) * 2.2), bob = gu.walk && f ? -1 : 0;
+  function drawGuest(d, lum, gu, L, t, inside) { const pose = gu.walk ? 'walk' : gu.mood || gu.act || 'stand', f = gu.walk ? Math.floor((gu.dist || 0) / 3) % 4 : 0, s = sprite(gu.seed, pose, f, gu.blinkT < 0 && !gu.walk); if (!s.px) return;
+    const x0 = Math.round(gu.x - s.w / 2), y0 = Math.round(gu.y - s.h), z = Math.max(0, (gu.y - GY) * 2.2), bob = 0;
     const lt = lightAt(L, gu.x, gu.y - 16, z, 0, 0, 1, false, true), rim = lightAt(L, gu.x, gu.y - 12, z, gu.x < DX ? 1 : -1, 0, .3);
     // shadow on the ground
     for (let k = -10; k <= 10; k++) { const xx = Math.round(gu.x) + k, yy = Math.round(gu.y); if (xx >= 0 && xx < W && yy < H && yy > 0) px(d, xx, yy, [8, 8, 16], .45 * gu.alpha * (1 - Math.abs(k) / 11)) }
     for (let yy = 0; yy < s.h; yy++) for (let xx = 0; xx < s.w; xx++) { const q = (yy * s.w + (gu.face < 0 ? s.w - 1 - xx : xx)) * 4; if (!s.px[q + 3]) continue;
       const X = x0 + xx, Y = y0 + yy + bob; if (X < 0 || Y < 0 || X >= W || Y >= H) continue;
       if (gu.inDoor && !(inside(X, Y) && Y < GY + 1)) continue;   // walking into the doorway: only the part inside the arch shows
+      if (s.px[q + 3] === 2) { const i = (Y * W + X) * 4; d[i] = srgb(s.px[q]); d[i + 1] = srgb(s.px[q + 1]); d[i + 2] = srgb(s.px[q + 2]); continue }   // a phone screen: its own light
       const edge = !s.px[q + 3 + (gu.face < 0 ? -4 : 4)] || xx === s.w - 1, li = [lt[0] + (edge ? rim[0] * .6 : 0), lt[1] + (edge ? rim[1] * .8 : 0), lt[2]];
       const tl = li[0] + li[1] + li[2] + 1e-6, v = Math.round(Math.min(1.1, .32 + tl * .7) * 8) / 8; let c = [0, 1, 2].map(i => s.px[q + i] * v * (.84 + .16 * (li[0] * LC.cool[i] + li[1] * LC.warm[i] * 1.3 + li[2] * LC.red[i]) / tl));
       const b = BAY[(Y & 3) * 4 + (X & 3)]; c = c.map(v => Math.min(1, v));
@@ -273,7 +293,7 @@
   // ── size: whole-number scale, short side about 180 art px ──
   function size() { const vw = innerWidth, vh = innerHeight; tall = vh > vw; S = Math.max(1, Math.round(tall ? vw / 132 : vh / (window.UC_DOOR_BASE || 150)));   // a small window (a landing-page tile) can ask for a closer view
     const w = Math.ceil(vw / S), h = Math.ceil(vh / S); if (w === W && h === H) return; W = w; H = h;
-    DX = tall ? Math.round(W * .55) : Math.round(W * .66); GY = tall ? Math.round(H * .5) : H - Math.round(H * .25);
+    DX = tall ? Math.round(W * .4) : Math.round(W * .6); GY = tall ? Math.round(H * .5) : H - Math.round(H * .25);
     cv.width = W; cv.height = H; cv.style.width = W * S + 'px'; cv.style.height = H * S + 'px'; g = cv.getContext('2d'); img = g.createImageData(W, H); build();
     guests.forEach((gu, k) => { if (gu.q != null) { gu.x = gu.tx = QX(gu.q); gu.y = gu.ty = QY() } });
     if (onStep) onStep() }
@@ -291,15 +311,15 @@
     arrive(name, seed) { return new Promise(res => { let gu = guests.find(g => g.q === 0); if (!gu) { fillQueue(); gu = guests.find(g => g.q === 0) }
       gu.q = null; gu.name = name; gu.fast = 2.2; if (seed != null) gu.seed = seed; const p = ROPE(); gu.tx = p.x - 2; gu.ty = p.y + 11; gu.arrive = () => { gu.face = 1; res(gu) }; API.cur = gu; API.last = gu; shuffle() }) },
     // in: the rope swings open, the door opens, the guest walks in, all closes behind them
-    admit() { const gu = API.cur; if (!gu) return Promise.resolve(); API.cur = null; ropeTarget = 1; doorTarget = 1; dj(true);
-      return new Promise(res => setTimeout(() => { gu.tx = DX; gu.ty = GY + 1; gu.fast = 1.2; gu.arrive = () => { gu.inDoor = true; gu.ty = GY - 4; gu.fade = true; setTimeout(() => { doorTarget = 0; ropeTarget = 0; dj(false); res() }, 650) } }, 380)) },
+    admit() { const gu = API.cur; if (!gu) return Promise.resolve(); API.cur = null; ropeTarget = 1; doorTarget = 1; dj(true); gu.mood = 'cheer';
+      return new Promise(res => setTimeout(() => { gu.mood = null; gu.tx = DX; gu.ty = GY + 1; gu.fast = 1.2; gu.arrive = () => { gu.inDoor = true; gu.ty = GY - 4; gu.fade = true; setTimeout(() => { doorTarget = 0; ropeTarget = 0; dj(false); res() }, 650) } }, 380)) },
     // out: they turn and walk off into the rain
-    refuse() { const gu = API.cur; if (!gu) return Promise.resolve(); API.cur = null; gu.face = 1; gu.tx = W + 50; gu.ty = KERB - 4; gu.fast = 1.4; gu.fade = false; return new Promise(res => setTimeout(res, 700)) },
+    refuse() { const gu = API.cur; if (!gu) return Promise.resolve(); API.cur = null; gu.mood = 'slump'; gu.fade = false; return new Promise(res => setTimeout(() => { gu.face = 1; gu.tx = W + 50; gu.ty = KERB - 4; gu.fast = .9; setTimeout(res, 500) }, 450)) },
     cur: null,
     // the guest at the rope (or walking up), in CSS px: the name card goes over their head
     guestPos() { const gu = API.cur || API.last; if (!gu) return null; return { x: gu.x * S, y: (gu.y - 35) * S, S, alpha: gu.alpha } },
     // where Horacio stands: just left of the left post
-    hostPos() { return { x: (DX - 41) * S, y: (GY + 15) * S, h: 40 * S } }
+    hostPos() { return { x: (DX + 47) * S, y: (GY + 15) * S, h: 40 * S, side: 1 } }
   };
   // the music behind the door: a muffled kick and bass while it's open
   let AC = null, beatT = 0;

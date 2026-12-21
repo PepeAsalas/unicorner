@@ -12,7 +12,7 @@
     { g: 'rosco', name: 'Rosco', icon: '<span class="t">A</span>', key: 'uc-rosco-v3-' + today },
     { g: 'millon', name: L('Millions', 'Millones', 'Milhões'), icon: '<span class="t">1M</span>', key: 'millon-' + today },
     { g: 'stablehand', name: L('Stable Hand', 'Mano de Cuadra', 'Stable Hand'), icon: '<img src="/blackjack/art/chip.png" alt="">', key: 'uc-rb-' + today },
-    { g: 'inout', name: L('In or Out', 'Dentro o Fuera', 'Dentro ou Fora'), icon: `<span class="t">${L('IN', 'IN', 'IN')}</span>`, key: 'uc-inout-' + today, from: '2026-12-26' },
+    { g: 'inout', name: L('In or Out', 'Dentro o Fuera', 'Dentro ou Fora'), icon: '<svg class="dr" viewBox="0 0 16 16" width="34" height="34" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1d1a2b" d="M5 1h6v1H5zM4 2h1v1H4zM11 2h1v1h-1zM3 3h1v11H3zM12 3h1v11h-1z"/><path fill="#cfc6d6" d="M5 2h6v1H5zM4 3h1v11H4zM11 3h1v11h-1z"/><path fill="#6b4632" d="M6 3h4v1H6zM5 4h6v10H5z"/><path fill="#4a2e22" d="M7 4h1v10H7zM9 4h1v10H9z"/><path fill="#f2c230" d="M10 9h1v1h-1zM1 8h2v2H1zM13 8h2v2h-2zM1 10h1v5H1zM14 10h1v5h-1zM0 15h3v1H0zM13 15h3v1h-3z"/><path fill="#c8473b" d="M2 10h2v1H2zM4 11h2v1H4zM6 12h4v1H6zM10 11h2v1h-2zM12 10h2v1h-2zM5 14h6v2H5z"/></svg>', key: 'uc-inout-' + today, from: '2026-12-26' },
   ];
   // stepped pixel corners for the icon tiles
   const STEP = 'polygon(0 6px,3px 6px,3px 3px,6px 3px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 3px) calc(100% - 6px),calc(100% - 3px) calc(100% - 3px),calc(100% - 6px) calc(100% - 3px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 6px),0 calc(100% - 6px))';
@@ -24,7 +24,7 @@
 @media (hover:hover){.uc-more a.r:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #000;background:#1c1638}}
 .uc-more .i{width:54px;height:54px;flex:none;display:grid;place-items:center;background:var(--a);clip-path:${STEP};box-shadow:inset 0 0 0 3px #000,inset 6px 6px 0 rgba(255,255,255,.22),inset -6px -6px 0 rgba(0,0,0,.3)}
 .uc-more .i .t{font:400 31px/1 "Jersey 10",monospace!important;color:#f2c230;text-shadow:2px 2px 0 #000}
-.uc-more .i img{width:64%;image-rendering:pixelated}
+.uc-more .i img{width:64%;image-rendering:pixelated}.uc-more .i .dr{display:block;filter:drop-shadow(2px 2px 0 #000)}
 .uc-more .rosco{--a:#2246a8}.uc-more .millon{--a:#c2401f}.uc-more .stablehand{--a:#2c8a3e}.uc-more .inout{--a:#6b2a7a}
 .uc-more b.n{flex:1;text-align:left;font:400 25px/1 "Jersey 10",monospace!important;color:#fbf6e8}
 .uc-more em{font:400 20px/1 "Jersey 10",monospace!important;font-style:normal;color:#f2c230}
