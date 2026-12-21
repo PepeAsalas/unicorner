@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // In or Out: build the daily rule files inout/days/YYYY-MM-DD.json for the next N days (existing days are never changed).
 // Each day: the rule, and three free players to start (two In, one Out), all well known.
-// A rule is only used when 8%-45% of the players fit it, and the same kind of rule (club, league, nation, position,
-// age, height, name, career) is not used twice within 7 days, nor the same rule within 60 days.
-// Fridays are hard days: a rule about the letters in names (the rules marked hard in rules.js); never on other days.
+// Only concrete rules (a club, a league, a nationality, a trophy) fitting 6%-45% of the players (trophies from 2.5%).
+// The rule that has waited longest goes next (about a month between turns), never yesterday's kind of rule (club,
+// league, nation, won), and kinds already used that week are avoided.
 // usage: node scripts/inout_days.js [days=14] [start=today, Amsterdam]
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), DIR = path.join(ROOT, 'inout', 'days');
@@ -28,14 +28,13 @@ for (let i = 0; i < N; i++) {
   const day = addDays(today, i), f = path.join(DIR, day + '.json');
   if (fs.existsSync(f)) continue;
   const recent = [...Array(60)].map((_, k) => past(addDays(day, -(k + 1)))).filter(Boolean);
-  const kinds = recent.slice(0, 7).map(kind), used = new Set(recent);
-  const week = new Set([kinds[0], ...kinds.filter((k, j) => kinds.indexOf(k) !== j)]);   // not yesterday's kind, nor one already used twice this week
+  const kinds = recent.slice(0, 7).map(kind);
   const rnd = rng(day);
-  const pool = POOL;
-  let cands = pool.filter(r => !used.has(r.id) && !week.has(kind(r.id)));
-  if (!cands.length) cands = pool.filter(r => !used.has(r.id));
-  if (!cands.length) cands = pool;
-  const rule = cands[Math.floor(rnd() * cands.length)];
+  // the pool is small (about 30 rules), so no rule can wait 60 days: the one that has waited longest wins, never
+  // yesterday's kind, and a kind already seen this week counts against it (a little randomness breaks ties)
+  const since = id => { const k = recent.indexOf(id); return k < 0 ? 40 : Math.min(k + 1, 40) };
+  const score = r => since(r.id) + rnd() * 4 - (kind(r.id) === kinds[0] ? 100 : 0) - 7 * kinds.slice(0, 6).filter(k => k === kind(r.id)).length;
+  const rule = POOL.map(r => [score(r), r]).sort((a, b) => b[0] - a[0])[0][1];
   // the free players: famous (the list is ordered by fame), one In and one Out
   const famous = P.slice(0, 150).filter(p => !COACH.has(p[0])), ins = famous.filter(rule.test), outs = famous.filter(p => !rule.test(p));
   // two In and one Out, chosen so the clue isn't the answer: as many other rules as possible must still fit all three

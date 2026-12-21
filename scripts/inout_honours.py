@@ -70,10 +70,13 @@ def main(wc_html, euro_html):
     euro = {article[t] for t in titles_in_tables(euro_html) if t in article}
     # the winners' tables list each team's manager too: leave out those who never won it as a player
     coach_only = {'wc': {'Joachim Löw', 'Vicente del Bosque', 'Lionel Scaloni'}, 'euro': {'Fernando Santos', 'Roberto Mancini', 'Vicente del Bosque'}}
+    prev = {p[0]: (p[7] if len(p) > 7 else []) for p in players}
     hon = {}
     for n in names:
         q = qid.get(n)
         h = [k for k, s in (('wc', wc), ('euro', euro), ('bdo', bdo)) if q in s and n not in coach_only.get(k, ())]
+        if 'ucl' in prev.get(n, ()):   # the Champions League comes from inout_ucl.py: keep it
+            h.append('ucl')
         if h:
             hon[n] = h
     for k in ('wc', 'euro', 'bdo'):

@@ -32,7 +32,8 @@
 <link rel="icon" href="/favicon-32.png" sizes="32x32">
 <link rel="preload" href="/fonts/jersey10.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/inout/ds.css">
+<link rel="stylesheet" href="/inout/ds.css"><link rel="stylesheet" href="/endkit.css">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/favicon-180.png">
 <style>
 
 main{max-width:720px}
@@ -81,6 +82,7 @@ main{max-width:720px}
 
 .guessbar{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
 .guessbar p{margin:0;font-size:18px;color:var(--sand);justify-self:start;background:rgba(17,24,52,.88);padding:4px 10px}
+.gu{all:unset;box-sizing:border-box;cursor:pointer;justify-self:start;padding:6px 2px;font:17px/1 var(--f-body);color:var(--sand);text-decoration:underline;text-underline-offset:3px}.gu:hover{color:var(--chalk)}.gu:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
 /* the guess sheet */
 .gform{display:grid;gap:10px;padding:14px}.gform input{height:52px;border:var(--line);background:var(--chalk);font:22px var(--f-body);padding:0 12px;color:var(--ink);border-radius:0;-webkit-appearance:none}
@@ -181,6 +183,8 @@ html,body{height:100%}body{background:#0b0a16;overflow:hidden}
  .sides{gap:8px;margin:0}.side h2{font-size:20px;padding:6px 8px 4px}.list{padding:4px;gap:4px}.list li{font-size:16px;padding:3px 6px}.err{min-height:0}.err:empty{display:none}.try{gap:6px}.try input,.try .btn{height:46px;min-height:46px}}
 .sug button{color:var(--ink)}.sug small{color:#5d566b}
 .sides{scrollbar-width:thin;scrollbar-color:rgba(251,246,232,.22) transparent}.sides::-webkit-scrollbar{width:6px}.sides::-webkit-scrollbar-thumb{background:rgba(251,246,232,.22)}.sides::-webkit-scrollbar-track{background:transparent}
+#chal0 .uc-ch-banner{font-size:14px;padding:8px 10px}
+#result .uc-cols{display:flex!important;flex-direction:column;gap:12px}#result .uc-ch-name label,#result .uc-ch small{color:var(--ink)}#result .ek-links:empty{display:none}
 #result{position:fixed;z-index:6;inset:auto 0 0 0;max-height:70vh;overflow:auto;padding:0 12px 16px}
 @media (min-aspect-ratio:1/1){#result{left:24px;right:auto;bottom:24px;width:min(400px,36vw)}}
 @media (prefers-reduced-motion:reduce){#dlist,#dlist .pl{animation:none}}
@@ -230,7 +234,7 @@ html,body{height:100%}body{background:#0b0a16;overflow:hidden}
 <h3 data-es="Preguntas frecuentes" data-pt="Perguntas frequentes">Preguntas frecuentes</h3>
 <details><summary data-es="¿Dentro o Fuera es gratis?" data-pt="O Dentro ou Fora é grátis?">¿Dentro o Fuera es gratis?</summary><p data-es="Sí. Una regla nueva cada día, gratis y sin registro." data-pt="Sim. Uma regra nova todo dia, grátis e sem cadastro.">Sí. Una regla nueva cada día, gratis y sin registro.</p></details>
 <details><summary data-es="¿Cuándo sale una regla nueva?" data-pt="Quando sai uma regra nova?">¿Cuándo sale una regla nueva?</summary><p data-es="Cada día a medianoche, hora de Ámsterdam." data-pt="Todo dia à meia-noite, horário de Amsterdã.">Cada día a medianoche, hora de Ámsterdam.</p></details>
-<details><summary data-es="¿Qué tipo de reglas hay?" data-pt="Que tipo de regras existem?">¿Qué tipo de reglas hay?</summary><p data-es="Siempre algo concreto: un club en el que ha jugado, una liga, su nacionalidad o un título que ha ganado (el Mundial, la Eurocopa, el Balón de Oro)." data-pt="Sempre algo concreto: um clube em que jogou, uma liga, a nacionalidade ou um título que ganhou (a Copa do Mundo, a Eurocopa, a Bola de Ouro).">Siempre algo concreto: un club en el que ha jugado, una liga, su nacionalidad o un título que ha ganado (el Mundial, la Eurocopa, el Balón de Oro).</p></details>
+<details><summary data-es="¿Qué tipo de reglas hay?" data-pt="Que tipo de regras existem?">¿Qué tipo de reglas hay?</summary><p data-es="Siempre algo concreto: un club en el que ha jugado, una liga, su nacionalidad o un título que ha ganado (el Mundial, la Eurocopa, la Champions, el Balón de Oro)." data-pt="Sempre algo concreto: um clube em que jogou, uma liga, a nacionalidade ou um título que ganhou (a Copa do Mundo, a Eurocopa, a Champions, a Bola de Ouro).">Siempre algo concreto: un club en el que ha jugado, una liga, su nacionalidad o un título que ha ganado (el Mundial, la Eurocopa, la Champions, el Balón de Oro).</p></details>
 <details><summary data-es="¿Cómo funciona la puntuación?" data-pt="Como funciona a pontuação?">¿Cómo funciona la puntuación?</summary><p data-es="Cuanto menos, mejor: 1 por cada jugador que nombras y 3 por cada puerta fallada." data-pt="Quanto menos, melhor: 1 por cada jogador citado e 3 por cada porta errada.">Cuanto menos, mejor: 1 por cada jugador que nombras y 3 por cada puerta fallada.</p></details>
 <details><summary data-es="¿Puedo jugar días anteriores?" data-pt="Posso jogar dias anteriores?">¿Puedo jugar días anteriores?</summary><p data-es="Sí, en el Archivo." data-pt="Sim, no Arquivo.">Sí, en el Archivo.</p></details>
 <details><summary data-es="Horacio no conoce a mi jugador." data-pt="O Horacio não conhece meu jogador.">Horacio no conoce a mi jugador.</summary><p data-es="Elige de las sugerencias mientras escribes: hay más de mil jugadores. Si falta alguien, avísanos en el recuadro de comentarios del final." data-pt="Escolha nas sugestões enquanto digita: são mais de mil jogadores. Se faltar alguém, avise no quadro de comentários no final.">Elige de las sugerencias mientras escribes: hay más de mil jugadores. Si falta alguien, avísanos en el recuadro de comentarios del final.</p></details>
@@ -243,6 +247,7 @@ html,body{height:100%}body{background:#0b0a16;overflow:hidden}
   <div class="ttl"><div><h1 id="h1">In <em>or</em> Out</h1><p id="sub"></p></div><button class="hbtn" type="button"></button></div>
   <p class="note" id="load" style="padding:10px 0"></p>
   <div id="game" hidden style="display:flex;flex-direction:column;gap:10px;min-height:0;flex:1">
+    <div id="chal0"></div>
     <section class="try" id="trybox">
       <div class="try-row"><input id="q" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn go" id="go" type="button"></button></div>
       <p class="err" id="err" role="status"></p>
@@ -261,8 +266,9 @@ html,body{height:100%}body{background:#0b0a16;overflow:hidden}
 <div id="result"></div>
 <div class="bk" id="bk" hidden role="dialog" aria-modal="true"><div class="bk-book"><div class="bk-top"><span id="bk-t">HOW TO PLAY</span><span id="bk-n"></span><button type="button" class="bk-x" id="bk-x" aria-label="Close">✕</button></div><div class="bk-page" id="bk-page"></div><div class="bk-nav"><button type="button" class="btn quiet" id="bk-prev">Back</button><span class="bk-dots" id="bk-dots"></span><button type="button" class="btn go" id="bk-next">Next</button></div></div></div>
 <div class="toast" id="toast" role="status" hidden></div>
-<script src="/inout/rules.js"></script><script src="/inout/scene.js"></script>
+<script src="/challenge.js"></script><script src="/inout/rules.js"></script><script src="/inout/scene.js"></script>
 <script>
+document.body.dataset.chatTop='9%';   // chat.js: on phones the CHAT tab sits up in the street, clear of the game
 const LANG=location.pathname.startsWith('/es/')?'es':location.pathname.startsWith('/pt/')?'pt':'en',ES=LANG==='es',PT=LANG==='pt';
 const L=(en,es,pt)=>PT?pt:ES?es:en,$=id=>document.getElementById(id),{norm,understand,byId}=InOut;
 const TODAY=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Amsterdam'}),FIRST='2026-12-21';   // the Archive starts five days before launch (26 Dec), so it has five nights on day one
@@ -348,8 +354,9 @@ const seedOf=n=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))|0;return Math
 let busy=false,tag=null;
 // Horacio stands by the left post; his bubble above him; the name card above the guest at the rope
 function placeHost(){const hp=UCDoor.hostPos(),h=$('hor');h.style.height=hp.h+'px';h.style.left=(hp.x-hp.h/2)+'px';h.style.top=(hp.y-hp.h)+'px';
-  const b=$('say'),bw=b.offsetWidth;b.classList.toggle('r',hp.side>0);b.style.left=Math.max(8,Math.min(innerWidth-bw-8,hp.side>0?hp.x+hp.h*.3-bw:hp.x-hp.h*.35))+'px';b.style.top=Math.max(54,hp.y-hp.h-b.offsetHeight-10)+'px';
-  if(innerHeight>innerWidth){const lo=UCDoor.layout();$('panel').style.top=Math.round(lo.GY+lo.S*30)+'px'}}
+  const Z=parseFloat(getComputedStyle(document.documentElement).zoom)||1,VW=innerWidth/Z,VH=innerHeight/Z;   // the page is zoomed to 90%: work in its own px
+  const b=$('say'),bw=b.offsetWidth;b.classList.toggle('r',hp.side>0);b.style.left=Math.max(8,Math.min(VW-bw-8,hp.side>0?hp.x+hp.h*.3-bw:hp.x-hp.h*.35))+'px';b.style.top=Math.max(54,hp.y-hp.h-b.offsetHeight-10)+'px';
+  if(innerHeight>innerWidth){const lo=UCDoor.layout();$('panel').style.top=Math.round(Math.min(lo.GY+lo.S*30,VH-330))+'px'}}   // small phones: the game keeps 330px, the pavement gives way
 H=(pose,t)=>{const i=$('hor');i.src='/inout/host/'+pose+'.webp';i.classList.remove('pop');void i.offsetWidth;i.classList.add('pop');$('say').textContent=t;requestAnimationFrame(placeHost)};
 (function follow(){const p=window.UCDoor&&UCDoor.guestPos();if(tag&&p){tag.style.left=p.x+'px';tag.style.top=p.y+'px';tag.style.opacity=p.alpha}requestAnimationFrame(follow)})();
 function showTag(name,small,cls){if(!tag){tag=document.createElement('div');tag.className='ntag';document.body.appendChild(tag)}tag.className='ntag '+(cls||'');tag.innerHTML=small?`<small></small><span></span>`:'<span></span>';if(small)tag.firstChild.textContent=small;tag.lastChild.textContent=name;tag.style.opacity=1}
@@ -358,7 +365,7 @@ function hideTag(){if(tag)tag.style.opacity=0}
 async function tryName(picked){if(S.done||busy)return;const v=$('q').value,p=picked||find(v);closeSug();if(!v.trim())return;
   if(!p){$('err').textContent=L("Horacio doesn't know that player. Pick one from the list.",'Horacio no conoce a ese jugador. Elige uno de la lista.','O Horacio não conhece esse jogador. Escolha um da lista.');return}
   if(onBoard().has(p.n)){$('err').textContent=L(`${p.n} is already up there.`,`${p.n} ya está arriba.`,`${p.n} já está lá em cima.`);return}
-  $('err').textContent='';S.tried.push(p.n);save();counts();$('q').value='';busy=true;$('q').disabled=true;
+  $('err').textContent='';S.tried.push(p.n);save();counts();$('chal0').hidden=true;$('q').value='';busy=true;$('q').disabled=true;
   const ok=rule().test(p.r);showTag(p.n);H('check',L('Name?','¿Nombre?','Nome?'));
   await UCDoor.arrive(p.n,seedOf(p.n));
   H(ok?'welcome':'stop',`${p.n}? ${(ok?IN:OUT)[S.tried.length%4]}`);showTag(p.n,ok?L('IN','DENTRO','DENTRO'):L('OUT','FUERA','FORA'),ok?'in':'out');sfx(ok);
@@ -432,6 +439,27 @@ async function board(){const el=$('board');if(!el)return;let signed=false;
   else if(g&&g.me)p.innerHTML=L(`🏆 You're <b>#${g.me.rank}</b> of ${g.players} today`,`🏆 Vas <b>${g.me.rank}º</b> de ${g.players} hoy`,`🏆 Você está em <b>#${g.me.rank}</b> de ${g.players} hoje`);
   else if(S.gaveUp)p.textContent=L('Gave-ups don’t go on the board.','Las rendiciones no entran en el ranking.','Desistências não entram no ranking.');
   if(p.textContent)el.appendChild(p)}
+// what gets shared: the night number, the score and the trail (never the rule)
+const nightNo=()=>Math.round((Date.parse(DAY)-Date.parse(FIRST))/864e5)+1;
+const resultText=()=>`${L('In or Out','Dentro o Fuera','Dentro ou Fora')} #${nightNo()} ${S.gaveUp?'🏳️':'· '+S.score}\n${S.tried.map(nm=>rule().test(P.find(p=>p.n===nm)?.r||[])?'🟩':'🟥').join('')}${'⬛'.repeat(S.wrong.length)}\nhttps://unicornergame.lol/${ES?'es/':PT?'pt/':''}inout.html`;
+// share image, 1080x1350: the street at night, the score, the trail and Horacio on the door
+async function shareImage(){const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.imageSmoothingEnabled=false;
+ try{await document.fonts.load('80px "Jersey 10"');await document.fonts.load('40px VT323')}catch{}
+ const img=async u=>{const m=new Image();m.src=u;await m.decode();return m},ink='#1d1a2b',cr='#fbf6e8',gold='#f2c230';
+ try{const b=await img('/inout/bg-tall.webp'),k=Math.max(W/b.width,H/b.height);g.drawImage(b,(W-b.width*k)/2,(H-b.height*k)/2,b.width*k,b.height*k)}catch{g.fillStyle=ink;g.fillRect(0,0,W,H)}
+ g.fillStyle='rgba(16,14,30,.5)';g.fillRect(0,0,W,H);
+ g.fillStyle=ink;g.fillRect(0,0,W,120);g.fillStyle=gold;g.font='64px "Jersey 10",monospace';g.textBaseline='middle';g.fillText('UNICORNER',48,64);
+ g.fillStyle=cr;g.textAlign='right';g.font='44px VT323,monospace';g.fillText(`${L('IN OR OUT','DENTRO O FUERA','DENTRO OU FORA')} · #${nightNo()}`,W-48,64);g.textAlign='center';
+ g.fillStyle=cr;g.font='60px VT323,monospace';g.fillText(S.gaveUp?L('THE RULE BEAT ME TONIGHT','LA REGLA ME GANÓ HOY','A REGRA ME VENCEU HOJE'):L('I CRACKED THE RULE IN','DESCUBRÍ LA REGLA CON','DESCOBRI A REGRA COM'),W/2,250);
+ const big=S.gaveUp?'?':String(S.score);g.font='240px "Jersey 10",monospace';g.fillStyle=ink;g.fillText(big,W/2+10,420+10);g.fillStyle=S.gaveUp?'#f0a097':gold;g.fillText(big,W/2,420);
+ if(!S.gaveUp){g.fillStyle=cr;g.font='44px VT323,monospace';g.fillText(L(`${S.tried.length} players · ${S.wrong.length} failed door checks`,`${S.tried.length} jugadores · ${S.wrong.length} puertas falladas`,`${S.tried.length} jogadores · ${S.wrong.length} portas erradas`),W/2,560)}
+ const cells=[...S.tried.map(nm=>rule().test(P.find(p=>p.n===nm)?.r||[])?'#2fbf71':'#c8473b'),...S.wrong.map(()=>ink)].slice(0,24),sz=cells.length>12?52:72,gap=12,per=Math.min(12,cells.length),tot=per*sz+(per-1)*gap;
+ cells.forEach((col,k)=>{const x=W/2-tot/2+(k%12)*(sz+gap),y=620+Math.floor(k/12)*(sz+gap);g.fillStyle='#000';g.fillRect(x-4,y-4,sz+8,sz+8);g.fillStyle=col;g.fillRect(x,y,sz,sz)});
+ try{const h=await img('/inout/host/'+(S.gaveUp?'shrug':S.score<=4?'impressed':'celebrate')+'.webp'),hh=420,hw=h.width*hh/h.height;g.drawImage(h,W/2-hw/2,H-130-hh,hw,hh)}catch{}
+ g.fillStyle=ink;g.fillRect(0,H-130,W,130);g.fillStyle=cr;g.font='52px "Jersey 10",monospace';g.fillText(L("Can you crack tonight's rule?",'¿Descubres la regla de hoy?','Você descobre a regra de hoje?'),W/2,H-84);g.fillStyle=gold;g.font='40px VT323,monospace';g.fillText(PT?'unicornergame.lol/pt/inout':ES?'unicornergame.lol/es/inout':'unicornergame.lol/inout',W/2,H-36);
+ return new Promise(res=>c.toBlob(res,'image/png'))}
+const dlImg=blob=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`in-or-out-${DAY}.png`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)};
+let CH=null;
 function end(fresh){$('game').hidden=true;const r=rule(),sc=S.score;
   const ex=P.filter(p=>r.test(p.r)).slice(0,6).map(p=>p.n).join(', ');
   H(S.gaveUp?'shrug':S.score<=4?'impressed':'celebrate',S.gaveUp?L('Unlucky! Come back tomorrow for a new rule.','¡Mala suerte! Vuelve mañana para una regla nueva.','Que azar! Volte amanhã para uma regra nova.'):`${L('Cracked it!','¡La has sacado!','Descobriu!')} ${sc<=4?L('Ball knowledge off the charts.','Sabes muchísimo.','Você entende muito.'):sc<=8?L('Very good.','Muy bien.','Muito bem.'):L('Got there in the end.','Al final lo lograste.','Chegou lá no fim.')}`);
@@ -440,12 +468,19 @@ function end(fresh){$('game').hidden=true;const r=rule(),sc=S.score;
     <div class="rulebox"><span class="rule"></span><span class="ex"></span></div>
     ${S.gaveUp?'':`<span class="big">${sc}</span><span class="muted">${(n=>L(`${n} ${n===1?'player':'players'} + ${S.wrong.length} failed door ${S.wrong.length===1?'check':'checks'} × 3. Lower is better.`,`${n} ${n===1?'jugador':'jugadores'} + ${S.wrong.length} ${S.wrong.length===1?'fallo':'fallos'} × 3. Cuanto menos, mejor.`,`${n} ${n===1?'jogador':'jogadores'} + ${S.wrong.length} ${S.wrong.length===1?'erro':'erros'} × 3. Quanto menos, melhor.`))(S.tried.length)}</span>`}
     <div class="trail">${trail}</div>${ARCH?'':'<div class="board" id="board"></div>'}
-    <div class="row2"><button class="btn go" id="share" type="button">${L('Share','Compartir','Compartilhar')}</button>${ARCH?`<button class="btn" id="again" type="button">${L('↻ Play again','↻ Jugar otra vez','↻ Jogar de novo')}</button>`:''}<a class="btn quiet" href="${ES?'/es/':PT?'/pt/':'/'}">${L('More games','Más juegos','Mais jogos')}</a></div><div class="uc-arch" data-g="inout" data-first="${FIRST}"></div><div class="uc-more" data-g="inout"></div><div class="fb" id="fb" hidden></div><button class="hbtn" type="button">${L('How to play','Cómo se juega','Como jogar')}</button></section>`;
+    <div id="chal2"></div>
+    <div class="ek"><p class="ek-h">${L('Share your result','Comparte tu resultado','Compartilhe seu resultado')}</p><div class="ek-tiles"><button class="ek-t ek-img" id="shareimg" type="button">${L('Share image','Compartir imagen','Compartilhar imagem')}</button><button class="ek-t ek-dl" id="dlimg" type="button">${L('Save image','Guardar imagen','Salvar imagem')}</button><button class="ek-t ek-cp" id="share" type="button">${L('Copy text','Copiar texto','Copiar texto')}</button></div></div><div class="ek-links"></div>
+    <div class="row2">${ARCH?`<button class="btn" id="again" type="button">${L('↻ Play again','↻ Jugar otra vez','↻ Jogar de novo')}</button>`:''}<a class="btn quiet" href="${ES?'/es/':PT?'/pt/':'/'}">${L('More games','Más juegos','Mais jogos')}</a></div><div class="uc-arch" data-g="inout" data-first="${FIRST}"></div><div class="uc-more" data-g="inout"></div><div class="fb" id="fb" hidden></div><button class="hbtn" type="button">${L('How to play','Cómo se juega','Como jogar')}</button></section>`;
   $('panel').classList.add('away');$('result').querySelector('.hbtn').onclick=bkOpen;if(fresh)track('inout_finish',{score:S.score,tried:S.tried.length,doors:S.wrong.length,gave_up:!!S.gaveUp,rule:D.rule});feedback();
   $('result').querySelector('.rule').textContent=label(r);$('result').querySelector('.ex').textContent=L('For example: ','Por ejemplo: ','Por exemplo: ')+ex;
-  $('share').onclick=async()=>{const n=Math.round((Date.parse(DAY)-Date.parse(FIRST))/864e5)+1;
-    const t=`${L('In or Out','Dentro o Fuera','Dentro ou Fora')} #${n} ${S.gaveUp?'🏳️':'· '+sc}\n${S.tried.map(nm=>rule().test(P.find(p=>p.n===nm)?.r||[])?'🟩':'🟥').join('')}${'⬛'.repeat(S.wrong.length)}\nunicornergame.lol/${ES?'es/':PT?'pt/':''}inout.html`;
-    try{if(navigator.share)await navigator.share({text:t});else{await navigator.clipboard.writeText(t);toast(L('Copied!','¡Copiado!','Copiado!'))}}catch{}};
+  $('share').onclick=()=>{track('inout_copy_text',{score:sc});navigator.clipboard.writeText(resultText()).then(()=>{const b=$('share');b.textContent=L('Copied!','¡Copiado!','Copiado!');setTimeout(()=>b.textContent=L('Copy text','Copiar texto','Copiar texto'),1600)}).catch(()=>{})};
+  $('dlimg').onclick=async()=>{const b=$('dlimg');b.disabled=true;track('inout_download_image',{score:sc});try{dlImg(await shareImage());b.textContent=L('Saved ✓','Guardada ✓','Salvo ✓');setTimeout(()=>b.textContent=L('Save image','Guardar imagen','Salvar imagem'),2000)}catch{}b.disabled=false};
+  $('shareimg').onclick=async()=>{const b=$('shareimg');b.disabled=true;track('inout_share_image',{score:sc});
+    try{const blob=await shareImage(),f=new File([blob],`in-or-out-${DAY}.png`,{type:'image/png'});
+     if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:resultText()})}catch{}}
+     else{dlImg(blob);b.textContent=L('Saved! Post it anywhere','¡Guardada! Publícala donde quieras','Salvo! Poste onde quiser');setTimeout(()=>b.textContent=L('Share image','Compartir imagen','Compartilhar imagem'),2200)}}catch{}
+    b.disabled=false};
+  if(CH&&!S.gaveUp)CH.end($('chal2'),sc,fresh);
   
   setTimeout(board,fresh?600:0);
   if($('again'))$('again').onclick=()=>{ls(KEY+'-prev',ls(KEY));ls(KEY,null);location.reload()}}
@@ -460,10 +495,18 @@ function end(fresh){$('game').hidden=true;const r=rule(),sc=S.score;
   const tags=[];if(byId[D.rule].hard)tags.push(['',L('HARD DAY','DÍA DIFÍCIL','DIA DIFÍCIL')]);if(TEST)tags.push(['t',L('TEST','PRUEBA','TESTE')+' · '+DAY]);
   tags.forEach(([c,t])=>{const e=document.createElement('span');e.className='tag '+c;e.textContent=t;$('sub').after(e)});
   try{S=JSON.parse(ls(KEY)||'null')}catch{S=null}S=S||{tried:[],wrong:[],done:false};
+  // friend challenge (challenge.js): "crack tonight's rule in fewer than me"
+  CH=window.ucChallenge&&!ARCH?ucChallenge({game:'inout',day:DAY,max:999,low:true,es:ES,track,played:()=>S&&S.done&&!S.gaveUp?S.score:null,fmt:v=>String(v),
+   banner:(who,v)=>({en:`<strong>${who} cracked tonight's rule in ${v}.</strong> Same rule, same door. Can you do it in fewer?`,es:`<strong>${who} descubrió la regla de hoy con ${v}.</strong> La misma regla, la misma puerta. ¿Lo haces con menos?`}),
+   share:(v,u)=>`${resultText()}\n${L('I cracked it in '+v+'. Can you beat that?','La saqué con '+v+'. ¿Me ganas?','Descobri com '+v+'. Consegue menos?')}\n${u}`,
+   url:code=>`https://unicornergame.lol${PT?'/pt':ES?'/es':''}/inout.html?c=${code}`}):null;
+  if(!S.done&&!S.tried.length)CH&&CH.intro($('chal0'));
   $('load').hidden=true;$('game').hidden=false;
   D.free.forEach(n=>{const p=P.find(x=>x.n===n);if(p)place(p,true,false)});S.tried.forEach(n=>{const p=P.find(x=>x.n===n);if(p)place(p,false,false)});(S.door||[]).forEach(n=>{const p=P.find(x=>x.n===n);if(p)place(p,false,false,true)});counts();
   if(!S.done&&!ls('uc-inout-guide'))setTimeout(bkOpen,600);
   if(S.done)end(false);else H('idle',L("I'm on the door tonight. Only players who fit my rule get in. Three freebies to start.",'Hoy estoy en la puerta. Solo entran los que cumplen mi regla. Tres gratis para empezar.','Hoje estou na porta. Só entra quem cumpre a minha regra. Três de graça para começar.'));
  }catch{$('load').textContent=L("Today's rule isn't ready yet. Try again later.",'La regla de hoy aún no está lista. Vuelve luego.','A regra de hoje ainda não está pronta. Volte mais tarde.')}})();
-</script><script src="/endarch.js" defer></script><script src="/moregames.js" defer></script><script src="/music.js" defer></script>
+</script><script src="/chat.js" defer></script>
+<script src="/pixicons.js" defer></script>
+<script src="/lecture.js" defer></script><script src="/endarch.js" defer></script><script src="/moregames.js" defer></script><script src="/music.js" defer></script>
 </body></html>

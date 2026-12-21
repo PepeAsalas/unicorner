@@ -3,7 +3,8 @@
    challenge_sent → challenge_open → challenge_finish (plus challenge_cancel when the share sheet is closed).
    A link carries {g: game, n: name, s: score, d: day, i: cid}; it only counts on the day it was made.
 
-   const ch = ucChallenge({game, day, max, es, track, fmt, banner, share, url})
+   const ch = ucChallenge({game, day, max, es, track, fmt, banner, share, url, low})
+     low                   -> true when a lower score is better (In or Out)
      fmt(score)            -> how a score reads ("18/24", "650,000")
      banner(who, score)    -> {en, es} lines for the invited friend before they play
      share(score, url)     -> the text that goes with the link
@@ -54,7 +55,8 @@ window.ucChallenge=function(o){
   const t=o.banner(who(),c.s);el.innerHTML=`<div class="uc-ch-banner">${SEND}<span>${L(t.en,t.es)}</span></div>`};
 
  api.end=(el,score,isFresh)=>{if(!el)return;style();
-  const vs=c&&!c.old?`<div class="uc-ch-vs ${score>c.s?'won':score===c.s?'':'lost'}">${score>c.s?L(`🏆 You beat ${who()}! <b>${o.fmt(score)}</b> vs ${o.fmt(c.s)}`,`🏆 ¡Has ganado a ${who()}! <b>${o.fmt(score)}</b> a ${o.fmt(c.s)}`):score===c.s?L(`🤝 A draw with ${who()}: <b>${o.fmt(score)}</b> each`,`🤝 Empate con ${who()}: <b>${o.fmt(score)}</b> cada uno`):L(`${who()} wins this one: <b>${o.fmt(c.s)}</b> vs your ${o.fmt(score)}`,`${who()} gana esta: <b>${o.fmt(c.s)}</b> a tu ${o.fmt(score)}`)}</div>`:'';
+  const beat=!!c&&(o.low?score<c.s:score>c.s);   // o.low: a lower score is better (In or Out)
+  const vs=c&&!c.old?`<div class="uc-ch-vs ${beat?'won':score===c.s?'':'lost'}">${beat?L(`🏆 You beat ${who()}! <b>${o.fmt(score)}</b> vs ${o.fmt(c.s)}`,`🏆 ¡Has ganado a ${who()}! <b>${o.fmt(score)}</b> a ${o.fmt(c.s)}`):score===c.s?L(`🤝 A draw with ${who()}: <b>${o.fmt(score)}</b> each`,`🤝 Empate con ${who()}: <b>${o.fmt(score)}</b> cada uno`):L(`${who()} wins this one: <b>${o.fmt(c.s)}</b> vs your ${o.fmt(score)}`,`${who()} gana esta: <b>${o.fmt(c.s)}</b> a tu ${o.fmt(score)}`)}</div>`:'';
   const mob=mobileShare();
   el.innerHTML=`${vs}<div class="uc-ch"><button type="button" class="uc-ch-go">${SEND}<span>${mob?L(`Challenge a friend to beat ${o.fmt(score)}`,`Reta a un amigo a superar tu ${o.fmt(score)}`):L(`Copy a challenge link · beat my ${o.fmt(score)}`,`Copiar enlace de reto · supera mi ${o.fmt(score)}`)}</span></button>
    <div class="uc-ch-name" hidden><label>${L('Your name, so they know who to beat','Tu nombre, para que sepan a quién ganar')}</label><div><input maxlength="16" autocomplete="nickname" aria-label="${L('Your name','Tu nombre')}" placeholder="${L('e.g. Pepo','p. ej. Pepo')}"><button type="button">${L('Send','Enviar')}</button></div></div>
@@ -73,6 +75,6 @@ window.ucChallenge=function(o){
   const ok=()=>{const v=inp.value.replace(/[<>&"'`]/g,'').trim().slice(0,16);ls.set('uc-chal-name',v);ls.set('uc-chal-asked','1');box.hidden=true;send()};
   go.onclick=()=>{if(asked())return send();box.hidden=false;inp.focus()};
   box.querySelector('button').onclick=ok;inp.onkeydown=e=>{if(e.key==='Enter')ok()};
-  if(isFresh&&c&&!c.old&&!ls.get('uc-chal-done-'+c.i)){ls.set('uc-chal-done-'+c.i,'1');o.track('challenge_finish',{game:o.game,cid:c.i,score,from_score:c.s,won:score>c.s,draw:score===c.s,device:device(),src:'challenge'})}};
+  if(isFresh&&c&&!c.old&&!ls.get('uc-chal-done-'+c.i)){ls.set('uc-chal-done-'+c.i,'1');o.track('challenge_finish',{game:o.game,cid:c.i,score,from_score:c.s,won:o.low?score<c.s:score>c.s,draw:score===c.s,device:device(),src:'challenge'})}};
  return api};
 })();
