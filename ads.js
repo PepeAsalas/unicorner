@@ -28,7 +28,9 @@
 
   const css = document.createElement('style');
   css.textContent = `.uc-ad{box-sizing:border-box;width:100%;max-width:336px;margin:14px auto 6px;padding:6px;background:#fbf6e8;border:3px solid #1d1a2b;box-shadow:4px 4px 0 rgba(0,0,0,.35)}
-.uc-ad>span{display:block;font:400 12px/1 VT323,monospace;letter-spacing:1px;text-transform:uppercase;color:#5b5070;margin:0 0 4px}.uc-ad:not(:has(ins[data-ad-status=filled])){height:0;padding:0;margin:0;border:0;box-shadow:none;overflow:hidden}   /* nothing until Google fills it (no empty frames with an ad blocker) */
+.uc-ad>span{display:block;font:400 12px/1 VT323,monospace;letter-spacing:1px;text-transform:uppercase;color:#5b5070;margin:0 0 4px}.uc-rail{position:fixed;top:110px;z-index:3;width:172px;box-sizing:border-box;padding:6px;background:#fbf6e8;border:3px solid #1d1a2b;box-shadow:4px 4px 0 rgba(0,0,0,.35)}.uc-rail-l{right:calc(50% + 560px)}.uc-rail-r{left:calc(50% + 560px)}
+.uc-rail>span{display:block;font:400 12px/1 VT323,monospace;letter-spacing:1px;text-transform:uppercase;color:#5b5070;margin:0 0 4px}.uc-rail:not(:has(ins[data-ad-status=filled])){visibility:hidden}body.playing .uc-rail{display:none}
+.uc-ad:not(:has(ins[data-ad-status=filled])){height:0;padding:0;margin:0;border:0;box-shadow:none;overflow:hidden}   /* nothing until Google fills it (no empty frames with an ad blocker) */
 body.playing .uc-ad,body.playing .ad-side{display:none!important}
 .uc-rw{box-sizing:border-box;max-width:100%;display:flex;gap:12px;align-items:center;text-align:left;background:#1d1a2b;color:#fbf6e8;border:3px solid #000;box-shadow:4px 4px 0 rgba(0,0,0,.4);padding:10px 12px;margin:10px 0;font:400 18px/1.2 VT323,monospace}
 .uc-rw>span:nth-child(2){flex:1 1 auto;min-width:0;overflow-wrap:anywhere}.uc-rw b{display:block;font:400 22px/1 "Jersey 10",monospace;color:#f2c230;margin-bottom:2px}.uc-rw small{display:block;color:#c9c2d6;font-size:15px;margin-top:2px}
@@ -49,6 +51,13 @@ body.playing .uc-ad,body.playing .ad-side{display:none!important}
     return w
   }
 
+  // the empty space on each side of a wide screen: one tall ad per side, only on wide screens and never while playing
+  function rails(slot) {
+    if (!ON || document.getElementById('uc-rail-l') || !matchMedia('(min-width:1460px) and (min-height:700px)').matches) return;
+    for (const sd of ['l', 'r']) { const w = document.createElement('div'); w.className = 'uc-rail uc-rail-' + sd; w.id = 'uc-rail-' + sd;
+      w.innerHTML = `<span>${L('Advertisement', 'Publicidad', 'Publicidade')}</span><ins class="adsbygoogle" style="display:inline-block;width:160px;height:600px" data-ad-client="${PUB}" data-ad-slot="${slot}"></ins>`;
+      document.body.appendChild(w); try { window.adsbygoogle.push({}) } catch {} }
+  }
   // a rewarded ad: resolves true only if the player watched it to the end
   function reward(name) {
     return new Promise(res => {
@@ -84,5 +93,5 @@ body.playing .uc-ad,body.playing .ad-side{display:none!important}
   const start = () => { scan(); new MutationObserver(scan).observe(document.body, { childList: true, subtree: true }) };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 
-  window.UCAds = { on: ON, rewardOn: REWARD, test: TEST, box, reward, today: TODAY };
+  window.UCAds = { on: ON, rewardOn: REWARD, test: TEST, box, rails, reward, today: TODAY };
 })();
