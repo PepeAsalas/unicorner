@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mock-up: the landing as a stadium</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+:root{--ink:#1d1a2b;--paper:#fbf6e8;--sand:#e9dfc2;--gold:#f2c230;--grass:#2f9a62;--clay:#c8473b;--marine:#1d4486;--led:#141221}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ink);color:var(--paper);font:500 16px/1.4 Barlow,system-ui,sans-serif}
+/* the whole page is the stadium: night sky, stands and floodlights behind, the pitch at the bottom */
+.stadium{position:relative;min-height:100vh;overflow:hidden;background:#0d0c18 url(/bg/floodlit-wide.webp) center 30%/cover no-repeat}
+.stadium:before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(13,12,24,.55),rgba(13,12,24,.15) 40%,rgba(13,12,24,0) 70%,rgba(13,12,24,.35));pointer-events:none}
+.wrap{position:relative;max-width:1100px;margin:0 auto;padding:18px 20px 0}
+/* top bar, as on every Unicorner page */
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{position:relative;font:400 26px/1 'Jersey 10',monospace;letter-spacing:1px;color:var(--ink);background:var(--paper);border:3px solid var(--ink);box-shadow:4px 4px 0 rgba(0,0,0,.45);padding:7px 12px 5px}
+.logo i{position:absolute;right:-26px;top:-12px;font:400 12px/1 VT323,monospace;font-style:normal;background:var(--gold);color:var(--ink);padding:2px 5px;transform:rotate(14deg);border:2px solid var(--ink)}
+.icons{display:flex;border:3px solid var(--ink);box-shadow:4px 4px 0 rgba(0,0,0,.45)}
+.icons span{background:var(--paper);color:var(--ink);font:400 18px/1 'Jersey 10',monospace;padding:8px 11px;border-left:2px solid var(--ink)}.icons span:first-child{border:0;color:#c9971a}
+/* the career ladder: where your unicorn is this season */
+.ladder{display:flex;margin:16px 0 0;background:rgba(20,18,33,.85);border:2px solid #000;font:400 15px/1 VT323,monospace;letter-spacing:1px}
+.ladder span{flex:1;text-align:center;padding:6px 4px;color:#b9b2c9;border-left:1px dashed rgba(255,255,255,.12)}.ladder span:first-child{border:0}
+.ladder .on{background:var(--gold);color:var(--ink)}.ladder .done{color:var(--gold)}
+.kick{display:block;text-align:center;text-transform:uppercase;margin:22px 0 0;font:400 20px/1 VT323,monospace;letter-spacing:3px;color:var(--gold);text-shadow:2px 2px 0 var(--ink)}
+h1{margin:6px 0 20px;text-align:center;font:400 clamp(34px,5vw,58px)/1 'Jersey 10',monospace;letter-spacing:2px;text-transform:uppercase;color:var(--paper);text-shadow:4px 4px 0 var(--ink)}
+h1 b{font-weight:400;color:var(--gold)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+/* main match: the Daily 5 */
+.main{background:var(--ink);border:3px solid #000;box-shadow:6px 6px 0 rgba(0,0,0,.5);padding:16px 18px}
+.row{display:flex;justify-content:space-between;align-items:baseline;font:400 17px/1 VT323,monospace;letter-spacing:1px}
+.row b{font:400 19px/1 'Jersey 10',monospace;color:var(--gold);letter-spacing:1.5px}
+.go{display:block;margin:14px 0;text-align:center;background:var(--grass);color:var(--ink);border:3px solid #000;box-shadow:0 5px 0 #000;font:400 34px/1 'Jersey 10',monospace;letter-spacing:3px;padding:12px 0 10px}
+.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.slots div{height:38px;border:2px dashed #4b4566;background:repeating-linear-gradient(45deg,#24203a 0 6px,#1f1b33 6px 12px)}
+.slots small{display:block;margin-top:44px;text-align:center;font:400 13px/1 VT323,monospace;color:#b9b2c9;letter-spacing:1px}
+.meta{margin-top:30px;display:flex;justify-content:space-between;font:400 16px/1 VT323,monospace;color:#c9c2d6}.meta a{color:var(--gold)}
+.meta i{display:inline-block;width:9px;height:9px;background:var(--clay);margin-right:6px}
+/* the stadium scoreboard: today's fixtures, Horacio's games */
+.board{position:relative;background:var(--led);border:4px solid #000;box-shadow:inset 0 0 0 3px #2b2742,6px 6px 0 rgba(0,0,0,.5);padding:14px 16px 10px}
+.board:before,.board:after{content:'';position:absolute;top:100%;width:12px;height:200px;background:#2b2742;border:3px solid #000;border-top:0}
+.board:before{left:22%}.board:after{right:22%}
+.board .row{margin-bottom:10px}
+.fx{display:flex;align-items:center;gap:12px;margin:0 0 8px;padding:8px 10px;border:2px solid #34304d;background:#1a1730}
+.fx .t{flex:none;width:34px;height:34px;display:grid;place-items:center;background:var(--gold);color:var(--ink);border:2px solid #000;font:400 17px/1 'Jersey 10',monospace}
+.fx .n{flex:1;min-width:0}.fx .n b{display:block;font:400 22px/1 'Jersey 10',monospace;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
+.fx .n small{font:400 14px/1 VT323,monospace;color:#b9b2c9;letter-spacing:1px}
+.tag{flex:none;font:400 14px/1 VT323,monospace;letter-spacing:1px;padding:3px 6px 2px;border:2px solid #000;background:var(--paper);color:var(--ink)}
+.tag.live{background:var(--clay);color:var(--paper)}.tag.new{background:var(--grass);color:var(--ink)}
+.tag.ft{background:transparent;color:var(--gold);border-color:#4b4566}
+.fx .sc{flex:none;min-width:72px;text-align:right;font:400 22px/1 'Jersey 10',monospace;color:var(--paper);letter-spacing:1px}
+.fx.played{opacity:.92}.fx.played .n b{color:#e9dfc2}
+.arch{display:block;text-align:right;font:400 15px/1 VT323,monospace;color:var(--gold);letter-spacing:1px;padding:4px 0 2px}
+/* the pitch edge: your unicorn waits at the touchline */
+.touch{position:relative;height:170px;margin-top:40px}
+.uni{position:absolute;bottom:34px;width:108px;height:90px;background:url("data:image/png;base64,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") 0 0/100% 100%;image-rendering:pixelated;animation:run .5s steps(1) infinite}
+@keyframes run{50%{background-image:url("data:image/png;base64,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")}}
+.uni.l{left:6%}.uni.r{left:46%}
+.ball{position:absolute;bottom:34px;width:16px;height:16px;background:var(--paper);border:3px solid #000}
+.uni.l+.ball{left:calc(6% + 112px)}.uni.r+.ball{left:calc(46% + 112px)}
+.say{position:absolute;bottom:4px;font:400 15px/1 VT323,monospace;letter-spacing:1px;background:var(--ink);color:var(--gold);border:2px solid var(--gold);padding:4px 8px}
+.say.l{left:6%}.say.r{left:46%}
+.result{background:var(--ink);border:3px solid #000;box-shadow:6px 6px 0 rgba(0,0,0,.5);padding:16px 18px}
+.ftbig{display:flex;align-items:baseline;justify-content:center;gap:14px;margin:14px 0 6px}
+.ftbig span{font:400 20px/1 VT323,monospace;color:#b9b2c9;letter-spacing:2px}.ftbig b{font:400 64px/1 'Jersey 10',monospace;color:var(--gold);text-shadow:3px 3px 0 #000}
+.ticks{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+.ticks div{height:38px;display:grid;place-items:center;border:2px solid #000;font:400 18px/1 'Jersey 10',monospace;color:var(--ink)}
+.ticks .g{background:var(--grass)}.ticks .s{background:var(--gold)}.ticks .x{background:#4b4566;color:#c9c2d6}
+.next{display:block;margin-top:14px;text-align:center;font:400 17px/1 VT323,monospace;color:var(--gold);letter-spacing:1px}
+@media (max-width:760px){
+ .stadium{background-image:url(/bg/floodlit-tall.webp);background-position:center top}
+ .wrap{padding:14px 14px 0}
+ .ladder{font-size:12px}.ladder span{padding:5px 1px}
+ h1{font-size:34px;margin-bottom:16px}
+ .grid{grid-template-columns:1fr;gap:20px}
+ .board:before,.board:after{height:60px}
+ .go{font-size:28px}
+ .touch{height:150px;margin-top:20px}.uni.r{left:40%}.say.r{left:40%}.uni.r+.ball{left:calc(40% + 112px)}
+}
+</style></head><body>
+<div class="stadium">
+ <div class="wrap">
+  <div class="top"><div class="logo">UNICORNER<i>BETA</i></div><div class="icons"><span>★</span><span>EN</span><span>♪</span></div></div>
+  <div class="ladder" id="ladder"><span class="on">Sunday league</span><span>Non-league</span><span>2nd div</span><span>1st div</span><span>Europe</span><span>Final</span><span>Legend</span></div>
+  <span class="kick">Free daily football quiz</span>
+  <h1>How deep is your <b>ball knowledge?</b></h1>
+  <div class="grid">
+   <div id="left"></div>
+   <div class="board">
+    <div class="row"><b>Today's fixtures</b><span>MON 21 DEC</span></div>
+    <div id="fixtures"></div>
+    <a class="arch">Archive · past matchdays ▶</a>
+   </div>
+  </div>
+  <div class="touch" id="touch"></div>
+ </div>
+</div>
+<script>
+const FT = new URLSearchParams(location.search).get('ft') === '1';   // ?ft=1: the same page after playing a few games
+const L = document.getElementById('left'), F = document.getElementById('fixtures'), T = document.getElementById('touch');
+L.innerHTML = FT
+ ? `<div class="result"><div class="row"><b>Main match · Daily 5</b><span>Full time</span></div>
+    <div class="ftbig"><span>FT</span><b>340</b><span>/ 500</span></div>
+    <div class="ticks"><div class="g">60</div><div class="s">100</div><div class="g">30</div><div class="x">0</div><div class="s">100</div></div>
+    <div class="meta" style="margin-top:14px"><span>2 Screamers · #212 today</span><a>Share ▶</a></div>
+    <span class="next">Next kick-off in 6 h 12 min</span></div>`
+ : `<div class="main"><div class="row"><b>Main match · Daily 5</b><span>MON 21 DEC</span></div>
+    <a class="go">KICK OFF ▶</a>
+    <div class="slots"><div><small>COUNTRY</small></div><div><small>COUNTRY</small></div><div><small>PLAYER</small></div><div><small>PLAYER</small></div><div><small>CLUB</small></div></div>
+    <div class="meta"><span><i></i>1,868 played today · top 500</span><a>How to play</a></div></div>`;
+const games = [
+ ['5', 'Daily 5', 'Your main match', FT ? ['ft', '340'] : ['live', 'LIVE']],
+ ['IO', 'In or Out', 'Crack the secret rule', ['new', 'NEW']],
+ ['A', 'Rosco', 'No. 53 · 24 letters', FT ? ['ft', '18/24'] : ['', 'OPEN']],
+ ['1M', 'Millions', 'Start with 1,000,000', FT ? ['ft', '640K'] : ['', 'OPEN']],
+ ['21', 'Stable Hand', 'Football blackjack', ['', 'OPEN']]];
+F.innerHTML = games.map(([t, n, s, [k, v]]) => `<div class="fx${k === 'ft' ? ' played' : ''}"><span class="t">${t}</span><span class="n"><b>${n}</b><small>${s}</small></span>` +
+ (k === 'ft' ? `<span class="tag ft">FT</span><span class="sc">${v}</span>` : `<span class="tag ${k}">${v}</span>`) + `</div>`).join('');
+if (FT) { const l = document.getElementById('ladder').children; l[0].className = 'done'; l[1].className = 'on' }
+T.innerHTML = FT ? `<div class="uni r"></div><span class="say r">Promoted to Non-league</span>`
+                 : `<div class="uni l"></div><span class="say l">Ready at Sunday league</span>`;
+</script>
+</body></html>
