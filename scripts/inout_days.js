@@ -17,7 +17,9 @@ const share = r => P.filter(r.test).length / P.length;
 // only concrete rules go in the daily rotation: who a player played for, where, his nationality, what he won
 // (position, height, age and name-letter rules stay in rules.js for typed guesses but are never a day's rule)
 const CONCRETE = r => /^(club|league|nation|won)-/.test(r.id) || ['south-america', 'africa'].includes(r.id);
-const POOL = I.RULES.filter(r => { const s = share(r); return CONCRETE(r) && s <= 0.45 && s >= (r.id.startsWith('won-') ? 0.025 : 0.06) });
+// rules that turned out too easy: three free players give them away ("Is English": the first English name you try settles it)
+const NEVER = new Set(['nation-england']);
+const POOL = I.RULES.filter(r => { const s = share(r); return CONCRETE(r) && !NEVER.has(r.id) && s <= 0.45 && s >= (r.id.startsWith('won-') ? 0.025 : 0.06) });
 // a small seeded random, so a day is the same however often it is rebuilt
 const rng = seed => { let s = [...seed].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7); return () => (s = (s * 1103515245 + 12345) >>> 0) / 2 ** 32 };
 const addDays = (d, n) => { const x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10) };

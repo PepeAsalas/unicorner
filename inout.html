@@ -117,7 +117,7 @@ dialog[open]{animation:sheet var(--t-panel) var(--ease-out)}
 .win .row2{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 
 
-.logo img{width:32px;height:32px;image-rendering:pixelated}
+.hdr .logo{display:inline-block;font:400 22px/1.15 var(--f-display);color:var(--ink);background:var(--paper);border:2px solid var(--ink);padding:1px 8px;box-shadow:2px 2px 0 var(--ink);text-decoration:none;text-shadow:none;letter-spacing:0}
 .note{color:var(--sand);font-size:20px;text-align:center;padding:30px 0}
 .rulebox{display:grid;gap:6px;justify-items:center}
 .ex{font-size:17px;color:#5d566b;max-width:520px}
@@ -183,7 +183,21 @@ html,body{height:100%}body{background:#0b0a16;overflow:hidden}
 .sug button{color:var(--ink)}.sug small{color:#5d566b}
 .sides{scrollbar-width:thin;scrollbar-color:rgba(251,246,232,.22) transparent}.sides::-webkit-scrollbar{width:6px}.sides::-webkit-scrollbar-thumb{background:rgba(251,246,232,.22)}.sides::-webkit-scrollbar-track{background:transparent}
 #chal0 .uc-ch-banner{font-size:14px;padding:8px 10px}
+#result .uc-ch-go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);background:var(--gold);color:var(--ink);font:400 22px/1.1 var(--f-display);padding:10px 12px;cursor:pointer}#result .uc-ch-go:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 #result .uc-cols{display:flex!important;flex-direction:column;gap:12px}#result .uc-ch-name label,#result .uc-ch small{color:var(--ink)}#result .ek-links:empty{display:none}
+/* end screen v2 (mock-up, ?end=2): a dark panel like the game's own, the rule on a club sign, the street dimmed behind */
+body.e2-on::after{content:'';position:fixed;inset:0;z-index:5;background:rgba(11,10,22,.45);pointer-events:none;animation:e2dim .5s ease both}@keyframes e2dim{from{opacity:0}}
+#result.e2 .win{background:rgba(11,10,22,.93);border:3px solid #050409;box-shadow:6px 6px 0 rgba(0,0,0,.45);color:var(--chalk);padding:18px 18px 14px;gap:12px}
+.e2-sign{display:grid;justify-items:center;gap:7px;background:#16122a;border:3px solid var(--gold);box-shadow:0 0 0 3px #000,0 0 22px rgba(242,194,48,.25);padding:10px 20px 13px;max-width:100%}
+.e2-sign small{font:400 17px/1 var(--f-display);letter-spacing:.16em;color:#f3a3b5;text-shadow:0 0 8px rgba(243,163,181,.55)}
+#result.e2 .e2-sign .rule{font:400 clamp(30px,6vw,40px)/1 var(--f-display);color:var(--gold);text-shadow:2px 2px 0 #000;text-align:center;background:none;border:0;padding:0}
+.e2-ex{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;max-width:560px}.e2-ex span{font-size:16px;color:var(--sand);margin-right:2px}
+.e2-ex i{font-style:normal;font-size:16px;line-height:1;padding:4px 8px 3px;border:2px solid #000;background:var(--cream);color:var(--ink);box-shadow:2px 2px 0 #000}
+.e2-score{display:grid;justify-items:center;gap:6px}.e2-score .big{font:400 104px/.8 var(--f-display);color:var(--gold);text-shadow:3px 3px 0 #000}.e2-sub{font-size:16px;color:var(--sand);text-align:center}
+#result.e2 .trail i{border-color:#000}#result.e2 .board p,#result.e2 .board h3{color:var(--chalk)}#result.e2 .board p a{color:var(--gold)}#result.e2 .hbtn{color:var(--sand)}
+#result.e2 .uc-ch-name label,#result.e2 .uc-ch small{color:var(--sand)}
+@media (min-aspect-ratio:1/1){#result.e2{left:50%;right:auto;bottom:auto;top:64px;transform:translateX(-50%);width:min(880px,92vw);max-height:calc(100% - 84px);padding:0}
+ #result.e2 .uc-cols{display:grid!important;grid-template-columns:1fr 1fr;gap:22px;align-items:start;text-align:left}}
 #result{position:fixed;z-index:6;inset:auto 0 0 0;max-height:70vh;overflow:auto;padding:0 12px 16px}
 @media (min-aspect-ratio:1/1){#result{left:24px;right:auto;bottom:24px;width:min(400px,36vw)}}
 @media (prefers-reduced-motion:reduce){#dlist,#dlist .pl{animation:none}}
@@ -211,7 +225,7 @@ html,body{height:100%}body{background:#0b0a16;overflow:hidden}
 .ttl{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 </style>
 
-<header class="hdr"><div class="wrap"><a class="logo" id="home" href="/"><img src="/favicon-32.png" alt="">Unicorner</a><span class="sp"></span><details class="g-fold" id="gfold">
+<header class="hdr"><div class="wrap"><a class="logo" id="home" href="/">UNICORNER</a><span class="sp"></span><details class="g-fold" id="gfold">
 <summary data-es="Cómo se juega, consejos y preguntas" data-pt="Como jogar, dicas e perguntas">How to play, tips and FAQ</summary>
 <div class="g-body">
 <h2 data-es="Cómo jugar a Dentro o Fuera" data-pt="Como jogar o Dentro ou Fora">How to play In or Out</h2>
@@ -271,7 +285,7 @@ document.body.dataset.chatTop='9%';   // chat.js: on phones the CHAT tab sits up
 const LANG=location.pathname.startsWith('/es/')?'es':location.pathname.startsWith('/pt/')?'pt':'en',ES=LANG==='es',PT=LANG==='pt';
 const L=(en,es,pt)=>PT?pt:ES?es:en,$=id=>document.getElementById(id),{norm,understand,byId}=InOut;
 const TODAY=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Amsterdam'}),FIRST='2026-12-16';   // the Archive starts five days before launch (21 Dec), so it has five nights on day one
-const QS=new URLSearchParams(location.search),TEST=QS.get('test')==='1'&&/^\d{4}-\d{2}-\d{2}$/.test(QS.get('day')||'');
+const QS=new URLSearchParams(location.search),E2=QS.get('end')==='2',TEST=QS.get('test')==='1'&&/^\d{4}-\d{2}-\d{2}$/.test(QS.get('day')||'');
 // ?day= replays a past day (archive); ?day=…&test=1 opens any built day, future ones too, for testing (no leaderboard)
 const ARCH=(d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'')&&(TEST||d>=FIRST&&d<TODAY)?d:null)(QS.get('day')),DAY=ARCH||TODAY,KEY='uc-inout-'+(TEST?'test-':'')+DAY;
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{return null}};
@@ -463,7 +477,18 @@ function end(fresh){$('game').hidden=true;const r=rule(),sc=S.score;
   const ex=P.filter(p=>r.test(p.r)).slice(0,6).map(p=>p.n).join(', ');
   H(S.gaveUp?'shrug':S.score<=4?'impressed':'celebrate',S.gaveUp?L('Unlucky! Come back tomorrow for a new rule.','¡Mala suerte! Vuelve mañana para una regla nueva.','Que azar! Volte amanhã para uma regra nova.'):`${L('Cracked it!','¡La has sacado!','Descobriu!')} ${sc<=4?L('Ball knowledge off the charts.','Sabes muchísimo.','Você entende muito.'):sc<=8?L('Very good.','Muy bien.','Muito bem.'):L('Got there in the end.','Al final lo lograste.','Chegou lá no fim.')}`);
   const trail=S.tried.map(n=>`<i class="${rule().test(P.find(p=>p.n===n)?.r||[])?'y':'n'}"></i>`).join('')+'<i class="x"></i>'.repeat(S.wrong.length);
-  $('result').innerHTML=`<section class="card win enter"><span class="muted">${S.gaveUp?L('The rule was','La regla era','A regra era'):L("Today's rule",'La regla de hoy','A regra de hoje')}</span>
+  if(E2){const exs=P.filter(p=>r.test(p.r)).slice(0,5).map(p=>p.n);
+   $('result').classList.add('e2');document.body.classList.add('e2-on');
+   $('result').innerHTML=`<section class="card win e2 enter">
+    <div class="e2-sign"><small>${S.gaveUp?L('THE RULE WAS','LA REGLA ERA','A REGRA ERA'):L("TONIGHT'S RULE",'LA REGLA DE HOY','A REGRA DE HOJE')}</small><b class="rule"></b></div>
+    <div class="e2-ex"><span>${L('On the list','En la lista','Na lista')}</span>${exs.map(()=>'<i></i>').join('')}</div>
+    ${S.gaveUp?'':`<div class="e2-score"><span class="big">${sc}</span><span class="e2-sub">${(n=>L(`${n} ${n===1?'player':'players'} · ${S.wrong.length} failed door ${S.wrong.length===1?'check':'checks'} ×3 · lower is better`,`${n} ${n===1?'jugador':'jugadores'} · ${S.wrong.length} ${S.wrong.length===1?'puerta fallada':'puertas falladas'} ×3 · cuanto menos, mejor`,`${n} ${n===1?'jogador':'jogadores'} · ${S.wrong.length} ${S.wrong.length===1?'porta errada':'portas erradas'} ×3 · quanto menos, melhor`))(S.tried.length)}</span></div>`}
+    <div class="trail">${trail}</div>${ARCH?'':'<div class="board" id="board"></div>'}
+    <div id="chal2"></div>
+    <div class="ek"><p class="ek-h">${L('Share your result','Comparte tu resultado','Compartilhe seu resultado')}</p><div class="ek-tiles"><button class="ek-t ek-img" id="shareimg" type="button">${L('Share image','Compartir imagen','Compartilhar imagem')}</button><button class="ek-t ek-dl" id="dlimg" type="button">${L('Save image','Guardar imagen','Salvar imagem')}</button><button class="ek-t ek-cp" id="share" type="button">${L('Copy text','Copiar texto','Copiar texto')}</button></div></div><div class="ek-links"></div>
+    ${ARCH?`<div class="row2"><button class="btn" id="again" type="button">${L('↻ Play again','↻ Jugar otra vez','↻ Jogar de novo')}</button></div>`:''}<div class="uc-arch" data-g="inout" data-first="${FIRST}"></div><div class="uc-more" data-g="inout"></div><div class="fb" id="fb" hidden></div><button class="hbtn" type="button">${L('How to play','Cómo se juega','Como jogar')}</button></section>`;
+   $('result').querySelectorAll('.e2-ex i').forEach((e,k)=>e.textContent=exs[k])}
+  else $('result').innerHTML=`<section class="card win enter"><span class="muted">${S.gaveUp?L('The rule was','La regla era','A regra era'):L("Today's rule",'La regla de hoy','A regra de hoje')}</span>
     <div class="rulebox"><span class="rule"></span><span class="ex"></span></div>
     ${S.gaveUp?'':`<span class="big">${sc}</span><span class="muted">${(n=>L(`${n} ${n===1?'player':'players'} + ${S.wrong.length} failed door ${S.wrong.length===1?'check':'checks'} × 3. Lower is better.`,`${n} ${n===1?'jugador':'jugadores'} + ${S.wrong.length} ${S.wrong.length===1?'fallo':'fallos'} × 3. Cuanto menos, mejor.`,`${n} ${n===1?'jogador':'jogadores'} + ${S.wrong.length} ${S.wrong.length===1?'erro':'erros'} × 3. Quanto menos, melhor.`))(S.tried.length)}</span>`}
     <div class="trail">${trail}</div>${ARCH?'':'<div class="board" id="board"></div>'}
@@ -471,7 +496,7 @@ function end(fresh){$('game').hidden=true;const r=rule(),sc=S.score;
     <div class="ek"><p class="ek-h">${L('Share your result','Comparte tu resultado','Compartilhe seu resultado')}</p><div class="ek-tiles"><button class="ek-t ek-img" id="shareimg" type="button">${L('Share image','Compartir imagen','Compartilhar imagem')}</button><button class="ek-t ek-dl" id="dlimg" type="button">${L('Save image','Guardar imagen','Salvar imagem')}</button><button class="ek-t ek-cp" id="share" type="button">${L('Copy text','Copiar texto','Copiar texto')}</button></div></div><div class="ek-links"></div>
     <div class="row2">${ARCH?`<button class="btn" id="again" type="button">${L('↻ Play again','↻ Jugar otra vez','↻ Jogar de novo')}</button>`:''}<a class="btn quiet" href="${ES?'/es/':PT?'/pt/':'/'}">${L('More games','Más juegos','Mais jogos')}</a></div><div class="uc-arch" data-g="inout" data-first="${FIRST}"></div><div class="uc-more" data-g="inout"></div><div class="fb" id="fb" hidden></div><button class="hbtn" type="button">${L('How to play','Cómo se juega','Como jogar')}</button></section>`;
   $('panel').classList.add('away');$('result').querySelector('.hbtn').onclick=bkOpen;if(fresh)track('inout_finish',{score:S.score,tried:S.tried.length,doors:S.wrong.length,gave_up:!!S.gaveUp,rule:D.rule});feedback();
-  $('result').querySelector('.rule').textContent=label(r);$('result').querySelector('.ex').textContent=L('For example: ','Por ejemplo: ','Por exemplo: ')+ex;
+  $('result').querySelector('.rule').textContent=label(r);if(!E2)$('result').querySelector('.ex').textContent=L('For example: ','Por ejemplo: ','Por exemplo: ')+ex;
   $('share').onclick=()=>{track('inout_copy_text',{score:sc});navigator.clipboard.writeText(resultText()).then(()=>{const b=$('share');b.textContent=L('Copied!','¡Copiado!','Copiado!');setTimeout(()=>b.textContent=L('Copy text','Copiar texto','Copiar texto'),1600)}).catch(()=>{})};
   $('dlimg').onclick=async()=>{const b=$('dlimg');b.disabled=true;track('inout_download_image',{score:sc});try{dlImg(await shareImage());b.textContent=L('Saved ✓','Guardada ✓','Salvo ✓');setTimeout(()=>b.textContent=L('Save image','Guardar imagen','Salvar imagem'),2000)}catch{}b.disabled=false};
   $('shareimg').onclick=async()=>{const b=$('shareimg');b.disabled=true;track('inout_share_image',{score:sc});
