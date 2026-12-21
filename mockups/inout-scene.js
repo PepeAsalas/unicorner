@@ -271,7 +271,7 @@
       const i = (Y * W + X) * 4, a = gu.alpha; d[i] = d[i] + (srgb(c[0]) - d[i]) * a; d[i + 1] = d[i + 1] + (srgb(c[1]) - d[i + 1]) * a; d[i + 2] = d[i + 2] + (srgb(c[2]) - d[i + 2]) * a; lum[Y * W + X] = (c[0] + c[1] + c[2]) / 3 * .6 } }
 
   // ── size: whole-number scale, short side about 180 art px ──
-  function size() { const vw = innerWidth, vh = innerHeight; tall = vh > vw; S = Math.max(1, Math.round(tall ? vw / 132 : vh / 150));
+  function size() { const vw = innerWidth, vh = innerHeight; tall = vh > vw; S = Math.max(1, Math.round(tall ? vw / 132 : vh / (window.UC_DOOR_BASE || 150)));   // a small window (a landing-page tile) can ask for a closer view
     const w = Math.ceil(vw / S), h = Math.ceil(vh / S); if (w === W && h === H) return; W = w; H = h;
     DX = tall ? Math.round(W * .55) : Math.round(W * .66); GY = tall ? Math.round(H * .5) : H - Math.round(H * .25);
     cv.width = W; cv.height = H; cv.style.width = W * S + 'px'; cv.style.height = H * S + 'px'; g = cv.getContext('2d'); img = g.createImageData(W, H); build();

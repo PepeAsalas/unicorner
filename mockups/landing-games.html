@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Mock-up: Horacio's games on the landing page</title>
+<style>
+@font-face{font-family:'Jersey 10';src:url(/fonts/jersey10.woff2)}@font-face{font-family:VT323;src:url(/fonts/vt323.woff2)}
+:root{--ink:#1d1a2b;--paper:#fbf6e8;--gold:#f2c230;--grass:#2f9a62;--clay:#c8473b;--navy:#1d4486;--night:#111834}
+*{box-sizing:border-box}body{margin:0;background:#1f6b3f url(/bg/pat-mowed-stripes-wide.webp) center top/cover;color:var(--paper);font:18px/1.3 VT323,monospace}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
+h1{font:400 44px/1 'Jersey 10',monospace;margin:0 0 4px;text-shadow:3px 3px 0 var(--ink)}.intro{margin:0 0 22px;color:#e9dfc2;max-width:780px}
+.opt{margin:0 0 46px}.opt>h2{font:400 32px/1 'Jersey 10',monospace;margin:0 0 4px;text-shadow:2px 2px 0 var(--ink)}.opt>h2 em{font-style:normal;color:var(--gold)}.opt>p{margin:0 0 14px;color:#e9dfc2;max-width:760px}
+.row{display:flex;gap:26px;align-items:flex-start;flex-wrap:wrap}.dev small{display:block;margin:0 0 6px;color:#cfe8d6;letter-spacing:.06em}
+.slot-d{width:410px;height:403px}.slot-p{width:358px}
+/* the panel, as on the landing page */
+.hg{background:var(--paper);color:var(--ink);border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);display:flex;flex-direction:column;height:100%}
+.hg-h{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--gold);border-bottom:3px solid var(--ink)}.hg-h b{font:400 22px/1 'Jersey 10',monospace;letter-spacing:.04em}.hg-h a{font:400 19px/1 VT323;color:var(--ink)}
+.new{font:400 14px/1 'Jersey 10',monospace;background:var(--ink);color:var(--gold);padding:3px 6px 2px;letter-spacing:.06em}
+.done{font:400 14px/1 'Jersey 10',monospace;background:var(--grass);color:var(--paper);border:2px solid var(--ink);padding:2px 5px}
+a{color:inherit;text-decoration:none}
+/* ── A: tonight at the door (a live window) + three tiles ── */
+.A .feat{position:relative;flex:1.15;min-height:170px;border-bottom:3px solid var(--ink);overflow:hidden;background:#0b0a16;display:block}
+.A .feat iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+.A .feat .cap{position:absolute;left:10px;right:10px;bottom:10px;display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.A .feat .cap div{background:var(--paper);border:3px solid var(--ink);box-shadow:3px 3px 0 rgba(0,0,0,.5);padding:5px 9px 4px}.A .feat .cap b{display:block;font:400 26px/.9 'Jersey 10',monospace}.A .feat .cap small{font:17px/1 VT323;color:#5b5070}
+.A .feat .cap .go{background:var(--grass);color:var(--paper);font:400 22px/1 'Jersey 10',monospace;padding:8px 12px 6px}
+.A .feat .new{position:absolute;top:8px;left:8px}
+.A .three{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:var(--ink);flex:none}
+.A .t{background:var(--paper);display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px 4px 8px;position:relative}
+.A .t .ic{width:100%;height:62px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;margin:-8px 0 6px;border-bottom:3px solid var(--ink)}
+.A .t .ic img{height:66px;image-rendering:pixelated;margin-bottom:-3px}.A .t b{font:400 22px/.9 'Jersey 10',monospace}.A .t small{font:15px/1 VT323;color:#5b5070}.A .t .done{position:absolute;top:4px;right:4px}
+/* ── B: the list ── */
+.B .list{flex:1;display:flex;flex-direction:column;gap:3px;background:var(--ink)}
+.B .r{flex:1;display:flex;align-items:center;gap:12px;background:var(--paper);padding:8px 12px;min-height:72px;position:relative}
+.B .i{width:54px;height:54px;flex:none;display:grid;place-items:center;border:3px solid var(--ink);box-shadow:inset 3px 3px 0 rgba(255,255,255,.28),inset -3px -3px 0 rgba(0,0,0,.3);font:400 26px/1 'Jersey 10',monospace;color:var(--paper);text-shadow:2px 2px 0 var(--ink);overflow:hidden}
+.B .i img{width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+.B .n{flex:1;min-width:0}.B .n b{display:block;font:400 26px/.9 'Jersey 10',monospace}.B .n small{font:17px/1 VT323;color:#5b5070}
+.B .ch{font:400 22px 'Jersey 10',monospace;color:var(--ink)}.B .r.d{background:#efe7d0}.B .r.d .n b{color:#6b6478}
+.B .r .new{position:absolute;top:6px;right:34px}
+/* ── C: posters ── */
+.C .shelf{flex:1;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px;background:#2a2740;scrollbar-width:none}.C .shelf::-webkit-scrollbar{display:none}
+.C .p{flex:none;width:168px;scroll-snap-align:start;display:flex;flex-direction:column;background:var(--paper);border:3px solid var(--ink);box-shadow:4px 4px 0 rgba(0,0,0,.45);position:relative}
+.C .art{height:210px;border-bottom:3px solid var(--ink);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}.C .art img{height:190px;image-rendering:pixelated;margin-bottom:-4px}
+.C .art.door{background:#0b0a16}.C .art.door img{height:100%;width:100%;object-fit:cover;margin:0}
+.C .p .meta{padding:8px 10px 9px}.C .p b{display:block;font:400 26px/.9 'Jersey 10',monospace}.C .p small{font:16px/1 VT323;color:#5b5070}
+.C .p .new{position:absolute;top:8px;left:8px}.C .p .done{position:absolute;top:8px;right:8px}
+.slot-d .C .p{width:150px}.slot-d .C .art{height:230px}
+.slot-p .hg{height:auto}.slot-p .A .feat{height:200px;flex:none}.slot-p .B .r{min-height:74px}
+</style></head><body><div class="wrap">
+<h1>Horacio's games on the landing page</h1>
+<p class="intro">Three ways to show the four games once In or Out opens. Each is shown at its real size: the desktop slot next to the Daily 5, and a phone. In these examples Rosco has already been played today, to show how a played game looks.</p>
+
+<section class="opt"><h2>A · <em>Tonight at the door</em></h2><p>In or Out gets a live window: the actual club door, raining, neon flickering, the queue shuffling. The other three games sit underneath as compact tiles. After the first two weeks the window could show whichever game you haven't played yet.</p>
+<div class="row"><div class="dev"><small>DESKTOP · BESIDE THE DAILY 5</small><div class="slot-d" data-v="A"></div></div><div class="dev"><small>PHONE</small><div class="slot-p" data-v="A"></div></div></div></section>
+
+<section class="opt"><h2>B · <em>The list</em></h2><p>Compact rows with pixel icons, like the "Next" list at the end of each game. Easiest to scan, the shortest on a phone, and a played game gets a tick and steps back. In or Out's icon is a little crop of the club door.</p>
+<div class="row"><div class="dev"><small>DESKTOP · BESIDE THE DAILY 5</small><div class="slot-d" data-v="B"></div></div><div class="dev"><small>PHONE</small><div class="slot-p" data-v="B"></div></div></div></section>
+
+<section class="opt"><h2>C · <em>Posters</em></h2><p>Tall poster cards in a row, like games on a console menu. Swipe on a phone; on desktop the fourth peeks in so you know there's more. In or Out's poster is the club door at night.</p>
+<div class="row"><div class="dev"><small>DESKTOP · BESIDE THE DAILY 5</small><div class="slot-d" data-v="C"></div></div><div class="dev"><small>PHONE</small><div class="slot-p" data-v="C"></div></div></div></section>
+</div>
+<script>
+const G=[
+ {id:'inout',name:'In or Out',sub:'Crack the secret rule',art:'/inout/host/welcome.webp',bg:'#111834',icon:'IN',col:'#6b2a7a',isNew:true},
+ {id:'rosco',name:'Rosco',sub:'No. 58 · 24 letters',art:'/rosco/host/think.png',bg:'#1d4486',icon:'A',col:'#2246a8',done:'19 right'},
+ {id:'millon',name:'Millions',sub:'Start with 1,000,000',art:'/rosco/host/happy-talk.png',bg:'#c8473b',icon:'1M',col:'#c2401f'},
+ {id:'stablehand',name:'Stable Hand',sub:'Football blackjack',art:'/blackjack/art/horacio-deal.png',bg:'#2f9a62',icon:'21',col:'#2c8a3e'}];
+const head=`<div class="hg-h"><b>HORACIO'S GAMES</b><a href="#">Archive ▸</a></div>`;
+const V={
+ A:()=>{const io=G[0],rest=G.slice(1);return`<div class="hg A">${head}<a class="feat" href="#"><iframe src="/mockups/inout-scene-bare.html" title="" tabindex="-1" loading="lazy"></iframe><span class="new">NEW</span><span class="cap"><div><b>${io.name}</b><small>${io.sub}</small></div><span class="go">PLAY ▶</span></span></a>
+  <div class="three">${rest.map(g=>`<a class="t" href="#"><span class="ic" style="background:${g.bg}"><img src="${g.art}" alt=""></span>${g.done?`<span class="done">✓</span>`:''}<b>${g.name}</b><small>${g.sub}</small></a>`).join('')}</div></div>`},
+ B:()=>`<div class="hg B">${head}<div class="list">${G.map(g=>`<a class="r${g.done?' d':''}" href="#"><span class="i" style="background:${g.col}">${g.id==='inout'?'<img src="/mockups/inout-poster.png" alt="" style="object-position:62% 40%">':g.icon}</span><span class="n"><b>${g.name}</b><small>${g.done?'✓ '+g.done+' · played today':g.sub}</small></span>${g.isNew?'<span class="new">NEW</span>':''}<span class="ch">${g.done?'':'▶'}</span></a>`).join('')}</div></div>`,
+ C:()=>`<div class="hg C">${head}<div class="shelf">${G.map(g=>`<a class="p" href="#"><span class="art${g.id==='inout'?' door':''}" style="background:${g.id==='inout'?'#0b0a16':g.bg}"><img src="${g.id==='inout'?'/mockups/inout-poster.png':g.art}" alt=""></span>${g.isNew?'<span class="new">NEW</span>':''}${g.done?`<span class="done">✓ ${g.done}</span>`:''}<span class="meta"><b>${g.name}</b><small>${g.sub}</small></span></a>`).join('')}</div></div>`};
+document.querySelectorAll('[data-v]').forEach(el=>el.innerHTML=V[el.dataset.v]());
+</script></body></html>
