@@ -538,11 +538,11 @@ function flipMini(i){const el=$('dealer').children[i],p=DEALER[i];if(!el)return;
  const up=()=>{el.className='mc';el.style.setProperty('--c',tierOf(p).c);el.textContent=p};
  const a=anim(el,[{transform:'rotateY(0)'},{transform:'rotateY(90deg) translateY(-4px)'}],{duration:130,easing:'cubic-bezier(.4,0,.8,.6)'});
  if(!a)return up();a.onfinish=()=>{up();anim(el,[{transform:'rotateY(-90deg) translateY(-4px)'},{transform:'rotateY(12deg) scale(1.12)',offset:.6},{transform:'none'}],{duration:300,easing:EASE})}}
-async function reveal(){if(revealing)return;revealing=true;lock=true;stopClock();S.cur=null;if(!S.done){S.done=true;save()}
+async function reveal(){if(revealing)return;revealing=true;window.SSet&&SSet.reveal();lock=true;stopClock();S.cur=null;if(!S.done){S.done=true;save()}
  const t=total(),bust=t>TARGET;
  if(HARD()&&openN==null&&S.hand.length){openN=0;drawHand(false);drawDealer(false);const tot=$('tot');tot.dataset.v=0;tot.textContent=0;host('point',L('Now… let\'s turn your cards over.','Ahora… demos la vuelta a tus cartas.','Agora… vamos virar suas cartas.'));let run=0;
   for(let i=0;i<S.hand.length;i++){await wait(i?560:700);openN=i+1;drawHand(false);const el=$('hand').children[i],c=S.hand[i];run+=c.p;SFX.flip&&SFX.flip();anim(el,[{transform:'rotateY(90deg) scale(1.05)'},{transform:'none'}],{duration:260,easing:EASE});if(c.p){popPts(c.p);SFX.card(c.p)}countTo(tot,run,300);
-   if(run>TARGET){await wait(500);SFX.bust();flash();shake($('meter'),9);shake($('hand'),6);buzz([60,40,90]);host('laugh',L(`Bust! ${run-TARGET} over…`,`¡Te pasaste! ${run-TARGET} de más…`,`Estourou! ${run-TARGET} a mais…`));await wait(900);break}}
+   if(run>TARGET){await wait(500);SFX.bust();flash();window.SSet&&SSet.bust();shake($('meter'),9);shake($('hand'),6);buzz([60,40,90]);host('laugh',L(`Bust! ${run-TARGET} over…`,`¡Te pasaste! ${run-TARGET} de más…`,`Estourou! ${run-TARGET} a mais…`));await wait(900);break}}
   openN=null;drawHand(false);await wait(500)}
  drawHand(false);drawDealer(false);
  $('panel').innerHTML=`<div class="res"><p style="margin:6px 0;color:var(--sand)">${L('Horacio turns his cards…','Horacio da la vuelta a sus cartas…',"Horacio vira as cartas…")}</p></div>`;panelIn();into($('dealer'),'center');
@@ -600,7 +600,7 @@ const sc=t<=TARGET?t:0;CH&&CH.end($('chal2'),sc,live);board();dayAvg();
  // the verdict is stamped on the table
  anim(v,[{opacity:0,transform:'rotate(-9deg) scale(1.8)'},{opacity:1,transform:'rotate(-1deg) scale(.94)',offset:.55},{transform:'rotate(-2deg) scale(1)'}],{duration:440,easing:EASE});
  for(const id of['vy','vh']){const b=$(id),to=+b.textContent;b.dataset.v=0;b.textContent=0;countTo(b,to,650)}
- setTimeout(()=>{if(res==='full'){SFX.full();buzz([30,40,30,40,80]);confetti(90,v);setTimeout(()=>confetti(50,v),350)}
+ setTimeout(()=>{window.SSet&&live&&SSet.result(res,$('verdict'));if(res==='full'){SFX.full();buzz([30,40,30,40,80]);confetti(90,v);setTimeout(()=>confetti(50,v),350)}
   else if(res==='win'){SFX.win();buzz(40);confetti(45,v)}else if(res==='push')SFX.push();
   else{SFX.lose();shake(v,7)}},240)}
 // ── feedback after the game: 1-10 and an optional note, once per day (event stablehand_feedback, read by the weekly feedback digest) ──
@@ -735,7 +735,7 @@ async function start(){if(ARCH&&ls('uc-inf-sub')!=='1'&&ls('uc-taste-stablehand'
 start();
 })();
 </script>
-<script src="/chat.js" defer></script>
+<script src="/fx/set.js" defer></script><script src="/fx/set-stablehand.js" defer></script><script src="/chat.js" defer></script>
 <script src="/kb.js" data-input="#a" data-top="#panel .qhead" defer></script>
 <script src="/pixicons.js" defer></script>
 <script src="/lecture.js" defer></script><script src="/endarch.js" defer></script><script src="/moregames.js" defer></script><script src="/music.js" defer></script>

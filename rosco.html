@@ -358,8 +358,8 @@ function pzDraw(){const on=!!S.paused,n=PZMAX-(S.pz||0);$('pzov').hidden=!on;$('
  $('in').disabled=on;if(on){$('in').blur();$('pzr').focus()}}
 $('pzb').onclick=()=>{if(S.paused||S.done||(S.pz||0)>=PZMAX)return;S.paused=Date.now();S.pz=(S.pz||0)+1;save();track('rosco_pause',{n:S.pz});pzDraw()};
 $('pzr').onclick=()=>{if(!S.paused)return;S.start+=Date.now()-S.paused;S.paused=0;save();pzDraw();setTimeout(()=>$('in').focus(),30)};
-function play(){show('s-play');render(true);pzDraw();clearInterval(tick);tick=setInterval(()=>{if(S.paused)return;const s=left();$('clock').textContent=fmt(s);$('clock').classList.toggle('low',s<=30);if(s<=30&&s>0&&s!==window._lt){window._lt=s;SFX.tick()}if(s<=30&&!S.warned){S.warned=1;react('nervous',L('30 seconds left!','¡Quedan 30 segundos!',"30 segundos restantes!"))}if(s<=0)finish('time')},250);setTimeout(()=>$('in').focus(),50)}
-function render(first){const q=cur();if(!q)return finish('all');S.seen=S.seen||[];
+function play(){show('s-play');render(true);pzDraw();clearInterval(tick);tick=setInterval(()=>{if(S.paused)return;const s=left();$('clock').textContent=fmt(s);$('clock').classList.toggle('low',s<=30);if(s<=30&&s>0&&s!==window._lt){window._lt=s;SFX.tick()}if(s<=30)window.RSet&&!window._rlow&&(window._rlow=1,RSet.low(1));if(s<=30&&!S.warned){S.warned=1;react('nervous',L('30 seconds left!','¡Quedan 30 segundos!',"30 segundos restantes!"))}if(s<=0)finish('time')},250);setTimeout(()=>$('in').focus(),50)}
+function render(first){const q=cur();if(!q)return finish('all');window.RSet&&RSet.letter(q.letter);S.seen=S.seen||[];
  if(S.seen.includes(q.letter)){S.lap++;S.seen=[];if(!first)setTimeout(()=>react('wink',pick(LINES.lap)),0)}S.seen.push(q.letter);save();drawRing('ring',q.letter);const c=counts();
  $('count').innerHTML=`<b>${c.ok} ✓</b> · <i>${c.no} ✕</i> · `+L(`${S.queue.length} left`,`quedan ${S.queue.length}`,`faltam ${S.queue.length}`);$('clock').textContent=fmt(left());
  const has=q.mode==='contains',ty=q.answer_type==='club'?L('Club','Club',"Clube"):q.answer_type==='country'?L('Country','Selección',"País"):L('Name or surname','Nombre o apellido',"Nome ou sobrenome");$('chip').classList.toggle('has',has);$('chip').textContent=has?L(`Contains ${q.letter} · anywhere in the name`,`Contiene la ${q.letter} · en cualquier parte`,`Contém ${q.letter} · em qualquer parte do nome`):PT?`${ty} com ${q.letter}`:ES?`${ty} por la ${q.letter}`:`${ty} starts with ${q.letter}`;$('chip').classList.toggle('has',has);$('prompt').textContent=clue(q);$('sub').textContent=(PT&&q.prompt_pt?q.subtitle_pt:ES&&q.prompt_es?q.subtitle_es:q.subtitle)||'';showHint(q);
@@ -389,11 +389,11 @@ function answer(){const q=cur(),raw=$('in').value.trim();if(!q)return;if(!raw)re
  // the start of a long surname is enough when only one name on the list starts that way (lewa = Lewandowski)
  if(!good&&!firstOther&&t.length>=4&&!t.includes(' ')){const pre=n=>forms(n.name||n,n.aliases||[]).some(f=>f.split(' ').some(w=>w.length>=t.length+3&&w.startsWith(t)));
   const inA=q.answers.filter(pre),inO=(q.others||[]).filter(pre);if(inA.length===1&&!inO.length&&(!con||t.includes(L0)&&okf(inA[0]).some(f=>f.includes(L0))))good=inA[0]}
- if(good){S.res[q.letter]='ok';S.typed[q.letter]=good.name;S.run=(S.run||0)+1;S.miss=0;react(S.run>=5&&S.run%5===0?'excited':S.run>=3?'laugh':'happy-1',(S.run>=3?L(S.run+' in a row! ','¡'+S.run+' seguidas! ',S.run+' seguidas! '):'')+pick(LINES.ok)+' '+good.name);popLetter(q.letter);(S.run>=3&&S.run%3===0?SFX.streak:SFX.ok)();track('rosco_answer',{letter:q.letter,ok:true})}
+ if(good){S.res[q.letter]='ok';S.typed[q.letter]=good.name;S.run=(S.run||0)+1;S.miss=0;react(S.run>=5&&S.run%5===0?'excited':S.run>=3?'laugh':'happy-1',(S.run>=3?L(S.run+' in a row! ','¡'+S.run+' seguidas! ',S.run+' seguidas! '):'')+pick(LINES.ok)+' '+good.name);popLetter(q.letter);window.RSet&&RSet.ok(q.letter,S.run);(S.run>=3&&S.run%3===0?SFX.streak:SFX.ok)();track('rosco_answer',{letter:q.letter,ok:true})}
  else if(firstOther||(q.others||[]).some(n=>hit(t,forms(n)))||(con&&q.answers.some(a=>hit(t,forms(a.name,a.aliases))))){$('var').textContent=q.mode==='contains'?L(`VAR: right answer, but there's no ${q.letter} in it. Try the full name or another one!`,`VAR: respuesta válida, pero no lleva la ${q.letter}. ¡Prueba el nombre completo u otra!`,`VAR: resposta certa, mas não tem ${q.letter} nela. Tente o nome completo ou outra!`):L(`VAR: right answer, but it doesn't start with ${q.letter}. Try another!`,`VAR: respuesta válida, pero no empieza por la ${q.letter}. ¡Prueba otra!`,`VAR: resposta certa, mas não começa com ${q.letter}. Tente outra!`);host.play.set('think');SFX.var();shake();$('in').select();return}
- else{S.res[q.letter]='no';S.typed[q.letter]=raw;track('rosco_reject',{letter:q.letter,typed:raw.slice(0,60),prompt:q.prompt.slice(0,120),mode:q.mode});S.run=0;S.miss=(S.miss||0)+1;react(S.miss>=3?'facepalm':S.miss===2?'annoyed':'sad',pick(LINES.no(q.answers[0].name)));shake();SFX.no();track('rosco_answer',{letter:q.letter,ok:false})}
+ else{S.res[q.letter]='no';S.typed[q.letter]=raw;track('rosco_reject',{letter:q.letter,typed:raw.slice(0,60),prompt:q.prompt.slice(0,120),mode:q.mode});S.run=0;S.miss=(S.miss||0)+1;react(S.miss>=3?'facepalm':S.miss===2?'annoyed':'sad',pick(LINES.no(q.answers[0].name)));shake();SFX.no();window.RSet&&RSet.no(q.letter);track('rosco_answer',{letter:q.letter,ok:false})}
  S.passed=S.passed.filter(x=>x!==q.letter);$('in').value='';next();$('in').focus()}
-function pass(){const q=cur();if(!q)return;if(!S.passed.includes(q.letter))S.passed.push(q.letter);
+function pass(){const q=cur();if(!q)return;window.RSet&&RSet.pass(q.letter);if(!S.passed.includes(q.letter))S.passed.push(q.letter);
  S.queue.push(S.queue.shift());react('pasapalabra',pick(LINES.pass));SFX.pass();$('in').value='';track('rosco_pass',{letter:q.letter});save();render();$('in').focus()}
 {const b=$('snd'),paint=()=>{b.dataset.on=sndOn()?'1':'0';b.setAttribute('aria-pressed',String(sndOn()))};paint();b.onclick=()=>{try{localStorage.setItem('unicorner-sound',sndOn()?'off':'on')}catch{}paint();if(sndOn())SFX.ok()}}
 // the hint for a letter: first two letters of one answer's surname (the word the letter is about), the rest as blanks
@@ -411,7 +411,7 @@ $('ring').addEventListener('keydown',e=>{const l=e.target.closest('.l.jump');if(
 $('f').onsubmit=e=>{e.preventDefault();answer()};$('enter').onclick=answer;$('pass').onclick=pass;
 
 function finish(why){clearInterval(tick);if(S.done)return;S.done=true;S.left=left();S.why=why;R.letters.forEach(x=>{if(!S.res[x.letter])S.res[x.letter]='miss'});save();
- const c=counts();track('rosco_finish',{score:c.ok,wrong:c.no,total:R.letters.length,left:S.left,why});if(c.ok)SFX.end();end(true);ringSweep()}
+ const c=counts();window.RSet&&RSet.end(c.ok,R.letters.length);track('rosco_finish',{score:c.ok,wrong:c.no,total:R.letters.length,left:S.left,why});if(c.ok)SFX.end();end(true);ringSweep()}
 function ringSweep(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;setTimeout(()=>document.querySelectorAll('#ring2 .l.ok').forEach((e,i)=>e.animate([{transform:'scale(1)'},{transform:'scale(1.3)'},{transform:'scale(1)'}],{duration:300,delay:i*45,easing:'cubic-bezier(.23,1,.32,1)'})),60)}
 // your place on today's Rosco board (signed-in players only; supabase/rosco_board.sql)
 async function myRank(){const el=$('rank2');if(!el||ARCH)return;try{const g=await rpc('rosco_board',{p_day:DAY});
@@ -465,7 +465,7 @@ $('shareimg').onclick=async()=>{const b=$('shareimg');b.disabled=true;track('ros
  b.disabled=false};
 
 load();
-</script><script src="/chat.js" defer></script>
+</script><script src="/fx/set.js" defer></script><script src="/fx/set-rosco.js" defer></script><script src="/chat.js" defer></script>
 <script src="/kb.js" data-input="#in" data-top=".host" data-clock="#clock" defer></script>
 <script src="/pixicons.js" defer></script>
 <script src="/lecture.js" defer></script><script src="/endarch.js" defer></script><script src="/moregames.js" defer></script><script src="/music.js" defer></script>

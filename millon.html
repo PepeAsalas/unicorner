@@ -288,12 +288,12 @@ $('opts').addEventListener('pointerdown',e=>{const b=e.target.closest('button[da
 ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,()=>{clearTimeout(holdT);holdT=null}));
 $('opts').onclick=e=>{const b=e.target.closest('button[data-k]');if(!b||timer===null)return;if(held){held=false;return}const k=+b.dataset.k;
  if(bump(k,b.dataset.d))SFX[{none:'clear',all:'all','1':'add','-1':'sub'}[b.dataset.d]]();render()};
-function ask(){const Q=D.questions[i],n=Q.o.length;bets=Array(n).fill(0);t=SECS;
+function ask(){window.MSet&&MSet.ask();const Q=D.questions[i],n=Q.o.length;bets=Array(n).fill(0);t=SECS;
  $('steps').innerHTML=D.questions.map((_,j)=>`<i class="${j<i?'done':j===i?'on':''}"></i>`).join('');
  const note=PT?(Q.n_pt||Q.n||''):ES?(Q.n_es||''):(Q.n||'');$('q').innerHTML=`<small>${L('Question','Pregunta',"Pergunta")} ${i+1}/${D.questions.length} · ${n} ${L('answers','respuestas',"respostas")}</small>${PT&&Q.q_pt?Q.q_pt:ES&&Q.q_es?Q.q_es:Q.q}${note?`<span class="qn">ⓘ ${note}</span>`:''}`;
  $('lock').hidden=false;$('next').hidden=true;$('clock').textContent=t;$('clock').classList.remove('low');
  say(i===D.questions.length-1?L('Last question. Everything on one answer. No pressure!','Última pregunta. Todo a una respuesta. ¡Sin presión!',"Última pergunta. Tudo numa resposta só. Sem pressão!"):n===4?L('Four answers. Leave at least one empty.','Cuatro respuestas. Deja al menos una vacía.',"Quatro respostas. Deixe pelo menos uma vazia."):L('Three answers now. Leave one empty.','Ahora tres respuestas. Deja una vacía.',"Três respostas agora. Deixe uma vazia."),'talk-1');
- render();clearInterval(timer);timer=setInterval(()=>{t--;$('clock').textContent=t;$('watch').style.backgroundPosition=`${-32*((SECS-t)%4)}px 0`;$('clock').classList.toggle('low',t<=10);if(t<=10&&t>0)SFX.tick();if(t<=0)lock()},1000)}
+ render();clearInterval(timer);timer=setInterval(()=>{t--;$('clock').textContent=t;$('watch').style.backgroundPosition=`${-32*((SECS-t)%4)}px 0`;$('clock').classList.toggle('low',t<=10);if(t===10)window.MSet&&MSet.low(1);if(t<=10&&t>0)SFX.tick();if(t<=0)lock()},1000)}
 function lock(){clearInterval(timer);timer=null;let pre='';
  // time ran out with money still unplaced: it goes on the answer holding the most (a random one of them on a tie)
  const rest=bank-bets.reduce((a,b)=>a+b,0);if(rest>0){const top=Math.max(...bets),c=bets.map((v,k)=>v===top?k:-1).filter(k=>k>=0),k=c[Math.floor(Math.random()*c.length)];bets[k]+=rest;render();
@@ -303,15 +303,15 @@ function lock(){clearInterval(timer);timer=null;let pre='';
  $('opts').querySelectorAll('button').forEach(b=>b.disabled=true);$('lock').hidden=true;
  // suspense: empty doors open at once, then the wrong doors with money one by one (least first), with a pause before the last one. A tap skips it.
  const all=bets.slice(),wrong=all.map((v,k)=>k).filter(k=>k!==Q.a&&all[k]).sort((x,y)=>all[x]-all[y]),ts=[];let t=0,fin=false;
- all.forEach((v,k)=>{if(k!==Q.a&&!v)$('o'+k).classList.add('x')});
- const openDoor=k=>{const o=$('o'+k);if(o.classList.contains('lose'))return;o.classList.add('lose');SFX.door();drop(o)};
+ all.forEach((v,k)=>{if(k!==Q.a&&!v){$('o'+k).classList.add('x');window.MSet&&MSet.empty(k)}});
+ const openDoor=k=>{const o=$('o'+k);if(o.classList.contains('lose'))return;o.classList.add('lose');SFX.door();drop(o);window.MSet&&MSet.door(k,o.querySelector('.door')||o)};
  if(pre)say(pre,'nervous');
  if(wrong.length){t=pre?900:350;say(pre+L('Opening the doors…','Abriendo las trampillas…',"Abrindo os alçapões…"),'nervous');
   wrong.forEach((k,j)=>{if(j===wrong.length-1&&kept){const kk=k;ts.push(setTimeout(()=>say(L(`Two left. ${fmt(kept)} or ${fmt(all[kk])}…`,`Quedan dos. ¿${fmt(kept)} o ${fmt(all[kk])}…?`,`Faltam duas. ${fmt(kept)} ou ${fmt(all[kk])}…`),'nervous'),t));t+=1000}
    ts.push(setTimeout(()=>openDoor(k),t));t+=520})}
  else t=pre?900:600;
  const finish=()=>{if(fin)return;fin=true;ts.forEach(clearTimeout);document.removeEventListener('pointerdown',skip,true);wrong.forEach(openDoor);
- $('o'+Q.a).classList.add('win');$('left').textContent=fmt(bank);
+ $('o'+Q.a).classList.add('win');$('left').textContent=fmt(bank);window.MSet&&MSet.right(Q.a,$('o'+Q.a).querySelector('.door')||$('o'+Q.a),!lost&&kept,kept);
  const opts=PT&&Q.o_pt?Q.o_pt:ES&&Q.o_es?Q.o_es:Q.o,wy=PT?(Q.why_pt||Q.why):ES?Q.why_es:Q.why;$('q').insertAdjacentHTML('beforeend',`<span class="why">${L('Answer','Respuesta',"Resposta")}: <b>${opts[Q.a]}</b>${wy?' · '+wy:''}</span>`);
  if(!wrong.length)SFX.door();setTimeout(()=>(kept===bank&&lost===0&&kept?SFX.jackpot:kept?SFX.keep:SFX.bust)(),wrong.length?60:420);if(!lost&&kept)shower(18);
  say(pre+(!kept?L('Ay, ay, ay... it all falls through the trapdoor.','Ay, ay, ay... todo se va por la trampilla.',"Ai, ai, ai... tudo cai pelo alçapão."):lost?L(`Right answer! But ${fmt(lost)} drops away.`,`¡Correcta! Pero ${fmt(lost)} se van por la trampilla.`,`Resposta certa! Mas ${fmt(lost)} vão embora.`):L('All of it on the right one. Bravo!','Todo en la correcta. ¡Bravo!',"Tudo na certa. Bravo!")),!kept?'facepalm':lost?'nervous':'celebrate');
@@ -323,7 +323,7 @@ function note(x,y,dist,dur){if(matchMedia('(prefers-reduced-motion:reduce)').mat
  n.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${sway}px,${dist}px) rotate(${sway*2}deg)`,opacity:0}],{duration:dur,easing:'cubic-bezier(.55,0,1,.45)',fill:'forwards'}).onfinish=()=>n.remove()}
 function drop(el){const r=el.querySelector('.door').getBoundingClientRect();for(let j=0;j<4;j++)setTimeout(()=>note(r.left+12+Math.random()*16,r.top+8,90,600),120+j*70)}
 function shower(n){for(let j=0;j<n;j++)setTimeout(()=>note(Math.random()*(innerWidth-40),-40,innerHeight*.9,1100+Math.random()*500),j*45)}
-function end(restored){show('end');$('rklink').href=(PT?'/pt/':ES?'/es/':'/')+'#ranking-millon';$('rklink').parentNode.hidden=!!ARCH;if(ARCH){if(!$('again')){$('archback').insertAdjacentHTML('beforebegin',`<button type="button" class="btn" id="again">${L('↻ Play again','↻ Jugar otra vez','↻ Jogar de novo')}</button>`);$('again').onclick=()=>{try{localStorage.setItem(KEY+'-prev',localStorage.getItem(KEY));localStorage.removeItem(KEY)}catch{}location.reload()}}$('archback').hidden=false;$('archback').href=(PT?'/pt/':ES?'/es/':'/')+'?inf=open';$('final').textContent=fmt(bank);$('grid').textContent=hist.join('');dayAvg();if(!restored)track('millon_finish',{score:bank,steps:hist.length});return say(bank?L(`You walk away with ${fmt(bank)}. Try another day from the archive!`,`Te llevas ${fmt(bank)}. ¡Prueba otro día del archivo!`,`Você sai com ${fmt(bank)}. Tente outro dia do arquivo!`):L('Nothing left. Try another day from the archive!','Te quedas a cero. ¡Prueba otro día del archivo!',"Não sobrou nada. Tente outro dia do arquivo!"),bank?'happy-talk':'sad-talk')}
+function end(restored){show('end');window.MSet&&MSet.end(bank);$('rklink').href=(PT?'/pt/':ES?'/es/':'/')+'#ranking-millon';$('rklink').parentNode.hidden=!!ARCH;if(ARCH){if(!$('again')){$('archback').insertAdjacentHTML('beforebegin',`<button type="button" class="btn" id="again">${L('↻ Play again','↻ Jugar otra vez','↻ Jogar de novo')}</button>`);$('again').onclick=()=>{try{localStorage.setItem(KEY+'-prev',localStorage.getItem(KEY));localStorage.removeItem(KEY)}catch{}location.reload()}}$('archback').hidden=false;$('archback').href=(PT?'/pt/':ES?'/es/':'/')+'?inf=open';$('final').textContent=fmt(bank);$('grid').textContent=hist.join('');dayAvg();if(!restored)track('millon_finish',{score:bank,steps:hist.length});return say(bank?L(`You walk away with ${fmt(bank)}. Try another day from the archive!`,`Te llevas ${fmt(bank)}. ¡Prueba otro día del archivo!`,`Você sai com ${fmt(bank)}. Tente outro dia do arquivo!`):L('Nothing left. Try another day from the archive!','Te quedas a cero. ¡Prueba otro día del archivo!',"Não sobrou nada. Tente outro dia do arquivo!"),bank?'happy-talk':'sad-talk')}
  CH&&CH.end($('chal2'),bank,!restored);feedback();if(!restored)rpc('millon_save',{p_day:DAY,p_score:bank,p_hist:hist.join('')}).catch(()=>{}).finally(()=>board());else board();dayAvg();$('final').textContent=fmt(bank);$('grid').textContent=hist.join('');if(!restored)track('millon_finish',{score:bank,steps:hist.length});
  say(bank?L(`You walk away with ${fmt(bank)}. Same game tomorrow, new questions!`,`Te llevas ${fmt(bank)}. ¡Mañana, preguntas nuevas!`,`Você sai com ${fmt(bank)}. Mesmo jogo amanhã, perguntas novas!`):L('Nothing left today. Come back tomorrow!','Hoy te quedas a cero. ¡Vuelve mañana!',"Não sobrou nada hoje. Volte amanhã!"),bank?'happy-talk':'sad-talk')}
 $('lock').onclick=()=>{if(timer===null)return;clearInterval(timer);const b=$('lock');b.classList.add('press');SFX.press();setTimeout(()=>{b.classList.remove('press');lock()},450)};$('next').onclick=()=>{i++;ask()};
@@ -374,7 +374,7 @@ $('copy').onclick=()=>{navigator.clipboard.writeText(resultText()).then(()=>{$('
  CH&&CH.intro($('chal0'));
  dayAvg();
  say(ARCH?L(`From the archive: the game of ${new Date(DAY+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',timeZone:'UTC'})}. Here is a million. Let's see how much of it you keep.`,`Del archivo: el juego del ${new Date(DAY+'T12:00:00Z').toLocaleDateString('es-ES',{day:'numeric',month:'long',timeZone:'UTC'})}. Aquí tienes un millón. A ver cuánto te llevas.`,`Do arquivo: o jogo de ${new Date(DAY+'T12:00:00Z').toLocaleDateString('pt-BR',{day:'numeric',month:'long',timeZone:'UTC'})}. Aqui está um milhão. Vamos ver com quanto você fica.`):L('Welcome! Here is a million. Let\'s see how much of it you keep.','¡Bienvenido! Aquí tienes un millón. A ver cuánto te llevas.',"Bem-vindo! Aqui está um milhão. Vamos ver com quanto você fica."),'happy-talk');show('intro')})();
-</script><script src="/chat.js" defer></script>
+</script><script src="/fx/set.js" defer></script><script src="/fx/set-millon.js" defer></script><script src="/chat.js" defer></script>
 <script src="/pixicons.js" defer></script>
 <script src="/lecture.js" defer></script><script src="/endarch.js" defer></script><script src="/moregames.js" defer></script><script src="/music.js" defer></script>
 </body></html>
