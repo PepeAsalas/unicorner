@@ -27,8 +27,8 @@
   if (REWARD) window.adsbygoogle.push({ preloadAdBreaks: 'on', sound: 'on' });   // adConfig
 
   const css = document.createElement('style');
-  css.textContent = `.uc-ad{box-sizing:border-box;width:100%;max-width:336px;margin:14px auto 6px;padding:6px;background:#fbf6e8;border:3px solid #1d1a2b;box-shadow:4px 4px 0 rgba(0,0,0,.35)}
-.uc-ad>span{display:block;font:400 12px/1 VT323,monospace;letter-spacing:1px;text-transform:uppercase;color:#5b5070;margin:0 0 4px}.uc-rail{position:fixed;top:110px;z-index:3;width:172px;box-sizing:border-box;padding:6px;background:#fbf6e8;border:3px solid #1d1a2b;box-shadow:4px 4px 0 rgba(0,0,0,.35)}.uc-rail-l{right:calc(50% + 560px)}.uc-rail-r{left:calc(50% + 560px)}
+  css.textContent = `.uc-ad{box-sizing:border-box;overflow:hidden;width:100%;max-width:336px;margin:14px auto 6px;padding:6px;background:#fbf6e8;border:3px solid #1d1a2b;box-shadow:4px 4px 0 rgba(0,0,0,.35)}
+.uc-ad ins{max-width:100%}.uc-ad>span{display:block;font:400 12px/1 VT323,monospace;letter-spacing:1px;text-transform:uppercase;color:#5b5070;margin:0 0 4px}.uc-rail{position:fixed;top:110px;z-index:3;width:172px;box-sizing:border-box;padding:6px;background:#fbf6e8;border:3px solid #1d1a2b;box-shadow:4px 4px 0 rgba(0,0,0,.35)}.uc-rail-l{right:calc(50% + 560px)}.uc-rail-r{left:calc(50% + 560px)}
 .uc-rail>span{display:block;font:400 12px/1 VT323,monospace;letter-spacing:1px;text-transform:uppercase;color:#5b5070;margin:0 0 4px}.uc-rail:not(:has(ins[data-ad-status=filled])){visibility:hidden}body.playing .uc-rail{display:none}
 .uc-ad:not(:has(ins[data-ad-status=filled])){height:0;padding:0;margin:0;border:0;box-shadow:none;overflow:hidden}   /* nothing until Google fills it (no empty frames with an ad blocker) */
 body.playing .uc-ad,body.playing .ad-side{display:none!important}
@@ -45,7 +45,7 @@ body.playing .uc-ad,body.playing .ad-side{display:none!important}
     // a box in a hidden screen (the end screen is in the page from the start) waits until it is shown: Google can't fill a box with no width
     if (!parent.offsetWidth) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting && e.target.offsetWidth)) { io.disconnect(); box(parent, slot, id, before) } }); io.observe(parent); return null }
     const w = document.createElement('div'); w.className = 'uc-ad'; if (id) w.id = id;
-    w.innerHTML = `<span>${L('Advertisement', 'Publicidad', 'Publicidade')}</span><ins class="adsbygoogle" style="display:block" data-ad-client="${PUB}" data-ad-slot="${slot}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;
+    w.innerHTML = `<span>${L('Advertisement', 'Publicidad', 'Publicidade')}</span><ins class="adsbygoogle" style="display:block" data-ad-client="${PUB}" data-ad-slot="${slot}" data-ad-format="auto" data-full-width-responsive="false"></ins>`;
     before ? parent.insertBefore(w, before) : parent.appendChild(w);
     try { window.adsbygoogle.push({}) } catch {}
     return w
