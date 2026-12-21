@@ -56,9 +56,9 @@ LANG = {'en': 'en', 'es': 'es', 'pt': 'pt-BR'}
 T = {  # interface text
     'en': dict(show='Show the {n} answers', play="Play today's football quiz ▶", play2='Play ▶', bar='Think you know ball? Five new questions every day.',
                tag='free daily football quiz ▶ play now', more='More football quizzes', back='Back to Unicorner',
-               hub_title='Football Quiz: Free Daily Questions With Answers | Unicorner',
-               hub_desc='A new football quiz every day, free and no sign-up: name any player, club or country that fits, and rarer answers score more. Plus quizzes with answers.',
-               hub_h1='Football Quiz', hub_lead='A free football quiz that changes every day. Five questions, 30 seconds each, and you can name <b>any</b> right answer: the rarer it is, the more it scores. No sign-up, no app needed.',
+               hub_title='Football Quiz Questions and Answers, by Topic | Unicorner',
+               hub_desc='Football quiz questions with every answer: Premier League, Champions League, World Cup and La Liga rounds. Free, plus a new daily football quiz to play.',
+               hub_h1='Football Quiz Questions and Answers', hub_lead='Football quiz questions with every valid answer, taken from real Unicorner games and sorted by topic. Rather play? <a href="/">Today\'s daily football quiz</a> has five new questions, 30 seconds each, and you can name <b>any</b> right answer: the rarer it is, the more it scores.',
                games='Today\'s football quizzes', samples='Try five questions', topics='Football quizzes by topic', faq='Questions',
                topic_title='{t}: {n} Questions With Answers | Unicorner',
                topic_desc='{n} {t} questions with every valid answer, from real Unicorner games. Play it with friends, then try today\'s free daily football quiz.',

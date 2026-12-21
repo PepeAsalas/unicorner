@@ -36,6 +36,7 @@ def main():
     zoom()
     preload_fonts()
     ios_script()
+    landing_script()
     content_ads()
 
 
@@ -118,6 +119,26 @@ def ios_script():
     if n:
         print(f'ios-app.js added to {n} page(s)')
 
+
+
+# where visits from other sites (Google above all) land, so supabase/seo_landing.sql can tell which pages bring players
+LANDING = '<script src="/landing.js" defer></script>'
+
+
+def landing_script():
+    n = 0
+    for path in glob.glob(os.path.join(ROOT, '**', '*.html'), recursive=True):
+        rel = os.path.relpath(path, ROOT)
+        if rel.startswith(SKIP) or os.path.basename(path).startswith('google'):
+            continue
+        s = open(path, encoding='utf-8').read()
+        if 'src="/landing.js"' in s or 'src="/ios-app.js" defer></script>' not in s:
+            continue
+        s = s.replace(IOS, IOS + LANDING, 1)
+        open(path, 'w', encoding='utf-8').write(s)
+        n += 1
+    if n:
+        print(f'landing.js added to {n} page(s)')
 
 
 # the content pages (people read them, they don't play on them) get ads: ads.js + ads-content.js (never for members)

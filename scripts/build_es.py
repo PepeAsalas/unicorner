@@ -38,7 +38,7 @@ FAQ = [
 # Visible about/FAQ text, so the Spanish words are in the page itself and not only added by the script
 TEXT = {
     'id="seo-info-h2">A free daily football trivia game</h2>': 'id="seo-info-h2">Un juego diario de trivia de fútbol, gratis</h2>',
-    '<p>Unicorner is a free online football trivia game for fans who know more than the obvious answers. Every day, you get five football questions and 30 seconds to name one valid player, club, country, manager or stadium. Popular answers score fewer points, while rare answers can earn a Screamer. Play the new daily football quiz, test your ball knowledge and challenge your friends to beat your score. No download or sign-up required. Also known as soccer trivia, Unicorner is playable worldwide in English and Spanish, and you can challenge a friend to a 1v1 duel.</p>':
+    '<p>Unicorner is a free online football trivia game for fans who know more than the obvious answers. Every day, you get five football questions and 30 seconds to name one valid player, club, country, manager or stadium. Popular answers score fewer points, while rare answers can earn a Screamer. Play the new daily football quiz, test your ball knowledge and challenge your friends to beat your score. No download or sign-up required. Also known as soccer trivia, Unicorner is playable worldwide in English, Spanish and Portuguese, and you can challenge a friend to a 1v1 duel.</p>':
         '<p>Unicorner es un juego gratis de trivia de fútbol para quien sabe más que las respuestas obvias. Cada día tienes cinco preguntas de fútbol y 30 segundos para nombrar un jugador, club, país, entrenador o estadio válido. Las respuestas populares dan menos puntos y las raras pueden ser un Qué chicharro. Juega el partido de hoy, pon a prueba tu cultura futbolera y reta a tus amigos a superarte. Sin descargas ni registro. También conocido como soccer trivia, Unicorner se juega en todo el mundo, en español y en inglés.</p>',
     '<summary>Is Unicorner free?</summary><p>Yes. The daily football quiz is completely free to play.</p>': f'<summary>{FAQ[0][0]}</summary><p>{FAQ[0][1]}</p>',
     '<summary>When is there a new game?</summary><p>Five new football trivia questions are released every day.</p>': f'<summary>{FAQ[1][0]}</summary><p>{FAQ[1][1]}</p>',
@@ -150,10 +150,10 @@ SEO = {
                'Stable Hand')},
     'rosco': {
         'en': ('Football Rosco – Daily A–Z Football Quiz | Unicorner',
-               'One football clue for every letter of the alphabet, against the clock: players, clubs and managers from A to Z. Free, new every day, in English and Spanish.',
+               'One football clue for every letter of the alphabet, against the clock: players, clubs and managers from A to Z. Free and new every day.',
                'Football Rosco'),
-        'es': ('Rosco de fútbol – El rosco diario de preguntas | Unicorner',
-               'Una pista de fútbol por cada letra del abecedario, contra el reloj: jugadores, clubes y entrenadores de la A a la Z. Gratis y nuevo cada día.',
+        'es': ('Rosco de fútbol: el rosco futbolero diario | Unicorner',
+               'Un rosco de fútbol nuevo cada día: una pista por cada letra, de la A a la Z, con jugadores, clubes y entrenadores. Contra el reloj y gratis.',
                'Rosco de fútbol'),
         'pt': ('Rosco de futebol – O quiz diário de A a Z | Unicorner',
                'Uma pista de futebol para cada letra do alfabeto, contra o relógio: jogadores, clubes e técnicos de A a Z. Grátis e novo todo dia.',
