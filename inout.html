@@ -186,6 +186,7 @@ html,body{height:100%}body{background:#0b0a16;overflow:hidden}
 #result .uc-ch-go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);background:var(--gold);color:var(--ink);font:400 22px/1.1 var(--f-display);padding:10px 12px;cursor:pointer}#result .uc-ch-go:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 #result .uc-cols{display:flex!important;flex-direction:column;gap:12px}#result .uc-ch-name label,#result .uc-ch small{color:var(--ink)}#result .ek-links:empty{display:none}
 /* the end screen: a dark panel like the game's own, the rule on a club sign, the street dimmed behind */
+body.e2-on .hdr{z-index:7}   /* the logo and the X stay bright over the dimmed street */
 body.e2-on::after{content:'';position:fixed;inset:0;z-index:5;background:rgba(11,10,22,.45);pointer-events:none;animation:e2dim .5s ease both}@keyframes e2dim{from{opacity:0}}
 #result.e2 .win{background:rgba(11,10,22,.93);border:3px solid #050409;box-shadow:6px 6px 0 rgba(0,0,0,.45);color:var(--chalk);padding:18px 18px 14px;gap:12px}
 .e2-sign{display:grid;justify-items:center;gap:7px;background:#16122a;border:3px solid var(--gold);box-shadow:0 0 0 3px #000,0 0 22px rgba(242,194,48,.25);padding:10px 20px 13px;max-width:100%}
