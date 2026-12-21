@@ -13,9 +13,9 @@ Times are UTC. "Live" means checked on unicornergame.lol after the deploy, not j
 - Wordle-like page: "Four more daily games" section and a visible FAQ.
 - robots.txt: /auth/ blocked (database sign-in addresses).
 
-## 2026-12-21: batch 2 (home page, Rosco, /football-quiz/ retarget, landing tracking)
+## 2026-12-21, 17:34 UTC: batch 2 (home page, Rosco, /football-quiz/ retarget, landing tracking)
 
-Deploy time: see the entry below this list once verified.
+Pushed 17:31:40 UTC, checked live on the site at 17:33:55 UTC.
 
 - Home page (/, /es/, /pt/): one H1, in the page's own HTML, with a small gold line above the big question:
   "Free daily football quiz" / "Quiz de fútbol diario y gratis" / "Quiz de futebol diário e grátis".
