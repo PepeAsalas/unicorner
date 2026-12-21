@@ -1,9 +1,9 @@
 /* Millions: the studio stadium comes alive (fx/set.js). Positions are in the paintings' own pixels:
    millon/art/studio-landscape.png (1920x1080) and studio-portrait.png (1080x1920).
    The four podium spotlights are the four answers (ids p0..p3): the game turns them off as doors open and gold on the
-   right answer. While this is a mock-up it only runs with ?set=1 in the address (remembered; ?set=0 turns it off). */
+   right answer. ?set=0 in the address turns it off in this browser. */
 (() => {
-  try { const q = new URLSearchParams(location.search).get('set'); if (q === '1') localStorage.setItem('uc-set', '1'); if (q === '0') localStorage.removeItem('uc-set'); if (localStorage.getItem('uc-set') !== '1') return } catch { return }
+  try { const q = new URLSearchParams(location.search).get('set'); if (q === '0') localStorage.setItem('uc-set', '0'); if (q === '1') localStorage.removeItem('uc-set'); if (localStorage.getItem('uc-set') === '0') return } catch { }   // on for everyone; ?set=0 turns it off in this browser (?set=1 back on)
   if (!window.UCSet) return;
   const W = '#fff1c4', COOL = '#dfe9ff';
   const lampsL = [[297, 65], [305, 33], [325, 71], [333, 39], [361, 46], [387, 51], [415, 58], [290, 97], [319, 102], [346, 108], [353, 76], [373, 113], [381, 82], [400, 119], [407, 88]];

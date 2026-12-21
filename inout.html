@@ -185,7 +185,7 @@ html,body{height:100%}body{background:#0b0a16;overflow:hidden}
 #chal0 .uc-ch-banner{font-size:14px;padding:8px 10px}
 #result .uc-ch-go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);background:var(--gold);color:var(--ink);font:400 22px/1.1 var(--f-display);padding:10px 12px;cursor:pointer}#result .uc-ch-go:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 #result .uc-cols{display:flex!important;flex-direction:column;gap:12px}#result .uc-ch-name label,#result .uc-ch small{color:var(--ink)}#result .ek-links:empty{display:none}
-/* end screen v2 (mock-up, ?end=2): a dark panel like the game's own, the rule on a club sign, the street dimmed behind */
+/* the end screen: a dark panel like the game's own, the rule on a club sign, the street dimmed behind */
 body.e2-on::after{content:'';position:fixed;inset:0;z-index:5;background:rgba(11,10,22,.45);pointer-events:none;animation:e2dim .5s ease both}@keyframes e2dim{from{opacity:0}}
 #result.e2 .win{background:rgba(11,10,22,.93);border:3px solid #050409;box-shadow:6px 6px 0 rgba(0,0,0,.45);color:var(--chalk);padding:18px 18px 14px;gap:12px}
 .e2-sign{display:grid;justify-items:center;gap:7px;background:#16122a;border:3px solid var(--gold);box-shadow:0 0 0 3px #000,0 0 22px rgba(242,194,48,.25);padding:10px 20px 13px;max-width:100%}
@@ -285,7 +285,7 @@ document.body.dataset.chatTop='9%';   // chat.js: on phones the CHAT tab sits up
 const LANG=location.pathname.startsWith('/es/')?'es':location.pathname.startsWith('/pt/')?'pt':'en',ES=LANG==='es',PT=LANG==='pt';
 const L=(en,es,pt)=>PT?pt:ES?es:en,$=id=>document.getElementById(id),{norm,understand,byId}=InOut;
 const TODAY=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Amsterdam'}),FIRST='2026-12-16';   // the Archive starts five days before launch (21 Dec), so it has five nights on day one
-const QS=new URLSearchParams(location.search),E2=QS.get('end')==='2',TEST=QS.get('test')==='1'&&/^\d{4}-\d{2}-\d{2}$/.test(QS.get('day')||'');
+const QS=new URLSearchParams(location.search),E2=true,TEST=QS.get('test')==='1'&&/^\d{4}-\d{2}-\d{2}$/.test(QS.get('day')||'');
 // ?day= replays a past day (archive); ?day=…&test=1 opens any built day, future ones too, for testing (no leaderboard)
 const ARCH=(d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'')&&(TEST||d>=FIRST&&d<TODAY)?d:null)(QS.get('day')),DAY=ARCH||TODAY,KEY='uc-inout-'+(TEST?'test-':'')+DAY;
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{return null}};
@@ -488,13 +488,6 @@ function end(fresh){$('game').hidden=true;const r=rule(),sc=S.score;
     <div class="ek"><p class="ek-h">${L('Share your result','Comparte tu resultado','Compartilhe seu resultado')}</p><div class="ek-tiles"><button class="ek-t ek-img" id="shareimg" type="button">${L('Share image','Compartir imagen','Compartilhar imagem')}</button><button class="ek-t ek-dl" id="dlimg" type="button">${L('Save image','Guardar imagen','Salvar imagem')}</button><button class="ek-t ek-cp" id="share" type="button">${L('Copy text','Copiar texto','Copiar texto')}</button></div></div><div class="ek-links"></div>
     ${ARCH?`<div class="row2"><button class="btn" id="again" type="button">${L('↻ Play again','↻ Jugar otra vez','↻ Jogar de novo')}</button></div>`:''}<div class="uc-arch" data-g="inout" data-first="${FIRST}"></div><div class="uc-more" data-g="inout"></div><div class="fb" id="fb" hidden></div><button class="hbtn" type="button">${L('How to play','Cómo se juega','Como jogar')}</button></section>`;
    $('result').querySelectorAll('.e2-ex i').forEach((e,k)=>e.textContent=exs[k])}
-  else $('result').innerHTML=`<section class="card win enter"><span class="muted">${S.gaveUp?L('The rule was','La regla era','A regra era'):L("Today's rule",'La regla de hoy','A regra de hoje')}</span>
-    <div class="rulebox"><span class="rule"></span><span class="ex"></span></div>
-    ${S.gaveUp?'':`<span class="big">${sc}</span><span class="muted">${(n=>L(`${n} ${n===1?'player':'players'} + ${S.wrong.length} failed door ${S.wrong.length===1?'check':'checks'} × 3. Lower is better.`,`${n} ${n===1?'jugador':'jugadores'} + ${S.wrong.length} ${S.wrong.length===1?'fallo':'fallos'} × 3. Cuanto menos, mejor.`,`${n} ${n===1?'jogador':'jogadores'} + ${S.wrong.length} ${S.wrong.length===1?'erro':'erros'} × 3. Quanto menos, melhor.`))(S.tried.length)}</span>`}
-    <div class="trail">${trail}</div>${ARCH?'':'<div class="board" id="board"></div>'}
-    <div id="chal2"></div>
-    <div class="ek"><p class="ek-h">${L('Share your result','Comparte tu resultado','Compartilhe seu resultado')}</p><div class="ek-tiles"><button class="ek-t ek-img" id="shareimg" type="button">${L('Share image','Compartir imagen','Compartilhar imagem')}</button><button class="ek-t ek-dl" id="dlimg" type="button">${L('Save image','Guardar imagen','Salvar imagem')}</button><button class="ek-t ek-cp" id="share" type="button">${L('Copy text','Copiar texto','Copiar texto')}</button></div></div><div class="ek-links"></div>
-    <div class="row2">${ARCH?`<button class="btn" id="again" type="button">${L('↻ Play again','↻ Jugar otra vez','↻ Jogar de novo')}</button>`:''}<a class="btn quiet" href="${ES?'/es/':PT?'/pt/':'/'}">${L('More games','Más juegos','Mais jogos')}</a></div><div class="uc-arch" data-g="inout" data-first="${FIRST}"></div><div class="uc-more" data-g="inout"></div><div class="fb" id="fb" hidden></div><button class="hbtn" type="button">${L('How to play','Cómo se juega','Como jogar')}</button></section>`;
   $('panel').classList.add('away');$('result').querySelector('.hbtn').onclick=bkOpen;if(fresh)track('inout_finish',{score:S.score,tried:S.tried.length,doors:S.wrong.length,gave_up:!!S.gaveUp,rule:D.rule});feedback();
   $('result').querySelector('.rule').textContent=label(r);if(!E2)$('result').querySelector('.ex').textContent=L('For example: ','Por ejemplo: ','Por exemplo: ')+ex;
   $('share').onclick=()=>{track('inout_copy_text',{score:sc});navigator.clipboard.writeText(resultText()).then(()=>{const b=$('share');b.textContent=L('Copied!','¡Copiado!','Copiado!');setTimeout(()=>b.textContent=L('Copy text','Copiar texto','Copiar texto'),1600)}).catch(()=>{})};

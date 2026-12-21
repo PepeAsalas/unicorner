@@ -1,8 +1,8 @@
 /* Rosco: the TV studio comes alive (fx/set.js). Positions are in the paintings' own pixels: bg/rosco-wide.webp
    (1920x1080) and bg/rosco-tall.webp (1080x1920). The monitors show the letter in play; the side spots sweep the
-   stage; the ring round the stage chases; the wall clock ticks. While this is a mock-up it only runs with ?set=1. */
+   stage; the ring round the stage chases; the wall clock ticks. ?set=0 in the address turns it off in this browser. */
 (() => {
-  try { const q = new URLSearchParams(location.search).get('set'); if (q === '1') localStorage.setItem('uc-set', '1'); if (q === '0') localStorage.removeItem('uc-set'); if (localStorage.getItem('uc-set') !== '1') return } catch { return }
+  try { const q = new URLSearchParams(location.search).get('set'); if (q === '0') localStorage.setItem('uc-set', '0'); if (q === '1') localStorage.removeItem('uc-set'); if (localStorage.getItem('uc-set') === '0') return } catch { }   // on for everyone; ?set=0 turns it off in this browser (?set=1 back on)
   if (!window.UCSet) return;
   const WARM = '#ffe2a0', CYAN = '#8fd8ff';
   const wide = [

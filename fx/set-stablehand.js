@@ -1,9 +1,9 @@
 /* Stable Hand: the card table comes alive (fx/set.js). Positions are in the paintings' own pixels:
    blackjack/art/table-wide.webp (1920x1080) and table-tall.webp (1080x1920), drawn from the top (center top / cover).
    A warm lamp over the felt sways a little, casino bulbs chase round the gold rim, the chip stacks glint.
-   While this is a mock-up it only runs with ?set=1 in the address. */
+   ?set=0 in the address turns it off in this browser. */
 (() => {
-  try { const q = new URLSearchParams(location.search).get('set'); if (q === '1') localStorage.setItem('uc-set', '1'); if (q === '0') localStorage.removeItem('uc-set'); if (localStorage.getItem('uc-set') !== '1') return } catch { return }
+  try { const q = new URLSearchParams(location.search).get('set'); if (q === '0') localStorage.setItem('uc-set', '0'); if (q === '1') localStorage.removeItem('uc-set'); if (localStorage.getItem('uc-set') === '0') return } catch { }   // on for everyone; ?set=0 turns it off in this browser (?set=1 back on)
   if (!window.UCSet) return;
   const LAMP = '#ffd89a', BULB = '#fff0b8';
   const rim = (x0, y0, x1, y1, nx, ny) => { const p = []; for (let i = 0; i < nx; i++) p.push([x0 + (x1 - x0) * (i + .5) / nx, y0]); for (let i = 0; i < ny; i++) p.push([x1, y0 + (y1 - y0) * (i + .5) / ny]);
