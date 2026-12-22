@@ -167,7 +167,7 @@ form[inert]{opacity:.6}
 .bkc.ok::after,.bkc.no::after{position:absolute;right:-8px;top:-9px;width:22px;height:22px;display:grid;place-items:center;border:2px solid #000;font:400 15px/1 var(--disp);color:#fff}
 .bkc.ok::after{content:"✓";background:var(--grass)}.bkc.no::after{content:"✕";background:var(--clay)}
 .bk-ladder{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;width:100%;margin:2px 0 8px}
-.bk-ladder div{border:2px solid #000;background:var(--c);font:400 13px/1 var(--disp);padding:5px 2px 3px}.bk-ladder div b{display:block;font-size:22px;color:var(--ink)}
+.bk-ladder div{border:2px solid #000;background:var(--c);color:#1d1a2b;font:400 13px/1 var(--disp);padding:5px 2px 3px}.bk-ladder div b{display:block;font-size:22px;color:#1d1a2b}
 .bk-stamp{display:inline-block;font:400 22px/1 var(--disp);background:var(--gold);border:3px solid #000;box-shadow:3px 3px 0 #000;padding:6px 10px 3px;transform:rotate(-3deg);margin:4px 0 8px}
 .bk-stamp.red{background:var(--clay);color:#fff}
 .bk-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px 12px}
@@ -216,7 +216,7 @@ h1{font-size:52px}.sub{margin-bottom:8px}
 }
 @media (max-width:360px){.card,.slot{width:58px}.hand{gap:5px}}
 .about{max-width:640px;margin:22px auto 0;padding:0 4px;font:15px/1.5 Barlow,system-ui,sans-serif;color:rgba(251,246,232,.72);text-align:left}.about h2{font:400 22px/1 "Jersey 10",monospace;color:#f2c230;margin:0 0 6px}.about p{margin:0 0 8px}.about a{color:#f2c230}</style><link rel="stylesheet" href="/endkit.css">
-<script>if(document.documentElement.classList.contains('nlg'))document.write('<link rel="stylesheet" href="/newgames.css?v=4">')</script></head>
+<script>if(document.documentElement.classList.contains('nlg'))document.write('<link rel="stylesheet" href="/newgames.css?v=5">')</script></head>
 <body class="noart google-anno-skip">
 <div class="wrap">
  <div class="top"><a class="logo" id="home1" href="/">Unicorner</a><span class="top-r"><button type="button" class="x" id="snd" aria-label="Sound" title="Sound"></button><a class="x" id="home2" href="/" aria-label="Close">✕</a></span></div>
@@ -644,11 +644,11 @@ function buildDeck(){const byId=new Map(BANK.map(q=>[q.id,q]));
  S.deck=ids;save();return ids.map(id=>byId.get(id))}
 
 // ── the instruction booklet ──
-const bkc=(n,p,t)=>t==='foul'?`<div class="bkc foul"><i style="--c:var(--sand)">${L('FOUL','FALTA',"FALTA")}</i><span>${n}</span><strong>0</strong></div>`:t==='down'?'<div class="bkc down"></div>'
+const bkc=(n,p,t)=>t==='foul'?`<div class="bkc foul"><i style="--c:#e9dfc2">${L('FOUL','FALTA',"FALTA")}</i><span>${n}</span><strong>0</strong></div>`:t==='down'?'<div class="bkc down"></div>'
  :`<div class="bkc${t?' '+t:''}"><i style="--c:${tierOf(p).c}">${short(tierOf(p)).toUpperCase()}</i><span>${n}</span><strong>${p}</strong></div>`;
 const PAGES=PT?[
  {pose:'clap',h:'Bem-vindo à minha mesa!',b:`<p>Todo dia eu dou um <b>número alvo</b>. Chegue o mais perto possível dele com suas cartas… <b>sem passar</b>.</p>
-  <div class="bk-ladder" style="grid-template-columns:1fr 1fr 1fr"><div style="--c:var(--sand)">ALVO<b>${TARGET}</b></div><div style="--c:var(--t2)">CARTAS<b>1–5</b></div><div style="--c:var(--t4)">SEGUNDOS<b>30</b></div></div><p>A mesma mesa para todos, uma nova a cada dia.</p>`},
+  <div class="bk-ladder" style="grid-template-columns:1fr 1fr 1fr"><div style="--c:#e9dfc2">ALVO<b>${TARGET}</b></div><div style="--c:var(--t2)">CARTAS<b>1–5</b></div><div style="--c:var(--t4)">SEGUNDOS<b>30</b></div></div><p>A mesma mesa para todos, uma nova a cada dia.</p>`},
  {pose:'show',h:'Cada resposta é uma carta',b:`<p>Eu faço uma pergunta com muitas respostas certas. <b>Quanto mais famosa a resposta, menos ela vale.</b></p>
   <div class="bk-q">Cite um jogador que jogou no Real Madrid na década de 2010</div>
   <div class="bk-cards">${bkc('Cristiano Ronaldo',10)}${bkc('Luka Modrić',30)}${bkc('Marcelo',60)}${bkc('Theo Hernández',85)}${bkc('Diego López',100)}</div>`},
@@ -661,7 +661,7 @@ const PAGES=PT?[
   <div class="bk-cards">${bkc('',DEALER[0])}${bkc('',0,'down')}${bkc('',0,'down')}</div>
   <p>Vence quem chegar mais perto do alvo. Acertou <b>exato</b>? É…</p><span class="bk-stamp">FULL HOUSE!</span>`}]:ES?[
  {pose:'clap',h:'¡Bienvenido a mi mesa!',b:`<p>Cada día reparto un <b>número objetivo</b>. Acércate todo lo que puedas con tus cartas… <b>sin pasarte</b>.</p>
-  <div class="bk-ladder" style="grid-template-columns:1fr 1fr 1fr"><div style="--c:var(--sand)">OBJETIVO<b>${TARGET}</b></div><div style="--c:var(--t2)">CARTAS<b>1–5</b></div><div style="--c:var(--t4)">SEGUNDOS<b>30</b></div></div><p>La misma mesa para todos, una nueva cada día.</p>`},
+  <div class="bk-ladder" style="grid-template-columns:1fr 1fr 1fr"><div style="--c:#e9dfc2">OBJETIVO<b>${TARGET}</b></div><div style="--c:var(--t2)">CARTAS<b>1–5</b></div><div style="--c:var(--t4)">SEGUNDOS<b>30</b></div></div><p>La misma mesa para todos, una nueva cada día.</p>`},
  {pose:'show',h:'Cada respuesta es una carta',b:`<p>Hago una pregunta con muchas respuestas válidas. <b>Cuanto más famosa tu respuesta, menos vale.</b></p>
   <div class="bk-q">Nombra un jugador que haya jugado en el Real Madrid en la década de 2010</div>
   <div class="bk-cards">${bkc('Cristiano Ronaldo',10)}${bkc('Luka Modrić',30)}${bkc('Marcelo',60)}${bkc('Theo Hernández',85)}${bkc('Diego López',100)}</div>`},
@@ -675,7 +675,7 @@ const PAGES=PT?[
   <p>Gana quien más se acerque al objetivo. Si lo clavas <b>exacto</b>, es…</p><span class="bk-stamp">¡PLENO!</span>`}]:[
 
  {pose:'clap',h:'Welcome to my table!',b:`<p>Every day I deal a <b>target number</b>. Get as close to it as you can with your cards… <b>without going over</b>.</p>
-  <div class="bk-ladder" style="grid-template-columns:1fr 1fr 1fr"><div style="--c:var(--sand)">TARGET<b>${TARGET}</b></div><div style="--c:var(--t2)">CARDS<b>1–5</b></div><div style="--c:var(--t4)">SECONDS<b>30</b></div></div><p>Same table for everyone, a new one every day.</p>`},
+  <div class="bk-ladder" style="grid-template-columns:1fr 1fr 1fr"><div style="--c:#e9dfc2">TARGET<b>${TARGET}</b></div><div style="--c:var(--t2)">CARDS<b>1–5</b></div><div style="--c:var(--t4)">SECONDS<b>30</b></div></div><p>Same table for everyone, a new one every day.</p>`},
  {pose:'show',h:'Every answer is a card',b:`<p>I ask a question with lots of right answers. <b>The more famous your answer, the less it's worth.</b></p>
   <div class="bk-q">Name a player who played for Real Madrid in the 2010s</div>
   <div class="bk-cards">${bkc('Cristiano Ronaldo',10)}${bkc('Luka Modrić',30)}${bkc('Marcelo',60)}${bkc('Theo Hernández',85)}${bkc('Diego López',100)}</div>`},

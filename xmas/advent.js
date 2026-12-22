@@ -600,7 +600,7 @@ dialog.adv-dlg{border:4px solid #000!important;border-radius:0!important;padding
 @media (hover:hover){#adv-dlg .adv-fl:hover{border-color:#2f7fc4}}
 .lb{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:4px}.lb li{display:grid;grid-template-columns:28px 40px 1fr auto;align-items:center;gap:8px;padding:4px 8px;background:#fff;border:2px solid #000;font:400 17px/1 VT323,monospace}
 .lb li b{font:400 20px/1 'Jersey 10',monospace;color:#c8473b}.lb li i{width:40px;height:32px;background:center/contain no-repeat;image-rendering:pixelated}.lb li em{font-style:normal;color:#2f7fc4}.lb li:nth-child(-n+3){background:#fff3c4}.lb-empty{display:block!important;text-align:center}
-.adv-body h3{margin:0 0 10px;font:400 26px/1.1 'Jersey 10',monospace;color:#1d1a2b;text-shadow:none}.adv-body h3 small{font:400 15px VT323,monospace;color:#6b5f86;margin-left:6px}
+.adv-body h3{margin:0 0 10px;font:400 26px/1.1 'Jersey 10',monospace;color:#1d1a2b;text-shadow:none}.adv-body h3 small{font:400 15px VT323,monospace;color:inherit;opacity:.8;margin-left:6px}
 .adv-body p{margin:0 0 12px;font:400 17px/1.35 VT323,monospace}
 .adv-note{color:#5b5070}.adv-qq{font-size:19px!important;color:#1d1a2b}
 .adv-big{font:400 26px/1 'Jersey 10',monospace!important;text-align:center;min-height:26px;color:#1d1a2b}
@@ -640,7 +640,7 @@ dialog.adv-dlg{border:4px solid #000!important;border-radius:0!important;padding
 @keyframes advRise{from{opacity:0;transform:translateY(8px)}}
 .goal{position:relative;height:34px;border:3px solid #000;background:#fff;margin-bottom:10px;overflow:hidden}
 .goal i{position:absolute;inset:0;background:#2ebd6b;transform-origin:left;transition:transform .8s cubic-bezier(.23,1,.32,1)}
-.goal span{position:relative;display:grid;place-items:center;height:100%;font:400 18px/1 'Jersey 10',monospace}
+.goal span{position:relative;color:#1d1a2b;display:grid;place-items:center;height:100%;font:400 18px/1 'Jersey 10',monospace}
 .pk{position:relative;aspect-ratio:800/540;background:#1d2a5a url(/xmas/shootout/bg.webp) center/100% 100%;image-rendering:pixelated;border:3px solid #000;overflow:hidden;margin-bottom:10px}
 .pk-goal{position:absolute;left:6%;width:88%;top:13%;aspect-ratio:2/1;background:url(/xmas/shootout/goal.png) center/100% 100%}
 #adv-dlg .pk-z{all:unset;box-sizing:border-box;position:absolute;width:26%;height:31%;border:3px dashed #f2c230;background:rgba(242,194,48,.12);cursor:crosshair;z-index:2;touch-action:manipulation}

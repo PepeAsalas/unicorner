@@ -112,7 +112,7 @@ html.uc-anchored .bar{bottom:var(--uc-anchor)!important}html.uc-anchored .ucc-ta
       if (!col.isConnected || !col.offsetWidth) return; const k = f(), W = document.body.getBoundingClientRect().width * k; col.style.left = ''; if (kept) kept.style.left = ''; const keep = kept = typeof o.keep === 'function' ? o.keep() : o.keep;
       const r = col.getBoundingClientRect(), R = r.right * k, fits = x => R + 32 + x + 18 + 56 - W;   // how many px are missing
       const max = Math.min(o.shift ?? 40, r.left * k - 16);
-      if (!asked) w = o.max !== 160 && fits(300) <= max ? 300 : fits(160) <= max ? 160 : 0;
+      if (!asked) w = (typeof o.max === 'function' ? o.max() : o.max) !== 160 && fits(300) <= max ? 300 : fits(160) <= max ? 160 : 0;
       const miss = Math.max(0, Math.ceil(fits(w)));
       if (!w || miss > max) { tr.style.display = 'none'; return }
       if (getComputedStyle(col).position === 'static') col.style.position = 'relative';
