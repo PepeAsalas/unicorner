@@ -3,7 +3,8 @@
 // what's visible with the answer box under it, and (if the clock would be hidden) shows a small copy of the clock.
 // Use: <script src="/kb.js" data-input="#in" data-top=".host" data-clock="#clock" defer></script>
 (()=>{
-const me=document.currentScript,cfg={input:me?.dataset.input,top:me?.dataset.top,clock:me?.dataset.clock};
+const me=document.currentScript,cfg={input:me?.dataset.input,top:me?.dataset.top,clock:me?.dataset.clock,msg:me?.dataset.msg};
+const seen=q=>q?[...document.querySelectorAll(q)].find(e=>e.getClientRects().length)||null:null;   // the first match that is really on screen: a hidden one measures 0 and sends the page to the wrong place
 if(!cfg.input||!window.visualViewport)return;
 const vv=window.visualViewport,phone=()=>matchMedia('(max-width:760px) and (pointer:coarse)').matches;
 let pill=null,tick=0,raf=0,placedH=0,touching=false,lastTouch=0;
@@ -17,11 +18,13 @@ function place(force){if(!phone()||!focused()||!kbUp()){showPill(false);room(0);
  if(!force&&placedH&&(touching||Date.now()-lastTouch<600||Math.abs(vv.height-placedH)<120)){showPill(true);return}   // the player is scrolling, or it's just Safari's address bar: leave the page alone
  placedH=vv.height;
  room(window.innerHeight-vv.height);
- const i=input(),top=(cfg.top&&document.querySelector(cfg.top))||i,vTop=vv.offsetTop,vBot=vTop+vv.height;
+ const i=input(),top=seen(cfg.top)||i,note=seen(cfg.msg),vTop=vv.offsetTop,vBot=vTop+vv.height;
  const tr=top.getBoundingClientRect(),ir=i.getBoundingClientRect();
  // question at the top of the visible area; if question + box don't both fit, keep the box just above the keyboard
  let d=tr.top-(vTop+8);
- if(ir.bottom-d>vBot-8)d=ir.bottom-(vBot-8);
+ // what the game says about a wrong answer has to be readable above the keyboard too
+ const low=note&&note.textContent.trim()?Math.max(ir.bottom,note.getBoundingClientRect().bottom):ir.bottom;
+ if(low-d>vBot-8)d=Math.min(low-(vBot-8),ir.top-(vTop+8));
  if(Math.abs(d)>4)window.scrollBy(0,d);
  showPill(true)}
 function showPill(on){if(!cfg.clock)return;const c=document.querySelector(cfg.clock);
@@ -35,5 +38,6 @@ function showPill(on){if(!cfg.clock)return;const c=document.querySelector(cfg.cl
 const later=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>setTimeout(place,60))};
 vv.addEventListener('resize',later);vv.addEventListener('scroll',()=>{if(pill&&!pill.hidden)pill.style.top=(vv.offsetTop+8)+'px'});
 document.addEventListener('focusin',e=>{if(e.target.matches?.(cfg.input)){placedH=0;setTimeout(()=>place(true),350)}});
+if(cfg.msg){let q=0;new MutationObserver(l=>{if(l.some(m=>m.target.closest?.(cfg.msg)||m.target.parentElement?.closest(cfg.msg))){clearTimeout(q);q=setTimeout(()=>focused()&&kbUp()&&place(true),40)}}).observe(document.body,{childList:true,subtree:true,characterData:true})}
 document.addEventListener('focusout',e=>{if(e.target.matches?.(cfg.input))setTimeout(()=>{if(!focused()){showPill(false);room(0);placedH=0}},100)});
 })();

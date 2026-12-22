@@ -160,8 +160,11 @@ function size(){mount();const w=innerWidth,h=Math.max(520,innerHeight);box.style
  const again=cb;cb=null;Ground.resize(W,H,sm);Play.reset(Ground.stage(pts));Play.pts=pts;if(again)again();B.classList.toggle('nl-short',!sm&&h<600);fit()}
 // the first screen of the landing is exactly the stage; everything else starts below it
 function fit(){const n=D.getElementById('nl-home'),z=zoomOf();if(box)box.style.zoom=1/z;if(!n)return;const t=n.getBoundingClientRect().top+scrollY,q=t+'|'+sH+'|'+z;if(q===ft&&n.style.minHeight)return;ft=q;n.style.minHeight=Math.max(0,(sH-t)/z)+'px';D.documentElement.style.setProperty('--nl-h',sH/z+'px')}
+let rest=0;
 function frame(T){raf=mode==='off'?0:requestAnimationFrame(frame);if(!raf)return;if(D.hidden||(mode==='home'&&scrollY>sH)){lt=T;return}if(mode==='home'&&++fc%20===0)fit();
- if(!Play.busy&&(odd^=1))return;let dt=Math.min(Play.busy?400:50,T-lt||16);lt=T;while(dt>0){Play.update(Math.min(17,dt));dt-=17}
+ if(!Play.busy&&(odd^=1))return;
+ // while someone types on a phone the keyboard covers the pitch: nearly stop drawing it, so the letters come up at once
+ if(!Play.busy&&TOUCH&&mode==='play'&&window.visualViewport&&visualViewport.height<innerHeight*.85&&(rest=(rest+1)%8))return;let dt=Math.min(Play.busy?400:50,T-lt||16);lt=T;while(dt>0){Play.update(Math.min(17,dt));dt-=17}
  Play.draw(g,REDUCED?9000:T+9000);const v=Play.view(),z=v.zoom,fx=Math.max(0,Math.min(Ground.W,v.fx));cv.style.transform=z>1.004||v.sx||v.sy?`translate(${(-(fx*(z-1))+v.sx)*px}px,${(-(v.fy*(z-1))+v.sy)*px}px) scale(${z})`:'none'}
 function open(m){clearTimeout(off);mode=m;mount();wear();B.classList.add('nl');B.classList.toggle('nl-home',m==='home');B.classList.toggle('nl-play',m==='play');B.classList.toggle('scene-on',m==='play');size();if(!raf){lt=0;raf=requestAnimationFrame(frame)}}
 function close(){mode='off';card=null;cb=null;B.classList.remove('nl','nl-home','nl-play','nl-past','scene-on');later()}
