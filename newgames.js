@@ -20,9 +20,10 @@ if(SETS[page]){let real;const S=SETS[page]();
  // someone who turned the living set off still gets the new room
  addEventListener('load',()=>setTimeout(()=>{if(real)return;const p=innerHeight>innerWidth;D.body.style.setProperty('background',`#0a0e18 url(${url(p?270:480,p?480:270,S.room)}) center/cover fixed`,'important')},400))}
 // ── Duels: the lobby and the battle on a packed ground at night, one half red, one half blue
-if(page==='duel'){const split=(g,W,HH)=>{for(let y=0;y<HH;y++)for(let x=0;x<W;x++){const e=W/2+Math.round((HH/2-y)*.16),l=x<e,d=Math.abs(x-e)/W*2,k=Math.min(3,Math.floor(d*3+A.bay(x,y)*.6));A.R(g,x,y,1,1,l?`rgba(196,30,44,${.08+k*.09})`:`rgba(28,70,200,${.1+k*.1})`)}};
- const lob=(W,HH)=>url(W,HH,g=>{ground(g,W,HH,4,{excite:.7});split(g,W,HH)});
- const setBg=()=>{D.documentElement.style.setProperty('--dbg-w',`url(${lob(480,270)})`);D.documentElement.style.setProperty('--dbg-t',`url(${lob(220,440)})`);D.body.style.removeProperty('--dbg-w');D.body.style.removeProperty('--dbg-t')};setBg();
+if(page==='duel'){const night=()=>D.body.classList.contains('night'),split=(g,W,HH)=>{const m=night()?1:.55;for(let y=0;y<HH;y++)for(let x=0;x<W;x++){const e=W/2+Math.round((HH/2-y)*.16),l=x<e,d=Math.abs(x-e)/W*2,k=Math.min(3,Math.floor(d*3+A.bay(x,y)*.6));A.R(g,x,y,1,1,l?`rgba(196,30,44,${(.08+k*.09)*m})`:`rgba(28,70,200,${(.1+k*.1)*m})`)}};
+ const lob=(W,HH)=>url(W,HH,g=>{ground(g,W,HH,night()?4:5,{excite:.7});split(g,W,HH)});
+ // dark mode: the European night; light mode: the final in the sun. Drawn once each, swapped with the button in the lobby
+ const bgs={};let was=null;const setBg=()=>{const n=night();if(n===was)return;was=n;const b=bgs[n]=bgs[n]||[lob(480,270),lob(220,440)];H.style.setProperty('--dbg-w',`url(${b[0]})`);H.style.setProperty('--dbg-t',`url(${b[1]})`);D.body.style.removeProperty('--dbg-w');D.body.style.removeProperty('--dbg-t')};setBg();new MutationObserver(setBg).observe(D.body,{attributes:true,attributeFilter:['class']});
  let pic=null;window.UCArena=(g,t,label,W,HH,px)=>{if(!pic){const w=W/3|0,h=HH/3|0,k=h-42,b=cv(w,k,(c,x,y)=>{ground(c,x,y,5,{excite:.9});c.fillStyle='rgba(8,12,24,.3)';c.fillRect(0,0,x,y-74)});
    pic=cv(w,h,c=>{c.drawImage(b,0,0);for(let y=k-42;y<h;y++)c.drawImage(b,0,k-42+((y-k+42)>>1),w,1,0,y,w,1);split(c,w,h)})};g.imageSmoothingEnabled=false;g.drawImage(pic,0,0,W,HH);
   // the big screen over the stand
@@ -31,7 +32,7 @@ if(page==='duel'){const split=(g,W,HH)=>{for(let y=0;y<HH;y++)for(let x=0;x<W;x+
   for(let i=0;i<4;i++){const n=Math.floor(t*3+i*1.7),x=((n*97+i*53)%180)*3,y=200+((n*41+i*29)%26)*3;g.fillStyle='#dcf3ff';g.fillRect(x,y,3,9);g.fillRect(x-3,y+3,9,3)}return true}}
 // ── the same pictures as the home page on the "what next" cards
 const SCN={rosco:'rosco',millon:'money',stablehand:'cards',inout:'door'},seen=new WeakSet(),half=Math.round(1.5*(devicePixelRatio||1))/(devicePixelRatio||1);
-const pic=(e,id,big)=>{const p=D.createElement('span');p.className='ng-pic'+(big?' big':'');p.setAttribute('aria-hidden','true');e.prepend(p);let w=0;const go=()=>{if(!p.clientWidth||p.clientWidth===w)return;w=p.clientWidth;const px=[3,2,half].find(q=>p.clientHeight/q>=78&&w/q>=80)||1;into(p,px,(g,W,HH)=>SC[SCN[id]](g,W,HH))};new ResizeObserver(go).observe(p);ready.then(()=>{w=0;go()})};
+const pic=(e,id,big)=>{const p=D.createElement('span');p.className='ng-pic'+(big?' big':'');p.setAttribute('aria-hidden','true');e.prepend(p);let w=0;const go=()=>{if(!p.clientWidth||p.clientWidth===w)return;w=p.clientWidth;const h=p.clientHeight,r=devicePixelRatio||1,px=h<176?Math.max(1,Math.round(Math.max(h/62,Math.min(h/50,w/54))*r)/r):[3,2,half].find(q=>h/q>=78&&w/q>=80)||1;into(p,px,(g,W,HH)=>HH<70?A.mini(g,W,HH,SCN[id]):SC[SCN[id]](g,W,HH))};new ResizeObserver(go).observe(p);ready.then(()=>{w=0;go()})};
 const kit=()=>{try{const k=localStorage.getItem('uc-kit')||'';return typeof KITS!=='undefined'?KITS.find(x=>x.id===k):null}catch{return null}};
 const dress=()=>{D.querySelectorAll('.uc-more .up-c,.uc-more a.r').forEach(e=>{if(seen.has(e)||!SCN[e.dataset.more])return;seen.add(e);pic(e,e.dataset.more,e.classList.contains('up-c'))})};
 let q=0;const later=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;dress()})};

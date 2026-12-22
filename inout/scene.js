@@ -106,10 +106,12 @@
   let KERB = 0, EM = null;
 
   // ── lights ──
+  const NL = document.documentElement.classList.contains('nlg');
   function lights(t) {
     const fl = s => .9 + .06 * Math.sin(t / 420 + s * 3) + .03 * Math.sin(t / 170 + s * 7) + (hsh(Math.floor(t / 90) + s) > .992 ? -.12 : 0);
     const out = [{ x: 0, y: -400, z: 300, I: .3, fam: 'cool', r: 1e9, dir: true },             // moonlight from the upper left
       { ...lantern(-1), z: 9, I: 1.35 * fl(1), fam: 'warm', r: 46 }, { ...lantern(1), z: 9, I: 1.35 * fl(2), fam: 'warm', r: 46 }];
+    if (NL) out.push({ x: DX + 46, y: GY - 40, z: 26, I: 1.75, fam: 'warm', r: 52 });   // new look: a lamp over Horacio, so the dark jacket reads against the wall
     if (neonOn > .05) out.push({ x: DX, y: neonY(), z: 7, I: .7 * neonOn, fam: 'red', r: 34 });
     if (doorOpen > .02) out.push({ x: DX, y: GY - 16, z: 2, I: 2.6 * doorOpen, fam: 'warm', r: 70, door: true });
     if (car) out.push({ x: car.x, y: GY - 6, z: 70, I: 1.6 * car.a, fam: 'cool', r: 160 });
@@ -320,7 +322,7 @@
     // the guest at the rope (or walking up), in CSS px: the name card goes over their head
     guestPos() { const gu = API.cur || API.last; if (!gu) return null; return { x: gu.x * S, y: (gu.y - 35) * S, S, alpha: gu.alpha } },
     // where Horacio stands: just left of the left post
-    hostPos() { return { x: (DX + 47) * S, y: (GY + 15) * S, h: 40 * S, side: 1 } }
+    hostPos() { return { x: (DX + 47) * S, y: (GY + 15) * S, h: (NL ? (H > W ? 46 : 52) : 40) * S, side: 1 } }
   };
   // the music behind the door: a muffled kick and bass while it's open
   let AC = null, beatT = 0;

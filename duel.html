@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><script>/* the new look, only for people who switched it on (index.html: "Try the new look") */
-try{var ucq=(location.search.match(/[?&]look=(new|old)/)||[])[1];if(ucq)localStorage.setItem('uc-look',ucq);if((ucq||localStorage.getItem('uc-look'))==='new'){document.documentElement.classList.add('nlg');document.write('<script src="/newart.js?v=2" defer><\/script><script src="/newgames.js?v=2" defer><\/script>')}}catch(e){}</script><style id="uc-zoom">html{zoom:.9}</style><script src="/ios-app.js" defer></script><script src="/landing.js" defer></script><link rel="preload" href="/fonts/jersey10.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
+try{var ucq=(location.search.match(/[?&]look=(new|old)/)||[])[1];if(ucq)localStorage.setItem('uc-look',ucq);if((ucq||localStorage.getItem('uc-look'))==='new'){document.documentElement.classList.add('nlg');document.write('<script src="/newart.js?v=3" defer><\/script><script src="/newgames.js?v=3" defer><\/script>')}}catch(e){}</script><style id="uc-zoom">html{zoom:.9}</style><script src="/ios-app.js" defer></script><script src="/landing.js" defer></script><link rel="preload" href="/fonts/jersey10.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PPT4FJC4"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -97,6 +97,7 @@ button:focus-visible{outline:3px solid var(--pink);outline-offset:4px}
 .bot-quit{margin-left:auto;margin-right:12px;font:18px var(--mono);color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 #q-clock{font:400 40px/1 var(--disp)!important;min-width:56px;text-align:right;background:none;padding:0;animation:none}#q-clock.low{color:var(--red)!important}
 .bot-note{font:19px var(--mono);color:var(--gold);text-align:center;margin:0}
+/* the advert under the lobby is as wide as the lobby */#uc-ad-inbox{max-width:none}#uc-ad-inbox:has(ins[data-ad-status=filled]){margin:22px 0 0}
 .ad-box{margin-top:14px;padding:6px;border:2px solid var(--ink);background:var(--pp)}.ad-box span{display:block;font:13px var(--mono);color:var(--pm);margin-bottom:4px}.ad-box:has(ins[data-ad-status=unfilled]){display:none}
 .bat-ad{display:flex;align-items:flex-end;margin-top:16px;aspect-ratio:4/3;background:#0d1838 70% center/cover no-repeat;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);color:#fff;text-decoration:none;image-rendering:pixelated}
 .bat-ad span{display:grid;gap:4px;padding:12px;background:linear-gradient(transparent,rgba(6,4,26,.85));width:100%}.bat-ad img{width:30px;image-rendering:pixelated}.bat-ad b{font:400 26px/1 var(--disp);text-shadow:2px 2px 0 #06041a}.bat-ad small{font:16px var(--mono);color:#f2c230}
@@ -110,7 +111,8 @@ button:focus-visible{outline:3px solid var(--pink);outline-offset:4px}
 .ib-off{display:flex;gap:10px;align-items:center;margin:4px 0 14px}.ib-off input{width:22px;height:22px}
 #s-inbox button+button{margin-top:12px}.fb{margin-top:14px;display:grid;gap:10px}.fb textarea{font:inherit;font-size:18px;width:100%;box-sizing:border-box;padding:8px;border:3px solid var(--ink);background:var(--cream);color:var(--ink)}.fb [data-fb].on{background:var(--gold);color:var(--ink)}.rec{color:var(--gold)}
 .ib-tabs{display:flex;gap:8px;margin-top:10px}.ib-tabs button{flex:1;white-space:nowrap;font-size:18px;padding:6px;margin:0!important;background:transparent;color:var(--muted)}.ib-tabs button.on{background:var(--gold);color:var(--ink)}.ib-row{flex-wrap:wrap}.ib-row b{flex:1 1 100%;min-width:0}.ib-row .ib-st{margin-right:auto}.ib-row .ib-x{background:transparent;color:var(--muted);padding:4px 8px;border-color:var(--muted)}
-.x-exit{position:fixed;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:50;width:44px;height:44px;display:grid;place-items:center;font:700 22px/1 system-ui,sans-serif;color:var(--ink);background:var(--cream);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);text-decoration:none}.x-exit:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}header{padding-right:52px}body.playing .x-exit{display:none}body.playing .side{visibility:hidden}
+.th-btn.th-btn.th-btn{position:fixed;top:max(12px,env(safe-area-inset-top));right:calc(max(12px,env(safe-area-inset-right)) + 54px);z-index:50;width:44px;height:44px;min-width:0;margin:0;padding:0;display:grid;place-items:center;color:var(--ink);background:var(--cream);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);cursor:pointer}.th-btn svg{width:26px;height:26px;display:block}.th-btn:active{transform:translate(2px,2px)}body.playing .th-btn.th-btn.th-btn{display:none}
+.x-exit{position:fixed;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:50;width:44px;height:44px;display:grid;place-items:center;font:700 22px/1 system-ui,sans-serif;color:var(--ink);background:var(--cream);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);text-decoration:none}.x-exit:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}header{padding-right:106px}body.playing .x-exit{display:none}body.playing .side{visibility:hidden}
 .clock{font-family:var(--mono);font-size:18px;color:var(--gold);margin:0}.clock.hot{color:#fff;background:var(--red);padding:4px 8px;animation:clk 1s steps(2) infinite}@keyframes clk{50%{opacity:.75}}.ib-row small.hot{color:#ff8a8a}
 .sz{background:#1d1a2b;border:3px solid var(--ink);padding:8px 10px;margin-top:10px}.sz summary{cursor:pointer;font-family:var(--mono);font-size:17px;color:var(--cream);list-style:none}.sz summary::-webkit-details-marker{display:none}.sz summary b{color:var(--gold);font-weight:400}.sz summary i{font-style:normal;color:#e9dfc2}.sz ol{margin:8px 0 0;padding:0;list-style:none;font-family:var(--mono);font-size:16px}.sz li{display:flex;gap:8px;padding:3px 0;border-top:1px solid #1d4486}.sz li span{flex:1}.sz li.me{color:var(--gold)}.sz p{font-family:var(--mono);font-size:15px;color:var(--muted);margin:8px 0 0}
 header{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;min-height:44px}header h1{margin:0;font-size:clamp(30px,9vw,38px);line-height:1;white-space:nowrap;min-width:0;overflow:hidden}
@@ -401,7 +403,7 @@ html[lang=es] .sp-en,html:not([lang=es]) .sp-es{display:none}
 <link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#1d1a2b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Unicorner"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="apple-touch-icon" href="/favicon-180.png">
 <style>/* "X CHALLENGED YOU" on the cream card: no dark shadow smearing dark text */
 #j-title,#g-title{text-shadow:none!important;-webkit-text-stroke:0!important;color:#1d1a2b;font-size:clamp(28px,8vw,36px);line-height:1.05;letter-spacing:.03em;overflow-wrap:anywhere}</style>
-<script>if(document.documentElement.classList.contains('nlg'))document.write('<link rel="stylesheet" href="/newgames.css?v=2">')</script></head><body><div class="sp" id="sp" aria-hidden="true"><div class="sp-s"></div><div class="sp-t">UNICORNER</div><div class="sp-run"><div class="sp-bar"><div class="sp-fill"><i class="sp-u"></i></div></div></div><div class="sp-m"><span class="sp-en">Warming up on the touchline…</span><span class="sp-es">Calentando en la banda…</span></div></div>
+<script>if(document.documentElement.classList.contains('nlg'))document.write('<link rel="stylesheet" href="/newgames.css?v=3">')</script></head><body><div class="sp" id="sp" aria-hidden="true"><div class="sp-s"></div><div class="sp-t">UNICORNER</div><div class="sp-run"><div class="sp-bar"><div class="sp-fill"><i class="sp-u"></i></div></div></div><div class="sp-m"><span class="sp-en">Warming up on the touchline…</span><span class="sp-es">Calentando en la banda…</span></div></div>
 <script>
 // loading screen: always shown, lifts once the page and its fonts are ready (at least ~1s so it never just flickers), then the landing intro plays
 window.ucSplash=new Promise(res=>{const t0=performance.now(),sp=document.getElementById('sp');let gone=false;
@@ -421,7 +423,7 @@ window.ucSplash=new Promise(res=>{const t0=performance.now(),sp=document.getElem
 <aside class="side side-l" id="side-l" hidden aria-label="Duel season"></aside>
 <aside class="side side-r" id="side-r" hidden aria-label="Your duels"></aside>
 <main>
- <a class="x-exit" id="x-exit" href="/" aria-label="Close duels, back to Unicorner" title="Back to Unicorner">✕</a>
+ <a class="x-exit" id="x-exit" href="/" aria-label="Close duels, back to Unicorner" title="Back to Unicorner">✕</a><button type="button" class="th-btn" id="pr-mode" aria-label="Switch dark mode"></button>
  <header><h1>UNICORNER DUEL</h1><button type="button" class="how-link" id="how-open">? How duels work</button></header>
  <section id="s-home" hidden>
  <div class="lb-cols">
@@ -460,7 +462,7 @@ window.ucSplash=new Promise(res=>{const t0=performance.now(),sp=document.getElem
  </section>
  <section id="s-inbox" class="prog lobby" hidden>
   <!-- the lobby: PLAY first, then your duels, then you. Same cards as the rest of Duels (red = act now, navy = info) -->
-  <header class="pr-mast" hidden><i class="pr-me" id="pr-me"></i><div><small>MY DUELS</small><b id="pr-title">My duels</b></div><div class="pr-iss" id="pr-iss"></div><button type="button" class="pr-mode" id="pr-mode" aria-label="Switch dark mode"></button></header>
+  <header class="pr-mast" hidden><i class="pr-me" id="pr-me"></i><div><small>MY DUELS</small><b id="pr-title">My duels</b></div><div class="pr-iss" id="pr-iss"></div></header>
   <nav class="pr-tabs" id="pr-tabs" hidden><button data-t="m" class="on">Matches<i id="pr-tab-n" hidden></i></button><button data-t="y">You</button><button data-t="l">League</button></nav>
   <div class="lb-cols">
    <div class="lb-col">
@@ -847,7 +849,7 @@ const lbSheet=on=>{$('lb-mates').classList.toggle('open',on);$('lb-scrim').hidde
 $('lb-scrim').onclick=()=>lbSheet(false);$('lb-close').onclick=()=>lbSheet(false);
 // dark mode: follow the device unless the player picked one (remembered)
 function prMode(){let pick=null;try{pick=localStorage.getItem('uc-duel-theme')}catch{}const night=pick?pick==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
- document.body.classList.toggle('night',night);$('pr-mode').textContent=night?'☀':'☾';$('pr-mode').setAttribute('aria-label',night?'Switch to light mode':'Switch to dark mode')}
+ document.body.classList.toggle('night',night);$('pr-mode').innerHTML='<svg viewBox="0 0 13 13" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="'+(night?'M5 4h3v1h1v3h-1v1h-3v-1h-1v-3h1zM6 0h1v2h-1zM6 11h1v2h-1zM0 6h2v1h-2zM11 6h2v1h-2zM2 2h1v1h-1zM10 2h1v1h-1zM2 10h1v1h-1zM10 10h1v1h-1z':'M5 1h3v1h-1v1h-1v4h1v1h4v-1h1v2h-1v1h-1v1h-1v1h-4v-1h-2v-1h-1v-2h-1v-4h1v-2h1v-1h2z')+'"/></svg>';$('pr-mode').setAttribute('aria-label',night?'Switch to light mode':'Switch to dark mode')}
 $('pr-mode').onclick=()=>{const night=!document.body.classList.contains('night');try{localStorage.setItem('uc-duel-theme',night?'dark':'light')}catch{}prMode()};
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',prMode);prMode();
 // phones: one section at a time

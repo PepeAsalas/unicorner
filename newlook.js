@@ -169,7 +169,7 @@ function home(){if(!active)return;const lw=D.querySelector('.landing-wrap:not([d
  if(m)m.innerHTML=`<b>${m.textContent}</b> ${day}`;else tk.querySelector('.tk-body').insertAdjacentHTML('afterbegin',`<div class="tk-meta"><span><b>${L('Daily 5','Las 5 del día','Diário 5')}</b> ${day}</span></div>`);
  n.insertAdjacentHTML('beforeend',`<div class="nl-foot"><button type="button" data-look="old">${L('Back to the old look','Volver al diseño de antes','Voltar ao visual antigo')}</button><button type="button" data-more>${L('More games','Más juegos','Mais jogos')} ▾</button></div>`);
  n.querySelector('[data-more]').onclick=()=>n.nextElementSibling?.scrollIntoView({behavior:REDUCED?'auto':'smooth'});
- pts=Math.max(0,Math.min(500,played?.score||0));open('home');stand(pts);fit();requestAnimationFrame(fit);D.fonts?.ready.then(fit)}
+ advent();pts=Math.max(0,Math.min(500,played?.score||0));open('home');stand(pts);fit();requestAnimationFrame(fit);D.fonts?.ready.then(fit)}
 
 // ── a question: the day, your level, and the five questions as a row of lamps on top of the card ──
 function ask(){if(mode!=='play')return;const c=D.querySelector('#screen .card');if(!c)return;cb=null;card=null;
@@ -211,18 +211,57 @@ const RO=new ResizeObserver(l=>l.forEach(x=>paint(x.target))),IO=new Intersectio
 // f draws into the box when it is nearly on screen, and again whenever its size changes
 const art=(e,px,f)=>{if(!e||jobs.has(e))return;e.classList.add('uca-h');jobs.set(e,{f:()=>{const p=typeof px==='function'?px(e):px,r=into(e,p,f);if(r&&f.after)f.after(r,p)}});IO.observe(e)};
 const dpr=Math.max(1,window.devicePixelRatio||1),half=Math.round(1.5*dpr)/dpr,pxG=e=>[3,2,half].find(p=>e.clientHeight/p>=78&&e.clientWidth/p>=80)||1,pxB=e=>e.clientWidth<520?2:3;
-const game=id=>(g,W,H)=>SC[SCN[id]](g,W,H),pic=(c='')=>{const e=D.createElement('span');e.className='nl-pic '+c;e.setAttribute('aria-hidden','true');return e};
+// a small picture gets the simple drawing, a big one the full scene
+const tiny=e=>e.clientHeight<176,pxM=e=>{const h=e.clientHeight,r=window.devicePixelRatio||1;return Math.max(1,Math.round(Math.max(h/62,Math.min(h/50,e.clientWidth/54))*r)/r)},pxG2=e=>tiny(e)?pxM(e):pxG(e);
+const game=id=>(g,W,H)=>H<70?UCArt.mini(g,W,H,SCN[id]):SC[SCN[id]](g,W,H),pic=(c='')=>{const e=D.createElement('span');e.className='nl-pic '+c;e.setAttribute('aria-hidden','true');return e};
 function podium(box){const c=[1,2,3].map(n=>box.querySelector('.p'+n)),kits=c.map(e=>e?sk(e.querySelector('.ucw-u')?.dataset.k):undefined);
  const f=(g,W,H)=>SC.podium(g,W,H,kits);f.after=(r,px)=>c.forEach((e,i)=>{if(!e)return;const[x,y]=r.r[i],w=box.clientWidth,bw=Math.min(62,Math.floor(r.W/3.15))*px;e.style.cssText=`left:${x*px+(w-r.W*px)/2-bw/2}px;width:${bw}px;top:0;height:${y*px+(i?36:44)*px}px;padding-bottom:${(i?36:45)*px}px`});
  art(box,pxB,f)}
-/** the trophy cabinet: shelves on the left, the one you tapped on the right. Taps stay with index.html (data-tr) */
+/** the advent card: its cabinet stands outside in the snow. index.html redraws the card on its own, so this looks again now and then */
+function advent(){const b=D.querySelector('#xm-cal .xm-box');if(!b||b.querySelector('.nl-adv'))return;const w=D.createElement('div'),c=D.createElement('div');w.className='nl-adv';c.className='nl-cb';c.append(...b.childNodes);w.append(c);b.append(w);
+ const paint=()=>into(w,innerWidth<700?2:3,(g,W,H)=>{const{R,bay,hs}=UCArt,gy=H-22;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const v=y/gy*3+bay(x,y)*.9-.45,k=['#0f1a3c','#16264a','#20396a','#2f5488'][Math.max(0,Math.min(3,v|0))];R(g,x,y,1,1,k)}
+  for(let i=0;i<W*H/210;i++){const x=hs(i,3)*W|0,y=hs(i,7)*gy|0,s=hs(i,11)>.8?2:1;R(g,x,y,s,s,s>1?'#fdf3dc':'#a9c8ee')}
+  const hill=(a,b2,o,c1,c2)=>{for(let x=0;x<W;x++){const y=Math.round(a+Math.sin(x*b2+o)*4+Math.sin(x*b2*2.7+o)*1.5);R(g,x,y,1,H-y,c1);R(g,x,y,1,1,c2)}};
+  const fir=(x,y,h)=>{for(let j=0;j<h;j++){const t=(j%5)/5,q=Math.round(j*.34+t*2.4);R(g,x-q,y-h+j,q*2+1,1,j%5===0?'#c9dcf0':j%5===4?'#0c2a2c':'#174a44')}R(g,x-1,y,3,3,'#3b2116')};
+  hill(gy-8,.05,1,'#3c628f','#7fa4c9');for(let i=0;i<9;i++)fir(Math.round(W/9*(i+.5)+hs(i,2)*6-3),gy-3+(i%2)*2,14+hs(i,5)*14|0);
+  hill(gy,.04,2.4,'#c9dcf0','#ffffff');for(let y=gy-2;y<H;y++)for(let x=0;x<W;x++)if((y-gy)/26+.05>bay(x,y)&&y>gy+3)R(g,x,y,1,1,'#9fbfdd')});
+ paint();new ResizeObserver(paint).observe(w)}
+/** the cabinet: shelves on the left, what you tapped on the right. o = {rows of things, n per shelf, put(g,thing,cx,b,colW), show(id) -> right side}.
+    A tap changes only the two shelves it touches and the right side, in one go, so nothing blinks */
+function rack(el,o){const sig=o.key+'|'+o.n+'|'+o.list.map(t=>t.id+(t.won?1:0)+(t.tag||'')).join(),S=el._rk;
+ const row=(r,i)=>{const l=o.list.slice(i,i+o.n),p=Math.max(1,Math.min(2,r.clientWidth/o.n/60));const RH=o.rh?o.rh(p,r):92;r.style.height=RH*p+'px';r.style.setProperty('--p',p);into(r,p,(g,W)=>UCArt.shelf(g,W,RH,l,el._rk.sel,o.n,o.put&&((g,t,cx,b)=>o.put(g,t,cx,b,W/o.n|0))))};
+ const side=()=>{const d=el.querySelector('.nl-det'),q=o.show(el._rk.sel);d.querySelector('.nl-dw').innerHTML=q.html;const c=d.querySelector('canvas'),g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);g.imageSmoothingEnabled=false;q.draw(g,c.width,c.height)};
+ if(S&&S.sig===sig&&el.querySelector('.nl-cab')){const was=S.sel;S.sel=o.sel;S.row=row;el.querySelectorAll('.nl-sh').forEach(r=>{const i=+r.dataset.row,has=id=>o.list.slice(i,i+o.n).some(t=>t.id===id);if(r.clientWidth&&(has(was)||has(o.sel)))row(r,i);r.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===o.sel))});return side()}
+ el._rk={sig,sel:o.sel,row};let h='';for(let i=0;i<o.list.length;i+=o.n)h+=`<div class="nl-sh" data-row="${i}">${o.list.slice(i,i+o.n).map(t=>`<button type="button" data-id="${t.id}" ${t.attr||''} class="${t.won?'':'k'}" aria-pressed="${t.id===o.sel}"${t.aria?` aria-label="${t.aria}"`:''}><span>${t.name}</span>${t.tag?`<i>${t.tag}</i>`:''}</button>`).join('')}</div>`;
+ el.innerHTML=`<div class="nl-cab ${o.cls||''}" style="--n:${o.n}"><div class="nl-shs">${h}</div><div class="nl-det" aria-live="polite"><canvas width="${o.cw||60}" height="60" aria-hidden="true"></canvas><div class="nl-dw"></div></div></div>`;
+ el.querySelectorAll('.nl-sh').forEach(r=>{const i=+r.dataset.row,go=()=>{if(r.clientWidth&&r._w!==r.clientWidth){r._w=r.clientWidth;el._rk.row(r,i)}};go();new ResizeObserver(go).observe(r)});side()}
+const rays=(g,on)=>{if(on)for(let y=0;y<60;y++)for(let x=0;x<g.canvas.width;x++){const a=Math.atan2(y-27,x-30),r=Math.hypot(x-30,y-27);if(((a*8/Math.PI+16|0)&1)&&(1-r/31)*.9>UCArt.bay(x,y))UCArt.R(g,x,y,1,1,'#2c4c86')}};
 const CAB=['champion','boot','motm','deepcut','treble','clean','ever','reliable','improve','top10','hattrick','early','ironman','century','spoon','rosco','million','house','door','belt'];
-function cab(el,o){const L0=CAB.map(id=>o.list.find(x=>x[0]===id)).filter(Boolean),best=CAB.find(id=>o.won[id]),sel=o.sel||best||'champion',S=L0.find(x=>x[0]===sel),w=o.won[sel],n=el.clientWidth<520?3:el.clientWidth<760?4:5,left=L0.filter(x=>o.won[x[0]]).length;
- const tag=k=>{const q=o.won[k];return q?`<i>${q.length>1?'×'+q.length:o.wk(q[0].week_no)}</i>`:''};let h='';
- for(let i=0;i<L0.length;i+=n)h+=`<div class="nl-sh" data-row="${i}">${L0.slice(i,i+n).map(([k,t])=>`<button type="button" data-tr="${k}" class="${o.won[k]?'':'k'}" aria-pressed="${k===sel}"><span>${t}</span>${tag(k)}</button>`).join('')}</div>`;
- el.innerHTML=`<div class="nl-cab" style="--n:${n}"><div class="nl-shs">${h}</div><div class="nl-det" aria-live="polite"><canvas width="60" height="60" aria-hidden="true"></canvas><div class="nl-dt">${o.sel?o.tip:`<b>${S[1]}</b><br>${S[2]}`}</div>${w?'':`<small>${L('Still to win','Aún por ganar','Ainda por ganhar')}</small>`}${o.sel?'':`<div class="nl-wk">${o.tip}</div>`}<small class="nl-tot">${left}/${L0.length}</small></div></div>${o.signed?'':`<button type="button" class="cta tr-cta" data-tr-join>${L('Get a nickname','Elige tu apodo','Escolher um apelido')}</button>`}`;
- el.querySelectorAll('.nl-sh').forEach(r=>{const i=+r.dataset.row,l=L0.slice(i,i+n).map(x=>({id:x[0],won:!!o.won[x[0]]}));art(r,e=>{const p=Math.max(1,Math.min(2,e.clientWidth/n/60));e.style.height=92*p+'px';e.style.setProperty('--p',p);return p},(g,W)=>UCArt.shelf(g,W,92,l,sel,n))});
- const g=el.querySelector('.nl-det canvas').getContext('2d');if(w)for(let y=0;y<60;y++)for(let x=0;x<60;x++){const a=Math.atan2(y-27,x-30),r=Math.hypot(x-30,y-27);if(((a*8/Math.PI+16|0)&1)&&(1-r/31)*.9>UCArt.bay(x,y))UCArt.R(g,x,y,1,1,'#2c4c86')}g.drawImage(Troph.get(sel,w?'':'lock'),6,4)}
+// how many fit on a shelf: known before the dialog is open, from the screen's width
+const perShelf=()=>{const w=innerWidth/zoomOf();return w<560?3:w<900?4:w<1100?4:5};
+function cab(el,o){const L0=CAB.map(id=>o.list.find(x=>x[0]===id)).filter(Boolean),best=CAB.find(id=>o.won[id]),sel=o.sel||best||'champion',left=L0.filter(x=>o.won[x[0]]).length;
+ rack(el,{key:'tr',n:perShelf(),sel,list:L0.map(([k,t])=>{const q=o.won[k];return{id:k,won:!!q,name:t,attr:`data-tr="${k}"`,tag:q?(q.length>1?'×'+q.length:o.wk(q[0].week_no)):''}}),
+  show(){const S=L0.find(x=>x[0]===sel),w=o.won[sel];return{html:`<div class="nl-dt">${o.sel?o.tip:`<b>${S[1]}</b><br>${S[2]}`}</div>${w?'':`<small>${L('Still to win','Aún por ganar','Ainda por ganhar')}</small>`}${o.sel?'':`<div class="nl-wk">${o.tip}</div>`}${o.signed?'':`<button type="button" class="nl-do" data-tr-join>${L('Get a nickname','Elige tu apodo','Escolher um apelido')}</button>`}<small class="nl-tot">${left} / ${L0.length}</small>`,draw(g){rays(g,w);g.drawImage(Troph.get(sel,w?'':'lock'),6,4)}}}})}
+/** the whole cabinet (the trophy button at the top): kits, backgrounds and trophies in one wooden case. o comes from index.html's picker */
+let CASE='';
+function picker(b,o){if(!CASE){CASE=UCArt.frame(4);H.style.setProperty('--nl-case',`url(${CASE})`)}
+ H.style.setProperty('--zm',zoomOf());const T={kits:L('Kits','Equipaciones','Uniformes'),stadiums:L('Backgrounds','Fondos','Fundos'),trophies:L('Trophies','Trofeos','Troféus')},N={kits:L('Kit room','Vestuario','Vestiário'),stadiums:L('Picture wall','Los fondos','Os fundos'),trophies:L('Trophy cabinet','Vitrina de trofeos','Galeria de troféus')}[o.tab];
+ b.innerHTML=`<div class="nc"><div class="nc-top"><h2>${N}</h2></div><button type="button" class="nc-x" data-st="close" aria-label="${L('Close','Cerrar','Fechar')}"></button><div class="nc-in"><div class="nc-tabs" role="tablist">${Object.keys(T).map(t=>`<button type="button" role="tab" data-st="tab" data-t="${t}" aria-selected="${t===o.tab}"><span>${T[t]}</span></button>`).join('')}</div><div class="nc-b"${o.tab==='trophies'?' id="tr-cab"':''}></div></div></div>`;
+ const top=b.querySelector('.nc-top'),paintCase=()=>{if(!top.clientWidth)return;const p=innerWidth<700?2:3,t=top.querySelector('h2');into(top,p,(g,W,HH)=>UCArt.cornice(g,W,HH,Math.min(W-30,Math.ceil(t.offsetWidth/p/2)*2+22)));b.querySelectorAll('.nc-tabs button').forEach(e=>into(e,2,(g,W,HH)=>UCArt.drawer(g,W,HH,e.getAttribute('aria-selected')==='true')))};new ResizeObserver(paintCase).observe(top);D.fonts?.ready.then(paintCase);
+ const c=b.querySelector('.nc-b');if(o.tab==='trophies')return window.ucTrophyCab?.(c);
+ if(o.tab==='kits')kitRoom(c,o);else pictures(c,o)}
+function kitRoom(c,o){const fav0=o.favs(),all=KITS.filter(k=>fav0.includes(k.id)||o.show(k)),rank=k=>(fav0.includes(k.id)?0:o.has(k)?100:200)+o.tier(k)[0],ks=[...all].sort((a,b)=>rank(a)-rank(b)),nm=k=>L(k.en,k.es,k.pt),cur=()=>o.cur();let sel=cur(),jump=0;
+ const draw=()=>{const fav=o.favs(),own=ks.filter(o.has).length;rack(c,{key:'kits',n:perShelf(),rh:()=>78,sel,cls:'nl-kits',put:(g,t,cx,b)=>UCArt.unicornOn(g,t,cx,b),
+  list:ks.map((k,i)=>{const won=o.has(k),sec=o.secret(k);return{id:k.id,won,gift:sec?1+i%2:0,skin:sec?null:skinOf(k),tc:o.tier(k)[1],name:sec?'???':nm(k),aria:(sec?'???':nm(k))+(won?'':', '+o.goal(k)).replace(/"/g,'')}}),
+  show(){const k=ks.find(x=>x.id===sel)||ks[0],won=o.has(k),sec=o.secret(k),on=k.id===cur(),pr=won?null:o.prog(k),t=o.tier(k),isF=fav.includes(k.id);
+   return{html:`<div class="nl-dt"><b>${sec?'???':nm(k)}</b><em style="--tc:${t[1]}">${t[2]}</em><p>${won?o.why(k):o.goal(k)}</p></div>${pr?`<div class="nl-bar"><i style="width:${Math.round(pr.frac*100)}%"></i></div><small>${pr.label}</small>`:''}${on?`<span class="nl-on">✓ ${L('Wearing it','La llevas','Vestindo')}</span>`:won?'':`<small>${L('Still to win','Aún por ganar','Ainda por ganhar')}</small>`}${won?`<button type="button" class="nl-fav" data-fav="${k.id}" aria-pressed="${isF}">★ ${isF?L('Favourite','Favorita','Favorito'):L('Add to favourites','Añadir a favoritas','Adicionar aos favoritos')}</button>`:''}<small class="nl-tot">${own} / ${ks.length}</small>`,
+    draw(g){rays(g,won);UCArt.unicornOn(g,{won,gift:sec?1:0,skin:sec?null:skinOf(k)},30,54-(won?jump:0),{pose:jump?UCArt.JOY:null})}}}})};
+ draw();c.onclick=e=>{const f=e.target.closest('[data-fav]');if(f){o.fav(f.dataset.fav);return draw()}const b=e.target.closest('[data-id]');if(!b)return;sel=b.dataset.id;const k=ks.find(x=>x.id===sel);if(o.has(k)){if(cur()!==k.id){o.wear(k);wear();if(!REDUCED){jump=7;setTimeout(()=>{jump=0;if(c.isConnected)draw()},240)}}}draw()}}
+const PIX={};
+function pictures(c,o){let sel=o.bgs().find(b=>b.on)?.id||'d-pitch';const im=b=>{if(b.id==='d-pitch')return(g,x,y,w,h)=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++)UCArt.R(g,x+i,y+j,1,1,(((i*8/w)|0)&1)===(UCArt.bay(i,j)<.08?1:0)?'#34784d':'#2a6340')};if(!b.img)return null;if(!PIX[b.id]){const p=PIX[b.id]=new Image();p.onload=()=>{if(c.isConnected){c._rk=null;draw()}};p.src=b.img}return PIX[b.id]};
+ const draw=()=>{const l=o.bgs(),n=innerWidth/zoomOf()<700?2:3;rack(c,{key:'bg',n,sel,rh:(p,r)=>{const s=r.parentNode,k=Math.ceil(l.length/n);return innerWidth/zoomOf()<900?88:Math.max(92,Math.min(150,Math.floor(s.clientHeight/k/p)))},cw:92,cls:'nl-pics',put:(g,t,cx,b,w)=>UCArt.pictureOn(g,t,cx,b,Math.min(130,w-14)&~1),list:l.map(b=>({id:b.id,won:!b.lock,im:b.lock?null:im(b),name:b.lock?'???':b.name,aria:b.lock?'???, '+b.how:b.name})),
+  show(){const b=l.find(x=>x.id===sel);return{html:`<div class="nl-dt"><b>${b.lock?'???':b.name}</b><p>${b.lock?b.how:L('Behind the page, below the stadium. The stadium on the first screen grows with your score.','Detrás de la página, debajo del estadio. El estadio de la primera pantalla crece con tu puntuación.','Atrás da página, abaixo do estádio. O estádio da primeira tela cresce com a sua pontuação.')}</p></div>${b.on?`<span class="nl-on">✓ ${L('In use','En uso','Em uso')}</span>`:b.lock?`<small>${L('Advent calendar','Calendario de Adviento','Calendário do Advento')}</small>`:''}<small class="nl-tot">${l.filter(x=>!x.lock).length} / ${l.length}</small>`,draw(g){UCArt.framed(g,1,2,90,56,{won:!b.lock,im:b.lock?null:im(b)})}}}})};
+ draw();c.onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;sel=b.dataset.id;if(!o.bgs().find(x=>x.id===sel).lock)o.pick(sel);draw()}}
 /** the results card: the ground you reached with your unicorn in it, the five answers with how many others gave them, and the
     curve. The site's own score, level, chart and buttons are moved into it, not copied */
 function card5(){const A=D.querySelector('.rsA'),me=A?.querySelector('.rsA-me'),dist=A?.querySelector('#dist');if(!me||A.querySelector('.nl-ft')||INF)return;
@@ -235,14 +274,14 @@ function card5(){const A=D.querySelector('.rsA'),me=A?.querySelector('.rsA-me'),
 // anything new on the page is dressed as it appears
 const DRESS=[
  ['.ucw-pod',podium],
- ['.hgl-r',e=>{const id=Object.keys(SCN).find(k=>e.classList.contains(k)),p=pic();e.prepend(p);e.insertAdjacentHTML('beforeend',`<span class="nl-go">${e.classList.contains('d')?'✓':L('Play','Jugar','Jogar')}</span>`);art(p,pxG,game(id))}],
- ['.nx5-r',e=>{const id=(e.dataset.track||'').replace('_end5',''),p=pic();if(!SCN[id])return;e.prepend(p);art(p,pxG,game(id))}],
- ['.upn',e=>{const p=pic();e.querySelector('.upn-card').prepend(p);art(p,pxG,game(e.dataset.g))}],
+ ['.hgl-r',e=>{const id=Object.keys(SCN).find(k=>e.classList.contains(k)),p=pic();e.prepend(p);e.insertAdjacentHTML('beforeend',`<span class="nl-go">${e.classList.contains('d')?'✓':L('Play','Jugar','Jogar')}</span>`);art(p,pxG2,game(id))}],
+ ['.nx5-r',e=>{const id=(e.dataset.track||'').replace('_end5',''),p=pic();if(!SCN[id])return;e.prepend(p);art(p,pxG2,game(id))}],
+ ['.upn',e=>{const p=pic();e.querySelector('.upn-card').prepend(p);art(p,pxG2,game(e.dataset.g))}],
  ['.modes .m-duel .m-pic',e=>art(e,pxB,(g,W,H)=>{const me=mine()?.id;SC.duel(g,W,H,[me&&me!=='classic'?mySkin():sk('stripes'),sk(me==='zebra'?'ocean':'zebra')])})],
- ['.modes .m-inf .m-pic',e=>art(e,pxB,(g,W,H)=>SC.arch(g,W,H,mySkin()))],
+ ['.modes .m-inf .m-pic',e=>art(e,()=>3,(g,W,H)=>UCArt.miniArch(g,W,H,mySkin()))],
  ['.inf-hub',e=>{const p=pic('w');e.prepend(p);art(p,pxB,(g,W,H)=>SC.arch(g,W,H,mySkin()));const d=e.querySelector('.ih-daily'),q=pic();if(d){d.prepend(q);art(q,2,(g,W,H)=>SC.full(g,W,H,mySkin(),6,true))}}],
- ['.ih-arch',e=>{const id=Object.keys(SCN).find(k=>e.classList.contains('ih-'+k)),p=pic();e.prepend(p);art(p,pxG,game(id))}],
- ['.inf-nudge',e=>{const p=pic('n');e.querySelector('.inf-in').prepend(p);art(p,()=>1,(g,W,H)=>SC.arch(g,W,H,mySkin(),{cx:W*.45|0}))}],
+ ['.ih-arch',e=>{const id=Object.keys(SCN).find(k=>e.classList.contains('ih-'+k)),p=pic();e.prepend(p);art(p,pxG2,game(id))}],
+ ['.inf-nudge',e=>{const p=pic('n');e.querySelector('.inf-in').prepend(p);art(p,()=>half,(g,W,H)=>UCArt.miniArch(g,W,H,mySkin()))}],
  ['.inf-pay .ip-hero',e=>art(e,pxB,(g,W,H)=>SC.arch(g,W,H,mySkin()))]];
 const dressed=new WeakSet(),dress=()=>{if(!active)return;for(const[s,f]of DRESS)D.querySelectorAll(s).forEach(e=>{if(!dressed.has(e)){dressed.add(e);f(e)}});room()};
 let dq=0;const later=()=>{if(!dq&&active)dq=requestAnimationFrame(()=>{dq=0;dress()})};
@@ -250,11 +289,11 @@ let dq=0;const later=()=>{if(!dq&&active)dq=requestAnimationFrame(()=>{dq=0;dres
 let RM=null;function room(){const on=active&&mode==='off'&&!!D.querySelector('#screen :is(.inf-hub,.inf-wall,.inf-intro,.inf-load,.inf-break)');if(on&&!RM){RM=D.createElement('div');RM.id='nl-room';RM.setAttribute('aria-hidden','true');B.prepend(RM);art(RM,e=>e.clientWidth<700?2:3,(g,W,H)=>SC.arch(g,W,H,mySkin(),{cx:-60,page:1}))}if(RM)RM.hidden=!on}
 // taking the old scene's place, and giving it back
 const swapIn=()=>{if(!active)return;H.classList.add('nlx');later();if(window.UCScene!==SCENE){OLD=window.UCScene;OLD?.show?.(false);window.UCScene=SCENE}};
-window.UCLook={home,ask,done,vote,cab,on(){active=true;swapIn()},off(){active=false;H.classList.remove('nlx');if(RM)RM.hidden=true;clearTimeout(off);close();if(OLD)window.UCScene=OLD},get active(){return active}};
-{const css=D.createElement('link');css.rel='stylesheet';css.href='/newlook.css?v=2';css.onload=()=>{if(mode==='home')fit()};D.head.append(css)}
+window.UCLook={advent,home,ask,done,vote,cab,picker,on(){active=true;swapIn()},off(){active=false;H.classList.remove('nlx');if(RM)RM.hidden=true;clearTimeout(off);close();if(OLD)window.UCScene=OLD},get active(){return active}};
+{const css=D.createElement('link');css.rel='stylesheet';css.href='/newlook.css?v=3';css.onload=()=>{if(mode==='home')fit()};D.head.append(css)}
 Play.wear=()=>Rig.wear(mySkin());
 new MutationObserver(later).observe(B,{childList:true,subtree:true});ready.then(()=>D.querySelectorAll('.nl-pic').forEach(paint));
 // under the first screen the page carries on as the same mown grass, darker
-{const c=D.createElement('canvas');c.width=96;c.height=64;const g=c.getContext('2d'),b=UCArt.bay;for(let y=0;y<64;y++)for(let x=0;x<96;x++){const v=(y<32?.2:.6)+Math.sin(x*2.3+y*5.1)*.22;g.fillStyle=b(x,y)<v?'#1d4a37':'#1a4333';g.fillRect(x,y,1,1)}H.style.setProperty('--nl-grass',`url(${c.toDataURL()})`)}
+{const c=D.createElement('canvas');c.width=96;c.height=64;const g=c.getContext('2d'),b=UCArt.bay;for(let y=0;y<64;y++)for(let x=0;x<96;x++){const v=(y<32?.2:.6)+Math.sin(x*2.3+y*5.1)*.22;g.fillStyle=b(x,y)<v?'#34784d':'#2f7047';g.fillRect(x,y,1,1)}H.style.setProperty('--nl-grass',`url(${c.toDataURL()})`)}
 const boot=()=>{swapIn();if(B.classList.contains('landing'))home()};D.readyState==='loading'?addEventListener('DOMContentLoaded',boot):boot();
 })();

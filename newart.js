@@ -427,7 +427,9 @@ const O=(g,x,y,w,h,c,k=K)=>{R(g,x-1,y-1,w+2,h+2,k);R(g,x,y,w,h,c)};
 const shadow=(g,x,y,w,c='#0c1a14')=>{for(let i=-w;i<w;i++)for(let j=-2;j<=2;j++)if((i/w)**2+(j/2.6)**2<1&&bay(x+i&3,y+j&3)<.62)R(g,x+i,y+j,1,1,c)};
 // ── Horacio, as he is on the site: five of his poses, 80 pixels wide each, feet on the bottom line ──
 const HIM=new Image(),POSE={door:0,talk:1,cheer:2,deal:3,point:4};const ready=new Promise(ok=>{HIM.onload=()=>ok();HIM.onerror=()=>ok();HIM.src='/look/horacio.png'});
-const him=(g,p,x,foot)=>{if(HIM.naturalWidth){g.imageSmoothingEnabled=false;g.drawImage(HIM,POSE[p]*80,0,80,80,Math.round(x-40),Math.round(foot-80),80,80)}};
+const HRIM={},him=(g,p,x,foot,rim)=>{if(!HIM.naturalWidth)return;g.imageSmoothingEnabled=false;const X=Math.round(x-40),Y=Math.round(foot-80),k=POSE[p];
+ if(rim){const id=p+rim,c=HRIM[id]||(HRIM[id]=(()=>{const c=document.createElement('canvas');c.width=c.height=80;const q=c.getContext('2d');q.drawImage(HIM,k*80,0,80,80,0,0,80,80);q.globalCompositeOperation='source-in';q.fillStyle=rim;q.fillRect(0,0,80,80);return c})());for(const[i,j]of[[1,0],[-1,0],[0,-1],[0,1]])g.drawImage(c,X+i,Y+j)}
+ g.drawImage(HIM,k*80,0,80,80,X,Y,80,80)};
 // ── a unicorn in any skin; o.rim = one bright line all around it, so it stands out from whatever is behind ──
 const rimC=document.createElement('canvas');rimC.width=rimC.height=96;const rimG=rimC.getContext('2d');
 const uni=(g,x,foot,pose,skin,o={})=>{Rig.wear(skin||null);const p=Rig.draw({...pose,flip:o.flip?1:0}),X=Math.round(x-48),Y=Math.round(foot-59);
@@ -475,12 +477,12 @@ cards(g,W,H,o={}){const cx=W/2|0,ty=o.ty??(H*.5|0),big=W>170,wp=Math.min(ty-6,bi
  field(g,0,ty,W,H-ty,(x,y)=>{const t=top(x),j=y-t;if(j<0)return null;if(j<1)return M.wood[6];if(j<(big?9:4))return lit(M.wood,.62-j*.05-Math.abs(x-cx)/W*.3,x,y,.4);if(j<(big?11:5))return'#0c2420';const q=Math.hypot((x-cx)/(W*.62),(y-ty-(H-ty)*.3)/(H-ty+20));return lit(M.green,.47-q*.3+(hs(x,y)>.93?.05:0),x,y,.8)});
  for(let x=0;x<W;x++)if((x&7)<5)R(g,x,top(x)*1+(big?22:9)+((x-cx)/W)**2*(big?30:6),1,1,'#a0e09a')},
 // the door is only a card: the game itself has its own night street (inout/scene.js)
-door(g,W,H,o={}){const b=H-15,cx=W/2|0,dx=Math.min(48,Math.max(38,W/2-19))|0;R(g,0,0,W,H,'#1d1836');for(let y=0;y<b;y+=5)for(let x=-6+(y/5&1)*5;x<W;x+=11){const v=hs(x,y);R(g,x,y,10,4,v>.75?'#46345f':v>.35?'#3a2c55':'#31264b')}
+door(g,W,H,o={}){const b=H-15,cx=W/2|0,dx=Math.min(48,Math.max(38,W/2-19))|0;R(g,0,0,W,H,'#33284f');for(let y=0;y<b;y+=5)for(let x=-6+(y/5&1)*5;x<W;x+=11){const v=hs(x,y);R(g,x,y,10,4,v>.75?'#6f5790':v>.35?'#5f4a80':'#523f72')}
  for(const[x,c,r,s]of[[cx-dx,'#7dd88f',M.green,'IN'],[cx+dx,'#ff7a6a',M.red,'OUT']]){glow(g,x,22,34,r[3],.75);O(g,x-15,24,30,b-24,'#0f0c1c');const open=s==='IN';field(g,x-13,26,26,b-26,(X,Y)=>{const v=1-Math.hypot((X-x)/16,(Y-56)/44);return open?lit(M.fire,.52+v*.42,X,Y,1):lit(M.red,.16+v*.24,X,Y,.8)});
   if(open){R(g,x-13,26,4,b-26,'#1a6b46');R(g,x-9,26,1,b-26,'#0c2420');for(let j=0;j<12;j++)for(let i=0;i<34;i++)if(bay(i,j)<.75-j*.06)R(g,x-15+i+j*.7,b+j,1,1,'#e0903a')}else{for(let k=0;k<2;k++)R(g,x-9+k*10,31,8,b-37,'#4a1420'),R(g,x-9+k*10,31,8,1,'#8a2a34');R(g,x-10,52,2,3,M.gold[5])}
   R(g,x-15,7,31,14,'#120e20');t3(g,s,x-(s==='IN'?7:11),9,c,2);R(g,x-15,7,31,1,c);R(g,x-15,20,31,1,c);R(g,x-15,7,1,14,c);R(g,x+15,7,1,14,c)}
  field(g,0,b,W,H-b,(x,y)=>{const j=y-b;if(Math.abs(x-(cx-dx)-j*.5)<17&&bay(x,y)<.5-j*.03)return'#a8662e';return((x+j*2)%22<1||j%7===0)?'#2c2644':'#403760'});
- cone(g,cx,0,b+4,6,30,'#ffe6b0',.36)}};
+ glow(g,cx,b*.5|0,40,'#e8b866',.8);cone(g,cx,0,b+4,8,34,'#ffe6b0',.3)}};
 
 const card10=(g,x,y,s,c,dn)=>{O(g,x,y,15,21,dn?'#234893':'#fbf3df');if(dn){for(let j=1;j<20;j++)for(let i=1;i<14;i++)if((i+j)%4===0||(i-j+40)%4===0)R(g,x+i,y+j,1,1,'#8cc6f0');return}R(g,x+14,y,1,21,'#d2bd9a');R(g,x,y+20,15,1,'#d2bd9a');t3(g,s,x+2,y+2,c);const X=x+7,Y=y+13;for(let j=-4;j<=4;j++)for(let i=-4;i<=4;i++){const a=Math.abs(i);if(c===M.red[3]?(j<0?Math.hypot(a-2,j+1.4)<2.4:a+j<4.4):(j<=0?a*1.1-j<3.2&&j>-5:Math.hypot(a-2,j-1.2)<2.3||(a<1&&j<5)))R(g,X+i,Y+j,1,1,c)}};
 const chip=(g,x,y,m,n)=>{for(let k=0;k<n;k++){const Y=y-k*3;for(let j=-3;j<=3;j++)for(let i=-6;i<=6;i++)if((i/6.4)**2+(j/3)**2<=1.25)R(g,x+i,Y+j+1,1,1,K);for(let j=-3;j<=3;j++)for(let i=-6;i<=6;i++){const d=(i/6)**2+(j/2.6)**2;if(d<=1)R(g,x+i,Y+j,1,1,d>.62&&((Math.atan2(j*2.2,i)*4/Math.PI+8|0)&1)?'#fffbe6':d<.4?m[4]:m[3])}}};
@@ -498,7 +500,7 @@ podium(g,W,H,s,mood){const f=ground(g,W,H,4,{up:Math.max(0,190-H),excite:.9,cut:
  return pos},
 /** full time: the ground you reached, with your unicorn; from 300 points on it is up on its hind legs */
 full(g,W,H,skin,lv=4,happy=true){const f=ground(g,W,H,lv,{excite:happy?1:.3,cut:W<230?27:38,up:Math.max(0,170-H)}),x=W*(W<230?.74:.76)|0;shadow(g,x,f.foot,16);uni(g,x,f.foot+1,happy?JOY:{neck:-6},skin,{rim:'#fffbe6'});if(happy){const c=['#f7c545','#fbf3df','#de5d47','#4f97dd','#5fbf77'];for(let i=0;i<W/4;i++)R(g,hs(i,1)*W,hs(i,2)*f.foot*1.05,1+(i&1),2-(i&1),c[i%5])}},
-door(g,W,H){ROOM.door(g,W,H);const cx=W/2|0;shadow(g,cx,H-3,30,'#141026');him(g,'door',cx+1,H)},
+door(g,W,H){ROOM.door(g,W,H);const cx=W/2|0;shadow(g,cx,H-3,30,'#141026');him(g,'door',cx+1,H,'#fdf3dc')},
 rosco(g,W,H){const cx=W/2|0,cy=H*.5|0;ROOM.rosco(g,W,H,{cx,cy:cy-2,fl:H-9});glow(g,cx,cy,44,'#2f6cc0',.9);
  const S='ABCDEFGHIJKLMNOPQRSTUVWXYZ',n=22,r=Math.min(cy-6,H*.44),rx=Math.min(r+16,W/2-7);
  for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n,x=Math.round(cx+Math.cos(a)*rx)-4,y=Math.round(cy+Math.sin(a)*r)-4,m=i<9?(i===3||i===6?M.red:M.green):i===9?M.gold:M.blue;if(y>H-9)continue;O(g,x,y,8,8,m[3]);R(g,x,y,8,1,m[5]);R(g,x,y,1,8,m[4]);R(g,x,y+7,8,1,m[2]);t3(g,S[i],x+3,y+2,i===9?K:'#fffbe6')}
@@ -522,19 +524,63 @@ arch(g,W,H,skin,o={}){const cx=o.cx??(W*.5|0),b=o.b??H-13;R(g,0,0,W,H,'#1f1629')
  field(g,ux-30,b-52,60,52,(x,y)=>Math.hypot((x-ux)/29,(y-b+20)/32)<1?(bay(x,y)<.8-Math.hypot((x-ux)/29,(y-b+20)/32)*.35?'#3a2740':null):null);cone(g,ux,b-62>0?b-62:0,Math.min(62,b)+4,6,27,'#ffdf9a',.4);R(g,ux,0,1,Math.max(1,b-68),'#0d0810');for(let j=0;j<6;j++){const w=4+j*1.5|0;R(g,ux-w-1,b-69+j,w*2+2,1,K);R(g,ux-w,b-69+j,w*2,1,j<2?M.gold[5]:M.gold[3])}
  const tx=cx+27,ty=b-37;glow(g,tx-6,ty+12,34,'#2f955c',.5);O(g,tx-19,b-7,38,8,M.wood[3]);R(g,tx-19,b-7,38,1,M.wood[5]);O(g,tx-17,ty,34,29,M.wood[2]);R(g,tx-17,ty,34,1,M.wood[4]);O(g,tx-14,ty+3,23,21,'#0c2420');for(let j=0;j<21;j++)for(let i=0;i<23;i++)R(g,tx-14+i,ty+3+j,1,1,j<7?((i*3+j*5)%7<3?'#dcf3ff':'#4f97dd'):(j&1)?'#5fbf77':((i/5|0)&1)?'#a0e09a':'#7fd08c');R(g,tx-3,ty+3+7,1,14,'#fffbe6');R(g,tx-8,ty+15,3,3,'#de5d47');R(g,tx+2,ty+13,3,3,'#fffbe6');R(g,tx-14,ty+3,8,1,'#ffffff');for(let k=0;k<3;k++)O(g,tx+12,ty+6+k*6,3,3,k?M.gold[4]:M.red[4]);for(let i=0;i<10;i++){R(g,tx-2-i*.8,ty-1-i,1,1,'#c6d0e0');R(g,tx+2+i*.8,ty-1-i,1,1,'#c6d0e0')}
  for(let j=0;j<9;j++)for(let i=-26-j;i<26+j;i++)if(bay(i+99,j)<.55-j*.05)R(g,ux+i,b+1+j,1,1,'#c99a5e');shadow(g,ux+1,b+4,16,'#2a1a18');uni(g,ux,b+5,{neck:-4},skin,{rim:'#fffbe6'});for(const[x,n]of[[cx-56,4],[cx+60,3]])for(let k=0;k<n;k++){const m=sp[(k*3+n)%7],q=(k*5%3)-1;O(g,x-9+q,b-2-k*5,19,4,m[2]);R(g,x-9+q,b-2-k*5,19,1,m[4]);R(g,x+7+q,b-1-k*5,2,2,'#efe0bf')}}};
+/* the same games when the picture is small: one flat colour, Horacio's head close up and one big thing that says which game it is.
+   Drawn about 52 high, so every pixel stays big enough to read */
+const MINI={rosco:['talk','#1f4f9c','#3f86d6',68,0],money:['cheer','#8a1f2c','#d2513f',68,1],cards:['deal','#17634a','#33a06a',77,-2],door:['door','#c9742a','#f6bd4e',75,3]};
+function mini(g,W,H,id){const[p,c0,c1,ft,ox]=MINI[id],s=Math.max(0,W-62),cx=Math.round(W*.5+Math.min(20,(W<60?13:11)+s*.12)),lx=Math.max(16,Math.round(cx-31-Math.min(9,s*.12))),cy=H*.5|0;
+ R(g,0,0,W,H,c0);for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(Math.hypot(x-cx,y-H*.56)<H*.52)R(g,x,y,1,1,c1);R(g,0,H-3,W,3,'#0003');
+ him(g,p,cx+ox,ft+Math.max(0,H-52)*.6,'#fdf3dc');
+ const tile=(x,y,w,h,m,t,k)=>{O(g,x,y,w,h,m[3]);R(g,x,y,w,2,m[5]);R(g,x,y+h-3,w,3,m[2]);t3(g,t,Math.round(x+(w-t.length*4*k+k)/2),Math.round(y+(h-5*k)/2),'#fffbe6',k)};
+ if(id==='rosco')tile(lx-11,cy-12,22,24,M.green,'A',3);
+ if(id==='money'){for(let i=0;i<3;i++){O(g,lx-13+(i&1),cy+14-i*6,26,5,'#5fbf77');R(g,lx-13+(i&1),cy+14-i*6,26,1,'#a0e09a');R(g,lx-3+(i&1),cy+14-i*6,6,5,'#fdf3dc')}tile(lx-13,cy-19,26,17,M.gold,'1M',2)}
+ if(id==='cards'){O(g,lx-13,cy-17,18,27,'#234893');R(g,lx-11,cy-15,14,23,'#4f97dd');O(g,lx-6,cy-12,19,28,'#fbf3df');R(g,lx+12,cy-12,1,28,'#d2bd9a');['.XX..XX.','XXXXXXXX','XXXXXXXX','XXXXXXXX','.XXXXXX.','..XXXX..','...XX...'].forEach((r,j)=>[...r].forEach((v,i)=>v==='X'&&R(g,lx-5+i*2,cy-4+j*2,2,2,'#c23a34')))}
+ if(id==='door'){tile(lx-13,cy-17,27,16,M.green,'IN',2);tile(lx-13,cy+3,27,16,M.red,'OUT',2)}}
+/* the Archive when small: a wall of numbered boxes, one open on the floor with old match days sticking out, and your unicorn */
+function miniArch(g,W,H,skin){const fl=H-7,wide=W>104;R(g,0,0,W,H,'#4a2f3c');const bw=25,rh=19,n=Math.ceil(W/bw)+1,x0=Math.round((W-n*bw)/2),col=[M.blue,M.red,M.green,M.gold];
+ for(let r=0;r*rh<fl;r++){const y=fl-rh*(r+1);for(let i=0;i<n;i++){const x=x0+i*bw,m=col[(i+r*3)%4];R(g,x+2,y+2,bw-4,rh-5,m[2]);R(g,x+2,y+2,bw-4,3,m[3]);R(g,x+7,y+8,bw-14,5,'#e9dcb8')}R(g,0,y+rh-3,W,3,'#8a5a36');R(g,0,y+rh-1,W,1,'#5c3826')}
+ g.fillStyle='#2a182466';g.fillRect(0,0,W,fl);R(g,0,fl,W,H-fl,'#8a5a36');R(g,0,fl,W,1,'#c08a52');
+ const solo=W<68,ux=Math.round(W/2+(wide?Math.min(26,W*.15):16)),bx=solo?W>>1:Math.round(W/2-(wide?Math.min(26,W*.15):17));for(let y=0;y<fl;y++)for(let x=0;x<W;x++){const d=Math.hypot(x-W/2,(y-fl+16)*1.15);if(d<(wide?48:33))R(g,x,y,1,1,d<(wide?46:31)?'#e8b866':'#c98f4e')}
+ // the open box: three match-day cards, the box and its label
+ [[-13,-11,'#fdf3dc'],[-4,-16,'#fbe08a'],[6,-10,'#bfe4ff']].forEach(([x,y,c],i)=>{O(g,bx+x-1,fl-17+y,11,22,c);R(g,bx+x-1,fl-17+y,11,3,i===1?'#c23a34':'#de5d47');t3(g,String([7,21,14][i]),bx+x+(i?1:3),fl-13+y,K)});
+ O(g,bx-17,fl-18,34,19,'#c98f4e');R(g,bx-17,fl-18,34,3,'#e6b36c');R(g,bx-17,fl-2,34,3,'#8a5a36');O(g,bx-9,fl-12,18,8,'#fdf3dc');R(g,bx-6,fl-10,12,1,K);R(g,bx-6,fl-7,8,1,'#8d7c62');
+ if(solo)return;shadow(g,ux+1,fl+1,15,'#4a2a20');uni(g,ux,fl+2,{neck:-4},skin,{rim:'#fdf3dc'})}
 /** one shelf of the cabinet, lit from above; list = [{id, won}] */
-function shelf(g,W,H,list,sel,n=list.length){const r=M.wood,b=H-19;for(let y=0;y<H;y++)for(let x=0;x<W;x++)R(g,x,y,1,1,lit(M.blue,.035+.05*(1-y/H),x,y,.5));
+function shelf(g,W,H,list,sel,n=list.length,put){const r=M.wood,b=H-19;for(let y=0;y<H;y++)for(let x=0;x<W;x++)R(g,x,y,1,1,lit(M.blue,.035+.05*(1-y/H),x,y,.5));
  for(let x=0;x<W;x+=16)for(let y=6;y<b;y++)if(bay(x,y)<.4)R(g,x,y,1,1,'#0c142c');
  list.forEach((t,i)=>{const cx=Math.round(W/n*(i+.5));if(t.won){for(let y=6;y<b;y++){const w=7+(y-6)*.22;for(let k=-w;k<w;k++)if((.62-(y/b)*.2)*(1-Math.abs(k/w)**2.4)>bay(cx+k&3,y&3))R(g,cx+k,y,1,1,y<b*.45?'#3a5f9e':'#2c4c86')}for(let q=0;q<14;q++)for(let j=-3;j<=3;j++);}
   O(g,cx-4,3,8,3,M.gold[t.won?4:1]);R(g,cx-3,6,6,1,t.won?'#fffbe6':'#241a20')});
  R(g,0,0,W,3,r[2]);R(g,0,3,W,1,r[0]);R(g,0,0,W,1,r[4]);
  R(g,0,b,W,5,'#16264a');for(let x=0;x<W;x++)if(bay(x,1)<.5)R(g,x,b,1,1,'#5c7fb8');
- list.forEach((t,i)=>{const cx=Math.round(W/n*(i+.5)),c=Troph.get(t.id,t.won?'':'lock');if(t.won){for(let j=0;j<5;j++)g.drawImage(c,0,50-j,48,1,cx-24,b+1+j,48,1);for(let j=0;j<5;j++)for(let k=-22;k<22;k++)if(bay(k+cx,j)<.35+j*.13)R(g,cx+k,b+j,1,1,'#16264a')}g.drawImage(c,cx-24,b-53+1);
-  if(sel===t.id){for(const s of[-1,1])for(const[y,h]of[[b-54,1],[b-1,1]])R(g,cx+s*24-(s>0?6:0),y,7,h,'#ffe48a');for(const s of[-1,1]){R(g,cx+s*24,b-54,1,7,'#ffe48a');R(g,cx+s*24,b-7,1,7,'#ffe48a')}}});
+ list.forEach((t,i)=>{const cx=Math.round(W/n*(i+.5));if(put)put(g,t,cx,b);else{const c=Troph.get(t.id,t.won?'':'lock');if(t.won){for(let j=0;j<5;j++)g.drawImage(c,0,50-j,48,1,cx-24,b+1+j,48,1);for(let j=0;j<5;j++)for(let k=-22;k<22;k++)if(bay(k+cx,j)<.35+j*.13)R(g,cx+k,b+j,1,1,'#16264a')}g.drawImage(c,cx-24,b-53+1)}
+  if(sel===t.id){const q=t.hw||24,u=t.up||54,e=b-(t.hw?3:1);for(const s of[-1,1])for(const y of[b-u,e])R(g,cx+s*q-(s>0?6:0),y,7,1,'#ffe48a');for(const s of[-1,1]){R(g,cx+s*q,b-u,1,7,'#ffe48a');R(g,cx+s*q,e-6,1,7,'#ffe48a')}}});
  R(g,0,b+5,W,14,r[2]);for(let y=0;y<14;y++)for(let x=0;x<W;x++)R(g,x,b+5+y,1,1,lit(r,.42-y*.014+Math.sin(x*.05+Math.sin(y*1.9)*1.6)*.05,x,y,.7));R(g,0,b+5,W,1,r[6]);R(g,0,b+6,W,1,r[4]);R(g,0,H-1,W,1,r[0]);
- list.forEach((t,i)=>{const cx=Math.round(W/n*(i+.5)),w=Math.min(W/n-4,58)|0;O(g,cx-w/2,b+8,w,8,t.won?M.gold[3]:'#3a2a26',r[0]);if(t.won){R(g,cx-w/2,b+8,w,1,M.gold[5]);R(g,cx-w/2,b+15,w,1,M.gold[2])}});
- for(let y=4;y<b;y++)for(const[o,w]of[[W*.18,5],[W*.18+9,2],[W*.71,4]]){const x=o+(b-y)*.5;for(let i=0;i<w;i++)if(bay(x+i&3,y&3)<.16)R(g,x+i,y,1,1,'#a9c8ee')}}
+ list.forEach((t,i)=>{const cx=Math.round(W/n*(i+.5)),w=Math.min(W/n-4,t.hw?84:58)|0;O(g,cx-w/2,b+8,w,8,t.won?M.gold[3]:'#3a2a26',r[0]);if(t.won){R(g,cx-w/2,b+8,w,1,M.gold[5]);R(g,cx-w/2,b+15,w,1,M.gold[2])}if(t.tc){R(g,cx-w/2,b+7,w,1,r[0]);O(g,cx-w/2,b+6,w,2,t.tc,r[0])}});
+ if(!put)for(let y=4;y<b;y++)for(const[o,w]of[[W*.18,5],[W*.18+9,2],[W*.71,4]]){const x=o+(b-y)*.5;for(let i=0;i<w;i++)if(bay(x+i&3,y&3)<.16)R(g,x+i,y,1,1,'#a9c8ee')}}
+/* a unicorn on a shelf: its kit on, in its own light; one you haven't won is only a shape with a padlock; a surprise is a wrapped present */
+const silC=document.createElement('canvas');silC.width=silC.height=96;const silG=silC.getContext('2d');
+const lockI=(g,x,y)=>{O(g,x-4,y,9,7,M.gold[4]);R(g,x-4,y,9,1,M.gold[5]);R(g,x-4,y+6,9,1,M.gold[2]);R(g,x,y+2,1,3,K);for(const[a,b,w,h]of[[-3,-4,1,4],[3,-4,1,4],[-2,-5,5,1]])R(g,x+a,y+b,w,h,'#c6d0e0')};
+function unicornOn(g,t,cx,b,o={}){const f=b+1;R(g,cx-17,b-1,35,1,'#0a0e18');R(g,cx-17,b,35,3,t.won?M.gold[3]:'#26304a');R(g,cx-17,b,35,1,t.won?M.gold[5]:'#34445f');R(g,cx-18,b,1,3,K);R(g,cx+18,b,1,3,K);
+ if(t.gift){const m=t.gift===2?M.green:M.red;O(g,cx-12,b-21,24,20,m[2]);R(g,cx-12,b-21,24,5,m[3]);R(g,cx-12,b-21,24,1,m[4]);R(g,cx-2,b-21,4,20,M.gold[4]);R(g,cx-12,b-12,24,3,M.gold[4]);for(const s of[-1,1]){O(g,cx+(s<0?-9:2),b-27,7,5,M.gold[4]);R(g,cx+(s<0?-7:4),b-25,3,1,M.gold[2])}return}
+ if(t.won)return uni(g,cx-1,f,o.pose||{neck:-3},t.skin,{rim:'#fdf3dc'});
+ Rig.wear(t.skin||null);const p=Rig.draw({neck:-3});silG.globalCompositeOperation='source-over';silG.clearRect(0,0,96,96);silG.drawImage(p.cv,0,0);Rig.wear(null);silG.globalCompositeOperation='source-in';silG.fillStyle='#3a4e78';silG.fillRect(0,0,96,96);for(const[i,j]of[[1,0],[-1,0],[0,-1]])g.drawImage(silC,cx-49+i,f-59+j);silG.fillStyle='#1c2844';silG.fillRect(0,0,96,96);g.drawImage(silC,cx-49,f-59);lockI(g,cx-3,b-22)}
+/* a picture in a gold frame, hung on the back wall; covered with a cloth until you win it. im = image or a painter */
+function framed(g,x,y,w,h,t){const r=t.won?M.gold:M.wood;O(g,x,y,w,h,r[3]);R(g,x,y,w,1,r[5]);R(g,x,y,1,h,r[5]);R(g,x,y+h-1,w,1,r[1]);R(g,x+w-1,y,1,h,r[1]);R(g,x+2,y+2,w-4,h-4,r[1]);const X=x+3,Y=y+3,a=w-6,b=h-6;
+ if(!t.won){field(g,X,Y,a,b,(i,j)=>lit(M.violet,.2+Math.abs(Math.sin((i-X)*.32+Math.sin((j-Y)*.12)))*.24-(j-Y)/b*.08,i,j,.5));return lockI(g,x+(w>>1),y+(h>>1)-1)}
+ if(typeof t.im==='function')t.im(g,X,Y,a,b);else if(t.im&&t.im.naturalWidth){const s=Math.max(a/t.im.naturalWidth,b/t.im.naturalHeight),sw=a/s,sh=b/s;g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(t.im,(t.im.naturalWidth-sw)/2,(t.im.naturalHeight-sh)/2,sw,sh,X,Y,a,b);g.imageSmoothingEnabled=false}else R(g,X,Y,a,b,'#16264a')}
+const pictureOn=(g,t,cx,b,w)=>{const h=Math.min(b-14,w*.6|0),y=(b-h>>1)+2;for(let j=0;j<6;j++){R(g,cx-j-1,y-6+j,1,1,M.gold[2]);R(g,cx+j+1,y-6+j,1,1,M.gold[2])}R(g,cx-1,y-8,3,2,M.gold[4]);framed(g,cx-(w>>1),y,w,h,t);t.hw=(w>>1)+3;t.up=b-y+3};
+/* the wooden case. frame(): a 24px tile, 9px of moulding on each side (for border-image); cornice(): the top with its brass plate; drawer(): one tab */
+const grain=(r,x,y,v,vert)=>{const a=vert?y:x,c=vert?x:y;return lit(r,v+Math.sin(a*.21+Math.sin(c*1.7)*1.8)*.05+(hs(c,(a/24|0)+3)>.8?-.06:0),x,y,.6)};
+function frame(k=4){const n=42,B=9,c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d'),r=M.wood;
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){const l=x,t=y,R_=n-1-x,b=n-1-y,d=Math.min(l,t,R_,b);if(d>=B)continue;const vert=Math.min(l,R_)<Math.min(t,b),lite=d===l||d===t;let q;if(d===0)q=K;else if(d===1)q=r[lite?6:3];else if(d===2)q=r[lite?5:2];else if(d<6)q=grain(r,vert?x:(x%24),vert?(y%24):y,lite?.56:.44,vert);else if(d===6)q=r[lite?2:4];else if(d===7)q=M.gold[lite?3:4];else q='#0a0e18';R(g,x,y,1,1,q)}
+ for(const[X,Y,sx,sy]of[[0,0,1,1],[n-1,0,-1,1],[0,n-1,1,-1],[n-1,n-1,-1,-1]]){const p=(i,j,cl)=>R(g,X+i*sx,Y+j*sy,1,1,cl);for(let j=1;j<9;j++)for(let i=1;i<9;i++){const e=i===1||j===1,z=i===8||j===8;p(i,j,z?M.gold[1]:e?M.gold[5]:M.gold[(i+j)%5===0?4:3])}for(let j=3;j<6;j++)for(let i=3;i<6;i++)p(i,j,i===3&&j===3?M.gold[6]:i+j>8?M.gold[1]:M.gold[2])}
+ const o=document.createElement('canvas');o.width=o.height=n*k;const q=o.getContext('2d');q.imageSmoothingEnabled=false;q.drawImage(c,0,0,n*k,n*k);return o.toDataURL()}
+function cornice(g,W,H,pw=0){const r=M.wood,cx=W>>1;const st=[[0,3,0,6,5],[3,4,2,4,3],[7,2,4,5,3],[9,5,4,3,2],[14,2,5,5,4],[16,H-16,6,4,3]];
+ for(const[y,h,i]of st)R(g,i,y,W-i*2,h+1,K);for(const[y,h,q,a]of st)for(let j=0,i=q+1;j<h;j++)for(let x=i;x<W-i;x++)R(g,x,y+j,1,1,j===0?r[Math.min(6,a+1)]:grain(r,x,y+j,a/7+.04-j*.012));
+ for(let x=6+((W-12)%8>>1);x<W-10;x+=8){R(g,x,9,5,4,r[5]);R(g,x,9,5,1,r[6]);R(g,x,13,5,1,r[1]);R(g,x+5,9,3,5,r[1])}R(g,6,14,W-12,1,r[0]);R(g,5,7,W-10,1,M.gold[3]);
+ if(pw){const x=cx-(pw>>1),y=17,h=H-20;O(g,x,y,pw,h,M.gold[3]);R(g,x,y,pw,1,M.gold[5]);R(g,x,y+h-1,pw,1,M.gold[1]);R(g,x+2,y+2,pw-4,h-4,M.gold[4]);R(g,x+2,y+2,pw-4,1,M.gold[2]);for(const i of[3,pw-5])for(const j of[3,h-5]){R(g,x+i,y+j,2,2,M.gold[1]);R(g,x+i,y+j,1,1,M.gold[6])}}
+ else R(g,0,H-1,W,1,K)}
+function drawer(g,W,H,on){const r=M.wood;R(g,0,0,W,H,K);for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++)R(g,x,y,1,1,grain(r,x,y,on?.66:.42));R(g,1,1,W-2,1,r[on?6:5]);R(g,1,1,1,H-2,r[on?6:5]);R(g,1,H-2,W-2,1,r[1]);R(g,W-2,1,1,H-2,r[1]);const m=on?M.gold:r,X=4,w=W-8,h=H-8;R(g,X-1,3,w+2,h+2,r[on?1:0]);R(g,X,4,w,h,on?m[4]:r[2]);R(g,X,4,w,1,on?m[6]:r[1]);R(g,X,3+h,w,1,on?m[2]:r[3])}
 /** draw f(g,W,H) into el at px screen pixels per art pixel; the middle stays in view. Returns what f returned */
 function into(el,px,f){let c=el.querySelector(':scope>canvas.uca');if(!c){c=document.createElement('canvas');c.className='uca';c.setAttribute('aria-hidden','true');el.prepend(c)}const w=el.clientWidth,h=el.clientHeight,W=Math.ceil(w/px/2)*2,H=Math.ceil(h/px);if(!W||!H)return null;if(c.width!==W||c.height!==H){c.width=W;c.height=H}else c.getContext('2d').clearRect(0,0,W,H);
  c.style.cssText=`position:absolute;top:0;left:${Math.round((w-W*px)/2)}px;width:${W*px}px;height:${H*px}px;max-width:none;image-rendering:pixelated`;const g=c.getContext('2d',{willReadFrequently:true});g.imageSmoothingEnabled=false;return{r:f(g,W,H),W,H,c}}
-return{Rig,mkGround,ground,Troph,SC,ROOM,shelf,skinOf,into,ready,R,bay,hs,glow,cone,field,lit,M,note,him,uni}})();
+return{Rig,mkGround,ground,Troph,SC,mini,miniArch,ROOM,shelf,unicornOn,framed,pictureOn,frame,cornice,drawer,JOY,skinOf,into,ready,R,bay,hs,glow,cone,field,lit,M,note,him,uni}})();
