@@ -6,6 +6,14 @@ const fs=require('fs'),path=require('path');const[,,base,qs,out]=process.argv;co
  const rows=(k)=>['SampleOne','SampleTwo','SampleThree','SampleFour','SampleFive','SampleSix','SampleSeven','SampleEight'].map((n,i)=>({rank:i+1,nickname:n,score:k-i*17}));
  await c.route(/supabase\.co/,r=>/lg_global_board/.test(r.request().url())?r.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify({day:{rows:rows(446),total:8},week:{rows:rows(1980),total:8}})}):r.request().method()==='OPTIONS'?r.fulfill({status:200,headers:{'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'*'}}):r.abort());
  const p=await c.newPage();await p.goto('https://unicornergame.lol/');await p.waitForTimeout(2500);
+ // the site's own skins, read out of its own code: the colour of every pixel of the unicorn, and hats as they are
+ const skins=await p.evaluate(all=>{const F=FRAMES[0],o=[],ids=['xm-reindeer','stripes','zebra','xm-santa','leopard','shadow','gold','boardroom','frost','royal'];
+  for(const k of KITS){if(k.id==='classic'||(!all&&!ids.includes(k.id)))continue;const g={hoof:kitColor('g',0,0,k)};for(let y=0;y<22;y++)for(let x=0;x<36;x++){const c=(F[y]||'')[x]||'.',q=x+','+y;if(x>=27&&y>=21)continue;if('PVBGgNL'.includes(c)&&c!=='.')g[q]=kitColor(c==='v'?'V':c,x,y,k);else g[q]=kitColor('W',x,y,k);if(y>12&&y<21&&c!=='L'&&'KW'.includes(c))g['L'+q]=kitColor('L',x,y,k)}
+   o.push({id:k.id,n:k.en,g,leg:kitColor('W',10,22,k),eye:kitColor('E',26,7,k),w:kitColor('w',26,7,k),add:k.addon?k.addon(0):null})}
+  return all?o:ids.map(i=>o.find(k=>k.id===i)).filter(Boolean)},!!process.env.ALLSKINS);
+ if(process.env.ALLSKINS){fs.writeFileSync(process.env.ALLSKINS,JSON.stringify(skins));console.log('skins',skins.length);await b.close();return}
+ // same colours written once, to keep the page small
+ const pack=skins.map(k=>{const p=[...new Set(Object.values(k.g))];return{...k,g:0,p,i:Object.entries(k.g).map(([q,c])=>q+':'+p.indexOf(c)).join(' ')}});
  const S=await p.evaluate(async()=>{for(let y=0;y<document.documentElement.scrollHeight;y+=600){scrollTo(0,y);await new Promise(r=>setTimeout(r,90))}
   const css=[...document.querySelectorAll('style')].map(s=>s.textContent).join('\n');const w=document.querySelector('.wrap').cloneNode(true);
   for(const s of['script','.lp-home-hero','.landing-wrap>.lx-h:first-of-type','.tk-wrap','#ad-foot','#uc-awards'])w.querySelectorAll(s).forEach(e=>e.remove());
@@ -23,7 +31,7 @@ ${read('stage.html')}
 ${fix(S.html)}
 <span class="mk-chat" aria-hidden="true">CHAT</span>
 <script>${['rig.js','ground.js','play.js'].map(read).join('\n')}</script>
-<script>${read('page.js').replace('/*QS*/[]',()=>fs.readFileSync(qs,'utf8').replace(/</g,'\\u003c'))}</script>
+<script>${read('page.js').replace('/*SKINS*/[]',()=>JSON.stringify(pack).replace(/</g,'\\u003c')+".map(k=>(k.g=Object.fromEntries(k.i.split(' ').map(s=>{const[a,b]=s.split(':');return[a,k.p[b]]})),k))").replace('/*QS*/[]',()=>fs.readFileSync(qs,'utf8').replace(/</g,'\\u003c'))}</script>
 `;
  fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});fs.writeFileSync(out+'/home.html',page);
  let kb=0;for(const f of used){const t=out+'/a/'+f;fs.mkdirSync(path.dirname(t),{recursive:true});fs.copyFileSync(R+'/'+f,t);kb+=fs.statSync(t).size/1024}
