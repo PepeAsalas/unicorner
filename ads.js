@@ -75,6 +75,7 @@ html.uc-anchored .bar{bottom:var(--uc-anchor)!important}html.uc-anchored .ucc-ta
   const HT = document.documentElement;
   let unzT = 0; const unz = () => { const z = parseFloat(getComputedStyle(HT).zoom) || 1, v = String(+(1 / z).toFixed(4)); if (HT.style.getPropertyValue('--uc-unz') !== v) HT.style.setProperty('--uc-unz', v) };
   unz(); addEventListener('resize', () => { clearTimeout(unzT); unzT = setTimeout(unz, 120) });
+  new MutationObserver(unz).observe(HT, { attributes: true, attributeFilter: ['class'] });   // the new look and the start of a game change the zoom
   const NEW = () => HT.classList.contains('nlx') || HT.classList.contains('nlg'), PHONE = innerWidth < 700;
 
   // ask Google for an ad only when its box is about one screen away from view: no requests for ads nobody scrolls to, and
@@ -99,22 +100,23 @@ html.uc-anchored .bar{bottom:var(--uc-anchor)!important}html.uc-anchored .ucc-ta
 
   /* The one side ad. It travels in a track beside `col` (from `from` px below its top to its end) and stops with it.
      300 wide where it fits, else 160, else none. `shift` = how far (px) the column may move left to make room; `keep` = a part
-     of the column that must not move (the stadium). 56 px stay free on the right for the chat tab. */
+     of the column that must not move (the stadium), or a function that returns it (null: everything moves, and `along`, the page's header, moves with it). 56 px stay free on the right for the chat tab. */
   function rail(o) {
     const col = o.col; if (!ON || !col || !matchMedia('(min-width:1100px)').matches || col.querySelector('.uc-track')) return null;
     for (let e = col; e && e !== document.body; e = e.parentElement) if (getComputedStyle(e).overflowY !== 'visible' && getComputedStyle(e).overflowY !== 'clip') return null;   // a panel with its own scroll would cut it off (In or Out)
     if (!col.offsetWidth) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting && e.target.offsetWidth)) { io.disconnect(); rail(o) } }); io.observe(col); return null }
-    const tr = document.createElement('div'); tr.className = 'uc-track'; let asked = 0, w = 0;
+    const tr = document.createElement('div'); tr.className = 'uc-track'; let asked = 0, w = 0, kept = null;
     const f = () => { const b = document.body.getBoundingClientRect().width || innerWidth, k = innerWidth / b; return Math.abs(k - 1) < .03 ? 1 : k };   // browsers that measure in zoomed px
     const place = () => {
-      if (!col.isConnected) return; const k = f(), W = document.body.getBoundingClientRect().width * k; col.style.left = ''; if (o.keep) o.keep.style.left = '';
+      if (o.along && o.along._rail === tr) o.along.style.left = '';
+      if (!col.isConnected || !col.offsetWidth) return; const k = f(), W = document.body.getBoundingClientRect().width * k; col.style.left = ''; if (kept) kept.style.left = ''; const keep = kept = typeof o.keep === 'function' ? o.keep() : o.keep;
       const r = col.getBoundingClientRect(), R = r.right * k, fits = x => R + 32 + x + 18 + 56 - W;   // how many px are missing
       const max = Math.min(o.shift ?? 40, r.left * k - 16);
       if (!asked) w = o.max !== 160 && fits(300) <= max ? 300 : fits(160) <= max ? 160 : 0;
       const miss = Math.max(0, Math.ceil(fits(w)));
       if (!w || miss > max) { tr.style.display = 'none'; return }
       if (getComputedStyle(col).position === 'static') col.style.position = 'relative';
-      const z = parseFloat(getComputedStyle(HT).zoom) || 1; if (miss) { col.style.left = -miss / z + 'px'; if (o.keep) { o.keep.style.position = 'relative'; o.keep.style.left = miss / z + 'px' } }
+      const z = parseFloat(getComputedStyle(HT).zoom) || 1; if (miss) { col.style.left = -miss / z + 'px'; if (keep) { keep.style.position = 'relative'; keep.style.left = miss / z + 'px' } else if (o.along) { o.along._rail = tr; o.along.style.position = 'relative'; o.along.style.left = -miss / z + 'px' } }
       const top = o.from ? Math.max(0, (o.from.getBoundingClientRect().top - r.top) * k + (o.skip || 0)) : 0, end = o.to ? (o.to.getBoundingClientRect().bottom - r.top) * k : r.height * k;
       tr.style.cssText = `width:${w + 18}px;top:${Math.round(top)}px;height:${Math.max(0, Math.round(end - top))}px`; if (end - top < 640) tr.style.display = 'none';
     };

@@ -40,6 +40,13 @@
     let d = []; try { d = JSON.parse(ls('uc-kit-done') || '[]') } catch { }
     if (!d.includes(id)) { d.push(id); ls('uc-kit-done', JSON.stringify(d)); try { window.ucLookSync?.() } catch { } }
   };
+  // put a kit you just won on straight away, from the door itself
+  const wearBtn = (b, id) => {
+    if (PREVIEW || !window.ucWearKit) return;
+    const x = document.createElement('button'), worn = () => ls('uc-kit') === id;
+    const say = () => { x.textContent = worn() ? T('✓ Wearing it', '✓ La llevas puesta', '✓ Vestindo') : T('Wear it now', 'Ponérmela ahora', 'Vestir agora'); x.disabled = worn() };
+    x.type = 'button'; x.className = 'adv-btn'; say(); x.onclick = () => { window.ucWearKit(id); say() }; b.appendChild(x);
+  };
   // backgrounds won in the mini games (permanent, shown in the background picker)
   const bgWon = () => { try { return JSON.parse(ls('uc-bgwin') || '[]') } catch { return [] } };
   // won on this device: saved to the account too (advent_bgs.sql); from the account: just kept here
@@ -368,8 +375,8 @@
         const mine = PREVIEW ? w : (r.mine != null ? r.mine : ls('uc-adv-vote-4') != null ? +ls('uc-adv-vote-4') : null), won = mine === w && !o.missed;
         b.innerHTML = `<h3>${esc(opt[1])}!</h3><div class="adv-kit adv-pop"><i style="background-image:${kitImg(kitById(opt[0]))}"></i></div>
           <p>${won ? T('You voted for it, so it\'s yours. Find it in your kits!', 'Lo votaste, así que es tuya. ¡Búscala en tus equipaciones!', 'Você votou nele, então é seu. Veja nos seus uniformes!')
-            : T('Didn\'t vote for it? Play the Daily 5 on 23 and 24 December and it\'s yours too.', '¿No lo votaste? Juega Las 5 del día el 23 y el 24 de diciembre y también será tuya.', 'Não votou nele? Jogue o Diário 5 em 23 e 24 de dezembro e ele também é seu.')}</p>`;
-        ls('uc-adv-kitwin', opt[0]); if (won) grant(opt[0]);
+            : T('No vote for it on this device. Play the Daily 5 on 23 and 24 December, then open door 24, and it\'s yours too. If you voted on another device, open this door there while signed in.', 'No hay voto por ella en este dispositivo. Juega Las 5 del día el 23 y el 24 de diciembre, abre la puerta 24 y también será tuya. Si votaste en otro dispositivo, abre esta puerta allí con la sesión iniciada.', 'Não há voto nele neste aparelho. Jogue o Diário 5 em 23 e 24 de dezembro, abra a porta 24 e ele também é seu. Se votou em outro aparelho, abra esta porta lá com a sessão iniciada.')}</p>`;
+        ls('uc-adv-kitwin', opt[0]); if (won) { grant(opt[0]); wearBtn(b, opt[0]) } else if (window.ucKitOwned?.(opt[0])) wearBtn(b, opt[0]);
       }).catch(() => { b.querySelector('.adv-note').textContent = T('Could not load the result. Try again later.', 'No se pudo cargar el resultado. Inténtalo luego.', 'Não foi possível carregar o resultado. Tente depois.') });
     },
     finale(b, n, cfg, o) {
