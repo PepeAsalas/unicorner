@@ -17,7 +17,7 @@ export default()=>{const COOL=['#0b0a18','#141226','#1e1a36','#2a2447','#372f59'
   wall.getContext('2d').drawImage(X.cv,0,0)}
  const rope=(d,front)=>{const x=DX+d*(front?44:33),y=front?FL+38:FL+14,h=front?34:26;O(x-5,y-1,11,3,'#ad6a1a');R(x-5,y-1,11,1,'#ffe48a');O(x-1,y-h,3,h,'#dc9824');R(x-1,y-h,1,h,'#ffe48a');O(x-2,y-h-4,5,5,'#f7c545');R(x-2,y-h-4,2,2,'#fffbd8')};
  const ropes=d=>{for(let i=0;i<=22;i++){const k=i/22,x=DX+d*lerp(33,44,k),y=lerp(FL-10,FL+6,k)+Math.sin(k*3.14)*9;R(x-1,y-1,3,5,INK)}for(let i=0;i<=22;i++){const k=i/22,x=DX+d*lerp(33,44,k),y=lerp(FL-10,FL+6,k)+Math.sin(k*3.14)*9;R(x-1,y,3,3,'#c23a34');R(x-1,y,3,1,'#f28e6c')}};
- return{dur:21.4,frame(t){let c=0;ST.forEach((s,i)=>{if(t>=s)c=i});const u=t-ST[c],d=DE[c],dec=u>=d,ok=Q[c][2],w=dec?u-d:0;g.drawImage(wall,0,0);
+ return{dur:21.9,frame(t){let c=0;ST.forEach((s,i)=>{if(t>=s)c=i});const u=t-ST[c],d=DE[c],dec=u>=d,ok=Q[c][2],w=dec?u-d:0;g.drawImage(wall,0,0);
   const open=dec&&ok&&t<16.3||t>=15&&c===6?smooth(w/.22)*(c===6?1:1-smooth((w-.72)/.22)):0,who=P[Q[c][0]],mv=(k)=>{const i=Math.floor(k*11)%4;return[{ll:13,lr:-9,al:26,ar:4},{ll:0,lr:0,bob:-1},{ll:-9,lr:13,al:4,ar:26},{ll:0,lr:0,bob:-1}][i]};
   // the party behind the door
   if(open>0){field(DX-DW,DT,DW*2,FL-DT,(x,y)=>{if(!inDoor(x,y))return null;const b=Math.floor(t*4)%2,a=((Math.atan2(y-DT-24,x-DX)+t*.8)*3.2)%1;return y>FL-14?tone(['#3b1b69','#8650c8','#d8b4f8'],.5+((x>>3)+(y>>2)+b&1)*.35,x,y):tone(Math.abs(a)<.35?['#5e2f9b','#b0449a','#ff7ac8']:['#1f0f3c','#3b1b69','#5e2f9b'],.85-Math.hypot(x-DX,y-DT-24)/130,x,y)});for(let j=-6;j<=6;j++)for(let i=-6;i<=6;i++)if(Math.hypot(i,j)<6.3)R(DX+i,DT+24+j,1,1,((i+20+Math.floor(t*6))%4<2)^((j+20)%4<2)?'#e9eff7':i+j>3?'#6a7694':'#98a5bf');R(DX,DT,1,18,'#98a5bf');

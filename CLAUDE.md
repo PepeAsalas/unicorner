@@ -21,6 +21,9 @@
 
 - Reels are pixel art in the site's own style (`video/pixel`, use the pixel-art-sprites skill). Only physics simulations stay 3D
   (balls cut in half, marble race, ring: `video/reels3d`); roughly 2 in 3D for every 5 in pixel art.
+- Characters: the "long" style (A1), always with the dark edge and a calm background so they stand out. Voices: ElevenLabs Reece (English) and
+  Ángel (Spanish), player names by a native speaker (`video/reels3d/el.py`).
+- When a video mentions Unicorner in its story, say what it is: name a player, rare answers score more, five new questions a day, free.
 - When a video asks people to choose (a team, a country), leave time to choose and show a countdown before it starts.
 - In the balls-to-player videos the hidden picture is a photo the owner supplies.
 

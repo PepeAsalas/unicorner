@@ -10,6 +10,7 @@ Needs a LIB folder with `three@0.170.0` (npm) and `Rubik.ttf`; nothing of that, 
 4. `python3 mkposts.py && python3 ../../scripts/build_reel_answers.py` writes the captions (`posts.json`) and what the comment bot knows; `node ../../scripts/test_game_bot.mjs` checks it
 
 The bot finds a video by the first line of its caption, so post it with exactly that first line.
+The finished reels use ElevenLabs: Reece in English, Ángel in Spanish, native speakers for the names (Swedish, Dutch, Croatian, Italian, Brazilian). `python3 el.py <takes> <video,...>` records them, then `EL=<takes> python audio.py ...` mixes them in.
 Croatian has no free voice: a Serbian one says Modrić and Rakitić. The free French voice is a woman's.
 
 | Video | Answer |

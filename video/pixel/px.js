@@ -25,6 +25,8 @@ export const light=(f,night='#0b0a26',deep=.86,y0=0,y1=H,q=g)=>{const im=q.getIm
 /** everything where f is true goes k of the way to c: a clean change of colour, no mesh */
 export const dim=(k,c,f)=>{const im=g.getImageData(0,0,W,H),d=im.data,n=rgb(c);let i=0;for(let y=0;y<H;y++)for(let x=0;x<W;x++,i+=4)if(!f||f(x,y)){d[i]+=(n[0]-d[i])*k;d[i+1]+=(n[1]-d[i+1])*k;d[i+2]+=(n[2]-d[i+2])*k}g.putImageData(im,0,0)};
 /** a calmer sky behind the headline: three flat steps with a dithered edge */
+/** quieten what is behind the people: everything between y0 and y1 sinks towards night, the last 24 rows dithered */
+export const calm=(y0,y1,k=.4,c='#0a0d28')=>{const im=g.getImageData(0,y0,W,y1-y0),d=im.data,n=rgb(c);let i=0;for(let y=y0;y<y1;y++)for(let x=0;x<W;x++,i+=4){if((y1-y)/24<bay(x,y))continue;for(let j=0;j<3;j++)d[i+j]+=(n[j]-d[i+j])*k}g.putImageData(im,0,y0)};
 export const topShade=(h=92,k=.72,c='#070a1c')=>{const im=g.getImageData(0,0,W,h+16),d=im.data,n=rgb(c);let i=0;for(let y=0;y<h+16;y++){for(let x=0;x<W;x++,i+=4){const v=clamp((h+16-y)/40)*3,q=Math.min(3,Math.floor(v+bay(x,y)))/3*k;if(q>0){d[i]+=(n[0]-d[i])*q;d[i+1]+=(n[1]-d[i+1])*q;d[i+2]+=(n[2]-d[i+2])*q}}}g.putImageData(im,0,0)};
 /** checkerboard veil: k 0..1 of the pixels turned to c */
 export const veil=(k,c,f)=>{g.fillStyle=c;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(k>bay(x,y)&&(!f||f(x,y)))g.fillRect(x,y,1,1)};

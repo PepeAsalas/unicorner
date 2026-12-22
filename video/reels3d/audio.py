@@ -29,6 +29,13 @@ def rs(a, r):
 def trim(a):
     w = 240; e = np.sqrt(np.convolve(a * a, np.ones(w) / w, 'same')); i = np.where(e > .012 * max(1e-6, np.abs(a).max()) + .003)[0]
     return a[max(0, i[0] - 1900):i[-1] + 1400] if len(i) else a
+EL = os.environ.get('EL')  # folder with the ElevenLabs takes (el.py): used when there is one for this line, trimmed and sped up a touch only if the next line needs the room
+def level(a): loud = np.sqrt(np.mean(a[np.abs(a) > .02] ** 2)) if (np.abs(a) > .02).any() else 1; return np.tanh(a * (.17 / loud) * 1.1) * .95
+def take(n, i, j, room=None):
+    f = f'{EL}/{n}-{i}-{j}.wav'
+    def rd(x=1): return trim(np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-af', f'atempo={x:.3f}', '-f', 'f32le', '-ac', '1', '-ar', str(R), '-'], capture_output=True, check=True).stdout, np.float32).copy())
+    a = rd(); k = len(a) / R / room if room else 1
+    return level(rd(min(k, 1.14)) if k > 1 else a)
 def say(who, text, sp):
     v = V[who]; a, r = kokoro(v[0], text, sp, v[1]) if isinstance(v, tuple) else piper(v, text, sp)
     a = trim(rs(a, r)); loud = np.sqrt(np.mean(a[np.abs(a) > .02] ** 2)) if (np.abs(a) > .02).any() else 1
@@ -67,11 +74,12 @@ def ticks(a, b, step=.5): return [(round(a + i * step, 2), 'tick' if i % 2 == 0 
 A = json.load(open(HERE + '/audio.json'))
 def build(n):
     v = A[n]; L = int(v['dur'] * R); voc = np.zeros(L + R * 3); f = np.zeros(L + R * 3); prev = (0, ''); rep = []
-    for ln in v['say']:
+    for li, ln in enumerate(v['say']):
+        room = (v['say'][li + 1][0] if li + 1 < len(v['say']) else v['dur'] - .1) - ln[0] - .06
         t, parts = ln[0], ln[1]; sp = ln[2] if len(ln) > 2 else 1.1; o = t
         if isinstance(parts, str): parts = [[v['by'], parts]]
         x = join(*[(0, np.zeros(1))])
-        for i, (w, s) in enumerate(parts): x = np.concatenate([x, np.zeros(int(.05 * R)) if i else x[:0], say(w, s, sp)])
+        for i, (w, s) in enumerate(parts): x = np.concatenate([x, np.zeros(int(.05 * R)) if i else x[:0], take(n, li, i, room if len(parts) == 1 else None) if EL and os.path.exists(f'{EL}/{n}-{li}-{i}.wav') else say(w, s, sp)])
         if t < prev[0] - .02: rep.append(f'  OVERLAP {n} {t}: "{parts[0][1][:30]}" starts {prev[0]-t:.2f}s before "{prev[1][:30]}" ends')
         voc[int(t * R):int(t * R) + len(x)] += x[:len(voc) - int(t * R)]; prev = (t + len(x) / R, parts[-1][1])
     if prev[0] > v['dur']: rep.append(f'  TOO LONG {n}: ends {prev[0]:.2f} of {v["dur"]}')

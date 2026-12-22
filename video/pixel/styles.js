@@ -71,7 +71,7 @@ function jointed(id,P,p,s,who){const o=ST[id],st=o.base||id,F={w:1,j:1,h:1,n:1,n
   S.part(()=>{const f=o.rF.length>2?[[x1,y1],[x1+(x2-x1)*.35,y1+(y2-y1)*.35],[x2,y2]]:[[x1,y1],[x2,y2]];S.tube(f,o.rF.map(r=>r*U*(full?1.25:1)),(k,v)=>tone(full?slc:skin,v))},{line:0});
   S.part(()=>{const hx=x2+d*Math.sin(q*D)*1.2*U,hy=y2+Math.cos(q*D)*1.2*U,c=P.glove||skin;S.tube([[x2,y2],[hx,hy]],[o.hand*U*.8,o.hand*U],(k,v)=>tone(c,v));if(st!=='long'||U>1.8){const px=Math.cos(q*D),py=-d*Math.sin(q*D);S.tube([[hx,hy],[hx-px*2*U*(dir),hy-Math.abs(py)*1.6*U]],[o.hand*.42*U,o.hand*.36*U],(k,v)=>tone(c,v))}},{line:full?o.line:0});
   S.part(()=>{const f=o.rA.length>2?[[x0,y0],[(x0+x1)/2,(y0+y1)/2],[x1,y1]]:[[x0,y0],[x1,y1]];S.tube(f,o.rA.map(r=>r*U*(full?1.2:1)),(k,v)=>tone(full?slc:skin,v))},{line:0});
-  if(!full)S.part(()=>{const k=o.slv,ex=x0+(x1-x0)*k,ey=y0+(y1-y0)*k;S.tube([[x0,y0],[ex,ey]],[o.sr*U,(o.sr-.1)*U],(k,v)=>k>.93&&P.trim?P.trim:tone(slc,v))});
+  if(!full)S.part(()=>{const k=o.slv,ex=x0+(x1-x0)*k,ey=y0+(y1-y0)*k;S.tube([[x0,y0],[ex,ey]],[o.sr*U,(o.sr-.1)*U],(k,v)=>k>(P.cuff||.93)&&P.trim?P.trim:tone(slc,v))});
   X_[d<0?'hl':'hr']=[x2+d*Math.sin(q*D)*1.5*U,y2+Math.cos(q*D)*1.5*U]};
  const front=d=>d<0?p.fl:p.fr,up=d=>((d<0?p.al:p.ar)??12)>95;for(const d of[-dir,dir])if(!front(d)&&!up(d))arm(d);
  // neck and shirt
@@ -85,7 +85,7 @@ function jointed(id,P,p,s,who){const o=ST[id],st=o.base||id,F={w:1,j:1,h:1,n:1,n
  S.part(()=>{const L=lean,W1=(o.sh+fat*.25)*U,W2=(o.wa+fat)*U,W3=(o.hem+fat*.85)*U,y1=hipY+2.2*U,n=o.nr*U*1.15,C=x=>x+X;const pts=[[C(-n+L),shY-.6*U],[C(n+L),shY-.6*U],[C(W1*.78+L),shY+.5*U],[C(W1+L),shY+2.6*U],[C(W1*.96+L*.6),shY+7*U],[C(W2),shY+12*U],[C(W3),y1-.6*U],[C(W3*.6),y1+.3*U],[C(-W3*.5),y1+.5*U],[C(-W3),y1-.4*U],[C(-W2),shY+12*U],[C(-W1*.96+L*.6),shY+7*U],[C(-W1+L),shY+2.6*U],[C(-W1*.78+L),shY+.5*U]];
   S.poly(pts,(x,y,u,v)=>{const rx=x-Math.round(X+L*(1-v))-(st==='toon'?dir*2*U|0:0),un=(u-.5)*2;let c=kitAt(P,rx,v,un,wt);const lx=rx/U*dir,ly=(y-shY)/U;
    if(P.pat==='suit'){const q=3.3*(1-ly/11);if(Math.abs(lx)<q)return Math.abs(lx)<.8?P.tie:'#f4f2ec';if(Math.abs(lx)<q+1.5&&ly<11)return ramp(P.kit)[3];if(Math.abs(lx-.2)<.45&&ly>11)return ramp(P.kit)[0]}
-   if(ly<1.6&&Math.abs(rx)<(o.nr*1.45-ly*.5)*U)return ly<.5?sk[1]:P.trim||ramp(c)[1];
+   if(ly<(P.cuff?2.6:1.6)&&Math.abs(rx)<(o.nr*1.45-ly*.5+(P.cuff?.7:0))*U)return ly<.5?sk[1]:P.trim||ramp(c)[1];
    // light from the left; folds pull from the armpit to the hip
    let q=un*.72+(v-.5)*.3;if(st==='arcade'){if(Math.abs(lx+(ly-5)*.42-6.6)<.42&&ly>5&&ly<11)q+=.5;if(ly>12&&Math.abs(ly-14.6+(lx+6)*.12)<.38&&lx<1.5)q+=.5;if(ly>14&&Math.abs(ly-16+(5-lx)*.1)<.34&&lx>0)q+=.4}
    else if(st==='toon'){if(Math.abs(un)>.35&&Math.abs(ly-13.4+un*un*2.2)<.4)q+=.6}

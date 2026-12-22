@@ -5,7 +5,7 @@ export const COST=[['120 MILLONES',5],['GRATIS',2],['UN JAMÓN',1],['35 MILLONES
 export const FIN=[['BALÓN DE ORO',5],['LESIÓN CALENTANDO',0],['PICHICHI',5],['FALLAS EL PENALTI DECISIVO',1],['SUPLENTE 6 AÑOS',1],['CAMPEÓN DEL MUNDO',5],['ROJA EN EL MINUTO 1',0],['TE PIERDEN LA MALETA',2],['ESTATUA EN EL ESTADIO',5],['GOL EN PROPIA EN EL DEBUT',1],['LEYENDA DEL CLUB',4],['TE FICHAN PARA LA TELE',3]];
 const BASE={skin:'#e6b189',hair:'#3a2418',style:'quiff'};
 export default()=>{const END=13.2,pick=t=>{const st=t<END-1.6?Math.floor(t*10+1e-6):700+Math.floor(outC((t-END+1.6)/1.6)*8);return t>=END?[8,4,1]:[Math.floor(rnd(st+11)*CLUB.length),Math.floor(rnd(st+911)*COST.length),Math.floor(rnd(st+1911)*FIN.length)]};
- return{dur:19.6,frame(t){const p=pick(t),stop=t>=END,u=t-END,f=FIN[p[2]][1];const G=ground(4,262,{T:9000+t*1000,excite:f>3?1:.35}),fy=222;
+ return{dur:20.2,frame(t){const p=pick(t),stop=t>=END,u=t-END,f=FIN[p[2]][1];const G=ground(4,262,{T:9000+t*1000,excite:f>3?1:.35}),fy=222;X.calm(0,160,.42);
   // red carpet towards us, and a small stage
   for(let y=G.top+8;y<262;y++){const k=(y-G.top)/(262-G.top),w=20+k*44;field(108-w,y,w*2,1,(x)=>{const e=Math.abs(x-108)/w;return e>.93?(x<108?'#ffe48a':'#ad6a1a'):tone(['#661523','#93202a','#c23a34'],.55+k*.2-e*.2,x,y)})}
   for(let j=0;j<16;j++){const w=52-(j<2?2-j:0);R(108-w-1,fy-3+j,w*2+2,1,INK);field(108-w,fy-3+j,w*2,1,(x)=>j<8?tone(['#c3bcd0','#e4dfe0','#fbf6e8'],.9-Math.abs(x-96)/80,x,fy+j):j===8?'#ffe48a':j===9?'#ad6a1a':tone(['#23263a','#3b4153','#555e74'],.8-Math.abs(x-90)/70,x,fy+j))}
