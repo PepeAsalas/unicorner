@@ -1,0 +1,83 @@
+<style>/* the loading curtain (scripts/curtain, put in every page by scripts/build_curtain.py): one screen that closes on the page you leave and
+   opens on the next one. Only opacity and transform move, so it stays smooth while the page behind it is busy. */
+@font-face{font-family:CqLogo;src:url(data:font/woff2;base64,{{logo.woff2}}) format('woff2');font-display:block}
+@font-face{font-family:CqText;src:url(data:font/woff2;base64,{{text.woff2}}) format('woff2');font-display:block}
+#cq{zoom:var(--cqz,1);position:fixed!important;left:0;top:0;width:100vw;height:100vh;height:100lvh;z-index:2147483000;margin:0;overflow:hidden;contain:strict;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(ellipse at 50% 40%,#fbf5e4 0%,#f6eed8 55%,#e6d9b4 100%);color:#6b5f86;opacity:1;transition:opacity .42s cubic-bezier(.4,0,.2,1);will-change:opacity}
+html.cqn #cq{background:radial-gradient(ellipse at 50% 40%,#24304a 0%,#1a2338 55%,#111827 100%);color:#c3cbe0}
+#cq.in{transition-duration:.24s}#cq.off{opacity:0;pointer-events:none}#cq.idle{display:none}
+#cq b,#cq i,#cq span,#cq p{display:block;margin:0;padding:0;border:0;box-sizing:border-box;font-style:normal;font-weight:400;letter-spacing:0;text-transform:none}
+#cq .cq-t{font:400 clamp(52px,14vw,84px)/1 CqLogo,"Jersey 10",sans-serif;letter-spacing:.03em;color:#f2c230;text-shadow:3px 0 0 #1d1a2b,-3px 0 0 #1d1a2b,0 3px 0 #1d1a2b,0 -3px 0 #1d1a2b,3px 3px 0 #1d1a2b,-3px 3px 0 #1d1a2b,3px -3px 0 #1d1a2b,-3px -3px 0 #1d1a2b,0 7px 0 #1d1a2b}
+#cq .cq-run{position:relative;width:min(76vw,340px);height:118px}
+#cq .cq-bar{position:absolute;left:0;right:0;bottom:6px;height:24px;background:#fffaf0;border:3px solid #1d1a2b;box-shadow:4px 4px 0 #1d1a2b;overflow:hidden}
+#cq .cq-fill,#cq .cq-ride{position:absolute;inset:0;transform:translateX(-100%);animation:cqgo 7s cubic-bezier(.2,.65,.3,1) var(--cqd,0s) both;will-change:transform}
+#cq .cq-fill{background:#f2c230}#cq .cq-ride{inset:0 3px}
+#cq .cq-u{position:absolute;right:-62px;bottom:8px;width:108px;height:99px;overflow:hidden}
+#cq .cq-u i{position:absolute;left:0;top:0;width:400%;height:100%;background:var(--cqu,url(data:image/png;base64,{{run.png}})) 0 0/100% 100% no-repeat;image-rendering:pixelated;animation:cqrun .44s steps(4) var(--cqd,0s) infinite;will-change:transform}
+#cq .cq-m{font:400 20px/1.3 CqText,VT323,monospace;letter-spacing:.06em;text-transform:uppercase;min-height:26px;text-align:center;padding:0 16px}
+#cq .cq-m span{display:none}#cq .cq-m .cqen{display:block}#cq .cq-m .cqy{display:inline}html[lang^=es] #cq .cq-m .cqen,html[lang^=pt] #cq .cq-m .cqen{display:none}html[lang^=es] #cq .cq-m .cqes,html[lang^=pt] #cq .cq-m .cqpt{display:block}
+@keyframes cqgo{to{transform:translateX(-6%)}}@keyframes cqrun{to{transform:translateX(-100%)}}
+/*XMAS*/#cq .cq-x,#cq .cq-m .cqx{display:none!important}
+html.cqxm #cq .cq-m .cqx{display:inline!important}html.cqxm #cq .cq-m .cqy{display:none!important}
+html.cqxm #cq .cq-t{width:min(58vw,330px);aspect-ratio:4/1;font-size:0;color:transparent;text-shadow:none;background:url(data:image/webp;base64,{{xlogo.webp}}) center/contain no-repeat;image-rendering:pixelated}
+html.cqxm #cq .cq-run{height:150px;clip-path:inset(-80px -400px -80px 0)}
+html.cqxm #cq .cq-fill{background:repeating-linear-gradient(-45deg,#d62828 0 10px,#fff 10px 20px)}
+html.cqxm #cq .cq-u{right:-41px;bottom:9px;width:88px;height:76px}html.cqxm #cq .cq-u i{width:200%;background-image:url(data:image/png;base64,{{reindeer.png}})!important;animation:cqrun .36s steps(2) var(--cqd,0s) infinite}
+html.cqxm #cq .cq-x{display:block!important;position:absolute;right:22px;bottom:8px;width:140px;height:105px;background:url(data:image/webp;base64,{{sleigh.webp}}) center/contain no-repeat}/*/XMAS*/
+@media (prefers-reduced-motion:reduce){#cq .cq-u i{animation:none!important}#cq .cq-fill,#cq .cq-ride{animation-duration:7s}}
+html.cqw,html.cqw body{background:#f6eed8!important}html.cqw.cqn,html.cqw.cqn body{background:#1a2338!important}
+/* cqc: the curtain is closed. Dialogs live above everything, so they wait for it too, and leave with it */
+html.cqt dialog,html.cqt dialog::backdrop{transition:opacity .24s ease!important}html.cqc dialog,html.cqc dialog::backdrop{opacity:0!important}
+</style>
+<script>/* before anything is drawn: which curtain it is, how far its run had come, and its size. All of it hangs on <html>, so the very first picture is right */
+(()=>{const D=document,H=D.documentElement,A={began:Date.now(),carried:false};window.ucCq=A;
+try{const t=+sessionStorage.getItem('uc-cq')||0;sessionStorage.removeItem('uc-cq');if(t&&Date.now()-t>=0&&Date.now()-t<12e3){A.began=t;A.carried=true}}catch{}
+A.clock=()=>H.style.setProperty('--cqd',(A.began-Date.now())+'ms');
+// pages have different zooms: the curtain takes them all back to 1, so it is the same size on both sides
+A.fit=()=>H.style.setProperty('--cqz',1/(parseFloat(getComputedStyle(H).zoom)||1));
+A.dress=()=>{let n=false,u='';try{n=localStorage.getItem('uc-look')==='new'&&localStorage.getItem('uc-theme')==='dark';u=localStorage.getItem('uc-cq-u')||''}catch{}
+ H.classList.toggle('cqn',n);if(/^data:image\/png;base64,[\w+/=]+$/.test(u))H.style.setProperty('--cqu',`url(${u})`)};
+/*XMAS*/try{const d=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Amsterdam',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());H.classList.toggle('cqxm',d>='2026-11-24'&&d<='2026-12-25')}catch{}/*/XMAS*/
+H.classList.add('cqw','cqc');A.clock();A.fit();A.dress();
+new MutationObserver(A.fit).observe(H,{attributes:true,attributeFilter:['class']});addEventListener('resize',A.fit);   // the new look changes the zoom as it starts
+})();</script>
+<!--split--><div id="cq" aria-hidden="true"><b class="cq-t">UNICORNER</b><div class="cq-run"><div class="cq-bar"><i class="cq-fill"></i></div><div class="cq-ride"><i class="cq-x"></i><span class="cq-u"><i></i></span></div></div><p class="cq-m"><span class="cqen"><span class="cqy">Warming up on the touchline…</span><span class="cqx">Horacio is on his way with the presents…</span></span><span class="cqes"><span class="cqy">Calentando en la banda…</span><span class="cqx">Horacio ya viene con los regalos…</span></span><span class="cqpt"><span class="cqy">Aquecendo na beira do campo…</span><span class="cqx">Horacio já vem com os presentes…</span></span></p></div>
+<script>
+/* The curtain's clockwork. window.ucSplash resolves when the page is ready but still covered, so whatever comes next (the Archive, a dialog)
+   can take its place first; ucCurtain.hold(promise) keeps it closed a little longer; ucCurtain.lifted resolves once it is opening.
+   ucCurtain.go(url) closes it and leaves (no url: reload); ucCurtain.cover(fn) closes it, runs fn, and opens it again. */
+(()=>{'use strict';
+const D=document,H=D.documentElement,el=D.getElementById('cq'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches,MODE='{{MODE}}',K='uc-cq';
+const wait=ms=>new Promise(r=>setTimeout(r,ms)),cap=(p,ms)=>Promise.race([Promise.resolve(p).catch(()=>{}),wait(ms)]);
+const A=window.ucCq,{fit,clock,dress}=A;let open=false,leaving=false,holds=[],fin=[],ok,up,round=0;
+window.ucSplash=new Promise(r=>ok=r);const lifted=new Promise(r=>up=r);
+// pictures already on screen are drawn before the curtain opens, so nothing pops in afterwards
+const pics=()=>Promise.all([...D.images].filter(i=>{if(i.complete&&i.naturalWidth)return false;const r=i.getBoundingClientRect();return r.width&&r.bottom>0&&r.top<innerHeight}).map(i=>i.decode?i.decode().catch(()=>{}):0));
+const least=()=>wait(Math.max(0,(A.carried?650:450)-(Date.now()-A.began)));
+async function lift(){if(open||leaving)return;const me=++round;open=true;
+ const held=async()=>{for(let i=0;i<4&&holds.length;i++)await cap(Promise.all(holds.splice(0)),4000)};
+ await held();ok();await wait(0);await held();   // first what the page needs, then whatever opens in its place
+ await cap(pics(),900);await least();if(me!==round||leaving)return;
+ // the run reaches the end of the bar, then the curtain fades. Not quite opaque meanwhile: the browser draws the page behind it in advance
+ H.classList.remove('cqw');el.style.opacity='.99';if(!RM)fin=['.cq-fill','.cq-ride'].map(s=>{const e=el.querySelector(s);return e.animate([{transform:getComputedStyle(e).transform},{transform:'none'}],{duration:340,easing:'cubic-bezier(.45,0,.35,1)',fill:'forwards'})});
+ await wait(RM?60:300);if(me!==round||leaving)return;el.style.opacity='';el.classList.remove('in');el.classList.add('off');up();
+ await wait(200);if(me!==round||leaving)return;H.classList.add('cqt');H.classList.remove('cqc');await wait(320);if(me===round&&!leaving){el.classList.add('idle');H.classList.remove('cqt')}}
+function close(){round++;holds=[];if(!open)return Promise.resolve();open=false;const shown=!el.classList.contains('idle');
+ if(!shown){A.began=Date.now();A.carried=true;fin.forEach(a=>a.cancel());fin=[];clock()}fit();dress();el.style.opacity='';H.classList.add('cqt','cqc');el.classList.add('in');el.classList.remove('idle');void el.offsetWidth;el.classList.remove('off');return wait(RM?160:260)}
+function go(u){if(leaving)return;const p=close();leaving=true;const done=()=>{try{sessionStorage.setItem(K,A.began)}catch{}u?location.href=u:location.reload();
+  // still here after a while (no connection): show the page again
+  setTimeout(()=>{if(leaving){leaving=false;lift()}},9000)};p.then(done)}
+async function cover(fn){if(leaving)return fn();await close();try{return await cap(fn(),6000)}finally{await new Promise(r=>{requestAnimationFrame(()=>requestAnimationFrame(r));setTimeout(r,300)});lift()}}
+window.ucCurtain={go,cover,lifted,hold:p=>{holds.push(p)}};
+// links to our own games close the curtain first; other pages (articles, privacy) have none and open as always
+const GAME=/^(.*\/)(?:(index|rosco|millon|stablehand|inout|duel)(?:\.html)?)?$/,here=location.pathname.replace(/[^/]*$/,'');
+const ours=a=>{if(!a||a.target&&a.target!=='_self'||a.hasAttribute('download')||a.origin!==location.origin)return false;const m=a.pathname.match(GAME);if(!m||!(m[1]===here||/^\/(es\/|pt\/)?$/.test(m[1])))return false;return!(a.hash&&a.pathname===location.pathname&&a.search===location.search)};
+addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest&&e.target.closest('a[href]');if(!ours(a))return;e.preventDefault();go(a.href)});
+// the next page starts loading as the finger goes down
+let pre='';addEventListener('pointerdown',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!ours(a)||a.href===pre)return;pre=a.href;const l=D.createElement('link');l.rel='prefetch';l.href=pre;D.head.append(l)},{passive:true});
+// back button to a page kept in memory: it was left with the curtain closed
+addEventListener('pageshow',e=>{if(e.persisted){leaving=false;try{sessionStorage.removeItem(K)}catch{}open=false;lift()}});
+// ready: fonts in and, on the pages that say so themselves (ucSplashLift), their first screen drawn
+const dom=D.readyState!=='loading'?Promise.resolve():new Promise(r=>addEventListener('DOMContentLoaded',r,{once:true}));let said;const word=new Promise(r=>said=r);window.ucSplashLift=()=>said();
+Promise.all([dom,MODE==='call'?word:0]).then(()=>{fit();return cap(D.fonts&&D.fonts.ready,1800)}).then(lift);setTimeout(lift,MODE==='call'?10000:8000);
+})();
+</script>

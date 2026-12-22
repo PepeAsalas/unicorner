@@ -159,12 +159,12 @@ function size(){mount();const w=innerWidth,h=Math.max(520,innerHeight);box.style
  const W=Math.ceil(w/px),H=Math.ceil(h/px);box.style.height=h+'px';cv.width=W*2;cv.height=H*2;cv.style.width=W*px+'px';cv.style.height=H*px+'px';g.imageSmoothingEnabled=false;
  const again=cb;cb=null;Ground.resize(W,H,sm);Play.reset(Ground.stage(pts));Play.pts=pts;if(again)again();B.classList.toggle('nl-short',!sm&&h<600);fit()}
 // the first screen of the landing is exactly the stage; everything else starts below it
-function fit(){const n=D.getElementById('nl-home');if(!n)return;const z=zoomOf(),t=n.getBoundingClientRect().top+scrollY,q=t+'|'+sH+'|'+z;if(q===ft&&n.style.minHeight)return;ft=q;n.style.minHeight=Math.max(0,(sH-t)/z)+'px';D.documentElement.style.setProperty('--nl-h',sH/z+'px')}
+function fit(){const n=D.getElementById('nl-home'),z=zoomOf();if(box)box.style.zoom=1/z;if(!n)return;const t=n.getBoundingClientRect().top+scrollY,q=t+'|'+sH+'|'+z;if(q===ft&&n.style.minHeight)return;ft=q;n.style.minHeight=Math.max(0,(sH-t)/z)+'px';D.documentElement.style.setProperty('--nl-h',sH/z+'px')}
 function frame(T){raf=mode==='off'?0:requestAnimationFrame(frame);if(!raf)return;if(D.hidden||(mode==='home'&&scrollY>sH)){lt=T;return}if(mode==='home'&&++fc%20===0)fit();
  if(!Play.busy&&(odd^=1))return;let dt=Math.min(Play.busy?400:50,T-lt||16);lt=T;while(dt>0){Play.update(Math.min(17,dt));dt-=17}
  Play.draw(g,REDUCED?9000:T+9000);const v=Play.view(),z=v.zoom,fx=Math.max(0,Math.min(Ground.W,v.fx));cv.style.transform=z>1.004||v.sx||v.sy?`translate(${(-(fx*(z-1))+v.sx)*px}px,${(-(v.fy*(z-1))+v.sy)*px}px) scale(${z})`:'none'}
 function open(m){clearTimeout(off);mode=m;mount();wear();B.classList.add('nl');B.classList.toggle('nl-home',m==='home');B.classList.toggle('nl-play',m==='play');B.classList.toggle('scene-on',m==='play');size();if(!raf){lt=0;raf=requestAnimationFrame(frame)}}
-function close(){mode='off';card=null;cb=null;B.classList.remove('nl','nl-home','nl-play','nl-past','scene-on')}
+function close(){mode='off';card=null;cb=null;B.classList.remove('nl','nl-home','nl-play','nl-past','scene-on');later()}
 const stand=p=>{pts=Math.max(0,Math.min(500,p||0));if(sW){Play.reset(Ground.stage(pts));Play.pts=pts}};
 addEventListener('scroll',()=>{if(mode==='home')B.classList.toggle('nl-past',scrollY>sH*.6)},{passive:true});
 
@@ -199,7 +199,7 @@ let asked0=0;const hurry=e=>{if(!cb||mode!=='play'||performance.now()-asked0<500
 D.addEventListener('pointerdown',hurry,true);D.addEventListener('keydown',hurry,true);
 
 const SCENE={nl:1,
- show(v){if(v)open('play');else if(mode!=='off'){clearTimeout(off);off=setTimeout(close,260)}},   // going back to the landing: the stage stays while the cards change
+ show(v){if(v)open('play');else if(mode!=='off'){clearTimeout(off);off=setTimeout(close,H.classList.contains('cqc')?0:260)}},   // going back to the landing: the stage stays while the cards change
  place(p){if(!Play.busy)stand(p)},answer,skip(){Play.finish()},get busy(){return!!cb||Play.busy},get at(){return pts}};
 
 // ── after a game: which look do you want to keep? Asked once; put off at most twice ──
@@ -305,8 +305,9 @@ const SUN='M5 4h3v1h1v3h-1v1h-3v-1h-1v-3h1zM6 0h1v2h-1zM6 11h1v2h-1zM0 6h2v1h-2z
 const theme=()=>{const n=get('uc-theme')==='dark';H.classList.toggle('nl-night',active&&n);let b=D.getElementById('nl-mode');if(!b){const at=D.getElementById('langToggle');if(!at)return;b=D.createElement('button');b.type='button';b.id='nl-mode';b.className='sound-toggle nl-mode';at.before(b);b.onclick=()=>{const v=get('uc-theme')==='dark'?'light':'dark';put('uc-theme',v);track('theme',{to:v});theme()}}
  b.innerHTML=`<svg viewBox="0 0 13 13" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="${n?SUN:MOON}"/></svg>`;b.title=n?L('Light mode','Modo claro','Modo claro'):L('Dark mode','Modo oscuro','Modo escuro');b.setAttribute('aria-label',b.title)};
 const swapIn=()=>{if(!active)return;H.classList.add('nlx');theme();later();if(window.UCScene!==SCENE){OLD=window.UCScene;OLD?.show?.(false);window.UCScene=SCENE}};
-window.UCLook={advent,home,ask,done,vote,cab,picker,on(){active=true;swapIn()},off(){active=false;H.classList.remove('nlx','nl-night');if(RM)RM.hidden=true;clearTimeout(off);close();if(OLD)window.UCScene=OLD},get active(){return active}};
-{const css=D.createElement('link');css.rel='stylesheet';css.href='/newlook.css?v=6';css.onload=()=>{if(mode==='home')fit()};D.head.append(css)}
+let drawnOk;const drawn=new Promise(r=>drawnOk=r);   // the stadium is up: the loading curtain may open
+window.UCLook={drawn,advent,home,ask,done,vote,cab,picker,on(){active=true;swapIn()},off(){active=false;H.classList.remove('nlx','nl-night');if(RM)RM.hidden=true;clearTimeout(off);close();if(OLD)window.UCScene=OLD},get active(){return active}};
+{const css=D.createElement('link');css.rel='stylesheet';css.href='/newlook.css?v=6';const styled=new Promise(r=>{css.onload=css.onerror=r});Promise.all([styled,new Promise(r=>D.readyState==='loading'?addEventListener('DOMContentLoaded',r):r())]).then(()=>setTimeout(()=>{if(mode==='home')size();requestAnimationFrame(()=>requestAnimationFrame(drawnOk))}));D.head.append(css)}
 Play.wear=()=>Rig.wear(mySkin());
 new MutationObserver(later).observe(B,{childList:true,subtree:true});ready.then(()=>D.querySelectorAll('.nl-pic').forEach(paint));
 // under the first screen the page carries on as the same mown grass, darker
