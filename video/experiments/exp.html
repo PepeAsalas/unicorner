@@ -1,0 +1,94 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:'Jersey 10';src:url(../../fonts/jersey10.woff2)}@font-face{font-family:BarlowX;src:url(../../fonts/barlow-800.woff2);font-weight:800}html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<canvas id=c width=1080 height=1920></canvas><script src="../../duel/sprites.js"></script><script src=people.js></script><script>
+const W=1080,H=1920,g=document.getElementById('c').getContext('2d'),V=window.V||'rank';const C={ink:'#1d1a2b',cream:'#fbf6e8',gold:'#f2c230',grass:'#2f9a62',clay:'#c8473b',navy:'#14204a'};
+const IM=[],img=s=>{const i=new Image();i.src='../../'+s;IM.push(i);return i};
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),seg=(t,a,b)=>clamp((t-a)/(b-a)),lerp=(a,b,k)=>a+(b-a)*k,outC=k=>1-Math.pow(1-k,3);
+const spring=(t,t0,w=16,z=.42)=>{const k=t-t0;if(k<=0)return 0;return 1-Math.exp(-z*w*k)*Math.cos(w*Math.sqrt(1-z*z)*k)};
+const shade=(hex,k)=>{const n=parseInt(hex.slice(1),16),f=v=>Math.max(0,Math.min(255,Math.round(v*k)));return `rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`};
+function txt(s,x,y,{size=60,font='J',color='#fff',align='center',stroke=0,sc=C.ink,max,shadow=0}={}){
+  g.font=font==='J'?`${size}px 'Jersey 10'`:`800 ${size}px BarlowX`;g.textAlign=align;g.textBaseline='middle';g.lineJoin='round';
+  if(shadow){g.fillStyle=sc;if(stroke){g.lineWidth=stroke;g.strokeStyle=sc;g.strokeText(s,x+shadow,y+shadow,max)}g.fillText(s,x+shadow,y+shadow,max)}
+  if(stroke){g.lineWidth=stroke;g.strokeStyle=sc;g.strokeText(s,x,y,max)}g.fillStyle=color;g.fillText(s,x,y,max)}
+function slab(x,y,w,h,fill,d=12,line=6){g.fillStyle=C.ink;g.fillRect(x+d,y+d,w,h);g.fillStyle=fill;g.fillRect(x,y,w,h);g.lineWidth=line;g.strokeStyle=C.ink;g.strokeRect(x,y,w,h)}
+function uni(x,y,S,f,kit=null){const F=FRAMES[f];for(let r=0;r<F.length;r++)for(let c=0;c<F[r].length;c++){const ch=F[r][c];if(ch==='.')continue;g.fillStyle=kitColor(ch,c,r,kit);g.fillRect(x+c*S,y+r*S,S,S)}}
+
+const MOW=img('bg/pat-mowed-stripes-tall.webp'),DOOR=img('inout/bg-tall.webp'),HB={},HR={};
+['idle','idle-blink','stop','welcome','suspicious','laugh','shrug','check','impressed'].forEach(n=>HB[n]=img('inout/host/'+n+'.webp'));['idle-1','think','surprised','point','talk-2','excited'].forEach(n=>HR[n]=img('rosco/host/'+n+'.png'));
+const io=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,inn=k=>k*k,bnc=(t,t0,a=.25,d=9)=>t<t0?1:1+a*Math.exp(-(t-t0)*d)*Math.cos((t-t0)*26);
+const T=(s,x,y,o)=>txt(s,x,y,Object.assign({stroke:18,shadow:7,color:C.cream},o));
+const scaled=(x,y,k,f,r=0)=>{g.save();g.translate(x,y);g.rotate(r);g.scale(k,k);g.translate(-x,-y);f();g.restore()};
+const shadow=(x,y,w)=>{g.fillStyle='rgba(0,0,0,.28)';g.beginPath();g.ellipse(x,y,w,w*.2,0,0,7);g.fill()};
+const mow=()=>{const ih=MOW.naturalHeight*W/MOW.naturalWidth;g.imageSmoothingEnabled=true;for(let y=0;y<H;y+=ih)g.drawImage(MOW,0,y,W,ih)};
+function endcard(t,t0,l1,l2,l3){if(t<t0)return;const sw=outC(seg(t,t0,t0+.25));g.save();g.beginPath();g.rect(0,H*(1-sw),W,H*sw);g.clip();mow();g.strokeStyle='rgba(239,231,200,.85)';g.lineWidth=7;g.beginPath();g.moveTo(0,1250);g.lineTo(W,1250);g.stroke();g.beginPath();g.arc(W/2,1250,230,0,7);g.stroke();
+ g.font="150px 'Jersey 10'";const w=g.measureText('UNICORNER').width+56;slab(540-w/2,270,w,160,C.cream,10,7);txt('UNICORNER',540,356,{size:150,color:C.ink});T(l1,540,560,{size:104,max:900});T(l2,540,680,{size:104,color:C.gold,max:900});
+ const S=17,u=outC(seg(t,t0+.05,t0+.6)),ux=Math.round(lerp(-700,W/2-18*S+30,u));shadow(ux+18*S-20,1256,250);g.imageSmoothingEnabled=false;uni(ux,1250-27*S-(u<1&&Math.floor(t*10)%2?S:0),S,u<1?(Math.floor(t*10)%2?2:0):0,null);
+ g.font="84px 'Jersey 10'";const q=g.measureText(l3).width+56;slab(540-q/2,1420,q,104,C.gold,10,7);txt(l3,540,1475,{size:84,color:C.ink});g.restore()}
+const conf=(t,t0,x,y,n=40)=>{const u=t-t0;if(u<0||u>1.5)return;for(let q=0;q<n;q++){const a=q*2.4,v=300+q%6*130;g.fillStyle=[C.gold,C.cream,C.clay,'#8ec6ea'][q%4];g.globalAlpha=1-u/1.5;g.fillRect(x+Math.cos(a)*v*u,y+Math.sin(a)*v*u-300*u+900*u*u,20,20)}g.globalAlpha=1};
+
+/* 1. BLIND RANKING (EN): a dressing room with five numbered pegs */
+const RK=[{k:'kane',n:'KANE',s:3,t:0},{k:'haaland',n:'HAALAND',s:2,t:2},{k:'lewa',n:'LEWANDOWSKI',s:4,t:3.8},{k:'henry',n:'HENRY',s:1,t:5.5},{k:'r9',n:'RONALDO',s:5,t:7.4}],HOLD=[1.5,1.3,1.2,1.35,3.7];
+const slotY=s=>800+(s-1)*172;
+function rank(t){const last=RK[4],tl=last.t+HOLD[4]+.35;const q=t>tl&&t<tl+.4?Math.round(Math.sin(t*90)*14*Math.exp(-(t-tl)*8)):0;g.save();g.translate(0,q);
+ g.fillStyle='#d9e4df';g.fillRect(0,-20,W,H+40);for(let y=0;y<744;y+=62)for(let x=(y/62%2)*-50;x<W;x+=100){g.fillStyle=(x+y)%3?'#e3ece7':'#d2dfd9';g.fillRect(x+3,y+3,94,56)}
+ g.fillStyle='#8d5a36';g.fillRect(0,724,W,H);for(let x=0;x<W;x+=135){g.fillStyle=x/135%2?'#96613b':'#875432';g.fillRect(x+4,736,127,H)}g.fillStyle='#5b3820';g.fillRect(0,724,W,14);
+ g.fillStyle='#c9bfae';g.fillRect(0,1700,W,300);g.fillStyle='#b4a996';for(let x=-60;x<W;x+=180)g.fillRect(x,1700,6,300);g.fillStyle='#5b3820';g.fillRect(0,1682,W,22);
+ // light cone on whoever is up
+ g.fillStyle='rgba(255,250,225,.55)';g.beginPath();g.moveTo(470,0);g.lineTo(610,0);g.lineTo(850,724);g.lineTo(230,724);g.fill();
+ for(let s=1;s<=5;s++){const y=slotY(s),r=RK.find(r=>r.s===s),in_=r.t+HOLD[RK.indexOf(r)]+.35,fl=t>=in_,only=s===5&&t>5.5+HOLD[3]+.4&&t<tl;
+  const pulse=only?.5+.5*Math.sin(t*9):0;slab(60,y,960,156,fl?(s===1?C.gold:s===5?'#e8877d':C.cream):`rgb(${70+pulse*150},${44+pulse*30},${30+pulse*20})`,10,7);slab(60,y,150,156,s===1?'#d79f16':'#2b2438',0,7);txt(String(s),135,y+85,{size:140,color:C.cream});
+  if(fl){const z=bnc(t,in_,.12);g.save();g.beginPath();g.rect(212,y+4,804,148);g.clip();scaled(320,y+170,z,()=>P.draw(g,PPL[r.k],320,y+292,6.4,{face:s===5?'sad':'happy'}));g.restore();txt(r.n,430,y+84,{size:s===5||r.n.length>9?100:112,color:C.ink,align:'left',max:560})}
+  else txt('?',610,y+84,{size:120,color:'rgba(251,246,232,.35)'})}
+ // who is up now
+ RK.forEach((r,i)=>{const h=HOLD[i],u=t-r.t;if(u<0||u>h+.35)return;const mys=i===4&&u<2;const k=i?outC(clamp(u/.3)):1,f=inn(clamp((u-h)/.35));const x=lerp(540,320,f),y=lerp(722,slotY(r.s)+150,f)-Math.sin(f*Math.PI)*60,S=lerp(9.4,6.4,f);
+  const yy=y-(1-k)*560;if(f===0)shadow(540,720,130*k);if(mys)P.sil(g,PPL[r.k],x,yy,S,'#1d1a2b');else P.draw(g,PPL[r.k],x,yy,S,{face:i===4?(u>2.6?'sad':'happy'):'',arm:i===4&&u<2.6?1:0,blink:(u%1.3)<.1&&u>.5});
+  if(f===0&&!mys){const n=r.n;scaled(860,530,bnc(t,i===4?r.t+2:r.t+.1,.3),()=>{T(n,n.length>9?848:860,530,{size:n.length>9?84:112,max:400})})}
+  if(mys){T('LAST ONE...',250,530,{size:96,max:420,color:C.gold});T('?',850,520,{size:200})}
+  if(i===4&&u>=2.6&&u<h){scaled(230,530,bnc(t,r.t+2.6,.4),()=>{T('ONLY 5TH',235,490,{size:104,color:C.clay,sc:C.cream,shadow:0,max:400});T('IS LEFT',235,580,{size:104,color:C.clay,sc:C.cream,shadow:0,max:400})})}});
+ if(t<tl+.2){slab(90,70,900,150,C.ink,0,0);T('RANK 5 STRIKERS BLIND',540,124,{size:92,stroke:0,shadow:0,max:860});txt("NO SWAPS. YOU DON'T KNOW WHO'S NEXT",540,190,{size:48,color:C.gold,max:840})}
+ if(t>=tl+.2){const z=t-tl-.2,i=HR[z<1.1?'surprised':'point'],S=8.2*Math.min(1,.7+z*3);g.imageSmoothingEnabled=false;g.drawImage(i,40,724-64*S+Math.sin(t*20)*6*Math.exp(-z*3),64*S,64*S);scaled(790,300,bnc(t,tl+.2,.4),()=>{T('RONALDO',790,190,{size:120,max:470});T('5TH?!',790,330,{size:190,color:C.clay,sc:C.cream})},-.05);if(z>1.3)scaled(790,560,bnc(t,tl+1.5,.3),()=>{T('FIX MY LIST',790,510,{size:104,color:C.gold,max:480});T('IN THE COMMENTS',790,605,{size:72,max:480})})}
+ g.restore();endcard(t,15,'THINK YOU KNOW BALL?','PLAY FREE TODAY','LINK IN BIO')}
+
+/* 2. FIND THE IMPOSTOR (EN): three line-ups, the last one stays open and gets answered with a square */
+const SK=['#f5d0b0','#e3ab80','#b87a50','#85522f','#f0bd96','#6d4127'],HC=['#1c1412','#4a2f20','#a0703c','#e6c25e','#2a1d18','#8a4a24'],ST=['short','messy','buzz','quiff','bald','recede','long','manbun','short','messy'];
+const rnd=n=>{n=Math.sin(n*127.1+311.7)*43758.5453;return n-Math.floor(n)};
+const KIT=[{kit:'#d23b3b',shorts:W3,socks:'#d23b3b',trim:W3},{kit:'#f7cf2e',shorts:'#2a57b5',socks:W3,trim:'#1f8f4d'},{kit:W3,pat:'v',k2:'#2458b8',shorts:'#1c2a55',socks:W3,trim:'#1c2a55'}],ODD=[{kit:'#2f6fd0'},{socks:'#2a57b5'},{pat:'h'}];
+const LVS=[{c:5,r:4,S:6.4,odd:13,t0:0,show:2.4,end:3.5,n:'EASY',col:'#7fe0a8'},{c:8,r:7,S:4.1,odd:43,t0:3.5,show:8.6,end:9.8,n:'HARD',col:C.gold},{c:10,r:9,S:3.3,odd:27,t0:9.8,show:99,end:18.2,n:'IMPOSSIBLE',col:'#ff8d80'}];
+function mates(lv,i){const L=LVS[lv],s=lv*500+i,st=ST[Math.floor(rnd(s+3)*ST.length)],sk=SK[Math.floor(rnd(s+7)*6)],dark=sk==='#85522f'||sk==='#6d4127'||sk==='#b87a50';return Object.assign({skin:sk,hair:dark?HC[rnd(s)>.5?0:4]:HC[Math.floor(rnd(s+11)*6)],style:dark&&(st==='long'||st==='recede')?'buzz':st,beard:rnd(s+17)>.8&&st!=='bald'?(dark?'#1c1412':HC[1]):0,brow:'#2a1d18'},KIT[lv],i===L.odd?ODD[lv]:{})}
+const MATE=LVS.map((L,l)=>Array.from({length:L.c*L.r},(_,i)=>mates(l,i)));
+function imp(t){mow();const lv=t<LVS[1].t0?0:t<LVS[2].t0?1:2,L=LVS[lv],u=t-L.t0,x0=lv===2?100:50,x1=1030,y0=lv===2?475:430,y1=1620,cw=(x1-x0)/L.c,rh=(y1-y0)/L.r;
+ g.strokeStyle='rgba(239,231,200,.5)';g.lineWidth=7;g.strokeRect(24,372,W-48,1290);
+ if(lv===2){for(let c=0;c<L.c;c++)txt('ABCDEFGHIJ'[c],x0+cw*(c+.5),405,{size:60,color:C.cream,stroke:10});for(let r=0;r<L.r;r++)txt(String(r+1),66,y0+rh*(r+.55),{size:60,color:C.cream,stroke:10})}
+ const rev=t>=L.show,pos=i=>[x0+cw*(i%L.c+.5),y0+rh*(Math.floor(i/L.c)+1)-8];
+ MATE[lv].forEach((m,i)=>{const[x,y]=pos(i),d=lv?((i%L.c)+Math.floor(i/L.c))*.018:0,k=lv?outC(clamp((u-d)/.22)):1;if(k<=0)return;const ph=rnd(i+9)*4,b=Math.floor((t*1.6+ph)%2),me=i===L.odd;g.globalAlpha=rev&&!me?.28:1;shadow(x,y,cw*.27);P.draw(g,m,x,y-(1-k)*120-b*Math.max(2,L.S*.5),L.S,{blink:((t+ph)%2.7)<.12,arm:rev&&me?1:0,face:rev&&me?'happy':''});g.globalAlpha=1});
+ if(rev){const[x,y]=pos(L.odd),k=spring(t,L.show,16,.45),cy=y-L.S*21;g.lineWidth=16;g.strokeStyle=C.ink;g.beginPath();g.arc(x,cy,L.S*32*k,0,7);g.stroke();g.lineWidth=9;g.strokeStyle=C.gold;g.stroke();T(lv?'WRONG SOCKS!':'THERE!',clamp(x,280,800),cy+(y>1300?-L.S*45:L.S*44),{size:110,color:C.gold})}
+ slab(60,70,960,168,C.ink,0,0);T('FIND THE IMPOSTOR',540,142,{size:lv?112:122,stroke:0,shadow:0,max:900});txt(['ONE PLAYER IS WEARING THE WRONG KIT','56 PLAYERS. LOOK AT EVERYTHING','90 PLAYERS. COMMENT THE SQUARE'][lv],540,212,{size:46,color:C.gold,max:900});
+ scaled(230,300,lv?bnc(t,L.t0,.35):1,()=>{slab(60,262,lv===2?400:260,84,L.col,8,6);txt(L.n,lv===2?260:190,306,{size:74,color:C.ink})});
+ const lim=lv===2?17.6:L.show,left=clamp((lim-t)/(lim-L.t0)),bx=lv===2?500:360,bw=1020-bx;slab(bx,280,bw,48,'#2a3350',8,6);g.fillStyle=left<.3?C.clay:C.cream;g.fillRect(bx+6,286,(bw-12)*left,36);
+ if(lv===2&&t>=15.4)scaled(540,154,bnc(t,15.4,.2),()=>{slab(60,60,960,190,C.gold,12,8);txt('FOUND IT?',540,128,{size:128,color:C.ink});txt('COMMENT THE SQUARE, LIKE B4',540,208,{size:64,color:C.ink,max:880})});
+ endcard(t,18.2,'GOOD EYES?','NOW TEST YOUR BRAIN','LINK IN BIO')}
+
+/* 3. LA REGLA SECRETA (ES): Horacio works the door. In = never won the Champions League */
+const Q=[['r9','RONALDO NAZÁRIO',1],['messi','MESSI',0],['buffon','BUFFON',1],['iniesta','INIESTA',0],['ibra','IBRAHIMOVIĆ',1],['modric','MODRIĆ',0],['totti','TOTTI',2]],ST0=[0,2.3,4.4,6.4,8.3,10.1,11.9],DEC=[1.15,.95,.95,.85,.85,.85,3.1];
+function door(t){g.imageSmoothingEnabled=true;g.drawImage(DOOR,0,0,W,H);let cur=-1;ST0.forEach((s,i)=>{if(t>=s)cur=i});const[k,n,ok]=Q[cur],u=t-ST0[cur],d=DEC[cur],dec=u>=d,isIn=ok>=1;
+ // the door opens for whoever gets in
+ const op=isIn&&dec?Math.sin(clamp((u-d-.05)/.9)*Math.PI):0;if(op>0){const w=280*Math.min(1,op*1.8);const gr=g.createLinearGradient(0,990,0,1610);gr.addColorStop(0,'#fff3c4');gr.addColorStop(1,'#f2b23a');g.fillStyle=gr;g.fillRect(510,1000,w,612);g.save();g.globalCompositeOperation='lighter';g.fillStyle=`rgba(255,200,90,${.25*op})`;g.beginPath();g.moveTo(510,1610);g.lineTo(790,1610);g.lineTo(1000,1920);g.lineTo(250,1920);g.fill();g.restore()}
+ // the queue waits on the left, in the dark
+ const next=Q.slice(cur+1,cur+3);
+ // player
+ let x=650,y=1730,S=11.4,pose={},rot=0,al=1;const walk=Math.floor(t*9)%2+1;if(cur&&u<.45){x=lerp(1250,650,outC(u/.45));pose.leg=walk}if(!dec&&u>.45)pose.blink=(u%1.1)<.1;
+ if(dec){const e=u-d;if(isIn){pose={face:'happy',arm:e<.4?1:0,leg:e>.35?walk:0};const q=io(clamp((e-.3)/.65));y=lerp(1730,1612,q);S=lerp(11.4,7.6,q);al=1-clamp((e-.8)/.2)}else{pose={face:'sad',arm:e<.5?2:0,leg:e>.45?walk:0};x=650+inn(clamp((e-.4)/.7))*700}}
+ if(cur===0&&u<.01)pose={};if(al>0){g.globalAlpha=al;shadow(x,y,S*11);P.draw(g,PPL[k],x,y,S,pose);g.globalAlpha=1}
+ // Horacio on the door
+ const hp=dec?(isIn?'welcome':'stop'):u<.45?'idle':cur===6?'suspicious':'check',hi=HB[hp],hz=dec?bnc(t,ST0[cur]+d,.1):1;g.imageSmoothingEnabled=false;scaled(200,1840,hz,()=>g.drawImage(hi,-70,1290,576,576));
+ // name plate
+ if(u>.12&&!(dec&&u-d>1)){g.font="100px 'Jersey 10'";const w=Math.min(620,g.measureText(n).width+56);scaled(650,1130,bnc(t,ST0[cur]+.12,.18),()=>{slab(650-w/2,1074,w,116,C.cream,10,7);txt(n,650,1136,{size:100,color:C.ink,max:w-40})})}
+ if(dec&&u-d<1&&cur<7){const q=spring(t,ST0[cur]+d,20,.5);scaled(650,1590,Math.max(.01,2-q),()=>{g.globalAlpha=clamp(q*2);const w=isIn?430:380;slab(650-w/2,1512,w,150,isIn?C.grass:C.clay,12,9);txt(isIn?'DENTRO':'FUERA',650,1592,{size:160,color:C.cream})},-.1)}
+ if(cur===6&&!dec&&u>.5)scaled(650,1010,1+.04*Math.sin(t*8),()=>{slab(380,900,540,130,C.gold,10,7);txt('¿TÚ QUÉ DICES?',650,970,{size:98,color:C.ink,max:500})});
+ // title and the two lists
+ T('¿CUÁL ES LA REGLA?',540,128,{size:128,max:980});
+ [['DENTRO',C.grass,50,1],['FUERA',C.clay,560,0]].forEach(([l,col,bx,w])=>{slab(bx,220,470,470,'rgba(18,16,34,.82)',0,6);g.fillStyle=col;g.fillRect(bx+3,223,464,92);txt(l,bx+235,272,{size:88,color:C.cream});let r=0;Q.forEach(([,nm,o],i)=>{const at=ST0[i]+DEC[i]+.15;if((o>=1)!==!!w||t<at)return;const z=spring(t,at,16,.5);g.globalAlpha=clamp(z*2);txt(nm,bx+28,368+r*88+(1-z)*20,{size:78,color:C.cream,align:'left',max:415});g.globalAlpha=1;r++})});
+ if(t>16.2){scaled(650,980,bnc(t,16.2,.25),()=>{slab(300,900,700,290,C.gold,14,8);txt('¿YA LA TIENES?',650,975,{size:110,color:C.ink,max:640});txt('COMENTA LA REGLA',650,1070,{size:84,color:C.ink,max:640});txt('PISTA: MIRA SUS VITRINAS',650,1144,{size:54,color:'#6b4a06',max:640})});}
+ endcard(t,18.8,'DENTRO O FUERA','UNA REGLA NUEVA CADA DÍA','GRATIS · LINK EN LA BIO')}
+const F={rank:[rank,16.8],imp:[imp,19.8],door:[door,20.6]}[V];window.__dur=F[1];window.__seek=t=>{g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.clearRect(0,0,W,H);F[0](t)};
+window.__ready=Promise.all([document.fonts.load("90px 'Jersey 10'"),document.fonts.load('800 60px BarlowX'),...IM.map(i=>i.decode())]);
+</script>
