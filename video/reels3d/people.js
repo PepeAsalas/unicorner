@@ -1,0 +1,25 @@
+const W='#f4f2ec',N='#1b2850',R='#c62f3a';
+export const P={
+ messi:{skin:'#eebd97',hair:'#5a3520',style:'short',beard:'#7d4a2a',kit:W,pat:'v',k2:'#77b7e6',shorts:'#1a1c28',socks:W,sleeve:'#77b7e6'},
+ zlatan:{skin:'#d9a27a',hair:'#1a1412',style:'bun',beard:'#241a17',kit:'#f5cf2f',shorts:'#1f4fa3',socks:'#f5cf2f',trim:'#1f4fa3'},
+ haaland:{skin:'#f8d5b8',hair:'#efcf73',brow:'#c39c4b',style:'bun',kit:R,shorts:W,socks:N,trim:W,eye:'#2f66a5'},
+ kane:{skin:'#f0c39e',hair:'#9a6a38',style:'short',beard:'#b07f49',kit:W,shorts:N,socks:W,trim:N},
+ henry:{skin:'#875335',hair:'#1b1210',brow:'#1b1210',style:'bald',kit:'#23489f',shorts:W,socks:R,trim:W},
+ r9:{skin:'#b47850',hair:'#17100f',style:'tuft',teeth:1,kit:'#f7cf2e',shorts:'#2a57b5',socks:W,trim:'#1f8f4d'},
+ totti:{skin:'#eab88f',hair:'#a87a42',style:'long',kit:'#8f1f2e',shorts:W,socks:'#1b1b22',trim:'#f0b030'},
+ mbappe:{skin:'#8a5638',hair:'#15100f',style:'buzz',kit:'#1c2c5e',shorts:W,socks:R,trim:R},
+ dinho:{skin:'#a86b45',hair:'#1a110e',style:'curlsband',band:'#f4f2ec',teeth:1,kit:'#f7cf2e',shorts:'#2a57b5',socks:W,trim:'#1f8f4d'},
+ salah:{skin:'#b9835a',hair:'#17100e',style:'curls',beard:'#1e1512',kit:R,shorts:R,socks:R,trim:W},
+ beckham:{skin:'#f1c6a2',hair:'#d8b05c',brow:'#a27c3b',style:'quiff',kit:W,shorts:N,socks:W,trim:R},
+ zidane:{skin:'#e6b48d',hair:'#4a3325',brow:'#3a281d',style:'bald',stubble:1,kit:W,shorts:W,socks:W,trim:'#4b3b8f'},
+ kaka:{skin:'#efc19c',hair:'#3a241a',style:'messy',kit:'#b9202c',pat:'v',k2:'#17171d',shorts:W,socks:'#17171d',sleeve:'#17171d'},
+ lewa:{skin:'#eebd97',hair:'#4a2f20',style:'quiff',stubble:1,kit:W,shorts:R,socks:W,trim:R,eye:'#2f66a5'},
+ modric:{skin:'#f0c39e',hair:'#b98a4e',style:'longband',band:'#1b1b22',kit:W,pat:'h',k2:R,shorts:W,socks:'#2453a8',trim:R},
+ buffon:{skin:'#e9b68e',hair:'#241812',style:'messy',stubble:1,kit:'#2f8f5b',shorts:'#17171d',socks:'#17171d',glove:'#f4f2ec',long:1,trim:'#17171d'},
+ iniesta:{skin:'#f6d3b6',hair:'#5b4030',style:'buzz',kit:R,shorts:N,socks:N,trim:'#f0c020'},
+ ramos:{skin:'#e2ab80',hair:'#3a2418',style:'quiff',beard:'#3a2418',kit:R,shorts:N,socks:N,trim:'#f0c020'},
+ valderrama:{skin:'#b57a4e',hair:'#e8b43c',brow:'#8a5a22',style:'afro',moustache:'#4a2f1c',kit:'#f7cf2e',shorts:'#21469b',socks:R,trim:'#21469b'},
+ dave:{skin:'#f0bf9b',hair:'#8b5a34',style:'recede',beard:'#a86f42',kit:'#8b929c',shorts:'#30374a',socks:W,boots:'#e9e9e4'},
+ ref:{skin:'#e6b48d',hair:'#33231a',style:'short',kit:'#17181d',shorts:'#17181d',socks:'#17181d',trim:'#ffd23f'},
+};
+P.dave.style='buzz';

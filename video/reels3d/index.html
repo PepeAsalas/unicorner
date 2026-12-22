@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf8><style>@font-face{font-family:Rubik;src:url(/lib/node_modules/@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2);font-weight:300 900}@font-face{font-family:Rubik;src:url(/lib/node_modules/@fontsource-variable/rubik/files/rubik-latin-ext-wght-normal.woff2);font-weight:300 900;unicode-range:U+0100-02FF}@font-face{font-family:'Jersey 10';src:url(/fonts/jersey10.woff2)}body{margin:0;background:#000}canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}</style>
+<canvas id=gl width=1080 height=1920></canvas><canvas id=ui width=1080 height=1920></canvas>
+<script src=/duel/sprites.js></script><script type=importmap>{"imports":{"three":"/lib/node_modules/three/build/three.module.min.js","three/addons/":"/lib/node_modules/three/examples/jsm/"}}</script>
+<script type=module>
+const v=new URLSearchParams(location.search).get('v');const k=await import('./kit.js');await k.ready();const m=await import('./scenes/'+v.split('-')[0]+'.js');const S=await m.default(v.split('-')[1]);
+window.__dur=S.dur;window.__seek=t=>{k.clearUI();S.frame(t)};S.frame(0);window.__ok=1;
+</script>

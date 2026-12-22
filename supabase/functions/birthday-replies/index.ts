@@ -219,7 +219,7 @@ function scoreReply(comment, answers, seed, known, lang = "en") {
 // SCORE_END
 
 // ── the game bot: videos that ask for something other than a list of names (a square, a rule, true or false…) ──
-// bot/reel-answers.json gives those an entry with "game" (written in video/experiments/posts.json). gameReply returns the
+// bot/reel-answers.json gives those an entry with "game" (written in video/reels3d/posts.json). gameReply returns the
 // reply, or null when the comment isn't clearly an answer: chat, jokes and questions are always left to the owner.
 // GAME_START
 const pickLine = (list, seed) => list[[...seed].reduce((a, ch) => a + ch.charCodeAt(0), 0) % list.length];
@@ -235,9 +235,15 @@ const GAME_LINES = {
     exact: ["{list} = €{n}. Not a cent wasted 👏", "{list} = €{n} exactly. Give this one a coaching badge."],
     under: ["{list} = €{n}. You've still got €{d} left for the bus 🚌", "{list} = €{n}, with €{d} to spare. Maths checks out ✅"],
     over: ["{list} = €{n}. That's €{d} over budget 🚨 Someone's walking home.", "{list} = €{n}. €{d} too much 🚨 The owners said no."],
+    c1: ["{n} balls?! Either a genius or a liar 🤨", "At {n}? That's just blobs. Show your work 🤨"], c2: ["{n} balls. Seriously good eye 👁️", "Got it at {n} 👏 Scout material."], c3: ["{n} balls. Solid, that's about average ✅", "At {n}. Respectable ✅"], c4: ["{n} balls... were you watching with your eyes shut? 😂", "{n}? The picture was basically finished 😂"],
+    win: ["{x} won it! 🏆 You called it before the start, right?", "{x}: champions 🏆 Never in doubt."], podium: ["{x} finished {p} 👏 So close.", "{p} place for {x}. On the podium 👏"], mid: ["{x} finished {p} out of {t}. Mid-table 😐", "{p} for {x}. Could be worse 😐"], low: ["{x} finished {p} out of {t} 😬 Sack the ball.", "{p}. Rough day for {x} 😬"],
     team: ["{list}: {n}/100. Verdict: {v}"], verdicts: ["treble winners 🏆", "top four 👏", "mid-table", "relegated 😬", "sacked by Monday 💀"],
   },
   es: {
+    sqRight: ["¡{x}! Correcto ✅ Ojo de VAR.", "{x}, exacto ✅ ¿Cuánto has tardado?", "¡Eso es, {x}! ✅ Mándaselo a alguien más lento."],
+    sqWrong: ["{x} no es 👀 Mira otra vez.", "¿{x}? Ese es inocente.", "En {x} no está. Sigue buscando 👀"], sqClose: ["{x} no, pero estás muy cerca 👀", "Está justo al lado de {x} 👀"], sqMany: ["Una de esas es 😏 ¡Elige!"], sqNone: ["Ninguna de esas 👀 Mira otra vez."],
+    c1: ["¿Con {n} bolas? O eres un genio o un mentiroso 🤨", "¿Con {n}? Si eso son manchas 🤨"], c2: ["{n} bolas. Qué ojo 👁️", "Con {n} 👏 Nivel ojeador."], c3: ["{n} bolas. Bien, en la media ✅", "Con {n}. Muy digno ✅"], c4: ["{n} bolas... ¿lo veías con los ojos cerrados? 😂", "¿{n}? Pero si ya estaba la foto entera 😂"],
+    win: ["¡{x} aguantó hasta el final! 🏆 Lo dijiste antes, ¿no?", "{x}, campeón 🏆 Sin sufrir."], podium: ["{x}: {p} de {t} 👏 Por muy poco.", "¡{p}! Casi casi, {x} 👏"], mid: ["{x} quedó {p} de {t}. Mitad de tabla 😐", "{p} para el {x}. Podía ser peor 😐"], low: ["{x}: {p} de {t} 😬 Ni calentó.", "{p}. Mal día para el {x} 😬"],
     right: ["¡{x}! Correcto ✅ Sabes de fútbol.", "¡Eso es, {x}! ✅ Sin Google, ¿no?", "{x}, exacto ✅ Respeto."],
     wrong: ["{x} no es 👀 Prueba otra vez.", "Buena idea, pero no es {x}.", "¿{x}? No. Otra oportunidad 👀"],
   },
@@ -286,6 +292,19 @@ function gameReply(comment, g, seed, known, lang = "en") {
     const hit = onCard(comment, g.items); if (hit.length !== 3) return null;
     const n = Math.round(hit.reduce((a, h) => a + h[1], 0) / 3), i = n >= 94 ? 0 : n >= 90 ? 1 : n >= 65 ? 2 : n >= 38 ? 3 : 4;
     return say("team", { list: hit.map((h) => h[0]).join(" + "), n, v: L.verdicts[i] });
+  }
+  if (g.game === "count") {   // guess the player from the balls: how many balls they needed, or the name
+    const hit = namesIn(comment, [...g.right.map((r) => [r[0], r[1], 1]), ...(g.wrong || []).map((r) => [r[0], r[1], 0])], known), ok = hit.find((h) => h[1] === 1);
+    if (!ok && hit.length) return hit.length > 1 ? null : say("wrong", { x: hit[0][0] });
+    if (hit.length > 1) return null;
+    const ns = [...new Set([...comment.matchAll(/(?<![\p{L}\d.,:])(\d{1,2}[.,]\d{3}|\d{1,5})(?![\p{L}\d%:]|[.,]\d|\s*(?:real|min|sec|seg|times|veces|hour|hora|day|dia|día|year|año|goal|gol|k\b))/giu)].map((m) => +m[1].replace(/[.,]/g, "")))].filter((n) => n >= 4 && n <= 16384 && Number.isInteger(Math.log2(n)));
+    if (ns.length === 1) return (ok ? "✅ " : "") + say(ns[0] <= 16 ? "c1" : ns[0] <= 256 ? "c2" : ns[0] <= 1024 ? "c3" : "c4", { n: ns[0].toLocaleString(lang === "es" ? "de-DE" : "en-US") });
+    return ok && !ns.length ? say("right", { x: ok[0] }) : null;
+  }
+  if (g.game === "order") {   // the race and the ring: items are in finishing order
+    const hit = onCard(comment, g.items.map(([n, al], i) => [n, al, i])); if (hit.length !== 1) return null;
+    const i = hit[0][1], t = g.items.length, n = i + 1, p = lang === "es" ? n + ".º" : n + (n % 100 > 10 && n % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
+    return say(i === 0 ? "win" : i < 3 ? "podium" : i < t * .65 ? "mid" : "low", { x: hit[0][0], p, t });
   }
   return null;   // "words": everything it answers is in "first"
 }

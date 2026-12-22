@@ -20,8 +20,8 @@ for r in json.load(open(os.path.join(ROOT, 'reels', 'queue.json'), encoding='utf
     if r.get('account') == 'es':   # Spanish account: replies in Spanish
         e['lang'] = 'es'
     out[r['caption'].split('\n')[0].strip()] = e
-# the experiment videos (find the square, the secret rule…): answers written by hand in video/experiments/posts.json
-for p in json.load(open(os.path.join(ROOT, 'video', 'experiments', 'posts.json'), encoding='utf-8')):
+# the 3D reels (find the square, guess the player…): written by video/reels3d/mkposts.py
+for p in json.load(open(os.path.join(ROOT, 'video', 'reels3d', 'posts.json'), encoding='utf-8')):
     if not (p.get('game') or p.get('answers')):
         continue
     e = {'q': p['id'], 'prompt': p['id'], 'answers': p.get('answers', [])}

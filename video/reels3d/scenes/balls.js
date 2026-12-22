@@ -1,0 +1,33 @@
+// Guess the player before the last ball: every cut doubles the balls, each ball takes the colour of its piece of the picture
+import*as K from'../kit.js';import{P}from'../people.js';import{endcard}from'../endcard.js';const{T,rnd,clamp,seg,lerp,smooth,back,outC}=K;
+const V={en:{who:'dinho',bg:['#2fa3dc','#1667a8'],a:'GUESS THE PLAYER',b:'BEFORE 16,384 BALLS',q:'HOW MANY BALLS','q2':'DID YOU NEED?',card:['GOT HIM EARLY?','PLAY FREE TODAY','LINK IN BIO']},es:{who:'valderrama',bg:['#3a3f8f','#1c1d52'],a:'ADIVINA EL JUGADOR',b:'ANTES DE 16.384 BOLAS',q:'¿CON CUÁNTAS BOLAS','q2':'LO HAS SACADO?',card:['¿LO TENÍAS?','JUEGA GRATIS HOY','LINK EN LA BIO']}};
+const T0=[0,2.4,4.5,6.5,8.4,10.2,11.9,13.5,15,16.4,17.7,18.9,20.1];// 4 balls, then 12 cuts up to 16384
+export const CUTS=T0;
+export default async lang=>{const C=V[lang];const S=K.stage({bg:'#0b1626',env:.75,exposure:1.02});
+ // 1. the hidden picture: a portrait of the toy player, drawn by the same engine
+ const f=K.figure(P[C.who],'happy',true),A=new T.Scene();A.environment=S.s.environment;A.environmentIntensity=.7;A.background=K.texc(64,256,(g,w,h)=>{const q=g.createLinearGradient(0,0,0,h);q.addColorStop(0,C.bg[0]);q.addColorStop(1,C.bg[1]);g.fillStyle=q;g.fillRect(0,0,w,h)});A.add(f.g);const kl=new T.DirectionalLight('#fff',2.2);kl.position.set(3,4,6);A.add(kl);const rl=new T.DirectionalLight('#ffe2a8',2);rl.position.set(-5,3,-4);A.add(rl);f.both(.25,0,.1);f.head.rotation.set(0,lang==='en'?.16:-.14,lang==='en'?.05:-.03);
+ const pc=new T.PerspectiveCamera(24,1,.1,50);const big=lang==='es';pc.position.set(0,1.62,big?4.55:4.1);pc.lookAt(0,big?1.62:1.55,0);S.r.setSize(1024,1024,false);S.r.render(A,pc);const N=128,cv=document.createElement('canvas');cv.width=cv.height=512;const q=cv.getContext('2d',{willReadFrequently:true});q.drawImage(S.r.domElement,0,0,512,512);const D=q.getImageData(0,0,512,512).data;S.r.setSize(K.W,K.H,false);
+ // colours of every level
+ const LV=T0.map((_,l)=>{const n=l+2,cx=2**Math.ceil(n/2),cy=2**Math.floor(n/2),w=512/cx,h=512/cy,c=new Float32Array(cx*cy*3),k=new T.Color();for(let y=0;y<cy;y++)for(let x=0;x<cx;x++){let r=0,g=0,b=0,m=0;const sx=Math.max(1,w/16|0);for(let j=y*h;j<(y+1)*h;j+=sx)for(let i=x*w;i<(x+1)*w;i+=sx){const p=((j|0)*512+(i|0))*4;r+=D[p];g+=D[p+1];b+=D[p+2];m++}k.setRGB(r/m/255,g/m/255,b/m/255,T.SRGBColorSpace);const o=(y*cx+x)*3;c[o]=k.r;c[o+1]=k.g;c[o+2]=k.b}return{cx,cy,c}});
+ // 2. the tray, on the pitch, under the lights
+ const Z=6;S.sun(-5,12,5,{size:5.5,i:2.5,map:2048,soft:4});S.spot(6,8,-6,{i:120,color:'#ffd79a'});S.spot(-7,7,-5,{i:90,color:'#8ec4ff'});
+ const grass=K.texc(1024,1024,(g,w,h)=>{for(let i=0;i<8;i++){g.fillStyle=i%2?'#2f8a4d':'#28793f';g.fillRect(0,i*128,w,128)}for(let i=0;i<26000;i++){g.fillStyle=`rgba(${rnd(i)>.5?'190,255,170':'0,30,10'},.09)`;g.fillRect(rnd(i+9e4)*w,rnd(i+18e4)*h,2,5)}});grass.wrapS=grass.wrapT=T.RepeatWrapping;grass.repeat.set(3,3);S.s.add(K.mesh(new T.PlaneGeometry(50,50),new T.MeshStandardMaterial({map:grass,roughness:.95}),0,-.62,0,{r:[-Math.PI/2,0,0]}));
+ const line=K.mat('#f1f0e6',.9);S.s.add(K.mesh(new T.PlaneGeometry(50,.16),line,0,-.61,-5.4,{r:[-Math.PI/2,0,0],cast:false}));S.s.add(K.mesh(new T.RingGeometry(5.5,5.66,90),line,0,-.61,0,{r:[-Math.PI/2,0,0],cast:false}));
+ const gold=new T.MeshStandardMaterial({color:'#d9a441',metalness:.9,roughness:.28}),wood=K.mat('#4a2b1b',.5);S.s.add(K.box(Z+1.0,.55,Z+1.0,wood,0,-.33,0,{rad:.12}));S.s.add(K.mesh(new T.PlaneGeometry(Z+.1,Z+.1),K.mat('#15161f',.55),0,-.045,0,{r:[-Math.PI/2,0,0]}));for(const d of[-1,1]){S.s.add(K.box(.2,.34,Z+.6,gold,d*(Z/2+.2),.02,0,{rad:.06}));S.s.add(K.box(Z+.6,.34,.2,gold,0,.02,d*(Z/2+.2),{rad:.06}))}
+ const bm=new T.MeshPhysicalMaterial({roughness:.18,metalness:0,clearcoat:.8,clearcoatRoughness:.12});const bm2=new T.MeshStandardMaterial({roughness:.35});
+ const IM=LV.map((L,l)=>{const n=L.cx*L.cy,g=new T.SphereGeometry(1,...(l<4?[48,32]:l<7?[24,16]:l<10?[12,8]:[8,6])),m=new T.InstancedMesh(g,l<8?bm:bm2,n);m.instanceColor=new T.InstancedBufferAttribute(L.c,3);m.castShadow=l<11;m.receiveShadow=l<9;m.frustumCulled=false;S.s.add(m);return m});
+ // the blade
+ const bl=new T.Group(),steel=new T.MeshStandardMaterial({color:'#e8eef5',metalness:1,roughness:.12});bl.add(K.box(Z+1.6,1.0,.035,steel,0,.5,0,{rad:.012}));bl.add(K.box(Z+2.2,.26,.3,gold,0,1.1,0,{rad:.1}));for(const d of[-1,1])bl.add(K.mesh(new T.SphereGeometry(.26,24,16),K.mat('#c62f3a',.3),d*(Z/2+1.2),1.1,0));S.s.add(bl);
+ const m4=new T.Matrix4(),CUT=.42;
+ return{dur:27,frame(t){let l=0;T0.forEach((x,i)=>{if(t>=x)l=i});const u=t-T0[l],L=LV[l],nx=T0[l+1],cut=nx!==undefined?seg(t,nx-CUT,nx):0;IM.forEach((m,i)=>m.visible=i===l);const m=IM[l],w=Z/L.cx,h=Z/L.cy,r=Math.min(w,h)*(w===h?.485:.62)*(l>8?1.06:1),pv=l?LV[l-1]:null,split=L.cx!==(pv?pv.cx:0);
+  const amp=Math.min(1.1,.34+r*1.1),j=l>9?0:1;
+  for(let y=0,i=0;y<L.cy;y++)for(let x=0;x<L.cx;x++,i++){let X=(x+.5)*w-Z/2,Q=(y+.5)*h-Z/2;let k=1;if(l){k=outC(u/.32);const px=split?((x>>1)+.5)*(w*2)-Z/2:X,pz=split?Q:((y>>1)+.5)*(h*2)-Z/2;X=lerp(px,X,k);Q=lerp(pz,Q,k)}
+   // everyone hops at the cut, then keeps bouncing a little
+   const s=l*37+i,d=rnd(s)*.12,a=u-d,pp=.62+rnd(s+3)*.2,rest=nx?Math.max(0,Math.min(1,(nx-CUT-t)/.15)):1;let Y=0;if(a>0&&j){const c=a/pp,e=c%1;Y=4*e*(1-e)*amp*Math.pow(.62,Math.floor(c))}else if(a>0){const c=a/.4;Y=c<1?4*c*(1-c)*.16:0}Y*=l<3?1:rest;const sq=1-.18*Math.exp(-Y*14)*Math.exp(-a*3)*(a>0?1:0);const R=r*lerp(l?.8:1,1,k);m4.makeScale(R*(2-sq)*.98,R*sq,R*(2-sq)*.98);m4.setPosition(X,R*sq+Y,Q);m.setMatrixAt(i,m4)}m.instanceMatrix.needsUpdate=true;
+  // blade sweeps the way the next cut goes
+  if(cut>0||(l&&u<.3)){const on=cut>0,k=on?cut:1,nxt=on?LV[l+1]:L,pr=on?L:pv,hz=nxt.cx!==pr.cx;bl.visible=true;const s=lerp(-Z/2-1.5,Z/2+1.5,k*k*(3-2*k)),lift=on?0:outC(u/.3)*3.5;bl.rotation.y=hz?Math.PI/2:0;const e=(on?l+1:l)%4<2?1:-1;bl.position.set(hz?s*e:0,lift,hz?0:s*e);bl.scale.setScalar(on?1:1)}else bl.visible=false;
+  const fin=smooth(seg(t,14.5,21)),tilt=lerp(.92,1.5,fin),dist=lerp(19.6,14.6,fin),sh=Math.exp(-u*12)*(l?.05:0);S.look(Math.sin(t*.35)*.5*(1-fin)+Math.sin(u*70)*sh,Math.sin(tilt)*dist,Math.cos(tilt)*dist,0,0,lerp(.35,.1,fin),34);S.draw();
+  K.vignette(.35);K.topShade(520,.7);const n=(L.cx*L.cy).toLocaleString(lang==='es'?'de-DE':'en-US'),out=seg(t,22.2,22.5);
+  if(out<1){K.text(C.a,540,186,{size:92,max:960,a:1-out});K.text(C.b,540,284,{size:62,max:960,c:'#ffd23f',a:1-out,stroke:14})}else{K.text(C.q,540,196,{size:80,max:960,k:back(seg(t,22.4,22.8))});K.text(C.q2,540,296,{size:80,max:960,c:'#ffd23f',k:back(seg(t,22.55,22.95))})}
+  const qk=1+.35*Math.exp(-u*9)*(l?1:0);K.text(n,540,1600,{size:lerp(210,170,seg(l,0,12)),k:qk,c:'#fff',stroke:36});
+  endcard(t,24.9,...C.card)}}}
