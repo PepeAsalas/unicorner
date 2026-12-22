@@ -17,6 +17,13 @@
 - No background music in the render: the owner adds a trending sound in the app.
 - End with a clear call to action (comment prompt + "link in bio").
 
+## Reels (`video/pixel`, `video/reels3d`)
+
+- Reels are pixel art in the site's own style (`video/pixel`, use the pixel-art-sprites skill). Only physics simulations stay 3D
+  (balls cut in half, marble race, ring: `video/reels3d`); roughly 2 in 3D for every 5 in pixel art.
+- When a video asks people to choose (a team, a country), leave time to choose and show a countdown before it starts.
+- In the balls-to-player videos the hidden picture is a photo the owner supplies.
+
 ## Question videos (`scripts/make_question_video.py`, Instagram)
 
 - Pick questions with lots of answers (50+ ideally, never under ~35): a thin list leaves only a few rare answers people remember,
