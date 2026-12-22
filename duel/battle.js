@@ -62,7 +62,7 @@ function px(s,x,y,size,col,{align='center',out=true,font='disp'}={}){g.font=`${s
  if(out){g.fillStyle='#06041a';const o=Math.max(2,Math.round(size*.06));for(const[dx,dy]of[[-o,0],[o,0],[0,-o],[0,o],[o,o],[-o,o],[0,o*2],[o,o*2]])g.fillText(s,x+dx,y+dy)}g.fillStyle=col;g.fillText(s,x,y)}
 function wrap(s,max,size){g.font=`${size}px "Jersey 10",monospace`;const w=s.split(' '),L=[];let l='';for(const x of w){const t=l?l+' '+x:x;if(g.measureText(t).width>max&&l){L.push(l);l=x}else l=t}L.push(l);return L}
 /* night arena: a bowl of stands, floodlight towers, the big screen, a lit pitch */
-function arena(t,label){g.fillStyle='#0b0a24';g.fillRect(0,0,W,H);for(let i=0;i<30;i++)sq(g,rnd(i)*W,rnd(i+7)*120,2,'rgba(255,255,255,.5)');
+function arena(t,label){if(window.UCArena&&UCArena(g,t,label,W,H,px))return;g.fillStyle='#0b0a24';g.fillRect(0,0,W,H);for(let i=0;i<30;i++)sq(g,rnd(i)*W,rnd(i+7)*120,2,'rgba(255,255,255,.5)');
  // city skyline, windows flick on and off
  for(let i=0;i<14;i++){const w=30+rnd(i)*40,h=120+rnd(i+1)*180,x=i*40-10;g.fillStyle=i%2?'#1d1a3a':'#26224a';g.fillRect(x,330-h,w,h);
   for(let j=0;j<24;j++)if(rnd(i*30+j+Math.floor(t/3))>.55){g.fillStyle=rnd(j)>.5?'#ffd23f':'#4fd7ff';g.fillRect(x+4+(j%3)*10,338-h+Math.floor(j/3)*16,5,7)}}

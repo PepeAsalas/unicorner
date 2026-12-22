@@ -3191,7 +3191,7 @@ function infWall(again){window.UCScene&&UCScene.show(false);document.body.classL
 // ---- the Daily 5's new look (newlook.js): off by default, offered on the landing; ?look=new and ?look=old also switch it
 try{const l=new URLSearchParams(location.search).get('look');if(l==='new'||l==='old')localStorage.setItem('uc-look',l)}catch{}
 const newLook=()=>{try{return localStorage.getItem('uc-look')==='new'}catch{return false}};
-const loadLook=()=>window.UCLook?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='/newlook.js?v=1';s.onload=ok;s.onerror=no;document.head.append(s)});
+const loadLook=async()=>{if(window.UCLook)return;for(const f of window.UCArt?['newlook']:['newart','newlook'])await new Promise((ok,no)=>{const s=document.createElement('script');s.src='/'+f+'.js?v=2';s.onload=ok;s.onerror=no;document.head.append(s)})}; // the drawings first, then the page
 function lookOffer(){try{if(newLook()||localStorage.getItem('uc-look-vote')||Date.now()<+(localStorage.getItem('uc-look-later')||0))return'';}catch{return''}
  return`<section class="nlk" aria-label="${L('New look','Diseño nuevo',"Visual novo")}"><img src="/look/offer.webp" alt="" width="176" height="96"><p><b>${L('Try the new look','Prueba el diseño nuevo',"Teste o visual novo")}</b><span>${L('A stadium that grows with your score. Tell us what you think.','Un estadio que crece con tus puntos. Dinos qué te parece.',"Um estádio que cresce com seus pontos. Diga o que achou.")}</span></p><button type="button" class="nlk-go" data-look="new">${L('Try it','Probar',"Testar")}</button><button type="button" class="nlk-x" data-look="later" aria-label="${L('Not now','Ahora no',"Agora não")}">×</button></section>`}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-look]');if(!b)return;const v=b.dataset.look;
@@ -4479,7 +4479,7 @@ let gScope='global';
 const myLook=()=>{try{return window.ucLook?.()||null}catch{return null}};
 const kitOf=r=>{const id=r.me||r.ghost?myLook()?.kit:r.kit;return KITS.find(k=>k.id===id)||KITS[0]};
 const uniBg=k=>sprite('happy',0,false,k.id==='classic'?null:k).replace(/"/g,"'");
-const uni=(r,cls='')=>{const k=kitOf(r);return`<i class="ucw-u${k.gold?' gold':''}${k.myth?' myth':''}${cls}" style="background-image:${uniBg(k)}" aria-hidden="true"></i>`};
+const uni=(r,cls='')=>{const k=kitOf(r);return`<i class="ucw-u${k.gold?' gold':''}${k.myth?' myth':''}${cls}" data-k="${k.id}" style="background-image:${uniBg(k)}" aria-hidden="true"></i>`};
 // rows keep their data here so a click can open that player's card
 let cardRows=[];
 const cardAttr=r=>{if(r.ghost)return'';const i=cardRows.push(r)-1;return` data-lg="card" data-i="${i}" role="button" tabindex="0" aria-label="${esc(L('Open the card of ','Ver la ficha de ',"Abrir o cartão de ")+(r.me?L('you','ti',"você"):r.nickname))}"`};
@@ -5096,7 +5096,7 @@ window.ucCrowdShare=async()=>{try{const p=getPlayed();if(!p||p.remote||!Array.is
  const rows=await window.ucPubRpc('uc_pick_share',{p_day:amsterdamDay(),p_picks:mine.map(({q,a})=>({q,a}))});if(!Array.isArray(rows))return;
  mine.forEach((m,j)=>{const r=rows.find(x=>x.q===m.q)||rows[j];if(!r||!r.n)return;const n=+r.n,k=Math.max(1,+r.k);
   const it=document.querySelector(`details.result-item[data-ri="${m.i}"]`);if(!it||it.querySelector('.crowd-pct'))return;
-  const ab=it.querySelector('.ab-crowd');if(ab){const o=k-1;ab.textContent=o<1?crowdText(n,k):PT?(o===1?'Outro jogador disse o mesmo':`Outros ${o.toLocaleString('pt-BR')} jogadores disseram o mesmo`):ES?(o===1?'Otro jugador dijo lo mismo':`Otros ${o.toLocaleString('es-ES')} jugadores dijeron lo mismo`):(o===1?'1 other player said it too':`${o.toLocaleString('en-US')} other players said it too`)}
+  const ab=it.querySelector('.ab-crowd');if(ab){const o=k-1,nl=document.querySelector(`.nl-five [data-cr="${m.i}"]`);ab.textContent=o<1?crowdText(n,k):PT?(o===1?'Outro jogador disse o mesmo':`Outros ${o.toLocaleString('pt-BR')} jogadores disseram o mesmo`):ES?(o===1?'Otro jugador dijo lo mismo':`Otros ${o.toLocaleString('es-ES')} jugadores dijeron lo mismo`):(o===1?'1 other player said it too':`${o.toLocaleString('en-US')} other players said it too`);if(nl)nl.textContent=ab.textContent}
   const em=it.querySelector('.result-item-copy em');if(em)em.insertAdjacentHTML('beforeend',`<span class="crowd-pct">${esc(crowdText(n,k))}</span>`);
   const you=it.querySelector('.ans li.you');if(you)you.insertAdjacentHTML('beforeend',`<span class="crowd-you">${esc(crowdShort(n,k))}</span>`)});
  track('crowd_share_shown',{n:mine.length})}catch{}};
@@ -5119,7 +5119,7 @@ const ART={
  reliable:[['....SSS....','....S.S....','....SSS....','SSSSSSSSSSS','.....S.....','.....S.....','S....S....S','SS...S...SS','.SSSSSSSSS.','...SSSSS...'],{S:'#9fd8ff'}],
  ironman:[['.....S.....','....SS.....','....SSS....','...SSwS....','...SwwSS...','..SSwwwS...','..SwwMwwS..','.SSwMMMwSS.','.SwwMMMwwS.','.SSwwwwwSS.','..SSSSSSS..'],{S:'#9fd8ff',w:'#ffffff',M:'#fff6c0'}],
  spoon:[['.......TTT.','......TTTTT','......TTtTT','.......TTT.','......T....','.....T.....','....T......','...T.......','..T........','.T.........','T..........'],{T:'#c08850',t:'#8a5a2a'}]};
-const ico=k=>`url(/trophies/${k}.png)`; // drawn trophies; the old pixel icons in ART stay as a reference
+const ico=k=>`url(/trophies/${window.UCLook?.active||NEWTR.has(k)?'new/':''}${k}.png)`,NEWTR=new Set(['early','treble','century','rosco','million','house','door','belt']); // drawn trophies; the old pixel icons in ART stay as a reference
 const icoHtml=(k,css='')=>`<span class="tr-ico" style="background-image:${ico(k)};${css}" aria-hidden="true"></span>`;
 const TR=()=>[['champion',L('Champion','Campeón',"Campeão"),L('Most points in the week.','Más puntos de la semana.',"Mais pontos na semana.")],
  ['boot',L('Golden Boot','Bota de Oro',"Chuteira de Ouro"),L('Most Screamers in the week.','Más chicharros de la semana.',"Mais golaços na semana.")],
@@ -5133,7 +5133,16 @@ const TR=()=>[['champion',L('Champion','Campeón',"Campeão"),L('Most points in 
  ['reliable',L('Mr Reliable','Don Fiable',"Senhor Confiável"),L('Steadiest scores over 5+ days (averaging at least the weekly average).','Las puntuaciones más regulares en 5+ días (con una media igual o mayor que la de la semana).',"Pontuações mais regulares em 5+ dias (com média pelo menos igual à média semanal).")],
  ['ironman',L('Iron Man','Hombre de hierro',"Homem de Ferro"),L('Reach a 30-day streak. Won once, kept forever.','Llega a una racha de 30 días. Se gana una vez y es para siempre.',"Chegue a 30 dias seguidos. Ganho uma vez, seu pra sempre.")],
  ['spoon',L('Wooden Spoon','Farolillo rojo',"Lanterninha"),L('Lowest total of the week with 5+ days played. Just for fun.','El total más bajo de la semana jugando 5+ días. Solo por diversión.',"Menor total da semana com 5+ dias jogados. Só de brincadeira.")]];
-const trName=k=>(TR().find(x=>x[0]===k)||[k,k])[1];
+// eight more, one for every game: shown in the new look's cabinet, won with supabase/trophies_more.sql
+const TR2=()=>[['early',L('Early Bird','A quien madruga',"Madrugador"),L('First of everyone to finish the Daily 5 that day.','Ser el primero de todos en terminar Las 5 del día.',"Seja o primeiro de todos a terminar o Diário 5 do dia.")],
+ ['treble',L('The Treble','El Triplete',"A Tríplice Coroa"),L('Top 10 in the Daily 5, Rosco and Millions in the same week.','Top 10 en Las 5 del día, Rosco y Millones en la misma semana.',"Top 10 no Diário 5, no Rosco e no Milhões na mesma semana.")],
+ ['century',L('Centurion','Centurión',"Centurião"),L('Reach a 100-day streak. Won once, kept forever.','Llega a una racha de 100 días. Se gana una vez y es para siempre.',"Chegue a 100 dias seguidos. Ganho uma vez, seu pra sempre.")],
+ ['rosco',L('Full Circle','Rosco redondo',"Volta completa"),L('Finish a Rosco with every letter right.','Termina un Rosco con todas las letras acertadas.',"Termine um Rosco com todas as letras certas.")],
+ ['million',L('The Million','El Millón',"O Milhão"),L('Finish Millions with the full 1,000,000.','Termina Millones con 1.000.000 entero.',"Termine o Milhões com 1.000.000 inteiro.")],
+ ['house',L('House Beater','Azote de la casa',"Terror da banca"),L('Hit the exact target at Stable Hand.','Clava el objetivo exacto en Mano de Cuadra.',"Acerte o alvo exato no Stable Hand.")],
+ ['door',L('The Doorman','El Portero',"O Porteiro"),L('Crack the secret rule of In or Out without a wrong guess.','Descubre la regla de Dentro o Fuera sin fallar ni un intento.',"Descubra a regra do Dentro ou Fora sem errar nenhum palpite.")],
+ ['belt',L('Duel Belt','Cinturón de Duelos',"Cinturão dos Duelos"),L('Most duels won in the week.','Más duelos ganados en la semana.',"Mais duelos vencidos na semana.")]];
+const trName=k=>([...TR(),...TR2()].find(x=>x[0]===k)||[k,k])[1];
 const wk=n=>L('WK ','SEM ',"SEM ")+n;
 const why=(k,d)=>{d=d||{};switch(k){
  case'champion':return PT?`${d.total} pontos, o melhor de ${d.players}`:ES?`${d.total} puntos, el mejor de ${d.players}`:`${d.total} points, best of ${d.players}`;
@@ -5147,17 +5156,21 @@ const why=(k,d)=>{d=d||{};switch(k){
  case'hattrick':return PT?`${d.best} golaços num dia`:ES?`${d.best} chicharros en un día`:`${d.best} Screamers in one day`;
  case'reliable':return PT?`média de ${d.avg}, o mais regular`:ES?`media de ${d.avg}, la más regular`:`averaged ${d.avg}, the steadiest of all`;
  case'ironman':return PT?'30 dias seguidos':ES?'30 días seguidos':'30 days in a row';
+ case'early':case'rosco':case'million':case'house':case'door':{const n=+d.days||1;return PT?(n===1?'1 vez nesta semana':`${n} vezes nesta semana`):ES?(n===1?'1 vez esa semana':`${n} veces esa semana`):n===1?'once that week':`${n} times that week`}
+ case'treble':return PT?`${d.daily}º, ${d.rosco}º e ${d.millon}º`:ES?`${d.daily}º, ${d.rosco}º y ${d.millon}º`:`places ${d.daily}, ${d.rosco} and ${d.millon}`;
+ case'century':return PT?'100 dias seguidos':ES?'100 días seguidos':'100 days in a row';
+ case'belt':return PT?`${d.won} duelos vencidos`:ES?`${d.won} duelos ganados`:`${d.won} duel${d.won===1?'':'s'} won`;
  case'spoon':return PT?`${d.total} pontos em ${d.days} dias`:ES?`${d.total} puntos en ${d.days} días`:`${d.total} points over ${d.days} days`;}return''};
 const ord=n=>(ES||PT)?n+'º':n+(['th','st','nd','rd'][(n%100>10&&n%100<14)?0:(n%10<4?n%10:0)]);
 let cabCache=null,cabAt=0;
 window.ucTrophyCab=async el=>{if(!el)return;const signed=!!window.ucSignedIn?.();
- const draw=(data,sel)=>{const list=TR(),won={};(data?.trophies||[]).forEach(t=>{(won[t.trophy]=won[t.trophy]||[]).push(t)});
+ const draw=(data,sel)=>{const nl=!!window.UCLook?.active,list=nl?[...TR(),...TR2()]:TR(),won={};(data?.trophies||[]).forEach(t=>{(won[t.trophy]=won[t.trophy]||[]).push(t)});
   const slot=([k,n])=>{const w=won[k];return`<button type="button" class="tr-slot${w?'':' lock'}" data-tr="${k}" aria-pressed="${sel===k}">${icoHtml(k)}<span class="w">${n}</span><span class="n">${w?(w.length>1?'×'+w.length:wk(w[0].week_no)):L('LOCKED','FALTA',"BLOQUEADO")}</span></button>`};
   const pick=list.find(x=>x[0]===sel),pw=sel&&won[sel];
   const w=data?.week;const tip=pick?`<b>${pick[1].toUpperCase()}</b><br>${pick[2]}${pw?'<br>'+pw.slice(0,4).map(t=>`${wk(t.week_no)}: ${esc(why(t.trophy,t.detail))}`).join('<br>'):''}`
    :signed&&w?`<b>${L('THIS WEEK SO FAR','ESTA SEMANA',"ESTA SEMANA ATÉ AGORA")}</b><br>${w.total} ${L('pts','pts',"pts")} · ${ord(w.rank)} ${L('of','de',"de")} ${w.players}<br>${w.screamers} ${L('Screamers','chicharros',"Golaços")} · ${w.days}/7 ${L('days','días',"dias")}<br>${L('Trophies are handed out on Monday. Tap a trophy to see how to win it.','Los trofeos se entregan el lunes. Toca un trofeo para ver cómo ganarlo.',"Os troféus são entregues na segunda. Toque num troféu para ver como ganhar.")}`
    :`<b>${L('WIN TROPHIES EVERY WEEK','GANA TROFEOS CADA SEMANA',"GANHE TROFÉUS TODA SEMANA")}</b><br>${L('Get a nickname to take part. Trophies are handed out every Monday for the week before. Tap a trophy to see how to win it.','Elige un apodo para participar. Los trofeos se entregan cada lunes por la semana anterior. Toca un trofeo para ver cómo ganarlo.',"Escolha um apelido para participar. Os troféus são entregues toda segunda pela semana anterior. Toque num troféu para ver como ganhar.")}`;
-  el.innerHTML=`<div class="tr-cab">
+  if(nl)UCLook.cab(el,{list,won,sel,tip,signed,wk});else el.innerHTML=`<div class="tr-cab">
    ${[0,4,8].map(i=>`<div class="tr-shelf">${list.slice(i,i+4).map(slot).join('')}</div>`).join('')}
    <div class="tr-tip" aria-live="polite">${tip}</div></div>${signed?'':`<button type="button" class="cta tr-cta" data-tr-join>${L('Get a nickname','Elige tu apodo',"Escolher um apelido")}</button>`}`;
   el.onclick=e=>{const b=e.target.closest('[data-tr]');if(b){track('trophy_tap',{trophy:b.dataset.tr});draw(data,sel===b.dataset.tr?null:b.dataset.tr);return}
@@ -5168,7 +5181,7 @@ window.ucTrophyCab=async el=>{if(!el)return;const signed=!!window.ucSignedIn?.()
  try{cabCache=await window.ucRpc('lg_my_trophies');cabAt=Date.now();draw(cabCache);track('trophies_open',{won:(cabCache?.trophies||[]).length})}catch{draw(null)}};
 
 /* badges next to names (up to 3 trophy icons) and the mini cabinet on the player card */
-const ORDER=['champion','ironman','boot','hattrick','motm','deepcut','clean','reliable','ever','top10','improve','spoon'],TMAP=new Map();let tBusy=null,tTimer=0;
+const ORDER=['champion','century','treble','ironman','belt','boot','million','rosco','house','door','early','hattrick','motm','deepcut','clean','reliable','ever','top10','improve','spoon'],TMAP=new Map();let tBusy=null,tTimer=0;
 function tFill(){document.querySelectorAll('[data-tn]').forEach(el=>{const m=TMAP.get(el.dataset.tn);if(m===undefined||el.dataset.tf==='1')return;el.dataset.tf='1';
   const ks=ORDER.filter(k=>m&&m[k]);if(!ks.length)return;
   if(el.classList.contains('pcd-tr')){const total=ks.reduce((a,k)=>a+m[k],0);el.innerHTML=`<h4 title="${L('Trophies','Trofeos',"Troféus")}">${L('Trophies','Trofeos',"Troféus")}<br>${total}</h4><div>${ks.map(k=>`<span title="${esc(trName(k))}">${icoHtml(k)}<b>×${m[k]}</b></span>`).join('')}</div>`;el.hidden=false}
