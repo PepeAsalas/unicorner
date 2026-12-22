@@ -22,11 +22,11 @@ export default()=>{const COOL=['#0b0a18','#141226','#1e1a36','#2a2447','#372f59'
   // the party behind the door
   if(open>0){field(DX-DW,DT,DW*2,FL-DT,(x,y)=>{if(!inDoor(x,y))return null;const b=Math.floor(t*4)%2,a=((Math.atan2(y-DT-24,x-DX)+t*.8)*3.2)%1;return y>FL-14?tone(['#3b1b69','#8650c8','#d8b4f8'],.5+((x>>3)+(y>>2)+b&1)*.35,x,y):tone(Math.abs(a)<.35?['#5e2f9b','#b0449a','#ff7ac8']:['#1f0f3c','#3b1b69','#5e2f9b'],.85-Math.hypot(x-DX,y-DT-24)/130,x,y)});for(let j=-6;j<=6;j++)for(let i=-6;i<=6;i++)if(Math.hypot(i,j)<6.3)R(DX+i,DT+24+j,1,1,((i+20+Math.floor(t*6))%4<2)^((j+20)%4<2)?'#e9eff7':i+j>3?'#6a7694':'#98a5bf');R(DX,DT,1,18,'#98a5bf');
    for(let i=0;i<5;i++){const x=DX-22+i*11,y=FL-12-Math.round(Math.abs(Math.sin(t*7+i*2))*4);R(x-3,y-14,7,14,'#1a0c30');R(x-2,y-20,5,6,'#1a0c30')}}
+  if(open>0){g.fillStyle='#ff9ad8';for(let y=FL+2;y<H-30;y++)for(let x=DX-50;x<DX+50;x++){const m=26+(y-FL)*.5;if(Math.abs(x-DX)<m&&open*.4*(1-(y-FL)/90)>bay(x,y))g.fillRect(x,y,1,1)}}
   // a guest who gets in walks to the door, his back to us
   const inn=outC(u/.5);if(t<16.2&&dec&&ok&&w<.85){const k=smooth((w-.1)/.7),y=lerp(FL+30,FL-4,k),s=k>.6?1:k>.3?1.15:1.3;X.put(man(who,{back:1,...mv(u)},s),DX,y)}
   // the two leaves of the door swing inwards
   const lw=Math.round(DW*(1-open*.86));for(const q of[-1,1])field(q<0?DX-DW:DX+DW-lw,DT,lw,FL-DT,(x,y)=>{if(!inDoor(x,y))return null;const e=q<0?x-(DX-DW):DX+DW-1-x,f=e/lw;if(e===lw-1)return INK;const px=f*DW,panel=px>6&&px<24&&((y>DT+26&&y<DT+58)||(y>DT+66&&y<FL-8));const edge=panel&&(px<7.6||px>22.4||y===DT+27||y===DT+57||y===DT+67||y===FL-9);if(edge)return'#dc9824';return tone(['#120d20','#1d1532','#2a1e46','#3a2a5c'],(panel?.62:.44)+(q<0?-f*.15:f*.12)+lamp(x,y)*.25,x,y)});if(open<.1)for(const q of[-1,1]){O(DX+q*5-1,DT+62,2,5,'#f7c545')}
-  if(open>0){g.fillStyle='#ff9ad8';for(let y=FL+2;y<H-30;y++)for(let x=DX-50;x<DX+50;x++){const m=26+(y-FL)*.5;if(Math.abs(x-DX)<m&&open*.4*(1-(y-FL)/90)>bay(x,y))g.fillRect(x,y,1,1)}}
   ropes(-1);ropes(1);rope(-1,0);rope(1,0);
   // the bouncer
   const no=dec&&!ok;shadow(34,FL+22,20);X.put(man(P.bouncer,no?{al:14,ar:72,br:-4,face:'flat',hx:Math.round(Math.sin(w*22)*2*Math.exp(-w*3))}:dec?{al:14,ar:38,br:60,face:'flat',hy:w<.3?1:0}:{al:22,bl:-112,ar:22,br:-112,fl:1,fr:1,face:'flat',hy:Math.sin(t*2)>.6?.8:0},1.45),34,FL+22);
