@@ -138,7 +138,8 @@
     // one ad at most (ads.js; never for members): in the left column under sharing when there are two columns; on a phone
     // right after the score, sharing and Next, above the feedback (where people still look, not at the very bottom)
     if (window.UCAds && UCAds.on) { const two = getComputedStyle(cols).display === 'grid', sl = UCAds.slot('end-' + here);
-      if (two) UCAds.box(ca, sl, 'uc-ad-end'); else UCAds.box(cb, sl, 'uc-ad-end', fb && fb.parentNode === cb ? fb : null); UCAds.rails(UCAds.slot('side')) }
+      const o = { spot: 'end-' + here };
+      if (two) UCAds.box(ca, sl, 'uc-ad-end', null, o); else UCAds.box(cb, sl, 'uc-ad-end', fb && fb.parentNode === cb ? fb : null, o); if (two) UCAds.rail({ col: cols, slot: UCAds.slot('rail-ends'), spot: 'rail-ends' }) }
     // what opens from the links sits right under them
     [lb, recap].forEach(x => { if (x) row.after(x) });
   }

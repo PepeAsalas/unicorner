@@ -2151,7 +2151,7 @@ body.scene-on #screen .card.rv{transition:opacity .3s ease,transform .3s cubic-b
 @media (min-width:760px){html body.scene-on #screen .card.card:not(.result-screen){max-width:620px;margin-left:auto;margin-right:auto}}
 body.scene-on .card.rv #gauge,body.scene-on .card.rv .reveal-top .sprite,body.scene-on .card.rv .scream-bubble{display:none!important}
 /* compact panel while the scene plays, so the unicorn stands below it and nothing scrolls */
-html body.scene-on{overflow-x:hidden}
+html body.scene-on{overflow-x:clip}
 #uc-scene{top:0}
 html body.scene-on #screen .card.card:not(.result-screen){padding:14px 18px!important}
 html body.scene-on #screen .card.card .prompt{font-size:clamp(21px,2.1vw,28px)!important;line-height:1.12!important;margin:8px 0 8px!important}
@@ -5450,26 +5450,34 @@ html body .landing-wrap .lp-title .lp-kick{display:block!important;font:400 22px
 .modes:not(.res-modes){grid-template-columns:repeat(2,minmax(0,1fr))!important}
 </style>
 <script>
-// AdSense: hand-placed units only (Auto ads off). Under Game modes on home, under Infinity on the results page.
-const ADS_ON=!!(window.UCAds&&UCAds.on); // ads.js: AdSense; never for Archive members, never while playing
-(()=>{if(!ADS_ON)return;const C='ca-pub-9034426912596924';
- const put=(after,slot,id)=>{if(!after||document.getElementById(id))return;const w=document.createElement('div');w.className='ad-box';w.id=id;
-  w.innerHTML='<span>Advertisement</span>';after.after(w);
+// AdSense: hand-placed units only (Auto ads off). Never for Archive members, never while playing (ads.js).
+// New look: phones get one box after the four games and one on the Daily 5 results; big screens get one low banner before the
+// league, one rectangle in the results' right column and one side ad. Old look: as before, but one side ad instead of a pair.
+const ADS_ON=!!(window.UCAds&&UCAds.on);
+(()=>{if(!ADS_ON)return;const S=k=>UCAds.slot(k),$1=q=>document.querySelector(q);
+ const put=(at,how,k,spot,id,kind)=>{if(!at||document.getElementById(id))return;const w=document.createElement('div');w.className='ad-box'+(kind?' ad-'+kind:'');w.id=id;w.dataset.spot=spot;
+  w.innerHTML='<span>'+UCAds.label+'</span>';at[how](w);
   // asks Google only when the box is about a screen away and shown (not in a hidden screen, not during a game): ads.js lazy
-  UCAds.lazy(w,()=>{w.insertAdjacentHTML('beforeend',UCAds.ins(slot,w.clientWidth-12));try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch{}})};
- const scan=()=>{if(document.body.classList.contains('playing'))return;put(document.querySelector('.modes:not(.res-modes)'),UCAds.slot('home'),'ad-home');put(document.querySelector('.rsA .result-share-row'),UCAds.slot('d5-results'),'ad-res');
+  UCAds.lazy(w,()=>{w.insertAdjacentHTML('beforeend',UCAds.ins(S(k),w.clientWidth-12,kind));try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch{}})};
+ const scan=()=>{const B=document.body,lk=window.UCLook,nl=!!(lk&&lk.active);if(B.classList.contains('playing')||B.classList.contains('inf-mode'))return;
+  if(!nl&&newLook()&&performance.now()<8000)return;   // the new look is still loading: its places are different
+  const lw=$1('.landing-wrap:not([data-pre])'),md=$1('.modes:not(.res-modes)'),big=matchMedia('(min-width:761px)').matches;
+  if(nl){
+   if(big)put(md,'after','home','home','ad-home','strip');else put($1('.landing-wrap .lx-today'),'after','home','home','ad-home');
+   if(lw&&md&&$1('#nl-home')&&!lw.dataset.rail){lw.dataset.rail=1;UCAds.rail({col:lw,keep:$1('#nl-home'),from:$1('#nl-home~*'),to:md,shift:190,slot:S('rail-home'),spot:'rail-home'})}
+   const A=$1('.rsA');if(!A||!A.querySelector('.nl-ft'))return;   // the results card is in place
+   if(matchMedia('(min-width:1100px)').matches){put(A.querySelector('.rsA-m')||A.querySelector('.rsA-d'),'append','d5-results-desktop','d5-results-desktop','ad-res','rect');
+    const rs=A.closest('.result-screen');if(rs&&!rs.dataset.rail){rs.dataset.rail=1;UCAds.rail({col:rs,from:A,skip:70,max:160,slot:S('rail-ends'),spot:'rail-d5'})}}
+   else{const g=UCAds.d5Group(),up=A.querySelector('.upn');if(g==='B'&&up)put(up,'before','d5-results-early','d5-results-early','ad-res');
+    else put(up||A.querySelector('.result-share-row'),'after',g?'d5-results-control':'d5-results','d5-results-control','ad-res')}
+   return}
+  put(md,'after','home','home','ad-home');put($1('.rsA .result-share-row'),'after','d5-results','d5-results','ad-res');
   // the bottom-of-the-landing box only on bigger screens: on phones almost nobody scrolls that far (2.6% seen, 21 Dec)
-  const lw=document.querySelector('.landing-wrap');if(lw&&lw.offsetWidth&&lw.lastElementChild&&!document.getElementById('ad-foot')&&matchMedia('(min-width:761px)').matches)put(lw.lastElementChild,UCAds.slot('home-foot'),'ad-foot')};
- new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});scan()})();
-// desktop only: one tall ad in the empty space on each side of the landing page (wide screens, never while playing)
-(()=>{if(!ADS_ON||!matchMedia('(min-width:1460px)').matches)return;for(const side of['l','r']){const w=document.createElement('div');w.className='ad-side ad-side-'+side;
- w.innerHTML='<span>Advertisement</span><ins class="adsbygoogle"'+(UCAds.test?' data-adtest="on"':'')+' style="display:inline-block;width:160px;height:600px" data-ad-client="ca-pub-9034426912596924" data-ad-slot="'+UCAds.slot('side')+'"></ins>';
- document.body.appendChild(w);try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch{}}})();
+  if(lw&&lw.offsetWidth&&lw.lastElementChild&&big)put([...lw.children].filter(e=>!e.classList.contains('uc-track')).pop(),'after','home-foot','home-foot','ad-foot');
+  if(lw&&md&&lw.offsetWidth&&!lw.dataset.rail){lw.dataset.rail=1;UCAds.rail({col:lw,slot:S('rail-home'),spot:'rail-home'})}};
+ new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});scan();setTimeout(scan,8100)})();
 </script>
-<style>.ad-box,.ad-side{overflow:hidden}.ad-box ins,.ad-side ins{max-width:100%}.ad-box{text-align:center}.ad-box>span{text-align:left}#ad-foot{grid-column:1/-1;justify-self:center;width:100%;max-width:1060px;margin:10px auto 22px;box-sizing:border-box}.ad-box{margin:6px 0 22px;padding:6px;background:#fbf6e8;border:3px solid #1d1a2b;box-shadow:4px 4px 0 rgba(0,0,0,.35)}.ad-box span{display:block;font:700 9px/1 Silkscreen,monospace;letter-spacing:1px;color:#5b5070;margin:0 0 4px}.ad-box:not(:has(ins[data-ad-status=filled])){height:0;padding:0;margin:0;border:0;box-shadow:none;overflow:hidden}.ad-side:not(:has(ins[data-ad-status=filled])){visibility:hidden}.ad-side{position:fixed;top:120px;z-index:1;width:172px;padding:6px;background:#fbf6e8;border:3px solid #1d1a2b;box-shadow:4px 4px 0 rgba(0,0,0,.35)}.ad-side span{display:block;font:700 9px/1 Silkscreen,monospace;letter-spacing:1px;color:#5b5070;margin:0 0 4px}
-.ad-side-l{right:calc(50% + 550px)}.ad-side-r{left:calc(50% + 550px)}
-body:not(.landing) .ad-side,body.playing .ad-side,.ad-side:has(ins[data-ad-status=unfilled]){display:none}
-@media (max-width:1299px),(max-height:700px){.ad-side{display:none}}
+<style>.rsA #ad-res:has(ins[data-ad-status=filled]){margin:26px 0!important}.ad-box{overflow:hidden}.ad-box ins{max-width:100%}.ad-box{text-align:center}.ad-box>span{text-align:left}#ad-foot{grid-column:1/-1;justify-self:center;width:100%;max-width:1060px;margin:10px auto 22px;box-sizing:border-box}.ad-box{margin:6px 0 22px;padding:6px;background:#fbf6e8;border:3px solid #1d1a2b;box-shadow:4px 4px 0 rgba(0,0,0,.35)}.ad-box span{display:block;font:700 9px/1 Silkscreen,monospace;letter-spacing:1px;color:#5b5070;margin:0 0 4px}.ad-box:not(:has(ins[data-ad-status=filled])){height:0;padding:0;margin:0;border:0;box-shadow:none;overflow:hidden}
 .hb{display:flex;align-items:center;margin:6px 0 22px;aspect-ratio:4/1;background:#0d1838 center/cover no-repeat;border:3px solid #1d1a2b;box-shadow:4px 4px 0 rgba(0,0,0,.35);color:#fff;text-decoration:none;image-rendering:pixelated;transition:transform .16s cubic-bezier(.23,1,.32,1)}
 .hb span,.hb-side span{display:grid;gap:4px;padding:0 4%;max-width:55%}.hb b,.hb-side b{font:400 clamp(20px,4.4vw,34px)/1 'Jersey 15','Jersey 10',monospace;text-shadow:2px 2px 0 #1d1a2b}.hb small,.hb-side small{font:700 clamp(9px,1.5vw,12px)/1.2 Silkscreen,monospace;color:#f2c230;text-shadow:1px 1px 0 #1d1a2b}
 .hb-logo{width:clamp(22px,4vw,34px);height:auto;image-rendering:pixelated;filter:drop-shadow(2px 2px 0 #1d1a2b)}.hb-side .hb-logo{width:40px;margin:0 auto 4px}

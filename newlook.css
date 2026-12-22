@@ -3,7 +3,7 @@
 body.nl #nl-stage{display:block}body.nl-play #nl-stage{position:fixed}
 #nl-stage canvas{position:absolute;left:0;top:0;image-rendering:pixelated;transform-origin:0 0;will-change:transform}
 #nl-stage i{position:absolute;inset:0;background:#0a0e18;opacity:0;transition:opacity .6s}body.nl.results-view #nl-stage i{opacity:.55}
-body.nl #uc-scene{display:none!important}body.nl .wrap{position:relative;z-index:1}body.nl{overflow-x:hidden}
+body.nl #uc-scene{display:none!important}body.nl .wrap{position:relative;z-index:1}body.nl{overflow-x:clip}
 /* the landing: title and board on the first screen, the rest of the page below it */
 html body.nl-home .landing-wrap{display:block!important}html body.nl-home .landing-wrap>*{margin-left:auto;margin-right:auto}
 #nl-home{position:relative;display:flex;flex-direction:column;align-items:center;box-sizing:border-box;padding-bottom:66px}
@@ -43,7 +43,6 @@ body.nl-home:not(.nl-past) .app-strip{display:none!important}
 /* below the stage: Horacio's games take the whole width, side by side; tall side ads start under the first screen */
 html body.nl-home .landing-wrap>.lx-h{margin-top:22px}html body.nl-home .lx-today{display:block!important}html body.nl-home .lx-today .hg{width:auto!important;max-width:none!important}
 @media (min-width:900px){body.nl-home .hgl .hgl-l{display:grid!important;grid-template-columns:repeat(4,1fr)}body.nl-home .hgl .hgl-r{border-top:0!important;border-bottom:0!important;border-left:3px solid #1d1a2b!important}body.nl-home .hgl .hgl-r:first-child{border-left:0!important}body.nl-home .hgl .hgl-r small{white-space:normal!important;overflow:visible!important}}
-body.nl-home .ad-side{position:absolute!important;top:calc(var(--nl-h,900px) + 24px)!important}
 /* the question and the result: the same board */
 html body.nl.nl-play :is(.meter.lvl,#climb,.climb){display:none!important}
 html body.nl.nl-play #screen .card.card.card:not(.result-screen){background:#121927eb!important;border:3px solid #0a0e18!important;box-shadow:inset 0 0 0 2px #3a4a5e,0 6px 0 #0a0e1880!important;padding:16px 20px!important;border-radius:0!important;max-width:620px!important;width:100%;margin-left:auto!important;margin-right:auto!important;clip-path:none!important;box-sizing:border-box}
@@ -188,7 +187,7 @@ html.nlx .ih-days{background:none!important;border:0!important;padding:0 4px 4px
 html.nlx body .inf-hub #inf-go,html.nlx body .inf-intro #inf-go{background:var(--ny)!important;color:#1d1a2b!important;border:3px solid var(--nk)!important;box-shadow:inset 0 -4px 0 #c98f1e!important;font:400 27px/1 'Jersey 10',monospace!important;text-transform:none!important;border-radius:0!important;min-height:52px}
 html.nlx .inf-pay .ip-hero{height:230px!important;margin:0 0 14px!important;padding:0!important}html.nlx .inf-pay .ip-hero :is(.ip-uni,.ip-orbit){display:none!important}html.nlx .inf-pay>*:not(.ip-hero){margin-left:18px;margin-right:18px}
 /* ads keep their places; only the frame changes */
-html.nlx .ad-box:has(ins[data-ad-status=filled]),html.nlx .ad-side{background:var(--nb)!important;border-color:var(--nk)!important;box-shadow:inset 0 0 0 2px var(--nl)!important}html.nlx :is(.ad-box,.ad-side) span{color:var(--ns)!important}
+html.nlx .ad-box:has(ins[data-ad-status=filled]),html.nlx .uc-rail{background:var(--nb)!important;border-color:var(--nk)!important;box-shadow:inset 0 0 0 2px var(--nl)!important}html.nlx :is(.ad-box,.uc-rail) span{color:var(--ns)!important}
 @media (max-width:899px){html.nlx .nl-cab{grid-template-columns:minmax(0,1fr)}html.nlx .nl-det{order:-1;display:grid;grid-template-columns:104px minmax(0,1fr);text-align:left;align-items:center;justify-items:start;gap:2px 12px;padding:10px 12px}.nl-det canvas{width:104px;height:104px;grid-row:1/4}.nl-det>:not(canvas){grid-column:2}.nl-wk{grid-column:1/-1!important}.nl-tot{margin:0}}
 @media (min-width:900px){html.nlx .hgl .hgl-l{grid-template-columns:repeat(4,minmax(0,1fr))!important}html.nlx .hgl .hgl-l a.hgl-r{border:3px solid var(--nk)!important}}
 @media (max-width:700px){
@@ -331,3 +330,5 @@ html.nlx.nl-night #adv-dlg .adv-body h3{color:var(--nc)!important}html.nlx.nl-ni
 html.nlx.nl-night body dialog.nl-vote{background:var(--nb)!important;color:var(--nc)!important;border-color:var(--nk)!important;box-shadow:inset 0 0 0 2px var(--nl),0 6px 0 #0008!important}html.nlx.nl-night body .nl-vote :is(h2,.nl-x){color:var(--nc)!important}html.nlx.nl-night body .nl-vote p{color:var(--ns)!important}html.nlx.nl-night body .nl-vote:not(.said) .nl-pick{border-color:var(--nl)!important}
 /* small unicorns on dark rows: a thin cream edge, so black and navy skins keep their shape */
 html.nlx.nl-night .ucw .ucw-r:not(.me) .ucw-u{filter:drop-shadow(1px 0 #fdf3dc) drop-shadow(-1px 0 #fdf3dc) drop-shadow(0 -1px #fdf3dc)}
+/* ads keep clear of the buttons around them */
+html.nlx .rsA #ad-res:has(ins[data-ad-status=filled]){margin:24px auto!important;width:100%;max-width:354px;box-sizing:border-box}html.nlx .landing-wrap>#ad-home:has(ins[data-ad-status=filled]){margin:34px auto!important}html.nlx .landing-wrap>#ad-home.ad-strip{max-width:996px;box-sizing:border-box}

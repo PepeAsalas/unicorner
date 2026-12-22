@@ -1,7 +1,10 @@
 /* Ads (Google AdSense). The rules: few of them, only where there is room, never while someone is playing, and never for
    Archive members (they pay). Loaded in the <head> of the landing page and the Horacio games.
 
-   Display ads   UCAds.box(parent, slot, id)   one responsive box in a cream frame, hidden again if Google has no ad.
+   Display ads   UCAds.box(parent, slot, id)   one box in a cream frame, hidden again if Google has no ad.
+   Side ad       UCAds.rail({...})             ONE tall ad right of the column, never a pair: Google allows one sticky ad on
+                                                 screen at a time and no mirrored side ads. It sticks only if it fits the window.
+   Every box cancels the page's zoom, so a 300x250 ad is drawn as 300x250.
    Rewarded ads  UCAds.reward(name)            -> Promise<true|false>: a short ad the player chose to watch (Ad Placement API,
                                                  "H5 Games Ads"). Each reward needs its own tap, as Google's policy asks.
      - keep your streak: the landing page offers it the day after a missed day (index.html)
@@ -14,8 +17,11 @@
   // one ad unit per spot, so AdSense reports show which spot earns. Units made so far are shared; a new unit only needs its id here.
   const SLOTS = { home: '9974222502', 'home-foot': '3157532719', 'd5-results': '2185205707', 'end-rosco': '9531369373', 'end-millon': '8218287702',
     'end-stablehand': '6905206036', 'end-inout': '4695818978', side: '4279042696', 'content-mid': '3382737302', 'content-end': '8912422272',
-    'duel-list': '8072791353', 'duel-wait': '6034977492', 'duel-replay': '3036087093' };
-  const slot = k => SLOTS[k] || '6459386468';
+    'duel-list': '8072791353', 'duel-wait': '6034977492', 'duel-replay': '3036087093',
+    // new places (Dec 2026): until their own unit exists they use the unit after the colon in ALT
+    'd5-results-control': '', 'd5-results-early': '', 'd5-results-desktop': '', 'rail-home': '', 'rail-ends': '', 'rail-articles': '' };
+  const ALT = { 'd5-results-control': 'd5-results', 'd5-results-early': 'd5-results', 'd5-results-desktop': 'd5-results', 'rail-home': 'side', 'rail-ends': 'side', 'rail-articles': 'side' };
+  const slot = k => SLOTS[k] || SLOTS[ALT[k]] || '6459386468';
   const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v) } catch { return null } };
   const q = new URLSearchParams(location.search);
   if (q.get('adtest') === '1') ls('uc-adtest', '1'); if (q.get('adtest') === '0') ls('uc-adtest', null);
@@ -38,11 +44,13 @@
 
   const css = document.createElement('style');
   css.textContent = `.uc-ad{box-sizing:border-box;overflow:hidden;width:100%;max-width:354px;margin:14px auto 6px;padding:6px;text-align:center;background:#fbf6e8;border:3px solid #1d1a2b;box-shadow:4px 4px 0 rgba(0,0,0,.35)}
-.uc-ad ins{max-width:100%}.uc-ad>span{display:block;text-align:left;font:400 12px/1 VT323,monospace;letter-spacing:1px;text-transform:uppercase;color:#5b5070;margin:0 0 4px}.uc-rail{position:fixed;top:110px;z-index:3;width:172px;box-sizing:border-box;padding:6px;background:#fbf6e8;border:3px solid #1d1a2b;box-shadow:4px 4px 0 rgba(0,0,0,.35)}.uc-rail-l{right:calc(50% + 560px)}.uc-rail-r{left:calc(50% + 560px)}
-.uc-rail>span{display:block;font:400 12px/1 VT323,monospace;letter-spacing:1px;text-transform:uppercase;color:#5b5070;margin:0 0 4px}.uc-rail:not(:has(ins[data-ad-status=filled])){visibility:hidden}body.playing .uc-rail{display:none}
+.uc-ad ins{max-width:100%}.uc-ad>span{display:block;text-align:left;font:400 12px/1 VT323,monospace;letter-spacing:1px;text-transform:uppercase;color:#5b5070;margin:0 0 4px}.uc-ad,.ad-box,.uc-track{zoom:var(--uc-unz,1)}
+.uc-track{position:absolute;left:calc(100% + 32px);z-index:1;pointer-events:none}.uc-rail{pointer-events:auto;position:sticky;top:12px;box-sizing:border-box;width:100%;padding:6px;background:#fbf6e8;border:3px solid #1d1a2b;box-shadow:4px 4px 0 rgba(0,0,0,.35)}
+@media (max-height:679px){.uc-rail{position:static}}.uc-rail>span{display:block;text-align:left;font:400 12px/1 VT323,monospace;letter-spacing:1px;text-transform:uppercase;color:#5b5070;margin:0 0 4px}.uc-rail ins{display:block;margin:0 auto}.uc-rail:not(:has(ins[data-ad-status=filled])){visibility:hidden}body.playing .uc-track{display:none}
+html.uc-railed,html.uc-railed body{overflow-x:clip}
 .ad-hold.ad-hold{height:auto!important;min-height:290px;padding:6px!important;border:3px solid #1d1a2b!important;margin-top:14px!important;margin-bottom:6px!important;overflow:hidden!important}
 .uc-ad:not(:has(ins[data-ad-status=filled])){height:0;padding:0;margin:0;border:0;box-shadow:none;overflow:hidden}   /* nothing until Google fills it (no empty frames with an ad blocker) */
-body.playing .uc-ad,body.playing .ad-side{display:none!important}
+body.playing .uc-ad{display:none!important}
 .uc-ad.ad-wait,.ad-box.ad-wait{height:1px!important}
 html.uc-anchored .bar{bottom:var(--uc-anchor)!important}html.uc-anchored .ucc-tab{bottom:calc(84px + var(--uc-anchor) + env(safe-area-inset-bottom,0px))!important}
 .uc-rw{box-sizing:border-box;max-width:100%;display:flex;gap:12px;align-items:center;text-align:left;background:#1d1a2b;color:#fbf6e8;border:3px solid #000;box-shadow:4px 4px 0 rgba(0,0,0,.4);padding:10px 12px;margin:10px 0;font:400 18px/1.2 VT323,monospace}
@@ -55,12 +63,19 @@ html.uc-anchored .bar{bottom:var(--uc-anchor)!important}html.uc-anchored .ucc-ta
 
   // On a phone Google's responsive ads come out as wide as the screen and get cut off by the frame, so narrow spaces ask
   // for a fixed size that fits (336x280 or 300x250, the two that earn most); wide spaces stay responsive.
-  function ins(slot, avail) {
-    const t = TEST ? ' data-adtest="on"' : '';
-    if (avail >= 600) return `<ins class="adsbygoogle"${t} style="display:block" data-ad-client="${PUB}" data-ad-slot="${slot}" data-ad-format="auto" data-full-width-responsive="false"></ins>`;
-    const [w, h] = avail >= 336 ? [336, 280] : avail >= 300 ? [300, 250] : [250, 250];
-    return `<ins class="adsbygoogle"${t} style="display:inline-block;width:${w}px;height:${h}px" data-ad-client="${PUB}" data-ad-slot="${slot}"></ins>`;
+  // kind 'strip' = a wide low banner, 'rect' = always a rectangle; without a kind wide spaces stay responsive
+  function ins(slot, avail, kind) {
+    const t = TEST ? ' data-adtest="on"' : '', fix = (w, h) => `<ins class="adsbygoogle"${t} style="display:inline-block;width:${w}px;height:${h}px" data-ad-client="${PUB}" data-ad-slot="${slot}"></ins>`;
+    if (kind === 'strip' && avail >= 728) return avail >= 970 ? fix(970, 90) : fix(728, 90);
+    if (avail >= 600 && kind !== 'rect') return `<ins class="adsbygoogle"${t} style="display:block" data-ad-client="${PUB}" data-ad-slot="${slot}" data-ad-format="auto" data-full-width-responsive="false"></ins>`;
+    return avail >= 336 && kind !== 'rect' ? fix(336, 280) : avail >= 300 ? fix(300, 250) : fix(250, 250);
   }
+
+  // the page is zoomed (0.9 on phones and in the games, 1.035 on a big screen): ad boxes are zoomed back, so ads keep their real size
+  const HT = document.documentElement;
+  let unzT = 0; const unz = () => { const z = parseFloat(getComputedStyle(HT).zoom) || 1, v = String(+(1 / z).toFixed(4)); if (HT.style.getPropertyValue('--uc-unz') !== v) HT.style.setProperty('--uc-unz', v) };
+  unz(); addEventListener('resize', () => { clearTimeout(unzT); unzT = setTimeout(unz, 120) });
+  const NEW = () => HT.classList.contains('nlx') || HT.classList.contains('nlg'), PHONE = innerWidth < 700;
 
   // ask Google for an ad only when its box is about one screen away from view: no requests for ads nobody scrolls to, and
   // none for boxes that are hidden (during a game the landing's boxes are hidden, so they never ask)
@@ -71,23 +86,55 @@ html.uc-anchored .bar{bottom:var(--uc-anchor)!important}html.uc-anchored .ucc-ta
     io.observe(w);
   }
 
-  function box(parent, slot, id, before) {
+  function box(parent, slot, id, before, o = {}) {
     if (!ON || !parent || (id && document.getElementById(id))) return null;
     // a box in a hidden screen (the end screen is in the page from the start) waits until it is shown: Google can't fill a box with no width
-    if (!parent.offsetWidth) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting && e.target.offsetWidth)) { io.disconnect(); box(parent, slot, id, before) } }); io.observe(parent); return null }
-    const w = document.createElement('div'); w.className = 'uc-ad'; if (id) w.id = id;
+    if (!parent.offsetWidth) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting && e.target.offsetWidth)) { io.disconnect(); box(parent, slot, id, before, o) } }); io.observe(parent); return null }
+    const w = document.createElement('div'); w.className = 'uc-ad'; if (id) w.id = id; if (o.spot) w.dataset.spot = o.spot;
     w.innerHTML = `<span>${L('Advertisement', 'Publicidad', 'Publicidade')}</span>`;
     before ? parent.insertBefore(w, before) : parent.appendChild(w);
-    lazy(w, () => { w.insertAdjacentHTML('beforeend', ins(slot, w.clientWidth - 12)); try { window.adsbygoogle.push({}) } catch {} });
+    lazy(w, () => { w.insertAdjacentHTML('beforeend', ins(slot, w.clientWidth - 12, o.kind)); try { window.adsbygoogle.push({}) } catch {} });
     return w
   }
 
-  // the empty space on each side of a wide screen: one tall ad per side, only on wide screens and never while playing
-  function rails(slot) {
-    if (!ON || document.getElementById('uc-rail-l') || !matchMedia('(min-width:1460px) and (min-height:700px)').matches) return;
-    for (const sd of ['l', 'r']) { const w = document.createElement('div'); w.className = 'uc-rail uc-rail-' + sd; w.id = 'uc-rail-' + sd;
-      w.innerHTML = `<span>${L('Advertisement', 'Publicidad', 'Publicidade')}</span><ins class="adsbygoogle"${TEST ? ' data-adtest="on"' : ''} style="display:inline-block;width:160px;height:600px" data-ad-client="${PUB}" data-ad-slot="${slot}"></ins>`;
-      document.body.appendChild(w); try { window.adsbygoogle.push({}) } catch {} }
+  /* The one side ad. It travels in a track beside `col` (from `from` px below its top to its end) and stops with it.
+     300 wide where it fits, else 160, else none. `shift` = how far (px) the column may move left to make room; `keep` = a part
+     of the column that must not move (the stadium). 56 px stay free on the right for the chat tab. */
+  function rail(o) {
+    const col = o.col; if (!ON || !col || !matchMedia('(min-width:1100px)').matches || col.querySelector('.uc-track')) return null;
+    for (let e = col; e && e !== document.body; e = e.parentElement) if (getComputedStyle(e).overflowY !== 'visible' && getComputedStyle(e).overflowY !== 'clip') return null;   // a panel with its own scroll would cut it off (In or Out)
+    if (!col.offsetWidth) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting && e.target.offsetWidth)) { io.disconnect(); rail(o) } }); io.observe(col); return null }
+    const tr = document.createElement('div'); tr.className = 'uc-track'; let asked = 0, w = 0;
+    const f = () => { const b = document.body.getBoundingClientRect().width || innerWidth, k = innerWidth / b; return Math.abs(k - 1) < .03 ? 1 : k };   // browsers that measure in zoomed px
+    const place = () => {
+      if (!col.isConnected) return; const k = f(), W = document.body.getBoundingClientRect().width * k; col.style.left = ''; if (o.keep) o.keep.style.left = '';
+      const r = col.getBoundingClientRect(), R = r.right * k, fits = x => R + 32 + x + 18 + 56 - W;   // how many px are missing
+      const max = Math.min(o.shift ?? 40, r.left * k - 16);
+      if (!asked) w = o.max !== 160 && fits(300) <= max ? 300 : fits(160) <= max ? 160 : 0;
+      const miss = Math.max(0, Math.ceil(fits(w)));
+      if (!w || miss > max) { tr.style.display = 'none'; return }
+      if (getComputedStyle(col).position === 'static') col.style.position = 'relative';
+      const z = parseFloat(getComputedStyle(HT).zoom) || 1; if (miss) { col.style.left = -miss / z + 'px'; if (o.keep) { o.keep.style.position = 'relative'; o.keep.style.left = miss / z + 'px' } }
+      const top = o.from ? Math.max(0, (o.from.getBoundingClientRect().top - r.top) * k + (o.skip || 0)) : 0, end = o.to ? (o.to.getBoundingClientRect().bottom - r.top) * k : r.height * k;
+      tr.style.cssText = `width:${w + 18}px;top:${Math.round(top)}px;height:${Math.max(0, Math.round(end - top))}px`; if (end - top < 640) tr.style.display = 'none';
+    };
+    col.appendChild(tr); place(); if (!w) { tr.remove(); return null }
+    HT.classList.add('uc-railed');
+    const el = document.createElement('div'); el.className = 'uc-rail'; el.dataset.spot = o.spot || 'side'; el.innerHTML = `<span>${L('Advertisement', 'Publicidad', 'Publicidade')}</span>`; tr.appendChild(el);
+    const ask = () => { asked = 1; el.insertAdjacentHTML('beforeend', `<ins class="adsbygoogle"${TEST ? ' data-adtest="on"' : ''} style="width:${w}px;height:600px" data-ad-client="${PUB}" data-ad-slot="${o.slot}"></ins>`); try { window.adsbygoogle.push({}) } catch {} };
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting) && tr.offsetWidth) { io.disconnect(); ask() } }, { rootMargin: '0px 0px 50% 0px' }); io.observe(tr);
+    let t = 0; const again = () => { if (!t) t = setTimeout(() => { t = 0; place() }, 150) };
+    if (window.ResizeObserver) new ResizeObserver(again).observe(col); addEventListener('resize', again);
+    return tr;
+  }
+
+  /* Test (from 4 January 2027): on phones in the new look, does the results ad earn more right after the challenge and share
+     buttons (B) than after "Up next" (A, the default)? Half and half, chosen once at the first finished Daily 5 and kept in
+     this browser. It only runs when both spots have their own ad unit, so AdSense can tell their earnings apart. */
+  function d5Group() {
+    if (!ON || MEMBER || !PHONE || !NEW() || TODAY < '2027-01-04' || !SLOTS['d5-results-control'] || !SLOTS['d5-results-early']) return null;
+    let g = ls('uc-ab-d5ad'); if (g !== 'A' && g !== 'B') { g = Math.random() < .5 ? 'A' : 'B'; ls('uc-ab-d5ad', g); if (ls('uc-ab-d5ad') !== g) return null; post('ab_d5ad', { group: g }) }
+    return g;
   }
   // a rewarded ad: resolves true only if the player watched it to the end
   function reward(name) {
@@ -124,28 +171,41 @@ html.uc-anchored .bar{bottom:var(--uc-anchor)!important}html.uc-anchored .ucc-ta
   //    screen for a second)? Events ad_slot {spot, status, ms} and ad_seen {spot} in Supabase ──
   const SB = 'https://yujhjepukzdahsppntua.supabase.co', SBK = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl1amhqZXB1a3pkYWhzcHBudHVhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk2NDMzNDcsImV4cCI6MjEwNTIxOTM0N30.YIOdtL7tJnNLPFPy19QuXe6w3Dcnz6Xedw0tFGdV_CE';
   const VIS = ls('uc-visitor') || 'anon', SAMPLE = [...VIS].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % 4 === 0;
-  const send = (name, data) => { if (!SAMPLE) return; try { fetch(SB + '/rest/v1/events', { method: 'POST', keepalive: true, headers: { apikey: SBK, Authorization: 'Bearer ' + SBK, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-    body: JSON.stringify({ name, visitor: VIS, seconds: 0, game_day: TODAY, event_version: 2, data: { language: LANG, page: location.pathname, wide: innerWidth >= 1460, ...data } }) }).catch(() => {}) } catch {} };
-  const spotOf = ins => { const c = ins.closest('.uc-ad,.ad-box,.ad-side,.uc-rail'); return c ? (c.id || [...c.classList].pop()) : 'other' };
-  const seenIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
-    const c = e.target; clearTimeout(c._seenT); if (e.isIntersecting && !c._seen) c._seenT = setTimeout(() => { if (c.querySelector('ins[data-ad-status=filled]')) { c._seen = 1; seenIO.unobserve(c); send('ad_seen', { spot: c._spot }) } }, 1000) }), { threshold: .5 }) : null;
+  const wide = () => innerWidth < 700 ? 'phone' : innerWidth < 1100 ? 'tablet' : innerWidth < 1500 ? 'laptop' : 'wide';
+  const post = (name, data) => { try { fetch(SB + '/rest/v1/events', { method: 'POST', keepalive: true, headers: { apikey: SBK, Authorization: 'Bearer ' + SBK, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+    body: JSON.stringify({ name, visitor: VIS, seconds: 0, game_day: TODAY, event_version: 2, data: { v: 3, language: LANG, page: location.pathname, width: wide(), look: NEW() ? 'new' : 'old', theme: HT.classList.contains('nl-night') ? 'dark' : 'light', group: ls('uc-ab-d5ad') || undefined, ...data } }) }).catch(() => {}) } catch {} };
+  const send = (name, data) => { if (SAMPLE) post(name, data) };
+  const BOX = '.uc-ad,.ad-box,.uc-rail';
+  const spotOf = ins => { const c = ins.closest(BOX); return c ? (c.dataset.spot || c.id || [...c.classList].pop()) : 'other' };
+  // seen = at least half of a filled ad on screen for one unbroken second, with the tab in front
+  const HALF = new Set(), begin = c => { clearTimeout(c._seenT); if (c._seen || document.hidden) return; c._seenT = setTimeout(() => { if (HALF.has(c) && !document.hidden && c.querySelector('ins[data-ad-status=filled]')) { c._seen = 1; HALF.delete(c); seenIO.unobserve(c); send('ad_seen', { spot: c._spot, size: c._size }) } }, 1000) };
+  const seenIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { const c = e.target;
+    if (e.isIntersecting && e.intersectionRatio >= .5) { if (!HALF.has(c)) { HALF.add(c); begin(c) } } else { HALF.delete(c); clearTimeout(c._seenT) } }), { threshold: [0, .5] }) : null;
+  document.addEventListener('visibilitychange', () => HALF.forEach(c => document.hidden ? clearTimeout(c._seenT) : begin(c)));
   function watch(ins) {
-    if (ins._w) return; ins._w = 1; const c = ins.closest('.uc-ad,.ad-box,.ad-side,.uc-rail'), spot = spotOf(ins), t0 = performance.now();
+    if (ins._w) return; ins._w = 1; const c = ins.closest(BOX), spot = spotOf(ins), t0 = performance.now();
     // a box that would push what is on screen keeps its place while Google decides (no jump); one further down stays folded until filled
-    const r = c && c.getBoundingClientRect(); if (c && r.top < innerHeight && !c.classList.contains('ad-side') && !c.classList.contains('uc-rail')) c.classList.add('ad-hold');
-    const done = st => { if (ins._d) return; ins._d = 1; if (c) c.classList.remove('ad-hold'); send('ad_slot', { spot, status: st, ms: Math.round(performance.now() - t0) }); if (st === 'filled' && c && seenIO) { c._spot = spot; seenIO.observe(c) } };
+    const r = c && c.getBoundingClientRect(); if (c && r.top < innerHeight && !c.classList.contains('uc-rail')) c.classList.add('ad-hold');
+    const done = st => { if (ins._d) return; ins._d = 1; if (c) c.classList.remove('ad-hold'); const size = ins.offsetWidth ? ins.offsetWidth + 'x' + ins.offsetHeight : undefined; send('ad_slot', { spot, status: st, size, ms: Math.round(performance.now() - t0) }); if (st === 'filled' && c && seenIO) { c._spot = spot; c._size = size; SHOWN.add(c); near(); seenIO.observe(c) } };
     if (ins.dataset.adStatus) return done(ins.dataset.adStatus);
     new MutationObserver((m, o) => { if (ins.dataset.adStatus) { o.disconnect(); done(ins.dataset.adStatus) } }).observe(ins, { attributes: true, attributeFilter: ['data-ad-status'] });
     setTimeout(() => done('none'), 6000);   // no answer at all: an ad blocker, or the script never loaded
   }
+  // the chat button must never lie on an ad: it slides away while one passes behind it (chat.js reads the class)
+  const SHOWN = new Set(); let nearQ = 0;
+  const near = () => { if (nearQ) return; nearQ = requestAnimationFrame(() => { nearQ = 0; const ph = innerWidth <= 700, k = innerWidth / (document.body.getBoundingClientRect().width || innerWidth), q = Math.abs(k - 1) < .03 ? 1 : k;
+    const x = innerWidth - (ph ? 96 : 56), y0 = ph ? innerHeight - 190 : innerHeight / 2 - 70, y1 = ph ? innerHeight - 60 : innerHeight / 2 + 70;
+    let hit = false; for (const c of SHOWN) { if (!c.isConnected) { SHOWN.delete(c); continue } const r = c.getBoundingClientRect(); if (r.width && r.right * q > x && r.bottom * q > y0 && r.top * q < y1) hit = true }
+    HT.classList.toggle('uc-ad-near', hit) }) };
+  addEventListener('scroll', near, { passive: true, capture: true }); addEventListener('resize', near);
   if (ANCHOR) {
     let shown = false, gone = false;
     const check = () => {
       const a = document.querySelector('ins.adsbygoogle[data-anchor-status]') || [...document.querySelectorAll('ins.adsbygoogle')].find(i => { const b = i.getBoundingClientRect(); return getComputedStyle(i).position === 'fixed' && b.height > 20 && b.bottom >= innerHeight - 4 });
       const st = a ? (a.dataset.anchorStatus || '') : '', b = a && a.getBoundingClientRect(), on = !!(a && st !== 'dismissed' && b.height > 0 && getComputedStyle(a).display !== 'none' && b.top < innerHeight);
       document.documentElement.classList.toggle('uc-anchored', on); document.documentElement.style.setProperty('--uc-anchor', on ? Math.ceil(innerHeight - b.top) + 'px' : '0px');
-      if (on && !shown) { shown = true; send('ad_slot', { spot: 'anchor', status: 'shown' }) }
-      if (st === 'dismissed' && shown && !gone) { gone = true; send('ad_slot', { spot: 'anchor', status: 'dismissed' }) }
+      if (on && !shown) { shown = true; send('ad_anchor', { status: 'shown' }) }
+      if (st === 'dismissed' && shown && !gone) { gone = true; send('ad_anchor', { status: 'dismissed' }) }
     };
     setInterval(check, 1000);
   }
@@ -154,5 +214,5 @@ html.uc-anchored .bar{bottom:var(--uc-anchor)!important}html.uc-anchored .ucc-ta
   const start = () => { scan(); new MutationObserver(scan).observe(document.body, { childList: true, subtree: true }) };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 
-  window.UCAds = { on: ON, rewardOn: REWARD, test: TEST, anchor: ANCHOR, ins, lazy, box, rails, reward, slot, today: TODAY };
+  window.UCAds = { on: ON, rewardOn: REWARD, test: TEST, anchor: ANCHOR, ins, lazy, box, rail, d5Group, reward, slot, label: L('Advertisement', 'Publicidad', 'Publicidade'), phone: PHONE, today: TODAY };
 })();

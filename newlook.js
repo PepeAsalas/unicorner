@@ -26,7 +26,7 @@ const REST={},look={neck:-26,face:'up'};
 const at0=()=>({X:x+14,Y:feetY()-3});
 const TOUCH=[ // the keepie-uppies: where it is touched (from the body), how high it goes, the pose of the touch
  {h:20,p:{fn:[62,-58,1.1],neck:10,face:'focus'},bx:13,by:-13},{h:30,p:{fn:[78,-96,1.1],neck:6,face:'focus',rot:-4},bx:14,by:-17},{h:42,p:{ff:[82,-40,1.1],rot:-9,neck:2,face:'focus',bn:[-8,0,1]},bx:17,by:-16},{h:64,p:{neck:-22,rot:-7,face:'focus',fn:[-8,0,1],sy:1.04},bx:12,by:-33}];
-function reset(at=0){const px=undefined;run=null;goals=[];lane=0;pts=0;la=lb=at;lf=1;G.road=[{s:at,x:0}];parts=[];trail=[];smear=null;goal=null;freeze=0;zoom=1;dim=0;excite=0;shake=0;flash=0;y=0;x=px??G.X0;cam=x-G.X0;home=cam;pose={};ball=at0();count=null}
+function reset(at=0){const px=undefined;run=null;goals=[];lane=0;pts=0;la=lb=at;lf=1;G.road=[{s:at,x:0}];parts=[];trail=[];smear=null;goal=null;freeze=0;zoom=1;dim=0;excite=0;shake=0;flash=0;y=0;x=px??G.X0;cam=x-G.X0;home=cam;pose={};ball=at0();count=null;bk=1}
 /** tier 0..4, or -1 for a miss. Points that reach a new level put its ground further along the road, and the shot flies there */
 function answer(t){if(run&&run.ph==='on'){run.next=t;return}if(run)finish();run={t:0,tier:t,ph:'wait',i:-1,x0:x,lit:-1};trail=[];if(ball===null)ball=at0();dist=t<0?0:Math.round(G.W-G.X0+14+PTS[t]*(G.small?1.1:1.7));
  if(t>=0){pts=Math.min(500,pts+PTS[t]);const to=G.stage(pts);if(to>lb){let e=Math.ceil(cam*G.N)+G.W+6;for(let k=lb+1;k<=to;k++){G.ready(k);if(k>lb+1)e+=G.small?170:250;G.road.push({s:k,x:e})}la=lb;lb=to;lf=0;run.up=1;dist=Math.round((e-.1*G.W)/G.N+G.W*(G.small?.5:.52)+26-16-x)}}goal=t<0?null:{x:x+dist+16,bulge:0};if(goal)goals.push(goal);goals=goals.filter(q=>q.x>cam-120);if(t<0){S.touch(0)}}
@@ -85,11 +85,11 @@ function fly(F){const r=run,u=r.ft/r.fly;if(r.up)lf=Math.max(lf,cl((u-.12)/.62))
  else{if(!r.in){r.in=1;goal.bulge=1;goal.v=0;S.net();S.crowd(1.1+r.tier*.35,.07+r.tier*.045);excite=.45+r.tier*.14;shake=Math.max(shake,r.tier*.8);r.b1={...to};on.goal(r.tier);if(r.tier===4)conf(60)}
   if(trail.length)trail.shift();const b=(r.ft-r.fly);ball={X:to.X+5*out(b/160)-7*io((b-160)/420),Y:Math.min(feetY()-3,lerp(to.Y,feetY()-3,inn(b/330)))};dim=lerp(dim,0,.08)}}
 function conf(n){for(let i=0;i<n;i++)parts.push({X:goal.x-G.W*.35+Math.random()*G.W*.6,Y:-6-Math.random()*40,vx:(Math.random()-.5)*.02,vy:.03+Math.random()*.03,g:0,t:0,l:2600+Math.random()*900,c:['#f2c230','#fbf6e8','#d9443a','#8fd0a0'][i&3],s:1+(i&1),w:Math.random()*6})}
-function chase(dt){const r=run,F=FIN[r.tier],D=goal.x-26-r.cx,dur=460+D*2.5*Math.min(1,G.W*.95/Math.max(1,D)*.75+.25),u=r.t/dur;r.ft+=dt;fly(F);
+function chase(dt){const r=run,F=FIN[r.tier],D=goal.x-38-r.cx,dur=460+D*2.5*Math.min(1,G.W*.95/Math.max(1,D)*.75+.25),u=r.t/dur;r.ft+=dt;fly(F);
  const e=u<1?(u<.18?inn(u/.18)*.09:lerp(.09,1,1-Math.pow(1-(u-.18)/.82,1.7))):1;const px=x;x=r.cx+D*e;const v=Math.abs(x-px)/dt;
  r.g=(r.g||0)+(x-px)/34;pose=Object.assign(Rig.gallop(r.g),{face:r.tier===4?'joy':'happy'});y=-Math.abs(Math.sin(r.g*Math.PI*2))*2.4*Math.min(1,v*8);
  const s=Math.floor(r.g*2);if(s!==r.st){r.st=s;S.step();puff(x-9,feetY()-1,2,'#86a26c')}
- const c=Math.round(PTS[r.tier]*cl(u*1.04));if(c!==count){count=c;on.count(c,x-cam,feetY()-46)}
+ const c=Math.round(PTS[r.tier]*cl(u*1.04));if(c!==count){count=c;on.count(c,x-cam,feetY()-60)}
  cam=lerp(cam,Math.max(cam,x-G.W*(G.small?.5:.52)),dt*.004);
  if(u>=1){r.ph='joy';r.t=0;excite=Math.max(excite,.4)}}
 function joy(){const r=run,t=r.t,big=r.tier===4,d=big?1400:160;   // only a Screamer is celebrated; after anything else it pulls up and stands there
@@ -98,7 +98,7 @@ function joy(){const r=run,t=r.t,big=r.tier===4,d=big?1400:160;   // only a Scre
  y=big?(t>280&&t<d-200?-2-1.4*Math.sin(t*.03):0):0;
  if(t>=d){const R0=run;run=null;run0=R0.tier;pose={face:'happy'};y=0;rays=0;on.done(R0.tier)}}
 function miss(){const t=run.t;ball=t<420?flight({X:x+13,Y:feetY()-15},{X:x+30,Y:feetY()-3},8,cl(t/420)):{X:x+30+9*out((t-420)/700),Y:feetY()-3};spin+=t<900?.12:0;pose=key([[0,{fn:[70,-20,1.2],face:'focus'}],[180,{rot:10,neck:12,fn:[60,-10],ff:[-20,0],face:'hurt',sy:.96}],[420,{neck:34,face:'hurt'}],[1000,{neck:30,face:'hurt'}],[1200,{}]],t);zoom=lerp(zoom,1,.06);if(t>1250){run=null;run0=-1;on.done(-1)}}
-function finish(){if(!run)return;const r=run;run=null;if(r.ph!=='on')lf=1;if(r.ph==='on'){x=r.to;cam=x-G.X0;y=0;lane=0;pose={};ball=at0();if(r.next!==undefined)answer(r.next);return}run0=r.tier;if(r.tier>=0){x=goal.x-26;cam=Math.max(cam,x-G.W*(G.small?.5:.52));ball={X:goal.x+3,Y:feetY()-3};goal.bulge=0;on.lampAll&&on.lampAll(r.tier);on.count(PTS[r.tier],x-cam,feetY()-46)}else ball=at0();pose={};y=0;zoom=1;dim=0;excite=.2;trail=[];smear=null;freeze=0;flash=0;shake=0;rays=0;on.done(r.tier)}
+function finish(){if(!run)return;const r=run;run=null;if(r.ph!=='on')lf=1;if(r.ph==='on'){x=r.to;cam=x-G.X0;y=0;lane=0;pose={};ball=at0();if(r.next!==undefined)answer(r.next);return}run0=r.tier;if(r.tier>=0){x=goal.x-38;cam=Math.max(cam,x-G.W*(G.small?.5:.52));ball={X:goal.x+3,Y:feetY()-3};goal.bulge=0;on.lampAll&&on.lampAll(r.tier);on.count(PTS[r.tier],x-cam,feetY()-60)}else ball=at0();pose={};y=0;zoom=1;dim=0;excite=.2;trail=[];smear=null;freeze=0;flash=0;shake=0;rays=0;on.done(r.tier)}
 function update(dt){T0+=dt;if(freeze>0){freeze-=dt;return}
  if(run){run.t+=dt;({wait,strike,chase,joy,miss,on:on_})[run.ph](dt)}
  else{zoom=lerp(zoom,1,dt*.004);dim=lerp(dim,0,dt*.005);const k=T0%5200;pose=k>4900&&k<5050?{face:'blink'}:{neck:Math.sin(T0*.0016)*2.4,tail:Math.sin(T0*.0021)*9,sy:1+Math.sin(T0*.0032)*.018}}
@@ -106,19 +106,25 @@ function update(dt){T0+=dt;if(freeze>0){freeze-=dt;return}
  excite=Math.max(0,excite-dt*.00022);shake*=Math.pow(.9,dt/16);flash*=Math.pow(.86,dt/16);
  for(const goal of goals){goal.v=(goal.v||0)-goal.bulge*dt*.0011-(goal.v||0)*dt*.007;goal.bulge+=goal.v*dt*.09}
  for(const p of parts){p.t+=dt;if(p.star===undefined){p.X+=p.vx*dt+(p.w?Math.sin(p.t*.004+p.w)*.16:0);p.Y+=p.vy*dt;p.vy+=p.g*dt;if(p.Y>feetY()+8&&!p.w)p.vy=p.vx=0}}parts=parts.filter(p=>p.t<p.l);
- breath+=dt}
+ breath+=dt;const nr=ball&&!(run&&run.hit)&&!(goal&&ball.X>goal.x-12&&!(run&&run.ph==='on'))?1:0;bk=lerp(bk,nr,Math.min(1,dt*(nr?.012:.009)))}
 const BALL=[['..KKK..','.KWWWK.','KWWKWWK','KWKKKWK','KWWKWWK','.KWWWK.','..KKK..'],['..KKK..','.KWKWK.','KKWWWKK','KWWWWWK','KWWWWWK','.KKWKK.','..KKK..'],['..KKK..','.KWWKK.','KWWWWKK','KKWWWWK','KKWWWWK','.KWWKK.','..KKK..']];
-function drawBall(g){const b=ball,X=Math.round(b.X-cam),Y=Math.round(b.Y),h=Math.max(0,feetY()-3-Y);
+// near the unicorn the ball sits where its bigger feet are (bk = 1); on its way to the goal it is back on the ground's own scale
+const bx=X=>X+(X-x)*(K-1)*bk,by=Y=>Y+(Y-feetY())*(K-1)*bk;
+function drawBall(g){const b=ball,X=Math.round(bx(b.X)-cam),Y=Math.round(by(b.Y)),h=Math.max(0,feetY()-3-Y);
  const w=Math.max(1,Math.round(4-h*.03));R(g,X-w,feetY()-1+(run&&run.in?1:0),w*2+1,2,'#22362aaa');
- trail.forEach(([tx,ty],i)=>{const k=(i+1)/trail.length,s=Math.max(1,Math.round(k*(run&&run.tier===4?6:3))),hot=run&&run.tier===4;for(let q=0;q<s;q++)for(let e=0;e<s+2;e++)if(k>G.bay(tx+e&3,ty+q&3))R(g,tx-cam-(s>>1)+e,ty-(s>>1)+q,1,1,hot?(k>.75?'#fff8d8':k>.4?'#ffd35a':'#f0883a'):'#f3efe0')});
+ trail.forEach(([tx0,ty0],i)=>{const tx=bx(tx0),ty=by(ty0),k=(i+1)/trail.length,s=Math.max(1,Math.round(k*(run&&run.tier===4?6:3))),hot=run&&run.tier===4;for(let q=0;q<s;q++)for(let e=0;e<s+2;e++)if(k>G.bay(tx+e&3,ty+q&3))R(g,tx-cam-(s>>1)+e,ty-(s>>1)+q,1,1,hot?(k>.75?'#fff8d8':k>.4?'#ffd35a':'#f0883a'):'#f3efe0')});
  if(Y<-8){R(g,X-2,4,5,1,'#fbf6e8');R(g,X-1,3,3,1,'#fbf6e8');R(g,X,2,1,1,'#fbf6e8');return}   // out of sight, just a mark
- const m=BALL[Math.floor(spin)%3];m.forEach((r,j)=>[...r].forEach((c,i)=>{if(c!=='.')R(g,X-3+i,Y-3+j,1,1,c==='K'?'#1d1a2b':i>3&&j<4?'#fff4dc':'#e9e6ee')}))}
+ const m=BALL[Math.floor(spin)%3];const q=1.5;g.save();g.translate(X-3*q,Y-3*q-1);g.scale(q,q);m.forEach((r,j)=>[...r].forEach((c,i)=>{if(c!=='.')R(g,i,j,1,1,c==='K'?'#1d1a2b':i>3&&j<4?'#fff4dc':'#e9e6ee')}));g.restore()}
 const burst=(g,q)=>{const PX=q.X-cam,PY=q.Y;const u=q.t/q.l,r=(q.star?17:7)*out(u*1.6),c=u<.35?'#ffffff':'#ffe28a';for(let i=0;i<8;i++){const a=i*Math.PI/4+(q.star?.2:0);const r1=Math.max(r,q.star?11:6);for(let e=4+r1*u*.8;e<4+r1*(i&1?.55:1);e++)R(g,PX+Math.cos(a)*e,PY+Math.sin(a)*e,q.star&&u<.5?2:1,q.star&&u<.5?2:1,c)}};
 const last=[];
-function draw(g,T){const W=G.W,o={cam,goals,a:la,b:lb,f:lf,excite,dim:dim>.02?dim*.75:0};G.back(g,T,o);if(lane>9)G.posts(g,goals);
+/* The ground is painted at its own size (w); the unicorn, its ball and its effects are drawn on top K times bigger, measured
+   from its feet. The screen canvas has twice the dots, so at 1.5 every dot of the unicorn is still a clean square. */
+const K=1.5;let wc=null,w=null,bk=1;
+function draw(m,T){const W=G.W;if(!wc||wc.width!==W||wc.height!==G.H){wc=document.createElement('canvas');wc.width=W;wc.height=G.H;w=wc.getContext('2d');w.imageSmoothingEnabled=false}
+ m.setTransform(1,0,0,1,0,0);let g=w;const o={cam,goals,a:la,b:lb,f:lf,excite,dim:dim>.02?dim*.75:0};G.back(g,T,o);if(lane>9)G.posts(g,goals);
  // the dark of the wait lies over the ground, not over the unicorn: it stands in a pool of light
  if(o.dim){g.fillStyle='rgba(10,12,30,'+(o.dim*.72).toFixed(3)+')';g.fillRect(0,0,W,G.H);const X=x-cam,Y=feetY();for(let j=-9;j<=9;j++)for(let i=-46;i<=46;i++){const d=(i/46)**2+(j/9)**2;if(d<1&&(1-d)*o.dim*1.5>G.bay(X+i&3,Y+j&3))R(g,X+i,Y+j,1,1,'#ffeebc55')}for(let r=0;r<Y;r++){const hw=8+r*.26,a=.32*o.dim;for(let i=-hw;i<hw;i++)if(a>G.bay(X+i&3,r&3))R(g,X+i,r,1,1,'#ffeebc26')}}
- const X=Math.round(x-cam),Y=feetY(),up=Math.min(9,-y*.25);R(g,X-13+up,Y-1,26-up*2,2,'#22362acc');R(g,X-22+up,Y,10,1,'#22362a88');
+ const X=Math.round(x-cam),Y=feetY(),up=Math.min(9,-y*.25);m.drawImage(wc,0,0,W*2,G.H*2);g=m;const big=()=>g.setTransform(2*K,0,0,2*K,2*X*(1-K),2*Y*(1-K)),one=()=>g.setTransform(2,0,0,2,0,0);big();R(g,X-13+up,Y-1,26-up*2,2,'#22362acc');R(g,X-22+up,Y,10,1,'#22362a88');
  if(rays>0&&run&&run.hit&&run.ft<260){const k=1-run.ft/260;for(let i=0;i<26;i++){const a=i/26*Math.PI*2+.1,r0=20+G.hsh(i,90)*16+run.ft*.2;for(let r=r0;r<r0+46*k;r++)R(g,run.from.X-cam+Math.cos(a)*r,run.from.Y+Math.sin(a)*r*.8,1,1,'#fff6d2')}}
   Play.wear&&Play.wear();const p=Rig.draw(pose),ox=X-48,oy=Math.round(Y+y)-59;
  // the arc of a swinging hoof
@@ -126,13 +132,13 @@ function draw(g,T){const W=G.W,o={cam,goals,a:la,b:lb,f:lf,excite,dim:dim>.02?di
  for(const q of parts)if(q.star)burst(g,q);
  g.drawImage(p.cv,ox,oy);
  for(const q of parts)if(q.star===0)burst(g,q);
- if(ball)drawBall(g);
+ one();if(ball)drawBall(g);big();
  // breath in the cold
  const bt=breath%2600;if(bt<900&&!run){const u=bt/900;for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++)if(i*i+j*j<(1.4+u*2)**2&&(1-u)*.5>G.bay(i+9&3,j+9&3))R(g,X+19+u*8+i,Y-29-u*3+j,1,1,'#d8d6d8')}
- for(const q of parts){const PX=q.X-cam,PY=q.Y;if(q.star===undefined&&1-q.t/q.l>G.bay(PX&3,PY&3)*.7)R(g,PX,PY,q.s,q.s,q.c)}
+ one();for(const q of parts){const PX=q.X-cam,PY=q.Y;if(q.star===undefined&&1-q.t/q.l>G.bay(PX&3,PY&3)*.7)R(g,PX,PY,q.s,q.s,q.c)}
  if(lane<=9)G.posts(g,goals);G.front(g,T,{cam});
  if(flash>.03){g.fillStyle='rgba(255,250,230,'+Math.min(.85,flash).toFixed(3)+')';g.fillRect(0,0,W,G.H)}}
-const view=()=>({zoom,sx:(Math.random()-.5)*shake,sy:(Math.random()-.5)*shake,fx:x-cam,fy:feetY()-26});
+const view=()=>({zoom,sx:(Math.random()-.5)*shake,sy:(Math.random()-.5)*shake,fx:x-cam,fy:feetY()-34});
 return{wear:null,TIER,PTS,on,reset,answer,finish,onward,set pts(v){pts=v},get level(){return lb},get up(){return !!(run&&run.up)},update,draw,view,get busy(){return!!run},get tier(){return run?run.tier:run0},get cam(){return cam}}})();
 // ── the page ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 const D=document,B=D.body,C={10:'#cfd8e6',30:'#7dd8a8',60:'#b48cff',85:'#ff8fc8',100:'#f7c545'},esc=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -150,7 +156,7 @@ function wear(){const k=mine();kit=k?k.id:0;Rig.wear(skinOf(k))}
 // the stage is measured in real pixels whatever zoom the page uses. On a phone the keyboard and the browser's bars change the
 // height all the time: only a new width, or a much taller screen, draws it again
 function size(){mount();const w=innerWidth,h=Math.max(520,innerHeight);box.style.zoom=1/zoomOf();if(w===sW&&(h===sH||(TOUCH&&h<sH+140)))return fit();sW=w;sH=h;const sm=w<700;px=sm?2:Math.max(2,Math.round(Math.min(w/480,h/230)));
- const W=Math.ceil(w/px),H=Math.ceil(h/px);box.style.height=h+'px';cv.width=W;cv.height=H;cv.style.width=W*px+'px';cv.style.height=H*px+'px';g.imageSmoothingEnabled=false;
+ const W=Math.ceil(w/px),H=Math.ceil(h/px);box.style.height=h+'px';cv.width=W*2;cv.height=H*2;cv.style.width=W*px+'px';cv.style.height=H*px+'px';g.imageSmoothingEnabled=false;
  const again=cb;cb=null;Ground.resize(W,H,sm);Play.reset(Ground.stage(pts));Play.pts=pts;if(again)again();B.classList.toggle('nl-short',!sm&&h<800);fit()}
 // the first screen of the landing is exactly the stage; everything else starts below it
 function fit(){const n=D.getElementById('nl-home');if(!n)return;const z=zoomOf(),t=n.getBoundingClientRect().top+scrollY,q=t+'|'+sH+'|'+z;if(q===ft&&n.style.minHeight)return;ft=q;n.style.minHeight=Math.max(0,(sH-t)/z)+'px';D.documentElement.style.setProperty('--nl-h',sH/z+'px')}
@@ -269,6 +275,8 @@ function card5(){const A=D.querySelector('.rsA'),me=A?.querySelector('.rsA-me'),
  me.before(F);F.querySelector('.nl-fp').append(me);if(dist)F.append(dist);
  const lv=Ground.stage(score);art(F.querySelector('.nl-fp'),pxB,(g,W,H)=>SC.full(g,W,H,mySkin(),lv,score>=300));
  F.querySelector('.nl-five').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=A.querySelector('.rsA-tabs [data-t=ans]');if(t&&!t.classList.contains('on'))t.click();const d=A.querySelector(`details[data-ri="${b.dataset.i}"]`);if(d){if(!d.classList.contains('ab-on'))d.querySelector('summary').click();d.scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'center'})}};
+ // phones: challenge and share sit right under your result, then the next game (and the ad after it, index.html)
+ const me2=A.querySelector('.rsA-l'),up0=me2?.querySelector('.upn');if(up0&&matchMedia('(max-width:1099px)').matches)for(const e of A.querySelectorAll('.rsA-d>.chal-box,.rsA-d>.result-share-row'))up0.before(e);
  // the next game goes above the small ones
  const up=A.querySelector('.upn'),nx=A.querySelector('.nx5');if(up&&nx&&up.parentNode===nx.parentNode&&matchMedia('(min-width:900px)').matches)nx.before(up)}
 // anything new on the page is dressed as it appears
