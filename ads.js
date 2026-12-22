@@ -105,7 +105,7 @@ html.uc-anchored .bar{bottom:var(--uc-anchor)!important}html.uc-anchored .ucc-ta
     const col = o.col; if (!ON || !col || !matchMedia('(min-width:1100px)').matches || col.querySelector('.uc-track')) return null;
     for (let e = col; e && e !== document.body; e = e.parentElement) if (getComputedStyle(e).overflowY !== 'visible' && getComputedStyle(e).overflowY !== 'clip') return null;   // a panel with its own scroll would cut it off (In or Out)
     if (!col.offsetWidth) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting && e.target.offsetWidth)) { io.disconnect(); rail(o) } }); io.observe(col); return null }
-    const tr = document.createElement('div'); tr.className = 'uc-track'; let asked = 0, w = 0, kept = null;
+    const tr = document.createElement('div'); tr.className = 'uc-track'; let asked = 0, w = 0, kept = null, el = null;
     const f = () => { const b = document.body.getBoundingClientRect().width || innerWidth, k = innerWidth / b; return Math.abs(k - 1) < .03 ? 1 : k };   // browsers that measure in zoomed px
     const place = () => {
       if (o.along && o.along._rail === tr) o.along.style.left = '';
@@ -116,16 +116,18 @@ html.uc-anchored .bar{bottom:var(--uc-anchor)!important}html.uc-anchored .ucc-ta
       const miss = Math.max(0, Math.ceil(fits(w)));
       if (!w || miss > max) { tr.style.display = 'none'; return }
       if (getComputedStyle(col).position === 'static') col.style.position = 'relative';
-      const z = parseFloat(getComputedStyle(HT).zoom) || 1; if (miss) { col.style.left = -miss / z + 'px'; if (keep) { keep.style.position = 'relative'; keep.style.left = miss / z + 'px' } else if (o.along) { o.along._rail = tr; o.along.style.position = 'relative'; o.along.style.left = -miss / z + 'px' } }
+      // the column only makes room once there is an ad to show; without one everything stays centred
+      const z = parseFloat(getComputedStyle(HT).zoom) || 1, full = !!(el && el.querySelector('ins[data-ad-status=filled]')); if (miss && full) { col.style.left = -miss / z + 'px'; if (keep) { keep.style.position = 'relative'; keep.style.left = miss / z + 'px' } else if (o.along) { o.along._rail = tr; o.along.style.position = 'relative'; o.along.style.left = -miss / z + 'px' } }
       const top = o.from ? Math.max(0, (o.from.getBoundingClientRect().top - r.top) * k + (o.skip || 0)) : 0, end = o.to ? (o.to.getBoundingClientRect().bottom - r.top) * k : r.height * k;
-      tr.style.cssText = `width:${w + 18}px;top:${Math.round(top)}px;height:${Math.max(0, Math.round(end - top))}px`; if (end - top < 640) tr.style.display = 'none';
+      tr.style.cssText = `${miss && !full ? `left:calc(100% + ${32 - miss}px);` : ''}width:${w + 18}px;top:${Math.round(top)}px;height:${Math.max(0, Math.round(end - top))}px`; if (end - top < 640) tr.style.display = 'none';
     };
     col.appendChild(tr); place(); if (!w) { tr.remove(); return null }
     HT.classList.add('uc-railed');
-    const el = document.createElement('div'); el.className = 'uc-rail'; el.dataset.spot = o.spot || 'side'; el.innerHTML = `<span>${L('Advertisement', 'Publicidad', 'Publicidade')}</span>`; tr.appendChild(el);
+    el = document.createElement('div'); el.className = 'uc-rail'; el.dataset.spot = o.spot || 'side'; el.innerHTML = `<span>${L('Advertisement', 'Publicidad', 'Publicidade')}</span>`; tr.appendChild(el);
     const ask = () => { asked = 1; el.insertAdjacentHTML('beforeend', `<ins class="adsbygoogle"${TEST ? ' data-adtest="on"' : ''} style="width:${w}px;height:600px" data-ad-client="${PUB}" data-ad-slot="${o.slot}"></ins>`); try { window.adsbygoogle.push({}) } catch {} };
     const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting) && tr.offsetWidth) { io.disconnect(); ask() } }, { rootMargin: '0px 0px 50% 0px' }); io.observe(tr);
     let t = 0; const again = () => { if (!t) t = setTimeout(() => { t = 0; place() }, 150) };
+    new MutationObserver(place).observe(el, { subtree: true, attributes: true, attributeFilter: ['data-ad-status'] });
     if (window.ResizeObserver) new ResizeObserver(again).observe(col); addEventListener('resize', again);
     return tr;
   }

@@ -161,7 +161,7 @@ function size(){mount();const w=innerWidth,h=Math.max(520,innerHeight);box.style
 // the first screen of the landing is exactly the stage; everything else starts below it
 function fit(){const n=D.getElementById('nl-home');if(!n)return;const z=zoomOf(),t=n.getBoundingClientRect().top+scrollY,q=t+'|'+sH+'|'+z;if(q===ft&&n.style.minHeight)return;ft=q;n.style.minHeight=Math.max(0,(sH-t)/z)+'px';D.documentElement.style.setProperty('--nl-h',sH/z+'px')}
 function frame(T){raf=mode==='off'?0:requestAnimationFrame(frame);if(!raf)return;if(D.hidden||(mode==='home'&&scrollY>sH)){lt=T;return}if(mode==='home'&&++fc%20===0)fit();
- if(!Play.busy&&(odd^=1))return;let dt=Math.min(50,T-lt||16);lt=T;while(dt>0){Play.update(Math.min(17,dt));dt-=17}
+ if(!Play.busy&&(odd^=1))return;let dt=Math.min(Play.busy?400:50,T-lt||16);lt=T;while(dt>0){Play.update(Math.min(17,dt));dt-=17}
  Play.draw(g,REDUCED?9000:T+9000);const v=Play.view(),z=v.zoom,fx=Math.max(0,Math.min(Ground.W,v.fx));cv.style.transform=z>1.004||v.sx||v.sy?`translate(${(-(fx*(z-1))+v.sx)*px}px,${(-(v.fy*(z-1))+v.sy)*px}px) scale(${z})`:'none'}
 function open(m){clearTimeout(off);mode=m;mount();wear();B.classList.add('nl');B.classList.toggle('nl-home',m==='home');B.classList.toggle('nl-play',m==='play');B.classList.toggle('scene-on',m==='play');size();if(!raf){lt=0;raf=requestAnimationFrame(frame)}}
 function close(){mode='off';card=null;cb=null;B.classList.remove('nl','nl-home','nl-play','nl-past','scene-on')}
@@ -190,9 +190,13 @@ Play.on.strike=strike;
 Play.on.goal=t=>{if(t===4){try{playSfx(100)}catch{}try{navigator.vibrate&&navigator.vibrate([30,40,30,40,60])}catch{}}const f=cb;if(sW<700&&!REDUCED)setTimeout(()=>{if(cb===f)land()},650);else land()};   // on a phone the new ground is seen for a moment before the result covers part of it
 Play.on.done=()=>land();
 function land(){const f=cb;if(!f)return;cb=null;const t=Play.tier;strike(t);if(card){card.classList.add('nl-res');card.style.setProperty('--c',C[Play.PTS[t]]||'#e58a7a');const to=Ground.stage(pts);if(to>upFrom)card.querySelector('.pts')?.insertAdjacentHTML('afterend',`<p class="nl-up">${L('Up to','Subes a','Subiu para')} <b>${esc(level(to))}</b></p>`)}f()}
-function answer(p,done){open('play');cb=done||(()=>{});card=D.querySelector('#screen .card.rv');const r=results[qi],t=p?Play.PTS.indexOf(p):-1;upFrom=Ground.stage(pts);
- card?.insertAdjacentHTML('afterbegin',`<div class="nl-lad"><p>${qt(r.q,'prompt')}</p><b>${r.ans?esc(an(r.ans)):L('No answer','Sin respuesta','Sem resposta')}</b><ol>${Play.TIER.map((n,i)=>`<li class="${i?'':'maybe'}" style="--c:${C[Play.PTS[i]]}">${tl(n)}</li>`).join('')}</ol></div>`);
+function answer(p,done){open('play');asked0=performance.now();cb=done||(()=>{});card=D.querySelector('#screen .card.rv');const r=results[qi],t=p?Play.PTS.indexOf(p):-1;upFrom=Ground.stage(pts);
+ card?.insertAdjacentHTML('afterbegin',`<div class="nl-lad"><p>${qt(r.q,'prompt')}</p><b>${r.ans?esc(an(r.ans)):L('No answer','Sin respuesta','Sem resposta')}</b><ol>${Play.TIER.map((n,i)=>`<li class="${i?'':'maybe'}" style="--c:${C[Play.PTS[i]]}">${tl(n)}</li>`).join('')}</ol><small class="nl-skip">${matchMedia('(pointer:coarse)').matches?L('Tap to skip','Toca para saltar','Toque para pular'):L('Click to skip','Haz clic para saltar','Clique para pular')}</small></div>`);
  Play.pts=pts;pts=Math.min(500,pts+(p||0));if(t<0)try{playSfx('miss')}catch{}Play.answer(t);if(REDUCED)Play.finish()}
+
+// a tap anywhere (or Enter, Space, Escape) goes straight to the result; not in the first half second, so a double tap on Submit doesn't
+let asked0=0;const hurry=e=>{if(!cb||mode!=='play'||performance.now()-asked0<500)return;if(e.type==='keydown'&&!['Enter',' ','Escape'].includes(e.key))return;if(e.target.closest?.('button,a,input,dialog,summary'))return;e.preventDefault();try{track('reveal_skip',{ms:Math.round(performance.now()-asked0)})}catch{}Play.finish()};
+D.addEventListener('pointerdown',hurry,true);D.addEventListener('keydown',hurry,true);
 
 const SCENE={nl:1,
  show(v){if(v)open('play');else if(mode!=='off'){clearTimeout(off);off=setTimeout(close,260)}},   // going back to the landing: the stage stays while the cards change
@@ -302,7 +306,7 @@ const theme=()=>{const n=get('uc-theme')==='dark';H.classList.toggle('nl-night',
  b.innerHTML=`<svg viewBox="0 0 13 13" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="${n?SUN:MOON}"/></svg>`;b.title=n?L('Light mode','Modo claro','Modo claro'):L('Dark mode','Modo oscuro','Modo escuro');b.setAttribute('aria-label',b.title)};
 const swapIn=()=>{if(!active)return;H.classList.add('nlx');theme();later();if(window.UCScene!==SCENE){OLD=window.UCScene;OLD?.show?.(false);window.UCScene=SCENE}};
 window.UCLook={advent,home,ask,done,vote,cab,picker,on(){active=true;swapIn()},off(){active=false;H.classList.remove('nlx','nl-night');if(RM)RM.hidden=true;clearTimeout(off);close();if(OLD)window.UCScene=OLD},get active(){return active}};
-{const css=D.createElement('link');css.rel='stylesheet';css.href='/newlook.css?v=5';css.onload=()=>{if(mode==='home')fit()};D.head.append(css)}
+{const css=D.createElement('link');css.rel='stylesheet';css.href='/newlook.css?v=6';css.onload=()=>{if(mode==='home')fit()};D.head.append(css)}
 Play.wear=()=>Rig.wear(mySkin());
 new MutationObserver(later).observe(B,{childList:true,subtree:true});ready.then(()=>D.querySelectorAll('.nl-pic').forEach(paint));
 // under the first screen the page carries on as the same mown grass, darker
