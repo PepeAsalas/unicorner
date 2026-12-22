@@ -2165,6 +2165,12 @@ body.scene-on.results-view #screen .rs-frame{animation:rs-over .6s cubic-bezier(
 @keyframes rs-over{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){body.scene-on.results-view #screen .rs-frame{animation:none}}
 @media (min-width:760px){html body.scene-on #screen .card.card:not(.result-screen){max-width:560px}}
+/* the offer of the new look, on top of the landing */
+.nlk{grid-column:1/-1;display:flex;align-items:center;gap:14px;margin:0 0 16px;padding:8px 10px 8px 8px;background:#1d1a2b;border:3px solid #000;box-shadow:4px 4px 0 rgba(0,0,0,.35);color:#fbf6e8}
+.nlk img{flex:none;width:132px;height:72px;object-fit:cover;image-rendering:pixelated}.nlk p{flex:1;min-width:0;margin:0;font:400 18px/1.2 VT323,monospace}.nlk p b{display:block;font:400 24px/1 'Jersey 10',monospace;color:#f2c230;letter-spacing:.5px;margin-bottom:3px}.nlk p span{color:#d9d3e4}
+html body .nlk .nlk-go{flex:none;width:auto;margin:0;min-height:44px;padding:8px 18px;background:#f2c230!important;color:#1d1a2b!important;border:3px solid #000!important;border-radius:0!important;box-shadow:0 3px 0 #000!important;font:400 21px/1 'Jersey 10',monospace!important;text-transform:none!important;cursor:pointer;transition:transform .12s}
+html body .nlk .nlk-go:active{transform:translateY(2px)}html body .nlk .nlk-x{flex:none;width:40px;min-height:44px;margin:0;padding:0;background:none!important;border:0!important;box-shadow:none!important;color:#c9c2d6!important;font:400 28px/1 VT323,monospace!important;cursor:pointer}
+@media (max-width:700px){.nlk{gap:10px;margin-bottom:12px;padding:6px 2px 6px 6px}.nlk img{width:64px;height:58px}.nlk p{font-size:0}.nlk p b{font-size:21px;margin:0}.nlk p span{display:block;font-size:15px;line-height:1.1}html body .nlk .nlk-go{padding:8px 12px;font-size:19px!important}html body .nlk .nlk-x{width:32px}}
 </style><script src="/ads.js"></script>
 <style id="horacio-games">/* Horacio's games: Rosco + Millions in one panel beside the daily game; Horacio stands in the left strip */
 .hg{background:#fbf6e8;color:#1d1a2b;border:3px solid #1d1a2b;box-shadow:0 4px 0 #1d1a2b;min-width:0;display:flex;flex-direction:column}
@@ -2862,6 +2868,7 @@ function start(){calmDown();window.UCScene&&UCScene.show(false);if(INF){({Q,qi,s
  const tkDate=new Date(amsterdamDay()+'T12:00:00Z').toLocaleDateString(LOC,{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}).replace(/[,.]/g,'').replace(/ de /g,' ').split(' ');
  const compete='<section class="jb" id="global-rank-slot" data-compete><div class="jb-frame"><div class="jb-screen"><p class="jb-empty">GLOBAL RANKING · LOADING…</p></div></div></section>';
  swap(`<div class="landing-wrap">
+ ${lookOffer()}
  ${onThisDay?`<p class="otd-fact"><b>On this day</b><span title="${onThisDay.text.replace(/"/g,'&quot;')}">${onThisDay.text}</span><a id="otdLink" href="${onThisDay.url}" target="_blank" rel="noopener"><svg viewBox="0 0 7 8" width="9" height="11" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 0h2v1h2v1h2v1h1v2H6v1H4v1H2v1H0z" fill="currentColor"/></svg>Watch</a></p>`:''}
  <section class="lp-hero lp-home-hero">
   <div class="lp-home-title-row">
@@ -2913,7 +2920,7 @@ function start(){calmDown();window.UCScene&&UCScene.show(false);if(INF){({Q,qi,s
   <p class="man-pg" aria-hidden="true">- 3 -</p>
  </section>
 
- </div>`,()=>{window.ucAwards?.();const play=async()=>{if(!played&&window.ucCheckRemote&&await window.ucCheckRemote())return start();document.body.classList.remove('landing');if(played){try{restore(played);setMeter();end(true)}catch(x){track('results_view_error',{message:String(x&&x.message||x).slice(0,200),stack:String(x&&x.stack||'').slice(0,600),score:played.score,picks:played.picks});start()}}else ask()};
+ </div>`,()=>{window.UCLook?.home();window.ucAwards?.();const play=async()=>{if(!played&&window.ucCheckRemote&&await window.ucCheckRemote())return start();document.body.classList.remove('landing');if(played){try{restore(played);setMeter();end(true)}catch(x){track('results_view_error',{message:String(x&&x.message||x).slice(0,200),stack:String(x&&x.stack||'').slice(0,600),score:played.score,picks:played.picks});start()}}else ask()};
   {const lpd=()=>lpDuels(!!played);if(document.readyState==='loading')addEventListener('DOMContentLoaded',lpd,{once:true});else lpd()}
   const go=document.getElementById('go');if(go)go.onclick=()=>{if(!played&&window.ucHowToNeeded?.())return window.ucHowTo(play,'first');play()};
   const cp=document.getElementById('chal-play');if(cp)cp.onclick=()=>{track('challenge_play_click',{cid:CHAL&&CHAL.i});document.getElementById('go')?.click()};
@@ -3181,6 +3188,17 @@ function infWall(again){window.UCScene&&UCScene.show(false);document.body.classL
   const nf=document.getElementById('ip-notify');if(nf)nf.onsubmit=e=>{e.preventDefault();const v=nf.querySelector('input').value.trim();if(!v)return;window.ucJoinWaitlist?.(v,'infinity_wall','Hit the Archive wall after the free taster');try{localStorage.setItem('uc-inf-notified',v)}catch{}track('infinity_notify',{from:'wall'});nf.closest('.ip-wait').innerHTML=`<p class="ip-ok">✓ ${L("You're on the list! We'll email you the moment the Archive opens.",'¡Estás en la lista! Te avisaremos en cuanto abra el Archivo.',"Você está na lista! Vamos te mandar um email assim que o Arquivo abrir.")}</p>`};
   document.getElementById('inf-home').onclick=()=>{track('home_click',{from:'infinity'});start()};
 })}
+// ---- the Daily 5's new look (newlook.js): off by default, offered on the landing; ?look=new and ?look=old also switch it
+try{const l=new URLSearchParams(location.search).get('look');if(l==='new'||l==='old')localStorage.setItem('uc-look',l)}catch{}
+const newLook=()=>{try{return localStorage.getItem('uc-look')==='new'}catch{return false}};
+const loadLook=()=>window.UCLook?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='/newlook.js?v=1';s.onload=ok;s.onerror=no;document.head.append(s)});
+function lookOffer(){try{if(newLook()||localStorage.getItem('uc-look-vote')||Date.now()<+(localStorage.getItem('uc-look-later')||0))return'';}catch{return''}
+ return`<section class="nlk" aria-label="${L('New look','Diseño nuevo',"Visual novo")}"><img src="/look/offer.webp" alt="" width="176" height="96"><p><b>${L('Try the new look','Prueba el diseño nuevo',"Teste o visual novo")}</b><span>${L('A stadium that grows with your score. Tell us what you think.','Un estadio que crece con tus puntos. Dinos qué te parece.',"Um estádio que cresce com seus pontos. Diga o que achou.")}</span></p><button type="button" class="nlk-go" data-look="new">${L('Try it','Probar',"Testar")}</button><button type="button" class="nlk-x" data-look="later" aria-label="${L('Not now','Ahora no',"Agora não")}">×</button></section>`}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-look]');if(!b)return;const v=b.dataset.look;
+ if(v==='later'){try{localStorage.setItem('uc-look-later',Date.now()+3*864e5)}catch{}track('look_later',{});b.closest('.nlk')?.remove();return}
+ try{localStorage.setItem('uc-look',v)}catch{}track(v==='new'?'look_try':'look_back',{});window.scrollTo(0,0);
+ if(v==='new'){b.disabled=true;try{await loadLook()}catch{try{localStorage.setItem('uc-look','old')}catch{}b.disabled=false;showToast(L('That didn’t load. Please try again.','No se ha cargado. Prueba otra vez.',"Não carregou. Tente de novo."));return}UCLook.on()}else window.UCLook?.off();start()});
+if(newLook())loadLook().catch(()=>{});
 // the career scene (career.js) runs in the Daily 5 and the Archive taster, not in the endless Archive (no 500 there)
 const SCN=()=>!!window.UCScene&&!(INF&&INF.endless);
 function sceneSync(){if(!window.UCScene)return;if(!SCN()){UCScene.show(false);return}UCScene.show(true);if(!UCScene.busy&&(qi===0&&!results.some(Boolean)||UCScene.at!==score))UCScene.place(score)}
@@ -3188,7 +3206,7 @@ function ask(slide){calmDown();document.body.classList.remove('results-view');do
  swap(`<div class="card"><div class="q-progress" aria-label="${L('Question','Pregunta',"Pergunta")} ${qi+1}${INF&&INF.endless?'':' '+L('of','de',"de")+' '+Q.length}"><span>${L('Question','Pregunta',"Pergunta")}</span><b>${qi+1} ${INF&&INF.endless?'· ∞':L('of','de',"de")+' '+Q.length}</b></div><div class="prompt">${qt(q,'prompt')}</div><div class="mute q-sub">${qt(q,'sub')}</div>${q.by?`<div class="byline">🦄 ${L('Community question by','Pregunta de la comunidad por',"Pergunta da comunidade por")} ${q.by}</div>`:''}
  <div class="timer" id="tm"><i id="bar"></i></div>
  <form id="f" autocomplete="off"><div class="answer-row"><input id="in" placeholder="${answerPlaceholder(q)}" aria-label="${L(`Your ${answerLabel(q)} answer`,'Tu respuesta',`Sua resposta: ${answerLabel(q)}`)}"><button type="submit" class="cta submitbtn">${L('Submit','Enviar',"Enviar")}</button></div></form>
- <div class="msg" id="msg"></div><div class="skiprow">${INF?`<button type="button" class="skipbtn inf-exit" data-inf-exit>← ${L('Home','Inicio',"Início")}</button>`:''}<button class="skipbtn" id="skip">${L('Skip this one','Saltar esta',"Pular esta")}</button></div></div>`,()=>{t0=performance.now();
+ <div class="msg" id="msg"></div><div class="skiprow">${INF?`<button type="button" class="skipbtn inf-exit" data-inf-exit>← ${L('Home','Inicio',"Início")}</button>`:''}<button class="skipbtn" id="skip">${L('Skip this one','Saltar esta',"Pular esta")}</button></div></div>`,()=>{window.UCLook?.ask();t0=performance.now();
  const inp=document.getElementById('in'),msg=document.getElementById('msg'),bar=document.getElementById('bar');inp.focus();
  const elapsed=()=>Math.max(0,Math.round(performance.now()-t0));
  // fair play: leaving the game (another tab, another app, the home screen) skips the question. Only while the clock runs.
@@ -3420,6 +3438,7 @@ www.unicornergame.lol`};
   <div class="relay-rail" id="relay-rail"></div>
  </div></div>`,()=>{
   rsLayoutA();
+  window.UCLook?.done(restored);
   relayRail(document.getElementById('relay-rail'));
   window.ucCrowdShare?.();
   window.scrollTo({top:0,left:0,behavior:'auto'});
