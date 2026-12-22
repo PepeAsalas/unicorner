@@ -23,10 +23,15 @@
   const LANG = location.pathname.startsWith('/es/') ? 'es' : location.pathname.startsWith('/pt/') ? 'pt' : 'en', L = (en, es, pt) => LANG === 'es' ? es : LANG === 'pt' ? pt : en;
   const TODAY = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Amsterdam' });
 
+  // Google's bottom anchor (the sticky ad, dismissible): only on phones, only on the content pages (answers, questions, quizzes,
+  // guides), where people read and scroll. Never on the home page or the games: an anchor can't be removed once a page has
+  // loaded, and there it would sit by the answer box, the keyboard and the paywall. 'collapsed-bottom' = the standard small
+  // anchor at the bottom, never the taller expanding one. AdSense reports it separately (Auto ads > Anchor).
+  const ANCHOR = ON && !MEMBER && !!document.querySelector('script[src="/ads-content.js"]') && matchMedia('(max-width:760px)').matches;
   // the one AdSense script (members never load it)
   if (ON && !document.querySelector('script[src*="adsbygoogle.js"]')) {
     const s = document.createElement('script'); s.async = true; s.crossOrigin = 'anonymous'; s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + PUB;
-    s.setAttribute('data-ad-client', PUB); if (TEST && !H5_LIVE) s.setAttribute('data-adbreak-test', 'on'); document.head.appendChild(s)
+    s.setAttribute('data-ad-client', PUB); if (ANCHOR) s.setAttribute('data-overlays', 'collapsed-bottom'); if (TEST && !H5_LIVE) s.setAttribute('data-adbreak-test', 'on'); document.head.appendChild(s)
   }
   window.adsbygoogle = window.adsbygoogle || [];
   if (REWARD) window.adsbygoogle.push({ preloadAdBreaks: 'on', sound: 'on' });   // adConfig
@@ -38,6 +43,8 @@
 .ad-hold.ad-hold{height:auto!important;min-height:290px;padding:6px!important;border:3px solid #1d1a2b!important;margin-top:14px!important;margin-bottom:6px!important;overflow:hidden!important}
 .uc-ad:not(:has(ins[data-ad-status=filled])){height:0;padding:0;margin:0;border:0;box-shadow:none;overflow:hidden}   /* nothing until Google fills it (no empty frames with an ad blocker) */
 body.playing .uc-ad,body.playing .ad-side{display:none!important}
+.uc-ad.ad-wait,.ad-box.ad-wait{height:1px!important}
+html.uc-anchored .bar{bottom:var(--uc-anchor)!important}html.uc-anchored .ucc-tab{bottom:calc(84px + var(--uc-anchor) + env(safe-area-inset-bottom,0px))!important}
 .uc-rw{box-sizing:border-box;max-width:100%;display:flex;gap:12px;align-items:center;text-align:left;background:#1d1a2b;color:#fbf6e8;border:3px solid #000;box-shadow:4px 4px 0 rgba(0,0,0,.4);padding:10px 12px;margin:10px 0;font:400 18px/1.2 VT323,monospace}
 .uc-rw>span:nth-child(2){flex:1 1 auto;min-width:0;overflow-wrap:anywhere}.uc-rw b{display:block;font:400 22px/1 "Jersey 10",monospace;color:#f2c230;margin-bottom:2px}.uc-rw small{display:block;color:#c9c2d6;font-size:15px;margin-top:2px}
 .uc-rw .tv{flex:none;width:34px;height:28px;background:#4fa3ff;border:3px solid #000;box-shadow:inset 0 0 0 3px #1d4486;position:relative}.uc-rw .tv:after{content:'';position:absolute;left:11px;top:6px;border:6px solid transparent;border-left:8px solid #fbf6e8;border-right:0}
@@ -55,6 +62,15 @@ body.playing .uc-ad,body.playing .ad-side{display:none!important}
     return `<ins class="adsbygoogle"${t} style="display:inline-block;width:${w}px;height:${h}px" data-ad-client="${PUB}" data-ad-slot="${slot}"></ins>`;
   }
 
+  // ask Google for an ad only when its box is about one screen away from view: no requests for ads nobody scrolls to, and
+  // none for boxes that are hidden (during a game the landing's boxes are hidden, so they never ask)
+  function lazy(w, fill) {
+    if (!('IntersectionObserver' in window)) return fill();
+    w.classList.add('ad-wait');
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting && w.clientWidth)) { io.disconnect(); w.classList.remove('ad-wait'); fill() } }, { rootMargin: '0px 0px 100% 0px' });
+    io.observe(w);
+  }
+
   function box(parent, slot, id, before) {
     if (!ON || !parent || (id && document.getElementById(id))) return null;
     // a box in a hidden screen (the end screen is in the page from the start) waits until it is shown: Google can't fill a box with no width
@@ -62,8 +78,7 @@ body.playing .uc-ad,body.playing .ad-side{display:none!important}
     const w = document.createElement('div'); w.className = 'uc-ad'; if (id) w.id = id;
     w.innerHTML = `<span>${L('Advertisement', 'Publicidad', 'Publicidade')}</span>`;
     before ? parent.insertBefore(w, before) : parent.appendChild(w);
-    w.insertAdjacentHTML('beforeend', ins(slot, w.clientWidth - 12));
-    try { window.adsbygoogle.push({}) } catch {}
+    lazy(w, () => { w.insertAdjacentHTML('beforeend', ins(slot, w.clientWidth - 12)); try { window.adsbygoogle.push({}) } catch {} });
     return w
   }
 
@@ -123,10 +138,21 @@ body.playing .uc-ad,body.playing .ad-side{display:none!important}
     new MutationObserver((m, o) => { if (ins.dataset.adStatus) { o.disconnect(); done(ins.dataset.adStatus) } }).observe(ins, { attributes: true, attributeFilter: ['data-ad-status'] });
     setTimeout(() => done('none'), 6000);   // no answer at all: an ad blocker, or the script never loaded
   }
+  if (ANCHOR) {
+    let shown = false, gone = false;
+    const check = () => {
+      const a = document.querySelector('ins.adsbygoogle[data-anchor-status]') || [...document.querySelectorAll('ins.adsbygoogle')].find(i => { const b = i.getBoundingClientRect(); return getComputedStyle(i).position === 'fixed' && b.height > 20 && b.bottom >= innerHeight - 4 });
+      const st = a ? (a.dataset.anchorStatus || '') : '', b = a && a.getBoundingClientRect(), on = !!(a && st !== 'dismissed' && b.height > 0 && getComputedStyle(a).display !== 'none' && b.top < innerHeight);
+      document.documentElement.classList.toggle('uc-anchored', on); document.documentElement.style.setProperty('--uc-anchor', on ? Math.ceil(innerHeight - b.top) + 'px' : '0px');
+      if (on && !shown) { shown = true; send('ad_slot', { spot: 'anchor', status: 'shown' }) }
+      if (st === 'dismissed' && shown && !gone) { gone = true; send('ad_slot', { spot: 'anchor', status: 'dismissed' }) }
+    };
+    setInterval(check, 1000);
+  }
   const scanAds = () => { if (ON) document.querySelectorAll('ins.adsbygoogle').forEach(watch) };
   const scan = () => { document.querySelectorAll('.uc-lock').forEach(lockOffer); scanAds() };
   const start = () => { scan(); new MutationObserver(scan).observe(document.body, { childList: true, subtree: true }) };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 
-  window.UCAds = { on: ON, rewardOn: REWARD, test: TEST, ins, box, rails, reward, slot, today: TODAY };
+  window.UCAds = { on: ON, rewardOn: REWARD, test: TEST, anchor: ANCHOR, ins, lazy, box, rails, reward, slot, today: TODAY };
 })();

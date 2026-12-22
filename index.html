@@ -5415,11 +5415,11 @@ const ADS_ON=!!(window.UCAds&&UCAds.on); // ads.js: AdSense; never for Archive m
 (()=>{if(!ADS_ON)return;const C='ca-pub-9034426912596924';
  const put=(after,slot,id)=>{if(!after||document.getElementById(id))return;const w=document.createElement('div');w.className='ad-box';w.id=id;
   w.innerHTML='<span>Advertisement</span>';after.after(w);
-  // the size depends on the space, so a box in a hidden screen (the results) waits until it is shown
-  const fill=()=>{w.insertAdjacentHTML('beforeend',UCAds.ins(slot,w.clientWidth-12));try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch{}};
-  if(w.clientWidth)fill();else{const io=new IntersectionObserver(()=>{if(w.clientWidth){io.disconnect();fill()}});io.observe(w)}};
+  // asks Google only when the box is about a screen away and shown (not in a hidden screen, not during a game): ads.js lazy
+  UCAds.lazy(w,()=>{w.insertAdjacentHTML('beforeend',UCAds.ins(slot,w.clientWidth-12));try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch{}})};
  const scan=()=>{if(document.body.classList.contains('playing'))return;put(document.querySelector('.modes:not(.res-modes)'),UCAds.slot('home'),'ad-home');put(document.querySelector('.rsA .result-share-row'),UCAds.slot('d5-results'),'ad-res');
-  const lw=document.querySelector('.landing-wrap');if(lw&&lw.offsetWidth&&lw.lastElementChild&&!document.getElementById('ad-foot'))put(lw.lastElementChild,UCAds.slot('home-foot'),'ad-foot')};
+  // the bottom-of-the-landing box only on bigger screens: on phones almost nobody scrolls that far (2.6% seen, 21 Dec)
+  const lw=document.querySelector('.landing-wrap');if(lw&&lw.offsetWidth&&lw.lastElementChild&&!document.getElementById('ad-foot')&&matchMedia('(min-width:761px)').matches)put(lw.lastElementChild,UCAds.slot('home-foot'),'ad-foot')};
  new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});scan()})();
 // desktop only: one tall ad in the empty space on each side of the landing page (wide screens, never while playing)
 (()=>{if(!ADS_ON||!matchMedia('(min-width:1460px)').matches)return;for(const side of['l','r']){const w=document.createElement('div');w.className='ad-side ad-side-'+side;
