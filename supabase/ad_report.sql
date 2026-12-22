@@ -11,7 +11,7 @@ with ev as (
   select d->>'spot' spot, d->>'width' width, d->>'look' look,
          count(*) filter (where name = 'ad_slot') asked,
          count(*) filter (where name = 'ad_slot' and d->>'status' = 'filled') filled,
-         count(*) filter (where name = 'ad_slot' and d->>'status' = 'unfilled') no_ad,
+         count(*) filter (where name = 'ad_slot' and d->>'status' like 'unfill%') no_ad,
          count(*) filter (where name = 'ad_slot' and d->>'status' = 'none') blocked,
          count(*) filter (where name = 'ad_seen') seen
   from ev group by grouping sets ((d->>'spot', d->>'width', d->>'look'), (d->>'spot'))
