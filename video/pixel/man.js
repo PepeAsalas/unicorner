@@ -1,6 +1,7 @@
 // The cast: one jointed footballer drawn in whole art pixels, at any size from a face in the stand (s .45) to a star (s 1.4).
 // Flat colour steps, light from the upper left, a coloured line between parts and one ink line round the whole.
-import{ramp,mix,INK,bay,rnd}from'./px.js';
+import{ramp,mix,INK,bay,rnd}from'./px.js';import{styled}from'./styles.js';import{P as CAST}from'./cast.js';
+const STYLE=new URLSearchParams(location.search).get('style'),who=P=>Object.keys(CAST).find(k=>CAST[k]===P||CAST[k].kit===P.kit&&CAST[k].skin===P.skin&&CAST[k].style===P.style);
 const HAIR={ // f(hx,hy,r,a): head space, -1 top .. 1 chin, r 1 = edge of the skull, a = angle. true = hair
  short:(x,y,r)=>r<1.13&&(y<-.44+.1*Math.abs(x)||(Math.abs(x)>.84&&y<-.02)),
  side:(x,y,r)=>r<1.16&&(y<-.6+.34*Math.max(0,x+.35)||(Math.abs(x)>.84&&y<0)),
@@ -21,7 +22,7 @@ const HAIR={ // f(hx,hy,r,a): head space, -1 top .. 1 chin, r 1 = edge of the sk
  granny:(x,y,r)=>r<1.2&&(y<-.5+.24*Math.abs(x)||(Math.abs(x)>.82&&y<.1))||Math.hypot(x,(y+1.38)*1.1)<.42,
  bald:()=>false};
 const CACHE=new Map();
-export function man(P,p={},s=1){const key=JSON.stringify([P,p,s]);let o=CACHE.get(key);if(o)return o;if(CACHE.size>2600)CACHE.clear();o=draw(P,p,s);CACHE.set(key,o);return o}
+export function man(P,p={},s=1){if(STYLE)return styled(STYLE,P,p,s,who(P));const key=JSON.stringify([P,p,s]);let o=CACHE.get(key);if(o)return o;if(CACHE.size>2600)CACHE.clear();o=draw(P,p,s);CACHE.set(key,o);return o}
 function draw(P,p,s){const w=Math.ceil(76*s)+8,h=Math.ceil(104*s)+8,ax=w>>1,ay=h-Math.ceil(5*s)-2,B=new Array(w*h).fill(0);let L=null;
  const at=(x,y)=>x>=0&&y>=0&&x<w&&y<h?B[y*w+x]:0,set=(x,y,c)=>{if(x>=0&&y>=0&&x<w&&y<h)L[y*w+x]=c};
  // one part at a time; a line in its own dark tone where it covers another part
