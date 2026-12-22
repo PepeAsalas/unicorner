@@ -1,0 +1,69 @@
+html{background:#28452f}body{margin:0;background:repeating-linear-gradient(90deg,#2b4a34 0 96px,#264330 96px 192px)!important}
+.wrap{position:relative;z-index:2;pointer-events:none}.wrap>*{pointer-events:auto}
+.st{position:absolute;left:0;top:0;width:100%;height:100svh;min-height:600px;overflow:hidden;z-index:1;background:#1f2f47;color:#fbf6e8;font-family:VT323,monospace}
+#st-cv{position:absolute;left:0;top:0;image-rendering:pixelated;transform-origin:0 0;will-change:transform}
+.st-gap{pointer-events:none!important}
+.st-ui{position:absolute;left:0;right:0;top:var(--hd,84px);display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.st-h1{text-align:center;transition:opacity .25s,transform .25s}.st-h1 span{display:block;font:400 19px/1 VT323,monospace;letter-spacing:2px;color:#ffd98a;text-shadow:2px 2px 0 #131c2c;text-transform:uppercase}
+.st-h1 h1{margin:8px 0 0;font:400 46px/1 'Jersey 10',monospace;letter-spacing:1px;color:#fdf3dc;text-shadow:3px 3px 0 #131c2c;text-transform:uppercase}.st-h1 b{font-weight:400;color:#f7c545}
+.bd{pointer-events:auto;box-sizing:border-box;width:min(600px,calc(100% - 28px));margin-top:20px;background:#121927eb;border:3px solid #0a0e18;box-shadow:inset 0 0 0 2px #3a4a5e,0 6px 0 #0a0e1880;padding:16px 20px 0;transition:transform .32s cubic-bezier(.23,1,.32,1)}
+.bd-top{display:flex;justify-content:space-between;align-items:center;font-size:19px;letter-spacing:1px;color:#aebac4}.bd-day b{font:400 24px/1 'Jersey 10',monospace;color:#f7c545;margin-right:8px;letter-spacing:1px}
+.bd-link{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:10px 0 10px 12px;margin:-10px 0}.bd-link:focus-visible,.bd button:focus-visible,.st button:focus-visible{outline:3px solid #8fd0e8;outline-offset:2px}
+.bd-marks{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0 0;padding:0}
+.bd-marks li{font-size:16px;line-height:1;text-align:center;color:#8d9aa8;letter-spacing:1px}.bd-marks li:before{content:'';display:block;height:8px;background:#27354a;margin-bottom:6px;box-shadow:inset 0 -2px 0 #0a0e18}
+.bd-marks li.now{color:#fdf3dc}.bd-marks li.now:before{background:#fdf3dc}.bd-marks li.ok:before{background:var(--c)}.bd-marks li.no:before{background:#5a3a44}
+.bd-q{margin:16px 0 14px}.bd-q h2{margin:0;font:400 32px/1.08 'Jersey 10',monospace;letter-spacing:.5px;color:#fdf3dc;text-wrap:balance}.bd-q p{margin:6px 0 0;font-size:19px;line-height:1.2;color:#aebac4}
+.bd-in{display:flex;gap:8px;margin:0}.bd-in input{flex:1;min-width:0;box-sizing:border-box;height:52px;padding:0 14px;border:3px solid #f7c545;background:#fbf3df;color:#1d1a2b;font:500 18px/1 Barlow,system-ui,sans-serif;border-radius:0;outline:0;margin:0}.bd-in input:focus{box-shadow:0 0 0 3px #f7c54555}.bd-in input::placeholder{color:#6f6673}
+.bd-in button{all:unset;box-sizing:border-box;cursor:pointer;height:52px;padding:0 20px;background:#f7c545;color:#1d1a2b;border:3px solid #0a0e18;box-shadow:inset 0 -4px 0 #c98f1e;font:400 25px/1 'Jersey 10',monospace;display:flex;align-items:center;transition:transform .12s}.bd-in button:active,.nx:active{transform:translateY(2px)}
+.bd-clock{display:flex;align-items:center;gap:9px;margin:11px 0 14px;font-size:18px;line-height:1.1;color:#aebac4;min-height:20px}.bd-clock i{flex:0 0 14px;height:14px;box-sizing:border-box;border:3px solid #f7c545;border-radius:50%}
+.bd-clock.go i{flex:1;height:10px;border:0;border-radius:0;background:linear-gradient(90deg,#f7c545 var(--p),#27354a 0)}.bd-clock.go span{min-width:26px;text-align:right;color:#fdf3dc;font-size:22px}
+.bd-strk{display:flex;align-items:center;gap:5px;margin:0 -20px;padding:9px 20px;background:#0c111c;box-shadow:inset 2px 0 0 #3a4a5e,inset -2px -2px 0 #3a4a5e;font-size:18px;color:#c8d1d8}.bd-strk span{margin-right:7px}.bd-strk i{width:10px;height:10px;box-sizing:border-box;border:2px solid #55677c}.bd-strk i.t{border-color:#f7c545;border-style:dashed}.bd-strk a{margin-left:auto;color:#ffd98a;text-underline-offset:3px}
+.bd-lad,.bd-res{display:none}
+/* while the unicorn keeps the ball up: the board becomes a strip with five lamps */
+.st[data-s=play] .st-h1,.st[data-s=res] .st-h1,.st[data-s=end] .st-h1{display:none}
+.st[data-s=play] :is(.bd-top,.bd-marks,.bd-q p,.bd-in,.bd-clock,.bd-strk),.st[data-s=res] :is(.bd-top,.bd-q,.bd-in,.bd-clock,.bd-strk),.st[data-s=end] :is(.bd-top,.bd-q,.bd-in,.bd-clock,.bd-lad){display:none}
+.st[data-s=play] .bd,.st[data-s=res] .bd,.st[data-s=end] .bd{margin-top:0;padding-bottom:16px}.st[data-s=end] .bd{padding-bottom:0}
+.st[data-s=play] .bd-q{margin:0 0 12px;text-align:center}.st[data-s=play] .bd-q h2{font-size:22px;color:#aebac4}
+.st[data-s=play] .bd-q h2:after{content:attr(data-a);display:block;margin-top:5px;font-size:34px;color:#fdf3dc}
+.st[data-s=play] .bd-lad,.st[data-s=res] .bd-lad{display:grid}
+.bd-lad{list-style:none;margin:0;padding:0;grid-template-columns:repeat(5,1fr);gap:6px}
+.bd-lad li{text-align:center;font-size:17px;line-height:1;color:#6d7c8d;white-space:nowrap}.bd-lad li:before{content:'';display:block;height:16px;margin-bottom:7px;background:#1b2536;border:2px solid #34445a;box-sizing:border-box}
+.bd-lad li.on{color:#fdf3dc}.bd-lad li.on:before{background:var(--c);border-color:#fff6dc;animation:lamp .28s steps(3)}.bd-lad li.top{color:var(--c)}.bd-lad.set li.on:not(.top):before{border-color:transparent;opacity:.45}
+@keyframes lamp{0%{background:#fff;transform:scaleY(1.7)}}
+.st[data-s=res] .bd-marks{display:none}
+.st[data-s=res] .bd-res,.st[data-s=end] .bd-res{display:block}
+.bd-res{margin-top:16px}.rs{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font:400 44px/1 'Jersey 10',monospace;color:var(--c);letter-spacing:1px;text-shadow:3px 3px 0 #0a0e18}.rs em{font-style:normal;color:#fdf3dc}
+.rs-w{margin:7px 0 0;font-size:20px;line-height:1.25;color:#c8d1d8}.rs-w b{font-weight:400;color:#fdf3dc}
+.nx{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;margin-top:14px;padding:13px;text-align:center;background:#f7c545;color:#1d1a2b;border:3px solid #0a0e18;box-shadow:inset 0 -4px 0 #c98f1e;font:400 25px/1 'Jersey 10',monospace}
+.st[data-s=end] .bd-marks{margin-top:0}.st[data-s=end] .bd-strk{margin-top:16px}
+.st-more{all:unset;cursor:pointer;position:absolute;left:50%;bottom:0;transform:translateX(-50%);padding:12px 18px 14px;font:400 20px/1 VT323,monospace;letter-spacing:1px;color:#fdf3dc;text-shadow:2px 2px 0 #131c2c;z-index:2}
+.st[data-s=play] .st-more{visibility:hidden}
+.st-dev{position:absolute;left:14px;bottom:12px;z-index:3;font-size:17px;display:flex;flex-direction:column-reverse;align-items:flex-start;gap:6px}.st-dev button{all:unset;cursor:pointer;background:#121927d9;border:1px dashed #8d9aa8;color:#c8d1d8;padding:9px 11px;line-height:1}.st-dev div:not([hidden]){display:flex;flex-direction:column;gap:4px}
+/* below the stadium: Horacio's games take the whole width, four side by side */
+.lx-today{display:block!important}.lx-today .hg{width:auto!important;max-width:none!important}
+.mk-ad{display:grid;place-items:center;height:96px;margin:18px 0;border:2px dashed #6d8a76;color:#b9cbbd;font:400 18px/1 VT323,monospace}
+.mk-chat{position:fixed;right:0;top:46%;z-index:60;writing-mode:vertical-rl;background:#f2c230;color:#1d1a2b;border:3px solid #1d1a2b;border-right:0;padding:14px 8px;font:400 21px/1 'Jersey 10',monospace;letter-spacing:2px}
+@media (max-width:700px){
+ .st-h1 span{font-size:16px}.st-h1 h1{font-size:min(29px,7vw);margin-top:5px}
+ .bd{margin-top:12px;padding:12px 14px 0}.bd-q{margin:12px 0 10px}.bd-q h2{font-size:25px}.bd-q p{font-size:17px;margin-top:4px}.bd-marks{margin-top:8px;gap:5px}.bd-marks li{font-size:14px;letter-spacing:0}
+ .bd-in input,.bd-in button{height:48px}.bd-in button{padding:0 14px;font-size:23px}.bd-clock{margin:8px 0 10px;font-size:16px}
+ .bd-strk{margin:0 -14px;padding:8px 14px;font-size:16px}.bd-strk a{font-size:0}.bd-strk a:after{content:'Sign in';font-size:16px}
+ .bd-lad{gap:4px}.bd-lad li{font-size:14px;white-space:normal}.rs{font-size:36px}
+ .st[data-s=play] .bd-q h2{font-size:19px}.st[data-s=play] .bd-q h2:after{font-size:29px}
+ .st-dev{left:10px;bottom:46px}.st-dev button{font-size:15px;padding:7px 9px}.mk-chat{top:auto;bottom:10px;writing-mode:horizontal-tb;padding:9px 10px 7px;font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){.bd,.st-h1{transition:none}.bd-lad li.on:before{animation:none}}
+
+/* the site styles every button; these belong to the board only */
+#stage button{border-radius:0!important;box-shadow:none!important;text-transform:none!important;min-height:0!important}
+#stage .bd-link{background:none!important;border:0!important;color:#aebac4!important;font:400 19px/1 VT323,monospace!important;letter-spacing:1px}
+#stage .bd-in button,#stage .nx{background:#f7c545!important;color:#1d1a2b!important;border:3px solid #0a0e18!important;box-shadow:inset 0 -4px 0 #c98f1e!important;font:400 25px/1 'Jersey 10',monospace!important}
+#stage .bd-in button:active,#stage .nx:active{transform:translateY(2px)}
+#stage .bd-in input{background:#fbf3df!important;color:#1d1a2b!important;border:3px solid #f7c545!important;border-radius:0!important;font:500 18px/1 Barlow,system-ui,sans-serif!important;box-shadow:none}
+#stage .bd-in input::placeholder{color:#6f6673!important;opacity:1}#stage .bd-in input:focus{box-shadow:0 0 0 3px #f7c54555!important}
+#stage .st-more{background:none!important;border:0!important;color:#fdf3dc!important;font:400 21px/1 VT323,monospace!important}
+#stage .st-dev button{background:#121927d9!important;border:1px dashed #8d9aa8!important;color:#c8d1d8!important;font:400 17px/1 VT323,monospace!important}
+@media (max-width:700px){#stage .bd-link{font-size:17px!important}#stage .bd-in button{font-size:23px!important}#stage .st-dev button{font-size:15px!important}}
+@media (min-width:900px){.hgl .hgl-l{display:grid!important;grid-template-columns:repeat(4,1fr)}.hgl .hgl-r{border-top:0!important;border-bottom:0!important;border-left:3px solid #1d1a2b!important}.hgl .hgl-r:first-child{border-left:0!important}}
+#stage .st-more{transform:translateX(-50%)!important;white-space:nowrap}
+@media (min-width:900px){.hgl .hgl-r small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}}
