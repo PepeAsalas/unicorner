@@ -4,7 +4,7 @@ const src = fs.readFileSync(new URL("../supabase/functions/birthday-replies/inde
 const cut = (a, b) => src.slice(src.indexOf(a), src.indexOf(b));
 const code = src.match(/const norm = .*\n/)[0].replace("(s: string)", "(s)") + cut("// SCORE_START", "// SCORE_END") + cut("// GAME_START", "// GAME_END") + "\nreturn{gameReply,scoreReply,words}";
 const { gameReply, scoreReply, words } = new Function(code)();
-const reels = JSON.parse(fs.readFileSync(new URL("../bot/reel-answers.json", import.meta.url))), by = {}; for (const k in reels) by[reels[k].q] ??= reels[k];
+const read = (f) => JSON.parse(fs.readFileSync(new URL("../bot/" + f, import.meta.url))), reels = { ...read("reel-answers.json"), ...read("game-answers.json") }, by = {}; for (const k in reels) by[reels[k].q] ??= reels[k];
 // the ball videos get their names from the owner: two made-up ones keep the counting replies tested
 by["balls-en"] ??= { game: { game: "count", right: [["Ronaldinho", ["Dinho", "Ronaldinho Gaucho"]]], wrong: [["Neymar", ["Ney"]], ["Ronaldo", ["R9"]], ["Rivaldo", []], ["Kaká", ["Kaka"]], ["Lionel Messi", ["Messi"]]] }, answers: [] };
 by["balls-es"] ??= { lang: "es", game: { game: "count", right: [["Valderrama", ["El Pibe", "Pibe"]]], wrong: [["René Higuita", ["Higuita"]]] }, answers: [] };

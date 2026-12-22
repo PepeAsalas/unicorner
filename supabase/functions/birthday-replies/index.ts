@@ -342,9 +342,9 @@ Deno.serve(async (req: Request) => {
     const body = await req.json().catch(() => ({}));
     const accs = ACCOUNTS.filter((a) => a.token && (!body?.account || body.account === a.name));
     // {"check":true}: only test that Instagram answers (no comments read, nothing posted)
-    if (body && body.check) { const out: any = {}; for (const a of accs) { useAccount(a); try { out[a.name] = (await ig(`/${ME}?fields=username`, await token())).username } catch (e) { out[a.name] = String((e as Error).message || e) } } return Response.json({ ok: true, accounts: out }) }
+    if (body && body.check) { const out: any = {}; for (const a of accs) { useAccount(a); try { out[a.name] = (await ig(`/${ME}?fields=username`, await token())).username } catch (e) { out[a.name] = String((e as Error).message || e) } } return Response.json({ ok: true, version: "games-1", dry: DRY, accounts: out }) }
     const birthdays: Record<string, [string, number, boolean][]> = await (await fetch("https://unicornergame.lol/bot/birthdays.json")).json();
-    const reels: Record<string, { answers: [string, string[], number][]; lang?: string; game?: any }> = await (await fetch("https://unicornergame.lol/bot/reel-answers.json")).json().catch(() => ({}));
+    const reels: Record<string, { answers: [string, string[], number][]; lang?: string; game?: any }> = Object.assign({}, ...await Promise.all(["reel-answers", "game-answers"].map(async (f) => { try { return await (await fetch(`https://unicornergame.lol/bot/${f}.json`, { cache: "no-store" })).json() } catch { return {} } })));
     // a post is a question video when its caption's first line matches one (letters and digits only, so emoji and spacing don't matter)
     const capKey = (x: string) => norm((x || "").split("\n")[0] || "").replace(/[^a-z0-9]+/g, "");
     const byKey: Record<string, any> = {}; for (const k in reels) byKey[capKey(k)] = reels[k];
@@ -357,7 +357,7 @@ Deno.serve(async (req: Request) => {
       useAccount(a);
       try { out[a.name] = await runAccount(body, birthdays, quizOf, KNOWN) } catch (e) { out[a.name] = { error: String((e as Error).message || e) } }
     }
-    return Response.json({ dry: DRY, ...out });
+    return Response.json({ version: "games-1", dry: DRY, ...out });
   } catch (e) {
     return Response.json({ error: String((e as Error).message || e) }, { status: 500 });
   }
