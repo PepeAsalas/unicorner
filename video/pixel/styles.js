@@ -44,10 +44,17 @@ const ST={
  toon:{K:1.04,KN:1.06,line:.8,cast:2,out:2,leg:[8.6,8.6],torso:15.5,sh:9.2,wa:9.4,hem:8.6,arm:[8.8,8],rT:[2.3,1.9],rS:[1.8,2,1.4],rA:[2.4,2],rF:[2,1.7],hand:2.7,neck:.4,nr:3.4,short:.72,sw:3.9,sock:.5,head:[20,24],slv:.7,sr:3.7,lv:[-.5,.5,9]},
  // the athlete of a 1992 arcade cabinet: seven heads tall, muscle, folds, a real face
  arcade:{K:1.26,KN:1.62,line:.6,cast:1,out:1,own:.8,leg:[15,15.5],torso:17.5,sh:9.6,wa:7,hem:7.6,arm:[9.6,9],rT:[3.7,3.2,2.5],rS:[2.3,2.9,1.5],rA:[2.7,2.8,2.1],rF:[2.1,2.3,1.4],hand:1.75,neck:2.8,nr:2.6,short:.6,sw:5,sock:.3,head:[9.6,12],slv:.58,sr:3.5,lv:[-.35,.3,.74]}};
+// variations on "long" (o.base): lv = light steps, cut = straight scissors edges, split = half of everybody in shadow, face = readable faces, rim = light along the edge
+const V=(q)=>({...ST.long,base:'long',...q});
+ST.long2=V({head:[10.6,12.4],neck:2.6,nr:1.8,face:1,lv:[9,.42,9],leg:[16,15.6]});
+ST.long3=V({K:1.26,KN:1.7,head:[6.6,8.4],neck:4.6,nr:1.35,leg:[22,21],torso:15.5,sh:6.4,wa:4.6,hem:5.4,arm:[12,11.6],rT:[1.9,1.5],rS:[1.4,1.3,.9],rA:[1.5,1.2],rF:[1.2,.9],hand:1.25,sr:2.5,sw:3.2,lv:[-9,.42,9]});
+ST.long4=V({head:[9,11],out:1,line:.72,own:0,face:1,lv:[-.45,.4,9]});
+ST.long5=V({head:[8.8,10.6],sh:9.6,wa:8.6,hem:9.4,torso:19,sr:4.4,slv:.98,sw:5.6,short:.98,rS:[1.7,1.5,1],rA:[1.7,1.4],neck:3,face:1,lv:[-9,.34,9],folds:1});
+ST.long6=V({head:[8.8,10.8],split:1,face:1,lv:[-9,-.05,9]});
 const CACHE=new Map();let WHO=null;
 export function styled(st,P,p={},s=1,who){const key=st+JSON.stringify([P,p,s]);let o=CACHE.get(key);if(o)return o;if(CACHE.size>2600)CACHE.clear();o=st==='chunk'?chunk(P,p,s,who):jointed(st,P,p,s,who);CACHE.set(key,o);return o}
-function jointed(st,P,p,s,who){const o=ST[st],F={w:1,j:1,h:1,n:1,nw:1,ch:1,e:1,br:1,small:1,...FACE[who]},close=p.nolegs||p.sit,U=s*(close?o.KN:o.K)*F.small,fat=(P.fat||0)*(st==='toon'?1.1:.8);
- const w=Math.ceil(96*U)+10,h=Math.ceil(104*U)+14,ax=w>>1,ay=h-Math.ceil(6*U)-3,S=sheet(w,h,o),dir=(p.turn||0)<0?-1:1,tone=(c,v)=>{const r=ramp(c);return v<o.lv[0]?r[3]:v>o.lv[2]?r[0]:v>o.lv[1]?r[1]:r[2]};
+function jointed(id,P,p,s,who){const o=ST[id],st=o.base||id,F={w:1,j:1,h:1,n:1,nw:1,ch:1,e:1,br:1,small:1,...FACE[who]},close=p.nolegs||p.sit,U=s*(close?o.KN:o.K)*F.small,fat=(P.fat||0)*(st==='toon'?1.1:.8);
+ const w=Math.ceil(96*U)+10,h=Math.ceil(104*U)+14,ax=w>>1,ay=h-Math.ceil(6*U)-3,S=sheet(w,h,o),BL=(P,f)=>o.cut?S.poly(P,f):S.blob(P,f),dir=(p.turn||0)<0?-1:1,tone=(c,v)=>{const r=ramp(c);return v<o.lv[0]?r[3]:v>o.lv[2]?r[0]:v>o.lv[1]?r[1]:r[2]};
  const skin=P.skin,sk=ramp(skin),bob=(p.bob||0)*U,walk=p.ll||p.lr||p.kl||p.kr,LG=o.leg[0]+o.leg[1]+1.6;
  const X=ax,hipY=close?ay-20*s:ay-LG*U+bob,lean=(p.lean||0)*U,shY=hipY-o.torso*U,sw=P.shorts||'#22242e',so=P.socks||P.kit,bo=P.boots||'#22202c',wt=Math.max(1,Math.round((st==='toon'?3:2.3)*U)),slc=P.sleeve||P.kit,X_={};
  // legs: weight on one, the other relaxed
@@ -70,8 +77,8 @@ function jointed(st,P,p,s,who){const o=ST[st],F={w:1,j:1,h:1,n:1,nw:1,ch:1,e:1,b
  // neck and shirt
  const nx=X+lean*1.1+dir*.6*U,hz=close&&st!=='toon'?1.14:1,hw=o.head[0]*U*F.w*hz,hh=o.head[1]*U*F.h*hz,cx=nx+dir*(st==='toon'?1.2:.7)*U+(p.hx||0)*U*.7,cy=shY-o.neck*U-hh*(st==='toon'?.4:.43)+(p.hy||0)*U*.7,HS=HAIR[P.style]||HAIR.short,hc=P.hair||'#2a1a14',hr=ramp(P.style==='buzz'?mix(skin,hc,.74):hc);
  const hp=(x,y)=>[cx+dir*x*hw,cy+y*hh];
- const strands=(x,y,u,v)=>{const lx=(x+.5-cx)/hw,ly=(y+.5-cy)/hh;if(st==='long')return lx>.3||ly>.3?hr[1]:hr[2];if(lx+ly*.35>.36)return hr[1];if(U>1.1&&Math.sin((lx*1.1+ly*.8)*23)>.86)return hr[1];if(ly<-.4+.5*lx*lx&&lx<.06&&lx>-.42&&ly>-.6)return hr[3];return hr[2]};
- const mass=(m,q)=>{if(!m)return;if(m.dots)for(const[a,b,r]of m.dots){const[x0,y0]=hp(a,b),R=r*hw;S.tube([[x0,y0],[x0+.01,y0]],[R,R],(k,v)=>v<-.55&&st!=='long'?hr[3]:v>.45?hr[1]:hr[2])}else{const pts=m.map(([a,b])=>hp(a,b));P.style==='messy'?S.poly(pts,strands):S.blob(pts,strands)}};
+ const strands=(x,y,u,v)=>{const lx=(x+.5-cx)/hw,ly=(y+.5-cy)/hh;if(st==='long')return lx>(o.split?0:.3)||ly>.3?hr[1]:o.face&&lx<-.2&&ly<-.36&&ly>-.52?hr[3]:hr[2];if(lx+ly*.35>.36)return hr[1];if(U>1.1&&Math.sin((lx*1.1+ly*.8)*23)>.86)return hr[1];if(ly<-.4+.5*lx*lx&&lx<.06&&lx>-.42&&ly>-.6)return hr[3];return hr[2]};
+ const mass=(m,q)=>{if(!m)return;if(m.dots)for(const[a,b,r]of m.dots){const[x0,y0]=hp(a,b),R=r*hw;S.tube([[x0,y0],[x0+.01,y0]],[R,R],(k,v)=>v<-.55&&st!=='long'?hr[3]:v>.45?hr[1]:hr[2])}else{const pts=m.map(([a,b])=>hp(a,b));P.style==='messy'?S.poly(pts,strands):BL(pts,strands)}};
  const cap=P.style==='cap'||P.style==='beanie';
  if(!cap&&HS[0])S.part(()=>mass(HS[0]));
  S.part(()=>S.tube([[nx,cy+hh*.2],[nx,shY+1.5*U]],[o.nr*U,o.nr*U*1.1],(k,v)=>k<.72?sk[1]:tone(skin,v)));
@@ -82,14 +89,14 @@ function jointed(st,P,p,s,who){const o=ST[st],F={w:1,j:1,h:1,n:1,nw:1,ch:1,e:1,b
    // light from the left; folds pull from the armpit to the hip
    let q=un*.72+(v-.5)*.3;if(st==='arcade'){if(Math.abs(lx+(ly-5)*.42-6.6)<.42&&ly>5&&ly<11)q+=.5;if(ly>12&&Math.abs(ly-14.6+(lx+6)*.12)<.38&&lx<1.5)q+=.5;if(ly>14&&Math.abs(ly-16+(5-lx)*.1)<.34&&lx>0)q+=.4}
    else if(st==='toon'){if(Math.abs(un)>.35&&Math.abs(ly-13.4+un*un*2.2)<.4)q+=.6}
-   else if(Math.abs(lx*1+ly*.5-6)<.35&&ly>9)q+=.6;
+   else if(o.split)q=un+.25*Math.sin(ly*.5);else if(o.folds){if(Math.abs(lx+(ly-6)*.35-6.4)<.4&&ly>6&&ly<15)q+=.7;if(Math.abs(ly-15.5+(lx+8)*.14)<.4&&lx<2)q+=.7;if(Math.abs(ly-17.6+(7-lx)*.1)<.36&&lx>-1)q+=.7}else if(Math.abs(lx*1+ly*.5-6)<.35&&ly>9)q+=.6;
    return v>.955?ramp(c)[1]:tone(c,q)})});
  for(const d of[-dir,dir])if(!front(d)&&up(d))arm(d);
  // ── head ──
  const f=p.face||'smile',bl=p.blink||f==='blink',j=.5*F.j,ch=.06*F.ch,px=(x,y)=>{const[a,b]=hp(x,y);return[Math.round(a-.5),Math.round(b-.5)]},dot=(x,y,ww,hh_,c)=>{const[a,b]=px(x,y),W=Math.max(1,Math.round(ww*hw)),H=Math.max(1,Math.round(hh_*hh));for(let i=0;i<W;i++)for(let k=0;k<H;k++)S.set(dir>0?a+i-(W>>1):a-i+(W>>1),b+k-(H>>1),c)},line=(a,b,c,r=.5)=>S.tube([hp(...a),hp(...b)],[Math.max(.62,r*U),Math.max(.62,r*U)],()=>c);
  const jaw=[[-.28,-.5],[.2,-.51],[.44,-.36],[.45,-.12],[.42,.06],[j*.86+ch*.3,.28],[j*.7+ch,.45],[j*.3+ch,.52],[-j*.3,.47],[-j*.78,.26],[-.44,.05],[-.5,-.2]].map(([a,b])=>hp(a,b));
  const bc=P.beard&&P.beard!==1?ramp(P.beard):ramp(hc),ink='#1c1420',low=mix(skin,'#7a2430',.6),brow=ramp(P.brow||(P.style==='bald'?mix(skin,ink,.75):hc))[st==='toon'?1:1];
- S.part(()=>S.blob(jaw,(x,y)=>{const lx=(x+.5-cx)/hw*dir,ly=(y+.5-cy)/hh,sx=(x+.5-cx)/hw;let c=st==='long'?(sx>.16||ly>.36?sk[1]:skin):sx+ly*.3>.4||ly>.45?sk[1]:st==='arcade'&&sx<-.2&&ly<.1&&ly>-.12?sk[3]:st==='toon'&&sx<-.3&&ly>-.3&&ly<.15?sk[3]:skin;
+ S.part(()=>BL(jaw,(x,y)=>{const lx=(x+.5-cx)/hw*dir,ly=(y+.5-cy)/hh,sx=(x+.5-cx)/hw;let c=st==='long'?(sx>(o.split?.02:o.face?.3:.16)||ly>(o.face?.42:.36)?sk[1]:skin):sx+ly*.3>.4||ly>.45?sk[1]:st==='arcade'&&sx<-.2&&ly<.1&&ly>-.12?sk[3]:st==='toon'&&sx<-.3&&ly>-.3&&ly<.15?sk[3]:skin;
   if(st==='arcade'){if(ly>-.16&&ly<-.03&&lx>-.12)c=sk[1];if(ly>.14&&ly<.3&&lx<.04&&lx>-.14+ly*.3)c=sk[1]}
   if(p.back){if(!cap&&P.style!=='bald'&&ly<.3)c=sx>.3?hr[1]:hr[2];return c}
   const bd=ly>.1&&(lx<-.1?ly>.02+(lx+.3)*.5:ly>.22-(lx>.36?.05:0)),mo=lx>.02&&lx<.36&&ly>.25&&ly<.33;if((P.beard||P.stubble)&&lx>-.32&&bd&&!mo)c=P.beard?(sx>.24||ly>.42?bc[1]:bc[2]):mix(c,hc,st==='toon'?.3:.36);
@@ -116,6 +123,13 @@ function jointed(st,P,p,s,who){const o=ST[st],F={w:1,j:1,h:1,n:1,nw:1,ch:1,e:1,b
     line([.27,-.04],[.31+.05*F.n,.1],sk[3],.3);dot(.27+.04*F.n,.13,.17,.045,sk[0]);dot(.2,.04,.05,.1,sk[1]);
     if(op){dot(.2,.27,.28,.09,'#5a1520');dot(.2,.245,.24,.04,'#f6efe4')}else if(wow)dot(.23,.28,.13,.11,'#5a1520');else{dot(.21,.27,.24,.035,P.beard?ink:low);dot(.22,.31,.14,.03,sk[1]);if(f==='smile')dot(.06,.25,.05,.03,low)}
     if(P.moustache)dot(.21,.2,.34,.07,hr[1]);if(P.glasses){for(const x of[.05,.36]){dot(x,-.0,.24,.025,P.glasses);dot(x,-.13,.24,.025,P.glasses);dot(x-.12,-.06,.03,.12,P.glasses);dot(x+.12,-.06,.03,.12,P.glasses)}}},{line:0,cast:0})}
+  else if(o.face)S.part(()=>{ // a small real face: brow, eye, nose, mouth
+    const n=.05*F.n;line([.44,-.03],[.48+n,.09],skin,.62*F.nw);line([.44,.12],[.46+n,.12],sk[1],.3);
+    if(P.shades){line([-.02,-.06],[.46,-.06],'#14121c',1);dot(.06,-.1,.1,.03,'#5b6a90')}else for(const x of[.1,.37]){if(bl||f==='happy')dot(x,-.04,.14,.04,sk[0]);else{const lk=p.look&&p.look[0]?p.look[0]*dir*.03:0;dot(x+lk,-.035,.1,wow?.17:.12,ink);if(f==='tired'||f==='flat')dot(x,-.1,.17,.05,sk[1])}}
+    if(P.glasses)for(const x of[.1,.38]){dot(x,.06,.2,.03,P.glasses);dot(x,-.12,.2,.03,P.glasses);dot(x-.1,-.03,.03,.16,P.glasses)}
+    for(const[x,l]of[[.09,.1],[.37,.07]])line([x-l,-.18-(wow?.06:0)+(x<.2?-1:1)*ang*.04],[x+l,-.18-(wow?.06:0)+(x<.2?1:-1)*ang*.04],brow,.4*F.br);
+    if(op){dot(.25,.28,.26,.13,'#6b1826');dot(.25,.24,.22,.04,'#fbf6ea')}else if(wow)dot(.28,.29,.1,.12,'#6b1826');else{const c=f==='sad'||f==='tired'?.03:f==='smile'?-.03:0;dot(.25,.28,.18,.03,P.beard?ink:low);if(c)dot(.13,.28+c,.05,.03,P.beard?ink:low)}
+    if(P.moustache)dot(.28,.19,.36,.09,hr[1])},{line:0,cast:0})
   else S.part(()=>{ // two marks and a nose
     line([.45,0],[.47+.05*F.n,.09],skin,.55*F.nw);if(P.shades)line([.0,-.06],[.44,-.06],ink,.55);else if(!bl)for(const x of[.12,.38])dot(x,-.04,.09,wow?.16:.12,ink);if(P.glasses){dot(.12,.05,.2,.03,P.glasses);dot(.38,.05,.16,.03,P.glasses)}if(ang||P.style!=='bald'&&F.br>1)for(const x of[.12,.38])dot(x,-.17,.17,.05,brow);
     if(op)dot(.26,.27,.2,.12,'#6b1826');else if(wow)dot(.28,.27,.1,.1,'#6b1826');if(P.moustache)dot(.28,.18,.34,.08,hr[1])},{line:0,cast:0})}
