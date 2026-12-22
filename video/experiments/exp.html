@@ -52,7 +52,7 @@ function rank(t){const last=RK[4],tl=last.t+HOLD[4]+.35;const q=t>tl&&t<tl+.4?Ma
 const SK=['#f5d0b0','#e3ab80','#b87a50','#85522f','#f0bd96','#6d4127'],HC=['#1c1412','#4a2f20','#a0703c','#e6c25e','#2a1d18','#8a4a24'],ST=['short','messy','buzz','quiff','bald','recede','long','manbun','short','messy'];
 const rnd=n=>{n=Math.sin(n*127.1+311.7)*43758.5453;return n-Math.floor(n)};
 const KIT=[{kit:'#d23b3b',shorts:W3,socks:'#d23b3b',trim:W3},{kit:'#f7cf2e',shorts:'#2a57b5',socks:W3,trim:'#1f8f4d'},{kit:W3,pat:'v',k2:'#2458b8',shorts:'#1c2a55',socks:W3,trim:'#1c2a55'}],ODD=[{kit:'#2f6fd0'},{socks:'#2a57b5'},{pat:'h'}];
-const LVS=[{c:5,r:4,S:6.4,odd:13,t0:0,show:2.4,end:3.5,n:'EASY',col:'#7fe0a8'},{c:8,r:7,S:4.1,odd:43,t0:3.5,show:8.6,end:9.8,n:'HARD',col:C.gold},{c:10,r:9,S:3.3,odd:27,t0:9.8,show:99,end:18.2,n:'IMPOSSIBLE',col:'#ff8d80'}];
+const LVS=[{c:5,r:4,S:6.4,odd:13,t0:0,show:4.5,n:'EASY',col:'#7fe0a8'},{c:8,r:7,S:4.1,odd:43,t0:5.8,show:15.3,n:'HARD',col:C.gold},{c:10,r:9,S:3.3,odd:27,t0:16.8,show:99,n:'IMPOSSIBLE',col:'#ff8d80'}];
 function mates(lv,i){const L=LVS[lv],s=lv*500+i,st=ST[Math.floor(rnd(s+3)*ST.length)],sk=SK[Math.floor(rnd(s+7)*6)],dark=sk==='#85522f'||sk==='#6d4127'||sk==='#b87a50';return Object.assign({skin:sk,hair:dark?HC[rnd(s)>.5?0:4]:HC[Math.floor(rnd(s+11)*6)],style:dark&&(st==='long'||st==='recede')?'buzz':st,beard:rnd(s+17)>.8&&st!=='bald'?(dark?'#1c1412':HC[1]):0,brow:'#2a1d18'},KIT[lv],i===L.odd?ODD[lv]:{})}
 const MATE=LVS.map((L,l)=>Array.from({length:L.c*L.r},(_,i)=>mates(l,i)));
 function imp(t){mow();const lv=t<LVS[1].t0?0:t<LVS[2].t0?1:2,L=LVS[lv],u=t-L.t0,x0=lv===2?100:50,x1=1030,y0=lv===2?475:430,y1=1620,cw=(x1-x0)/L.c,rh=(y1-y0)/L.r;
@@ -63,9 +63,28 @@ function imp(t){mow();const lv=t<LVS[1].t0?0:t<LVS[2].t0?1:2,L=LVS[lv],u=t-L.t0,
  if(rev){const[x,y]=pos(L.odd),k=spring(t,L.show,16,.45),cy=y-L.S*21;g.lineWidth=16;g.strokeStyle=C.ink;g.beginPath();g.arc(x,cy,L.S*32*k,0,7);g.stroke();g.lineWidth=9;g.strokeStyle=C.gold;g.stroke();T(lv?'WRONG SOCKS!':'THERE!',clamp(x,280,800),cy+(y>1300?-L.S*45:L.S*44),{size:110,color:C.gold})}
  slab(60,70,960,168,C.ink,0,0);T('FIND THE IMPOSTOR',540,142,{size:lv?112:122,stroke:0,shadow:0,max:900});txt(['ONE PLAYER IS WEARING THE WRONG KIT','56 PLAYERS. LOOK AT EVERYTHING','90 PLAYERS. COMMENT THE SQUARE'][lv],540,212,{size:46,color:C.gold,max:900});
  scaled(230,300,lv?bnc(t,L.t0,.35):1,()=>{slab(60,262,lv===2?400:260,84,L.col,8,6);txt(L.n,lv===2?260:190,306,{size:74,color:C.ink})});
- const lim=lv===2?17.6:L.show,left=clamp((lim-t)/(lim-L.t0)),bx=lv===2?500:360,bw=1020-bx;slab(bx,280,bw,48,'#2a3350',8,6);g.fillStyle=left<.3?C.clay:C.cream;g.fillRect(bx+6,286,(bw-12)*left,36);
- if(lv===2&&t>=15.4)scaled(540,154,bnc(t,15.4,.2),()=>{slab(60,60,960,190,C.gold,12,8);txt('FOUND IT?',540,128,{size:128,color:C.ink});txt('COMMENT THE SQUARE, LIKE B4',540,208,{size:64,color:C.ink,max:880})});
- endcard(t,18.2,'GOOD EYES?','NOW TEST YOUR BRAIN','LINK IN BIO')}
+ const lim=lv===2?29.3:L.show,left=clamp((lim-t)/(lim-L.t0)),bx=lv===2?500:360,bw=1020-bx;slab(bx,280,bw,48,'#2a3350',8,6);g.fillStyle=left<.3?C.clay:C.cream;g.fillRect(bx+6,286,(bw-12)*left,36);
+ if(lv===2&&t>=26.5)scaled(540,154,bnc(t,26.5,.2),()=>{slab(60,60,960,190,C.gold,12,8);txt('FOUND IT?',540,128,{size:128,color:C.ink});txt('COMMENT THE SQUARE, LIKE B4',540,208,{size:64,color:C.ink,max:880})});
+ endcard(t,29.5,'GOOD EYES?','NOW TEST YOUR BRAIN','LINK IN BIO')}
+
+/* 4. ONE FAN ISN'T MOVING (EN): a stand celebrating a goal. The still one holds a pose the others use too, so a paused frame can't give it away */
+const SL=[{c:5,r:4,S:6.2,odd:11,t0:0,show:5,n:'EASY',col:'#7fe0a8'},{c:7,r:6,S:4.4,odd:24,t0:6.6,show:15.6,n:'HARD',col:C.gold},{c:9,r:8,S:3.55,odd:51,t0:17.2,show:99,n:'IMPOSSIBLE',col:'#ff8d80'}];
+const FK=[{kit:'#d23b3b',trim:W3},{kit:'#d23b3b',pat:'v',k2:W3,trim:W3},{kit:W3,trim:'#d23b3b'},{kit:'#a52a36',trim:'#f2c230'}],JE=['#2c3554','#3b3b46','#4a3a2a'];
+const FANS=SL.map((L,l)=>Array.from({length:L.c*L.r},(_,i)=>{const s=l*700+i+90,m=mates(0,s%5000+40*(l+1)),d=rnd(s+2);return Object.assign({},m,FK[Math.floor(d*4)],{shorts:JE[i%3],socks:JE[i%3],boots:'#efe7d2'})}));
+function still(t){const lv=t<SL[1].t0?0:t<SL[2].t0?1:2,L=SL[lv],x0=lv===2?92:36,x1=1044,y0=440,y1=1660,cw=(x1-x0)/L.c,rh=(y1-y0)/L.r,rev=t>=L.show;
+ g.fillStyle='#101736';g.fillRect(0,0,W,H);for(let r=0;r<=L.r+1;r++){const y=y0+rh*r;g.fillStyle=r%2?'#59627c':'#535b75';g.fillRect(0,y-10,W,rh+10);g.fillStyle='#737d99';g.fillRect(0,y-10,W,8);g.fillStyle='#3c435b';g.fillRect(0,y-2,W,14);for(let x=(r%2)*30;x<W;x+=cw){g.fillStyle='rgba(20,24,46,.16)';g.fillRect(x,y+12,6,rh-22)}}
+ g.fillStyle='#101736';g.fillRect(0,0,W,398);for(const lx of[150,930])for(let i=0;i<3;i++){g.fillStyle='#fff6cf';g.fillRect(lx-60+i*44,20,32,24)}
+ if(lv===2){for(let c=0;c<L.c;c++)txt('ABCDEFGHI'[c],x0+cw*(c+.5),416,{size:58,color:C.cream,stroke:10});for(let r=0;r<L.r;r++)txt(String(r+1),54,y0+rh*(r+.6),{size:60,color:C.cream,stroke:10})}
+ const pos=i=>[x0+cw*(i%L.c+.5),y0+rh*(Math.floor(i/L.c)+1)-4];
+ FANS[lv].forEach((m,i)=>{const[x,y]=pos(i),me=i===L.odd,q=rnd(i*3+lv*11),sp=[2.6,1.9,1.35][lv]*(1+q*.35),ph=q*5,b=Math.floor(t*sp+ph);
+  // everyone changes pose on their own beat, at least every 0.75 s; the still one never does
+  const arms=lv===2?[1,1,3,1]:[1,3,1,0],arm=me?1:arms[(b+i)%4],hop=me?0:(b%2)*L.S*[4,2.6,2][lv],face=(i*7+lv)%3?'happy':'';
+  g.globalAlpha=rev&&!me?.25:1;shadow(x,y,cw*.24);P.draw(g,m,x,y-hop,L.S,{arm:rev&&me?2:arm,face:rev&&me?'sad':face,blink:!me&&((t+ph)%2.3)<.1});g.globalAlpha=1});
+ if(rev){const[x,y]=pos(L.odd),k=spring(t,L.show,16,.45),cy=y-L.S*21;g.lineWidth=16;g.strokeStyle=C.ink;g.beginPath();g.arc(x,cy,L.S*31*k,0,7);g.stroke();g.lineWidth=9;g.strokeStyle=C.gold;g.stroke();T(lv?'PHONE BATTERY: 1%':'WRONG END, MATE',clamp(x,350,730),cy-L.S*42,{size:104,color:C.gold})}
+ const ask=lv===2&&t>=27;scaled(540,154,ask?bnc(t,27,.2):1,()=>{slab(50,70,980,168,ask?C.gold:C.ink,ask?12:0,ask?8:0);txt(ask?'FOUND HIM?':"ONE FAN ISN'T MOVING",540,140,{size:ask?128:118,color:ask?C.ink:C.cream,max:940});txt(ask?'COMMENT THE SQUARE, LIKE B4':['WHICH ONE?','42 FANS. PAUSING WON\'T HELP','72 FANS. COMMENT THE SQUARE'][lv],540,212,{size:ask?62:48,color:ask?C.ink:C.gold,max:900})});
+ scaled(230,300,lv?bnc(t,L.t0,.35):1,()=>{slab(50,266,lv===2?400:260,84,L.col,8,6);txt(L.n,lv===2?250:180,310,{size:74,color:C.ink})});
+ const lim=lv===2?29.1:L.show,left=clamp((lim-t)/(lim-L.t0)),bx=lv===2?490:350,bw=1020-bx;slab(bx,284,bw,48,'#2a3350',8,6);g.fillStyle=left<.3?C.clay:C.cream;g.fillRect(bx+6,290,(bw-12)*left,36);
+ endcard(t,29.3,'GOOD EYES?','NOW TEST YOUR BRAIN','LINK IN BIO')}
 
 /* 3. LA REGLA SECRETA (ES): Horacio works the door. In = never won the Champions League */
 const Q=[['r9','RONALDO NAZÁRIO',1],['messi','MESSI',0],['buffon','BUFFON',1],['iniesta','INIESTA',0],['ibra','IBRAHIMOVIĆ',1],['modric','MODRIĆ',0],['totti','TOTTI',2]],ST0=[0,2.3,4.4,6.4,8.3,10.1,11.9],DEC=[1.15,.95,.95,.85,.85,.85,3.1];
@@ -89,6 +108,6 @@ function door(t){g.imageSmoothingEnabled=true;g.drawImage(DOOR,0,0,W,H);let cur=
  [['DENTRO',C.grass,50,1],['FUERA',C.clay,560,0]].forEach(([l,col,bx,w])=>{slab(bx,220,470,470,'rgba(18,16,34,.82)',0,6);g.fillStyle=col;g.fillRect(bx+3,223,464,92);txt(l,bx+235,272,{size:88,color:C.cream});let r=0;Q.forEach(([,nm,o],i)=>{const at=ST0[i]+DEC[i]+.15;if((o>=1)!==!!w||t<at)return;const z=spring(t,at,16,.5);g.globalAlpha=clamp(z*2);txt(nm,bx+28,368+r*88+(1-z)*20,{size:78,color:C.cream,align:'left',max:415});g.globalAlpha=1;r++})});
  if(t>16.2){scaled(650,980,bnc(t,16.2,.25),()=>{slab(300,900,700,290,C.gold,14,8);txt('¿YA LA TIENES?',650,975,{size:110,color:C.ink,max:640});txt('COMENTA LA REGLA',650,1070,{size:84,color:C.ink,max:640});txt('PISTA: MIRA SUS VITRINAS',650,1144,{size:54,color:'#6b4a06',max:640})});}
  endcard(t,18.8,'DENTRO O FUERA','UNA REGLA NUEVA CADA DÍA','GRATIS · LINK EN LA BIO')}
-const F={rank:[rank,16.8],imp:[imp,19.8],door:[door,20.6]}[V];window.__dur=F[1];window.__seek=t=>{g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.clearRect(0,0,W,H);F[0](t)};
+const F={rank:[rank,16.8],imp:[imp,31.2],still:[still,31],door:[door,20.6]}[V];window.__dur=F[1];window.__seek=t=>{g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.clearRect(0,0,W,H);F[0](t)};
 window.__ready=Promise.all([document.fonts.load("90px 'Jersey 10'"),document.fonts.load('800 60px BarlowX'),...IM.map(i=>i.decode())]);
 </script>
