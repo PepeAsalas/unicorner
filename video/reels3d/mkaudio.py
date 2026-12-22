@@ -15,7 +15,7 @@ for i, t in enumerate(LAND[:14]):
     bf += [[round(t + .012 * k + rd.random() * .02, 3), 'clack', .5 - k * .05, .7 + rd.random() * .3] for k in range(min(6, 2 ** i) if i else 1)] if i < 6 else [[t, 'pour', .45 + (i - 6) * .07, .8 + (i - 6) * .06]]
 bf += [[14.3, 'boom', .9], [14.3, 'pour', 1.3, .9], [14.3, 'cheer', .7]] + [[14.3 + k * .05, 'mar', .9, st(n)] for k, n in enumerate((0, 12, 16, 19, 24, 28))] + [[17.7, 'whoosh', .8]]
 MID = {'en': ["Got it yet?", "Still nothing?", "You should have it by now."], 'es': ["¿Lo tienes ya?", "¿Todavía nada?", "Ya deberías tenerlo."]}
-for n in (1, 2, 3, 4, 5, 6, 8, 9, 10):
+for n in range(1, 11):
     k = (n - 1) % 3
     A[f'balls-en{n}'] = dict(dur=20.9, by='en', crowd=.02, takes=f'balls-en{k + 1}', say=[[.1, "Guess the player before sixteen thousand balls."], [8.85, MID['en'][k]], [14.75, "Who is it? Comment the name."], EN(17.85)], fx=bf)
     A[f'balls-es{n}'] = dict(dur=20.9, by='es', crowd=.02, takes=f'balls-es{k + 1}', say=[[.1, "Adivina el jugador antes de dieciséis mil bolas."], [8.85, MID['es'][k]], [14.75, "¿Quién es? Comenta el nombre."], ES(17.85)], fx=bf)

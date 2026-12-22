@@ -29,11 +29,12 @@ N={'ALAVÉS':'Alavés','ATLÉTICO':'Atlético|atleti|atm|atletico de madrid','RA
 ordr=[F['ring']['win']]+[a for a,_ in reversed(F['ring']['out'])]
 add('ring','es','ES7-el-ultimo-en-caer','Elige tu equipo. Gana el último en caer 🏟️\n¿Cuándo cayó el tuyo?',game=dict(game='order',kind='ring',items=[[(v:=N.get(x,x.title()).split('|'))[0],v[1:]] for x in ordr]))
 # the ball pictures: every caption opens differently, because the bot knows a video by its first line. NAMES (who is in picture n) comes from the owner: without it the bot stays quiet on that video
-NAMES={}  # 4:['Full Name',['Short','Nickname']]
-EN_=['Guess the player before 16,384 balls 🔴','One ball. Then two. Then it gets obvious 👀','Who is hiding in the balls? 🔴','At how many balls did you get him? 👇','Nobody gets this one before 256 balls 🤝','14 bounces to guess the player ⚽','You know him. Say when. 🫡','Last bounce gives it away 😮‍💨','If you got it at 64, you watch too much football 🧐']
-ES_=['Adivina el jugador antes de 16.384 bolas 🔴','Una bola. Luego dos. Luego ya es evidente 👀','¿Quién se esconde en las bolas? 🔴','¿Con cuántas bolas lo has sacado? 👇','Nadie lo saca antes de 256 bolas 🤝','14 botes para adivinar el jugador ⚽','Lo conoces. Di cuándo. 🫡','El último bote lo canta 😮‍💨','Si lo sacas con 64, ves demasiado fútbol 🧐']
-for k,n in enumerate((1,2,3,4,5,6,8,9,10)):
-    g=dict(game=dict(game='count',right=[NAMES[n]],wrong=[])) if n in NAMES else {}
+W=dict(guler=['Arda Güler',['Guler','Güler','Arda']],mbappe=['Kylian Mbappé',['Mbappe','Mbappé','Kylian']],antony=['Antony',['Anthony']],messi=['Lionel Messi',['Messi','Leo Messi','Leo']],cr7=['Cristiano Ronaldo',['Cristiano','CR7','Ronaldo']],ney=['Neymar',['Ney','Neymar Jr']])
+NAMES={1:'guler',2:'mbappe',3:'antony',4:'messi',5:'messi',6:'messi',7:'messi',8:'cr7',9:'cr7',10:'ney'}
+EN_=['Guess the player before 16,384 balls 🔴','One ball. Then two. Then it gets obvious 👀','Who is hiding in the balls? 🔴','At how many balls did you get him? 👇','Nobody gets this one before 256 balls 🤝','14 bounces to guess the player ⚽','You know him. Say when. 🫡','Last bounce gives it away 😮‍💨','If you got it at 64, you watch too much football 🧐','Blink and the balls double 🔴 Who is it?']
+ES_=['Adivina el jugador antes de 16.384 bolas 🔴','Una bola. Luego dos. Luego ya es evidente 👀','¿Quién se esconde en las bolas? 🔴','¿Con cuántas bolas lo has sacado? 👇','Nadie lo saca antes de 256 bolas 🤝','14 botes para adivinar el jugador ⚽','Lo conoces. Di cuándo. 🫡','El último bote lo canta 😮‍💨','Si lo sacas con 64, ves demasiado fútbol 🧐','Parpadeas y las bolas se duplican 🔴 ¿Quién es?']
+for k,n in enumerate((1,2,3,4,5,6,8,9,10,7)):
+    g=dict(game=dict(game='count',right=[W[NAMES[n]]],wrong=[v for k_,v in W.items() if k_!=NAMES[n]])) if n in NAMES else {}
     add(f'balls-en{n}','main',f'EN-guess-the-player-{n:02d}',EN_[k]+'\nWho is it? Comment the name.',**g); add(f'balls-es{n}','es',f'ES-adivina-el-jugador-{n:02d}',ES_[k]+'\n¿Quién es? Comenta el nombre.',**g)
 json.dump(P,open(H+'/posts.json','w',encoding='utf-8'),ensure_ascii=False,indent=0)
 print(len(P),'posts;',len(MZ),'with Messi and Zlatan;',len(MR),'with Messi and Ramos')
