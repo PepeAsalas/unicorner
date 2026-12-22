@@ -30,7 +30,7 @@ A['bored-es'] = dict(dur=21, by='es', crowd=0, say=[[.15, "Cena familiar. Hora t
   ticks=[[0, 3.5]], fx=[[3.6, 'pop', .8]] + [[7.4 + .4 + i * .13, 'thud', .28, 1.5 + i * .04] for i in range(11)] + [[11.6, 'clunk', .5], [12.4, 'pop', .7], [14.8, 'cheer', 1.1], [18.6, 'whoosh']])
 ST = [0, 2.3, 4.4, 6.4, 8.3, 10.1, 11.9]; DE = [1.15, .95, .95, .85, .85, .85, 3.1]; NM = [('br', 'Ronaldo Nazário'), ('esn', 'Messi'), ('it', 'Buffon'), ('esn', 'Iniesta'), ('sv', 'Ibrahimović'), ('hr', 'Modrić'), ('it', 'Totti')]; say = []; fx = []
 for i, (s, d, (v, n)) in enumerate(zip(ST, DE, NM)):
-    ok = i % 2 == 0; say.append([round(s + .08, 2), [[v, n]], 1.2 if i == 0 else 1.75 if i == 4 else 1.1])
+    ok = i % 2 == 0; say.append([round(s + .08, 2), [[v, n]], 1.2 if i == 0 else 1.95 if i == 4 else 1.1])
     if i == 6: say.append([s + 1.1, "¿Tú qué dices?"])
     say.append([round(s + d + .12, 2), 'Dentro.' if ok else 'Fuera.', 1.15]); fx += [[round(s + d, 2), 'door'], [round(s + d + .1, 2), 'bass']] if ok else [[round(s + d, 2), 'buzz']]
 A['regla'] = dict(dur=21.4, by='es', crowd=.03, say=say + [[16.35, "¿Ya la tienes? Comenta la regla."], ES(19)], fx=fx + [[16.3, 'coin']], ticks=[[13.6, 15]])
