@@ -1,4 +1,4 @@
-# The 14 reels in 3D (7 English, 7 Spanish)
+# The 3D reels: physics and marbles
 
 Toy footballers built in three.js, every frame a pure function of time. `kit.js` (figures, light, text), `people.js` (who's who), `sim.js` (the real physics behind the race and the ring), `endcard.js`, one file per video in `scenes/`.
 
@@ -15,10 +15,16 @@ Croatian has no free voice: a Serbian one says Modrić and Rakitić. The free Fr
 
 | Video | Answer |
 |---|---|
-| balls-en / balls-es | Ronaldinho / Valderrama |
+| balls-en1…10 / balls-es1…10 | the owner's pictures, `LIB/pics/<n>.png` (square, 512 px, never committed); names go in `NAMES` in `mkposts.py`, until then the bot stays quiet |
 | still / gol / imp | G6 / C4 / I5 |
 | regla | in = never won the Champions League |
 | both-en / both-es | about 55 names each, scored 10 to 100 |
 | race / ring | order in `facts.json`: change the seed and rerun 1, 3 and 4 for a new result |
 | pause / carrera | a verdict on what you got |
 | bored-en / bored-es | none, tag a friend |
+
+## The ones in use (the rest is now pixel art, see `../pixel`)
+
+- `balls-<lang><n>`: one ball drops and doubles at every landing until 16,384 show the picture. One new picture = one new video. `node shot.js LIB OUT mp4 balls-en3+es3` makes both languages in one go.
+- `race` and `ring`: five seconds to choose with a countdown, real physics, slow motion at the end. `clock()` in `sim.js` turns picture time into physics time; `facts.js` writes everything in picture time.
+- The simulation rounds sin/cos/sqrt so node and the browser agree on the winner. After changing a seed: `facts.js`, rewrite the commentary in `mkaudio.py` (it stops if the winner changed), `el.py`, `audio.py`, `mkposts.py`, `build_reel_answers.py`.

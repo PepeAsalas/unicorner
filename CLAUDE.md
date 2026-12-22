@@ -26,6 +26,9 @@
 - When a video mentions Unicorner in its story, say what it is: name a player, rare answers score more, five new questions a day, free.
 - When a video asks people to choose (a team, a country), leave time to choose and show a countdown before it starts.
 - In the balls-to-player videos the hidden picture is a photo the owner supplies.
+  They're presented as a normal guessing video (never say the picture is funny). No blade: the balls bounce and double on a steady beat with a rising note.
+- 3D reels use the same look as the pixel ones: Jersey 10 text, the site's pixel grass and stands, pixel confetti.
+- Choosing time is 5 seconds at most, counted down on screen.
 
 ## Question videos (`scripts/make_question_video.py`, Instagram)
 

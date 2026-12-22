@@ -6,7 +6,6 @@ P=[]
 def add(i,acc,f,cap,**k): P.append(dict(id=i,account=acc,file=f+'.mp4',caption=cap+(T_ES if acc=='es' else T_EN),**k))
 M=['Lionel Messi',['Messi','Leo Messi']]
 BR=[['Neymar',['Ney']],['Ronaldo',['R9','Ronaldo Nazario','Nazario','Fenomeno']],['Rivaldo',[]],['Romário',['Romario']],['Kaká',['Kaka']],['Pelé',['Pele']]]
-add('balls-en','main','EN1-guess-the-player-balls','Guess the player before 16,384 balls 🔴\nHow many did you need?',game=dict(game='count',right=[['Ronaldinho',['Dinho','Ronaldinho Gaucho']]],wrong=BR+[M]))
 add('still','main','EN2-one-fan-isnt-moving','72 fans. One of them isn\'t moving 👀\nComment the square.',game=dict(game='square',cols=9,rows=8,answer='G6'))
 add('imp','main','EN3-find-the-impostor','84 players. One of them is wearing the wrong kit 👀\nComment the square.',game=dict(game='square',cols=12,rows=7,answer='I5'))
 R9=['Ronaldo',['R9','Ronaldo Nazario','Ronaldo Nazário','Nazario','Fenomeno']]
@@ -19,7 +18,6 @@ add('both-en','main','EN5-who-played-with-both','Who played with Messi AND Zlata
 add('bored-en','main','EN6-international-break-day-4','International break. Day 4. 🫠\nWhat\'s your low point?')
 C_EN={'USA':['united states','usmnt','america'],'NETHERLANDS':['holland','dutch'],'ENGLAND':['its coming home']}
 add('race','main','EN7-pick-a-country','Pick a country before it starts 🏁\nWhere did yours finish?',game=dict(game='order',kind='race',items=[[x if x=='USA' else x.title(),C_EN.get(x,[])] for x in F['race']['rank']]))
-add('balls-es','es','ES1-adivina-el-jugador-bolas','Adivina el jugador antes de 16.384 bolas 🔴\n¿Con cuántas lo has sacado?',game=dict(game='count',right=[['Valderrama',['El Pibe','Pibe','Carlos Valderrama','Pibe Valderrama']]],wrong=[['René Higuita',['Higuita']],['David Luiz',[]],['Marcelo',[]],['Carles Puyol',['Puyol']],['Marouane Fellaini',['Fellaini']],['Faustino Asprilla',['Asprilla']],['Marc Cucurella',['Cucurella']],['Pablo Aimar',['Aimar']]]))
 add('gol','es','ES2-hay-un-infiltrado','72 aficionados celebran el gol. Uno es del otro equipo 🤨\nComenta la casilla.',game=dict(game='square',cols=9,rows=8,answer='C4'))
 old={p['id']:p for p in json.load(open(H+'/regla.json'))}
 add('regla','es','ES3-la-regla-secreta','Dentro o fuera. ¿Cuál es la regla secreta? 🚪\nComéntala.',game=old['regla']['game'])
@@ -30,5 +28,12 @@ add('bored-es','es','ES6-cena-familiar-hora-3','Cena familiar. Hora 3. 🫠\nEti
 N={'ALAVÉS':'Alavés','ATLÉTICO':'Atlético|atleti|atm|atletico de madrid','RAYO':'Rayo|rayo vallecano|ray','REAL MADRID':'Real Madrid|madrid|rma','VILLARREAL':'Villarreal|vil|submarino','DÉPOR':'Dépor|deportivo|dep','REAL SOCIEDAD':'Real Sociedad|la real|rso|sociedad','BARÇA':'Barça|barcelona|bar|fc barcelona','OSASUNA':'Osasuna|osa','ATHLETIC':'Athletic|ath|athletic club|bilbao','CELTA':'Celta|cel|celta de vigo','BETIS':'Betis|bet|real betis','SEVILLA':'Sevilla|sev'}
 ordr=[F['ring']['win']]+[a for a,_ in reversed(F['ring']['out'])]
 add('ring','es','ES7-el-ultimo-en-caer','Elige tu equipo. Gana el último en caer 🏟️\n¿Cuándo cayó el tuyo?',game=dict(game='order',kind='ring',items=[[(v:=N.get(x,x.title()).split('|'))[0],v[1:]] for x in ordr]))
+# the ball pictures: every caption opens differently, because the bot knows a video by its first line. NAMES (who is in picture n) comes from the owner: without it the bot stays quiet on that video
+NAMES={}  # 4:['Full Name',['Short','Nickname']]
+EN_=['Guess the player before 16,384 balls 🔴','One ball. Then two. Then it gets obvious 👀','Who is hiding in the balls? 🔴','At how many balls did you get him? 👇','Nobody gets this one before 256 balls 🤝','14 bounces to guess the player ⚽','You know him. Say when. 🫡','Last bounce gives it away 😮‍💨','If you got it at 64, you watch too much football 🧐']
+ES_=['Adivina el jugador antes de 16.384 bolas 🔴','Una bola. Luego dos. Luego ya es evidente 👀','¿Quién se esconde en las bolas? 🔴','¿Con cuántas bolas lo has sacado? 👇','Nadie lo saca antes de 256 bolas 🤝','14 botes para adivinar el jugador ⚽','Lo conoces. Di cuándo. 🫡','El último bote lo canta 😮‍💨','Si lo sacas con 64, ves demasiado fútbol 🧐']
+for k,n in enumerate((1,2,3,4,5,6,8,9,10)):
+    g=dict(game=dict(game='count',right=[NAMES[n]],wrong=[])) if n in NAMES else {}
+    add(f'balls-en{n}','main',f'EN-guess-the-player-{n:02d}',EN_[k]+'\nWho is it? Comment the name.',**g); add(f'balls-es{n}','es',f'ES-adivina-el-jugador-{n:02d}',ES_[k]+'\n¿Quién es? Comenta el nombre.',**g)
 json.dump(P,open(H+'/posts.json','w',encoding='utf-8'),ensure_ascii=False,indent=0)
 print(len(P),'posts;',len(MZ),'with Messi and Zlatan;',len(MR),'with Messi and Ramos')

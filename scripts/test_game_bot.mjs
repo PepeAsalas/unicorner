@@ -5,6 +5,9 @@ const cut = (a, b) => src.slice(src.indexOf(a), src.indexOf(b));
 const code = src.match(/const norm = .*\n/)[0].replace("(s: string)", "(s)") + cut("// SCORE_START", "// SCORE_END") + cut("// GAME_START", "// GAME_END") + "\nreturn{gameReply,scoreReply,words}";
 const { gameReply, scoreReply, words } = new Function(code)();
 const reels = JSON.parse(fs.readFileSync(new URL("../bot/reel-answers.json", import.meta.url))), by = {}; for (const k in reels) by[reels[k].q] ??= reels[k];
+// the ball videos get their names from the owner: two made-up ones keep the counting replies tested
+by["balls-en"] ??= { game: { game: "count", right: [["Ronaldinho", ["Dinho", "Ronaldinho Gaucho"]]], wrong: [["Neymar", ["Ney"]], ["Ronaldo", ["R9"]], ["Rivaldo", []], ["Kaká", ["Kaka"]], ["Lionel Messi", ["Messi"]]] }, answers: [] };
+by["balls-es"] ??= { lang: "es", game: { game: "count", right: [["Valderrama", ["El Pibe", "Pibe"]]], wrong: [["René Higuita", ["Higuita"]]] }, answers: [] };
 const K = { last: new Set(), owners: {} }, bd = JSON.parse(fs.readFileSync(new URL("../bot/birthdays.json", import.meta.url)));
 for (const d in bd) for (const p of bd[d]) { const f = words(p[0]).trim(), w = f.split(" "); K.last.add(w[w.length - 1]); for (const x of w) if (x.length >= 4) (K.owners[x] ||= []).push(f) }
 const ans = (id, c) => { const q = by[id]; return (q.game ? gameReply(c, q.game, "1789", K, q.lang || "en") : null) || (q.answers?.length ? scoreReply(c, q.answers, "1789", K, q.lang || "en") : null) };
@@ -18,8 +21,8 @@ const T = [
   ["balls-es", "Valderrama", "Valderrama"], ["balls-es", "El Pibe!!", "Valderrama"], ["balls-es", "con 32", "32"], ["balls-es", "2.048 jajaja", "2\\.048"], ["balls-es", "Higuita", "Higuita"], ["balls-es", "qué pelo", null], ["balls-es", "vuelvo en 16 min", null],
   ["both-en", "Van Bommel", "100"], ["both-en", "Xavi", "10"], ["both-en", "Di Maria", "30"], ["both-en", "Thuram", "85"], ["both-en", "Maxwell and Chygrynskiy", "100"], ["both-en", "Cristiano Ronaldo", null], ["both-en", "Boateng", "85"], ["both-en", "Ronaldinho", "10"], ["both-en", "Maxi Lopez", "100"], ["both-en", "Dani Alves", null], ["both-en", "good question", null],
   ["both-es", "Rakitic", "100"], ["both-es", "Busquets", "10"], ["both-es", "Higuaín", "60"], ["both-es", "Heinze", "100"], ["both-es", "Neymar y Saviola", "Saviola"], ["both-es", "ni idea", null],
-  ["race", "Brazil 😭", "Brazil"], ["race", "Portugal", "won|champions"], ["race", "NIGERIA!!", "2nd"], ["race", "USA USA USA", "4th"], ["race", "Holland", "Netherlands.*11th|11th.*Netherlands"], ["race", "Spain or France", null], ["race", "do another one", null],
-  ["ring", "Athletic", "final|campeón"], ["ring", "Barça", "7\\.º"], ["ring", "el Madrid 😡", "15\\.º"], ["ring", "Atleti", "18\\.º"], ["ring", "Alavés", "20\\.º"], ["ring", "Betis o Sevilla", null], ["ring", "otra vez!", null], ["ring", "Depor", "13\\.º"],
+  ["race", "Brazil 😭", "Brazil"], ["race", "Croatia", "won|champions"], ["race", "MOROCCO!!", "2nd"], ["race", "USA USA USA", "5th"], ["race", "Holland", "Netherlands.*8th|8th.*Netherlands"], ["race", "Spain or France", null], ["race", "do another one", null],
+  ["ring", "Betis", "final|campeón"], ["ring", "Barça", "20\\.º"], ["ring", "el Madrid 😡", "19\\.º"], ["ring", "Atleti", "3\\.º"], ["ring", "Alavés", "17\\.º"], ["ring", "Betis o Sevilla", null], ["ring", "otra vez!", null], ["ring", "Depor", "18\\.º"],
   ["regla", "nunca han ganado la champions", "✅"], ["regla", "Sin champions", "✅"], ["regla", "Que han ganado la Champions", "revés"], ["regla", "champions", "Champions"], ["regla", "Balón de Oro", "Balón"], ["regla", "temazo", null],
   ["carrera", "Getafe, un jamón, lesión calentando", "calentando|himno"], ["carrera", "me ha salido el pichichi", "Pichichi"], ["carrera", "Suplente 6 años jajaja", "chándal"], ["carrera", "buenísimo", null], ["carrera", "Balón de Oro", "Balón"],
   ["w109", "Firmino", "Firmino"], ["w109", "nice one", null]];

@@ -8,13 +8,17 @@ A['gol'] = dict(dur=28.9, by='es', crowd=.11, say=[[.1, "¡Gol! Todos lo celebra
   ticks=[[2.8, 4.5], [10.5, 13.7], [19.5, 23]], fx=[[0, 'cheer', 1.2], [4.6, 'buzz', .8], [6.2, 'whoosh'], [13.8, 'buzz', .8], [15.4, 'whoosh'], [23.2, 'coin']])
 A['imp'] = dict(dur=32, by='en', crowd=.04, say=[[.1, "One of these players is an impostor."], [4.55, "There!"], [6.2, "Forty-five players. Look at everything."], [15.35, "Wrong socks!"], [17.2, "Now the impossible one. Eighty-four players."], [26.55, "Found it? Comment the square."], EN(29.2)],
   ticks=[[2.5, 4.5], [12, 15.3], [22.5, 26.5]], fx=[[4.5, 'ding'], [5.8, 'whoosh'], [15.3, 'ding'], [16.8, 'whoosh'], [26.5, 'coin']])
-CUT = [2.4, 4.5, 6.5, 8.4, 10.2, 11.9, 13.5, 15, 16.4, 17.7, 18.9, 20.1]; bf = [[.45 + i * .02, 'thud', .5, 1.2 + i * .1] for i in range(2)] + [[.95, 'thud', .3, 1.3]]
-for i, t in enumerate(CUT):
-    bf += [[round(t - .3, 2), 'slice', 1, 1 + i * .03], [t, 'pour' if i > 5 else 'pops', 1 if i > 5 else 1.1, 1 + (i - 6) * .05 if i > 5 else .75 + i * .08]]
-    if i < 6: bf += [[round(t + .45 + j * .035 + rd.random() * .02, 3), 'clack', .8 - i * .07, .55 + i * .1 + rd.random() * .1] for j in range(min(8, 2 ** (i + 1)))]
-bf += [[20.15, 'boom', .5], [20.4, 'cheer', .8], [22.2, 'coin']]
-A['balls-en'] = dict(dur=27, by='en', crowd=.02, say=[[.1, "Guess the player before sixteen thousand balls."], [4.75, "Sixteen. Nothing."], [8.65, "Sixty-four. If you know now, you're scary."], [13.7, "Five hundred. Look at that smile."], [17.9, "Last chance."], [20.4, "There he is!"], [22.3, "How many balls did you need?"], EN(25)], fx=bf)
-A['balls-es'] = dict(dur=27, by='es', crowd=.02, say=[[.1, "Adivina el jugador antes de dieciséis mil bolas."], [4.75, "Dieciséis. Nada."], [8.65, "Sesenta y cuatro. Si lo sabes ya, das miedo."], [13.7, "Quinientas. Mira ese pelo."], [17.9, "Última oportunidad."], [20.4, "¡Ahí está!"], [22.3, "¿Con cuántas bolas lo has sacado?"], ES(25)], fx=bf)
+# the balls: a note up the scale at every landing (scenes/balls.js LAND), the narrator once at the start, once in the middle, once at the end
+LAND = [.5, 1.25, 2.0, 2.8, 3.65, 4.55, 5.5, 6.5, 7.55, 8.65, 9.75, 10.85, 11.95, 13.05, 14.3]; UP = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26, 28, 31]; st = lambda n: round(2 ** (n / 12), 4); bf = []
+for i, t in enumerate(LAND[:14]):
+    bf += [[t, 'mar', 1, st(UP[i])], [t, 'mar', .5, st(UP[i] + 7)], [t, 'kick', .55 + i * .02, 1.1]]
+    bf += [[round(t + .012 * k + rd.random() * .02, 3), 'clack', .5 - k * .05, .7 + rd.random() * .3] for k in range(min(6, 2 ** i) if i else 1)] if i < 6 else [[t, 'pour', .45 + (i - 6) * .07, .8 + (i - 6) * .06]]
+bf += [[14.3, 'boom', .9], [14.3, 'pour', 1.3, .9], [14.3, 'cheer', .7]] + [[14.3 + k * .05, 'mar', .9, st(n)] for k, n in enumerate((0, 12, 16, 19, 24, 28))] + [[17.7, 'whoosh', .8]]
+MID = {'en': ["Got it yet?", "Still nothing?", "You should have it by now."], 'es': ["¿Lo tienes ya?", "¿Todavía nada?", "Ya deberías tenerlo."]}
+for n in (1, 2, 3, 4, 5, 6, 8, 9, 10):
+    k = (n - 1) % 3
+    A[f'balls-en{n}'] = dict(dur=20.9, by='en', crowd=.02, takes=f'balls-en{k + 1}', say=[[.1, "Guess the player before sixteen thousand balls."], [8.85, MID['en'][k]], [14.75, "Who is it? Comment the name."], EN(17.85)], fx=bf)
+    A[f'balls-es{n}'] = dict(dur=20.9, by='es', crowd=.02, takes=f'balls-es{k + 1}', say=[[.1, "Adivina el jugador antes de dieciséis mil bolas."], [8.85, MID['es'][k]], [14.75, "¿Quién es? Comenta el nombre."], ES(17.85)], fx=bf)
 A['pause'] = dict(dur=20, by='en', crowd=.02, say=[[.1, "Pause now. That's your front three."], [5, "Go on. Pause it."], [13.3, "Ours is terrible."], [14.9, "What did you get? Comment it."], EN(17.3)],
   fx=[[0, 'clunk']] + [[round(i / 12, 3), 'spin', 1, 1 + .12 * (i % 3)] for i in range(139)] + [[11.7, 'spin'], [11.85, 'spin'], [12.05, 'spin'], [12.3, 'spin'], [12.7, 'spin'], [13.2, 'thud'], [13.6, 'buzz']])
 A['carrera'] = dict(dur=20.2, by='es', crowd=.02, say=[[.1, "¡Pausa! Así será tu carrera."], [5, "Venga, pausa."], [13.3, "La nuestra, un desastre."], [15, "¿Qué te ha salido? Coméntalo."], ES(17.5)],
@@ -38,10 +42,18 @@ for i, (s, d, (v, n)) in enumerate(zip(ST, DE, NM)):
     say.append([round(s + d + .12, 2), 'Dentro.' if ok else 'Fuera.', 1.15]); fx += [[round(s + d, 2), 'door'], [round(s + d + .1, 2), 'bass']] if ok else [[round(s + d, 2), 'buzz']]
 A['regla'] = dict(dur=21.9, by='es', crowd=.03, say=say + [[16.35, "¿Ya la tienes? Comenta la regla."], ES(19)], fx=fx + [[16.3, 'coin']], ticks=[[13.6, 15]])
 clk = lambda h: [[t, 'wall' if k else 'clack', round(min(1, .25 + v / 9), 2), round(.85 + rd.random() * .4, 2)] for t, v, k in h]
-R = F['race']; E = R['end']
-A['race'] = dict(dur=round(E + 5.6, 3), by='en', crowd=.05, say=[[.1, "Pick a country!", 1.2], [2.6, "First ball to the bottom wins."], [6.0, "Nigeria in front."], [10.2, "Still Nigeria."], [14.6, "Portugal takes the lead!"], [18.35, "Nigeria's back!", 1.35], [round(E + .55, 2), "Portugal wins it!"], [round(E + 1.9, 2), "Where did yours finish?"], EN(round(E + 3.6, 2))],
-  fx=clk(R['hits']) + [[.54, 'tick', 1.5], [1.08, 'tick', 1.5], [1.6, 'whistle'], [round(E, 2), 'cheer', 1.3], [round(E + .5, 2), 'boom', .5]])
-Q = F['ring']; E = Q['end']; o = dict((a, b) for a, b in Q['out'])
-A['ring'] = dict(dur=round(E + 5.3, 3), by='es', crowd=.05, say=[[.1, "Elige tu equipo. Gana el último en caer."], [round(o['REAL MADRID'] + .1, 2), "¡Fuera el Madrid!"], [8.7, "Quedan nueve."], [round(o['BARÇA'] + .1, 2), "¡Fuera el Barça!"], [14.2, "Quedan cuatro."], [round(E + .5, 2), "¡Aguanta el Athletic de Bilbao!", 1.25], [round(E + 2.05, 2), "¿Cuándo cayó el tuyo?", 1.2], ES(round(E + 3.3, 2))],
-  fx=clk(Q['hits']) + [[t, 'fall', .45, 1.1] for _, t in Q['out'][:-1]] + [[round(E, 2), 'fall', .6], [round(E + .1, 2), 'cheer', 1.3], [round(E + .5, 2), 'boom', .4]])
+PEN = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24]
+def notes(h, E):  # the harder hits sing, and the tune climbs towards the finish
+    o = []
+    for t, v, *_ in h:
+        if t < 5.2 or v < 2.4 or t > E or (o and t - o[-1][0] < .11): continue
+        o.append([t, 'mar', round(.22 + min(.3, v * .035), 2), st(PEN[min(10, int((t - 5.2) / (E - 5.2) * 6) + rd.randrange(5))])])
+    return o
+CD = [[i, 'beep', 1, 1 + i * .06] for i in range(5)] + [[5.05, 'whistle', 1.1], [5.2, 'boom', .6]]
+R = F['race']; E = R['end']; assert R['rank'][:2] == ['CROATIA', 'MOROCCO'], 'new race: rewrite the commentary'
+A['race'] = dict(dur=round(E + 6.2, 3), by='en', crowd=.06, say=[[.1, "Pick a country! You've got five seconds."], [5.35, "And they're off!"], [9.1, "Germany back in front."], [15.0, "Now it's Spain!"], [18.4, "Croatia takes over!"], [22.7, "Morocco!"], [23.4, "No, Croatia!"], [round(E + .45, 2), "Croatia wins it!"], [round(E + 1.75, 2), "Where did yours finish?"], EN(round(E + 3.5, 2))],
+  fx=clk(R['hits']) + notes(R['hits'], E) + CD + [[t, 'coin', .9] for t, _ in R['lead']] + [[E - 1.3, 'beat'], [E - .75, 'beat', 1.1], [E - .3, 'beat', 1.2], [round(E, 2), 'cheer', 1.4], [round(E, 2), 'boom', .9]] + [[E + .5 + k * .05, 'mar', .8, st(n)] for k, n in enumerate((0, 12, 16, 19, 24, 28))])
+Q = F['ring']; E = Q['end']; o = dict((a, b) for a, b in Q['out']); assert Q['win'] == 'BETIS' and [a for a, _ in Q['out'][:2]] == ['BARÇA', 'REAL MADRID'], 'new ring: rewrite the commentary'
+A['ring'] = dict(dur=round(E + 6.1, 3), by='es', crowd=.06, say=[[.1, "Elige tu equipo. Tienes cinco segundos."], [5.35, "¡Ya!"], [7.45, "¡Barça y Madrid, los primeros en caer!"], [11.85, "Quedan nueve."], [17.45, "Quedan cinco."], [21.25, "¡Quedan dos!"], [round(E + .4, 2), "¡Aguanta el Betis!"], [round(E + 1.75, 2), "¿Cuándo cayó el tuyo?"], ES(round(E + 3.4, 2))],
+  fx=clk(Q['hits']) + notes(Q['hits'], E) + CD + [[t, 'toast', .9, 1 + i * .03] for i, (_, t) in enumerate(Q['out'])] + [[t, 'fall', .4, 1.1] for _, t in Q['out'][:-1]] + [[E - 1.1, 'beat'], [E - .6, 'beat', 1.1], [E - .2, 'beat', 1.2], [round(E, 2), 'cheer', 1.4], [round(E, 2), 'boom', .9]] + [[E + .4 + k * .05, 'mar', .8, st(n)] for k, n in enumerate((0, 12, 16, 19, 24, 28))])
 json.dump(A, open(H + '/audio.json', 'w'), ensure_ascii=False)

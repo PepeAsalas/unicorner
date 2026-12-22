@@ -32,7 +32,7 @@ def trim(a):
 EL = os.environ.get('EL')  # folder with the ElevenLabs takes (el.py): used when there is one for this line, trimmed and sped up a touch only if the next line needs the room
 def level(a): loud = np.sqrt(np.mean(a[np.abs(a) > .02] ** 2)) if (np.abs(a) > .02).any() else 1; return np.tanh(a * (.17 / loud) * 1.1) * .95
 def take(n, i, j, room=None):
-    f = f'{EL}/{n}-{i}-{j}.wav'
+    f = f"{EL}/{A[n].get('takes', n)}-{i}-{j}.wav"
     def rd(x=1): return trim(np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-af', f'atempo={x:.3f}', '-f', 'f32le', '-ac', '1', '-ar', str(R), '-'], capture_output=True, check=True).stdout, np.float32).copy())
     a = rd(); k = len(a) / R / room if room else 1
     return level(rd(min(k, 1.14)) if k > 1 else a)
@@ -59,7 +59,8 @@ FX = {'tick': lambda: tone(1500, .05, 70), 'tock': lambda: tone(1100, .05, 70), 
       'zap': lambda: tone(lambda t: 500 * np.exp(-t * 3), 1, 2, (1, .6, .5, .4)) * .7, 'clunk': lambda: join((0, noise(.08, 40, 3)), (.02, tone(90, .4, 9))),
       'kick': lambda: join((0, tone(lambda t: 190 - 110 * np.minimum(1, t * 9), .16, 20)), (0, noise(.03, 90, 2) * .5)), 'pop': lambda: mp3('pop'), 'whoosh': lambda: mp3('whoosh'),
       'cheer': lambda: mp3('crowd')[:int(2.6 * R)] * np.minimum(1, np.linspace(3.2, 0, int(2.6 * R))[:len(mp3('crowd'))]), 'whistle': lambda: mp3('whistle-start')}
-FX.update({'clack': lambda: join((0, tone(2300, .07, 75, (1, .5, .25)) * .8), (0, tone(3900, .04, 120, (1,)) * .5), (0, noise(.006, 300) * .4)),
+FX.update({'mar': lambda: join((0, tone(220, .9, 5.5, (1, .12, .02, .22))), (0, tone(2200, .03, 150, (1,)) * .25)), 'beep': lambda: join((0, tone(660, .22, 13, (1, .25, .1))), (0, tone(110, .16, 18) * .7)), 'beat': lambda: join((0, tone(lambda t: 85 - 35 * np.minimum(1, t * 8), .28, 12)), (.17, tone(70, .22, 14) * .7)),
+      'clack': lambda: join((0, tone(2300, .07, 75, (1, .5, .25)) * .8), (0, tone(3900, .04, 120, (1,)) * .5), (0, noise(.006, 300) * .4)),
       'wall': lambda: join((0, tone(620, .09, 55, (1, .5, .2))), (0, noise(.01, 200, 2) * .4)),
       'slice': lambda: join((0, noise(.3, 9, 1) * np.linspace(0, 1, int(.3 * R)) ** 2 * 1.2), (.16, tone(5200, .3, 14, (1, .4)) * .22)),
       'pops': lambda: join(*[(i * .028, tone(900 + 900 * rng.random(), .05, 80, (1, .4)) * (.4 + .6 * rng.random())) for i in range(7)]),
@@ -67,7 +68,7 @@ FX.update({'clack': lambda: join((0, tone(2300, .07, 75, (1, .5, .25)) * .8), (0
       'spin': lambda: tone(700, .03, 120, (1, .6, .3)), 'boom': lambda: join((0, tone(lambda t: 95 - 45 * np.minimum(1, t * 3), .9, 4.5)), (0, noise(.25, 14, 12) * .6)),
       'bass': lambda: join(*[(i * .24, tone(lambda t: 120 - 65 * np.minimum(1, t * 10), .2, 14)) for i in range(4)]), 'toast': lambda: join((0, noise(.02, 160, 2) * .7), (.01, tone(lambda t: 380 + 260 * np.minimum(1, t * 8), .22, 13, (1, .5, .3)))),
       'door': lambda: join((0, noise(.35, 7, 40) * .7), (.02, tone(70, .3, 10)))})
-G = {'clack': .16, 'wall': .16, 'slice': .3, 'pops': .16, 'pour': .16, 'spin': .09, 'boom': .5, 'bass': .3, 'toast': .3, 'door': .3, 'tick': .10, 'tock': .10, 'ding': .20, 'buzz': .18, 'thud': .5, 'fall': .13, 'coin': .16, 'zap': .2, 'clunk': .4, 'kick': .35, 'pop': .25, 'whoosh': .2, 'cheer': .30, 'whistle': .22}
+G = {'mar': .3, 'beep': .3, 'beat': .7, 'clack': .16, 'wall': .16, 'slice': .3, 'pops': .16, 'pour': .16, 'spin': .09, 'boom': .5, 'bass': .3, 'toast': .3, 'door': .3, 'tick': .10, 'tock': .10, 'ding': .20, 'buzz': .18, 'thud': .5, 'fall': .13, 'coin': .16, 'zap': .2, 'clunk': .4, 'kick': .35, 'pop': .25, 'whoosh': .2, 'cheer': .30, 'whistle': .22}
 @lru_cache(None)
 def fx(n): return FX[n]()
 def ticks(a, b, step=.5): return [(round(a + i * step, 2), 'tick' if i % 2 == 0 else 'tock') for i in range(int(round((b - a) / step)))]
@@ -79,7 +80,7 @@ def build(n):
         t, parts = ln[0], ln[1]; sp = ln[2] if len(ln) > 2 else 1.1; o = t
         if isinstance(parts, str): parts = [[v['by'], parts]]
         x = join(*[(0, np.zeros(1))])
-        for i, (w, s) in enumerate(parts): x = np.concatenate([x, np.zeros(int(.05 * R)) if i else x[:0], take(n, li, i, room if len(parts) == 1 else None) if EL and os.path.exists(f'{EL}/{n}-{li}-{i}.wav') else say(w, s, sp)])
+        for i, (w, s) in enumerate(parts): x = np.concatenate([x, np.zeros(int(.05 * R)) if i else x[:0], take(n, li, i, room if len(parts) == 1 else None) if EL and os.path.exists(f"{EL}/{v.get('takes', n)}-{li}-{i}.wav") else say(w, s, sp)])
         if t < prev[0] - .02: rep.append(f'  OVERLAP {n} {t}: "{parts[0][1][:30]}" starts {prev[0]-t:.2f}s before "{prev[1][:30]}" ends')
         voc[int(t * R):int(t * R) + len(x)] += x[:len(voc) - int(t * R)]; prev = (t + len(x) / R, parts[-1][1])
     if prev[0] > v['dur']: rep.append(f'  TOO LONG {n}: ends {prev[0]:.2f} of {v["dur"]}')
