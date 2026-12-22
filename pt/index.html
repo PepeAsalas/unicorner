@@ -2115,7 +2115,8 @@ html body #screen .result-screen .rsA #dist{background:#fbf6e8!important;color:#
  body.results-view.rs-a .wrap{max-width:1180px!important}
  .rsA{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
  .rsA-c{gap:14px}
- .rsA-c+.rsA-c{padding-top:58px}
+ .rsA-c+.rsA-c{padding-top:0}
+ body.rs-a .result-screen .quick-home-x{top:-18px;right:-18px}
  /* your score in one cream card with the unicorn */
  /* score card: the unicorn beside one big number, with level and Screamers as tags */
  .rsA-me{position:relative;background:#fbf6e8;border:3px solid #1d1a2b;box-shadow:0 4px 0 #1d1a2b;padding:12px 18px 14px}
@@ -2200,6 +2201,14 @@ body.scene-on.results-view #screen .rs-frame{animation:rs-over .6s cubic-bezier(
 .nx5{background:#fbf6e8;color:#1d1a2b;border:3px solid #1d1a2b;box-shadow:0 4px 0 #1d1a2b;display:flex;flex-direction:column;margin:14px 0}
 .nx5-r{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 10px;color:inherit;text-decoration:none;transition:background-color 160ms ease}
 .nx5-r+.nx5-r{border-top:3px solid #1d1a2b}
+/* the Up next card after the Daily 5 */
+.upn{background:#1d1a2b;border:3px solid #000;box-shadow:4px 4px 0 rgba(0,0,0,.35);padding:14px;text-align:left}
+.upn-eye{display:block;font:400 15px/1 VT323,monospace;letter-spacing:2px;color:#c9c2d6;text-transform:uppercase}
+.upn-card{display:flex;align-items:center;gap:12px;margin:10px 0 12px;text-decoration:none;color:inherit}
+.upn-a{flex:none;width:64px;height:64px;border:3px solid #000;display:grid;place-items:center;overflow:hidden}.upn-a img{width:58px;height:58px;image-rendering:pixelated}
+.upn-t{min-width:0}.upn-t b{display:block;font:400 30px/1 'Jersey 10',monospace;color:#fbf6e8}.upn-t small{display:block;margin-top:4px;font:400 16px/1.25 VT323,monospace;color:#c9c2d6}
+html body #screen .upn-go{display:block;width:100%;box-sizing:border-box;text-align:center;background:#f2c230;color:#1d1a2b;border:3px solid #000;box-shadow:0 4px 0 #000;font:400 26px/1 'Jersey 10',monospace;letter-spacing:1px;padding:12px 0 10px;text-decoration:none;text-transform:uppercase;transition:transform 120ms ease,box-shadow 120ms ease}
+html body #screen .upn-go:active{transform:translateY(3px);box-shadow:0 1px 0 #000}
 @media (hover:hover) and (pointer:fine){.nx5-r:hover{background:#f3e6bf}}
 .nx5-a{width:52px;height:52px;border:2px solid #1d1a2b;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
 .nx5-a img{height:50px;width:auto;image-rendering:pixelated;display:block;margin-bottom:-2px}
@@ -3132,6 +3141,18 @@ document.addEventListener('click',e=>{if(e.target.closest('.inf-nudge'))try{trac
 function nextGames(){if(INF)return'';const d=amsterdamDay(),pre=PT?'/pt/':ES?'/es/':'/';
  const gs=HG_GAMES.filter(g=>!g.from||d>=g.from).map(g=>{let st=null;try{st=INF_ARCH[g.id]&&INF_ARCH[g.id].st(d)}catch{}return{g,st}}).sort((a,b)=>!!(a.st&&a.st.done)-!!(b.st&&b.st.done));
  return`<nav class="nx5" aria-label="${L('More games','Más juegos',"Mais jogos")}">${gs.map(({g,st})=>`<a class="nx5-r" href="${pre}${g.page}" data-track="${g.id}_end5"><span class="nx5-a" style="background:${g.bg}"><img src="${g.art}" alt="" width="50" height="50" loading="lazy"></span><span class="nx5-t"><b>${g.name()}</b><small>${g.sub()}</small></span>${st&&st.done?`<span class="nx5-ok">✓ ${st.t}</span>`:`<span class="nx5-go">${st?st.t:L('Play','Jugar',"Jogar")}</span>`}</a>`).join('')}</nav>`}
+// after the Daily 5: one clear next game (the first not played today, Millions first: the most clicked from end screens)
+const UPN_ORDER=['millon','rosco','inout','stablehand'];
+const UPN_LINE={millon:()=>L('Start with 1,000,000. Keep what lands on the right answer.','Empiezas con 1.000.000. Te quedas con lo que caiga en la respuesta correcta.',"Comece com 1.000.000. Fique com o que cair na resposta certa."),
+ rosco:()=>L('One football clue for every letter, against the clock.','Una pista de fútbol por cada letra, contra el reloj.',"Uma pista de futebol para cada letra, contra o relógio."),
+ inout:()=>L('Name footballers, see who gets in, crack the rule.','Nombra futbolistas, mira quién entra y descubre la regla.',"Cite jogadores, veja quem entra e descubra a regra."),
+ stablehand:()=>L("Football blackjack. Beat the house, don't go bust.",'Blackjack de fútbol. Gánale a la casa sin pasarte.',"Vinte-e-um do futebol. Vença a banca sem estourar.")};
+function upNext5(){if(INF)return null;const d=amsterdamDay(),pre=PT?'/pt/':ES?'/es/':'/';
+ const done=g=>{try{const st=INF_ARCH[g.id]&&INF_ARCH[g.id].st(d);return!!(st&&st.done)}catch{return false}};
+ const all=HG_GAMES.filter(g=>!g.from||d>=g.from),g=UPN_ORDER.map(id=>all.find(x=>x.id===id)).find(x=>x&&!done(x));if(!g)return null;
+ const n=1+all.filter(done).length,t=1+all.length,e=document.createElement('div');e.className='upn';e.dataset.g=g.id;
+ e.innerHTML=`<span class="upn-eye">${L(`Up next · ${n} of ${t} played today`,`Lo siguiente · ${n} de ${t} jugados hoy`,`A seguir · ${n} de ${t} jogados hoje`)}</span><a class="upn-card" href="${pre}${g.page}" data-track="${g.id}_upnext5"><span class="upn-a" style="background:${g.bg}"><img src="${g.art}" alt="" width="58" height="58" loading="lazy"></span><span class="upn-t"><b>${g.name()}</b><small>${UPN_LINE[g.id]()}</small></span></a><a class="upn-go" href="${pre}${g.page}" data-track="${g.id}_upnext5">${L('Play','Jugar',"Jogar")} ${g.name()} ▶</a>`;
+ return e}
 function infNudge(){if(INF)return'';const m=infMember();return`<button type="button" class="inf-strip inf-nudge" data-infinite><span class="inf-in"><i class="inf-stars" aria-hidden="true"></i><span class="inf-ico" aria-hidden="true">∞</span><span class="inf-txt"><b>${m?L('Keep playing','Sigue jugando',"Continue jogando"):L('Want more?','¿Quieres más?',"Quer mais?")}</b><small>${m?L('The Archive: every past day of every game','El Archivo: todos los días anteriores',"O Arquivo: todos os dias anteriores"):L('Play the Archive free taster','Prueba gratis el Archivo',"Experimente o Arquivo grátis")}</small></span><span class="inf-cta">${L('Play','Jugar',"Jogar")} ▶</span></span></button>`}
 // leave the Archive from any of its screens
 document.addEventListener('click',e=>{const x=e.target.closest('[data-inf-exit]');if(!x||!INF)return;if(INF.endless&&!x.dataset.final&&results.filter(Boolean).length){e.preventDefault();return infSummary()}track('infinity_exit',{at:document.body.classList.contains('playing')?'question '+(qi+1):'intro'});window.scrollTo({top:0});start()});
@@ -3487,7 +3508,7 @@ function rsLayoutA(){const rs=document.querySelector('.result-screen');if(!rs||r
  if(wide){const pt=me.querySelector('.pts'),col=me.querySelector('.hero>div:not(.motm):not(.sprite)');if(pt&&col){pt.textContent=pt.textContent.replace(/^[^:]*:\s*/,'');const tg=document.createElement('div');tg.className='rsA-tags';tg.appendChild(pt);let n=0;try{n=results.filter(r=>r&&r.pts===100).length}catch{}if(n)tg.insertAdjacentHTML('beforeend',`<span class="rsA-scr">${L(`${n} Screamer${n>1?'s':''}`,`${n} chicharro${n>1?'s':''}`,`${n} golaço${n>1?'s':''}`)}</span>`);col.appendChild(tg)}}
  const mob=!matchMedia('(min-width:1100px)').matches,first='lb';
  dist.forEach(e=>D.appendChild(e));
- if(next.length){M.innerHTML=`<div class="rsA-h">${L('PLAY NEXT','SIGUE JUGANDO',"JOGUE A SEGUIR")}</div>`;next.forEach(e=>M.appendChild(e))}
+ if(next.length)next.forEach(e=>M.appendChild(e))
  share.forEach(e=>D.appendChild(e));
  const tab=(t,txt)=>`<button type="button" role="tab" data-t="${t}" aria-selected="false">${txt}<i aria-hidden="true">▾</i></button>`;
  R.innerHTML=`<div class="rsA-tabs" role="tablist">${tab('lb',L('League','Clasificación',"Classificação"))}${ans.length?tab('ans',L('Answers & solutions','Respuestas y soluciones',"Respostas e soluções")):''}</div><div class="rsA-p" data-p="ans" hidden></div><div class="rsA-p" data-p="lb" hidden></div>`;
@@ -3510,7 +3531,10 @@ function rsLayoutA(){const rs=document.querySelector('.result-screen');if(!rs||r
     requestAnimationFrame(()=>{const r=panel.getBoundingClientRect();if(r.top>innerHeight-120)d.scrollIntoView({behavior:'smooth',block:'start'})});
     track('result_answers_open',{q:+d.dataset.ri})}}))}
  // two columns on desktop: your result | what's next (games, Archive, league/answers)
- const C1=mk('rsA-c'),C2=mk('rsA-c');if(!mob&&next.length)L1.querySelectorAll(':scope>.tmrw,:scope>.tk-streak,:scope>.remind').forEach(e=>M.appendChild(e));C1.append(L1,D);C2.append(...(next.length?[M]:[]));G.append(C1,C2,R);/* league/answers: a full-width row under both columns */rs.insertBefore(G,q('.result-home-row')||null);
+ const C1=mk('rsA-c'),C2=mk('rsA-c');if(!mob&&next.length)L1.querySelectorAll(':scope>.tmrw,:scope>.tk-streak,:scope>.remind').forEach(e=>M.appendChild(e));C1.append(L1,D);C2.append(...(next.length?[M]:[]));G.append(C1,C2,R);
+ {const up=upNext5();if(up){const dup=M.querySelector(`.nx5 a[data-track="${up.dataset.g}_end5"]`);if(dup)dup.remove();
+  if(!mob&&next.length){const t=M.querySelector(':scope>.tmrw,:scope>.tk-streak,:scope>.remind');t?t.before(up):M.appendChild(up)}else me.after(up);
+  try{track('upnext_shown',{from:'d5',to:up.dataset.g})}catch{}}}/* league/answers: a full-width row under both columns */rs.insertBefore(G,q('.result-home-row')||null);
  // the tabs start closed; tapping the open one folds it again
  R.querySelectorAll('.rsA-tabs button').forEach(b=>b.onclick=()=>{const open=!b.classList.contains('on');
   R.querySelectorAll('.rsA-tabs button').forEach(x=>{const on=open&&x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});R.querySelectorAll('.rsA-p').forEach(p=>p.hidden=!open||p.dataset.p!==b.dataset.t);
@@ -5396,7 +5420,7 @@ const ADS_ON=!!(window.UCAds&&UCAds.on); // ads.js: AdSense; never for Archive m
   // the size depends on the space, so a box in a hidden screen (the results) waits until it is shown
   const fill=()=>{w.insertAdjacentHTML('beforeend',UCAds.ins(slot,w.clientWidth-12));try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch{}};
   if(w.clientWidth)fill();else{const io=new IntersectionObserver(()=>{if(w.clientWidth){io.disconnect();fill()}});io.observe(w)}};
- const scan=()=>{if(document.body.classList.contains('playing'))return;put(document.querySelector('.modes:not(.res-modes)'),UCAds.slot('home'),'ad-home');put(document.querySelector('.res-modes'),UCAds.slot('d5-results'),'ad-res');
+ const scan=()=>{if(document.body.classList.contains('playing'))return;put(document.querySelector('.modes:not(.res-modes)'),UCAds.slot('home'),'ad-home');put(document.querySelector('.rsA .result-share-row'),UCAds.slot('d5-results'),'ad-res');
   const lw=document.querySelector('.landing-wrap');if(lw&&lw.offsetWidth&&lw.lastElementChild&&!document.getElementById('ad-foot'))put(lw.lastElementChild,UCAds.slot('home-foot'),'ad-foot')};
  new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});scan()})();
 // desktop only: one tall ad in the empty space on each side of the landing page (wide screens, never while playing)

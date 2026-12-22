@@ -14,6 +14,14 @@
     { g: 'stablehand', name: L('Stable Hand', 'Mano de Cuadra', 'Stable Hand'), icon: '<img src="/blackjack/art/chip.png" alt="">', key: 'uc-rb-' + today },
     { g: 'inout', name: L('In or Out', 'Dentro o Fuera', 'Dentro ou Fora'), icon: '<svg class="dr" viewBox="0 0 16 16" width="34" height="34" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1d1a2b" d="M5 1h6v1H5zM4 2h1v1H4zM11 2h1v1h-1zM3 3h1v11H3zM12 3h1v11h-1z"/><path fill="#cfc6d6" d="M5 2h6v1H5zM4 3h1v11H4zM11 3h1v11h-1z"/><path fill="#6b4632" d="M6 3h4v1H6zM5 4h6v10H5z"/><path fill="#4a2e22" d="M7 4h1v10H7zM9 4h1v10H9z"/><path fill="#f2c230" d="M10 9h1v1h-1zM1 8h2v2H1zM13 8h2v2h-2zM1 10h1v5H1zM14 10h1v5h-1zM0 15h3v1H0zM13 15h3v1h-3z"/><path fill="#c8473b" d="M2 10h2v1H2zM4 11h2v1H4zM6 12h4v1H6zM10 11h2v1h-2zM12 10h2v1h-2zM5 14h6v2H5z"/></svg>', key: 'uc-inout-' + today, from: '2026-12-21' },
   ];
+  // the Up next card: the first game not played today, Millions first (the most clicked from end screens)
+  const UP = ['millon', 'rosco', 'inout', 'stablehand'];
+  const ART = { rosco: ['/rosco/host/think.png', '#1d4486'], millon: ['/rosco/host/happy-talk.png', '#c8473b'], stablehand: ['/blackjack/art/horacio-deal-thumb.png', '#2f9a62'], inout: ['/inout/host/welcome.webp', '#6b2a7a'] };
+  const LINE = {
+    millon: L('Start with 1,000,000. Keep what lands on the right answer.', 'Empiezas con 1.000.000. Te quedas con lo que caiga en la respuesta correcta.', 'Comece com 1.000.000. Fique com o que cair na resposta certa.'),
+    rosco: L('One football clue for every letter, against the clock.', 'Una pista de fútbol por cada letra, contra el reloj.', 'Uma pista de futebol para cada letra, contra o relógio.'),
+    inout: L('Name footballers, see who gets in, crack the rule.', 'Nombra futbolistas, mira quién entra y descubre la regla.', 'Cite jogadores, veja quem entra e descubra a regra.'),
+    stablehand: L("Football blackjack. Beat the house, don't go bust.", 'Blackjack de fútbol. Gánale a la casa sin pasarte.', 'Vinte-e-um do futebol. Vença a banca sem estourar.') };
   // stepped pixel corners for the icon tiles
   const STEP = 'polygon(0 6px,3px 6px,3px 3px,6px 3px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 3px) calc(100% - 6px),calc(100% - 3px) calc(100% - 3px),calc(100% - 6px) calc(100% - 3px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 6px),0 calc(100% - 6px))';
   const CSS = `.uc-more{max-width:none;margin:18px 0 0;width:100%;box-sizing:border-box}.uc-more:empty{display:none}
@@ -28,6 +36,13 @@
 .uc-more .rosco{--a:#2246a8}.uc-more .millon{--a:#c2401f}.uc-more .stablehand{--a:#2c8a3e}.uc-more .inout{--a:#6b2a7a}
 .uc-more b.n{flex:1;text-align:left;font:400 25px/1 "Jersey 10",monospace!important;color:#fbf6e8}
 .uc-more em{font:400 20px/1 "Jersey 10",monospace!important;font-style:normal;color:#f2c230}
+.uc-more .up{background:#14102a;border:3px solid #000;box-shadow:3px 3px 0 #000;padding:12px;margin-bottom:10px}
+.uc-more .up-c{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fbf6e8;margin-bottom:12px}
+.uc-more .up-a{flex:none;width:64px;height:64px;border:3px solid #000;display:grid;place-items:center;overflow:hidden}.uc-more .up-a img{width:58px;height:58px;image-rendering:pixelated}
+.uc-more .up-c b{display:block;font:400 30px/1 "Jersey 10",monospace!important;color:#fbf6e8}.uc-more .up-c small{display:block;margin-top:4px;font:400 16px/1.25 VT323,monospace;color:#c9c2d6}
+.uc-more .up-go{display:block;text-align:center;background:#f2c230;color:#1d1a2b;border:3px solid #000;box-shadow:0 4px 0 #000;font:400 26px/1 "Jersey 10",monospace!important;letter-spacing:1px;padding:12px 0 10px;text-decoration:none;text-transform:uppercase;transition:transform .12s ease,box-shadow .12s ease}
+.uc-more .up-go:active{transform:translateY(3px);box-shadow:0 1px 0 #000}
+.uc-more .up-more{font:400 15px/1 VT323,monospace;color:#9b93b3;letter-spacing:1px;margin:2px 0 8px}
 .uc-more a.d .i{filter:saturate(.35) brightness(.75)}.uc-more a.d b.n{opacity:.6}.uc-more a.d em{color:#7ee08a}
 #fb:not(.uc-rated) #fb-t,#fb:not(.uc-rated) #fb-send,#fb:not(.uc-rated) .uc-fbc{display:none!important}
 #fb{background:#fbf6e8!important;color:#1d1a2b!important;border:3px solid #000!important;box-shadow:4px 4px 0 #000!important;padding:12px!important;display:grid!important;gap:9px!important;text-align:left;max-width:none!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box;width:100%!important}
@@ -68,12 +83,15 @@
   const track = (n, d) => { try { if (typeof window.track === 'function') window.track(n, d) } catch {} };
   function fill(el) {
     if (el.dataset.done) return; el.dataset.done = '1';
-    const here = el.dataset.g, list = GAMES.filter(x => x.g !== here && (!x.from || today >= x.from));
-    el.innerHTML = `<h3>${L('Next', 'Lo siguiente', 'A seguir')}</h3><div class="ml">${list.map(x => {
+    const here = el.dataset.g, all = GAMES.filter(x => x.g !== here && (!x.from || today >= x.from));
+    const up = UP.map(g => all.find(x => x.g === g)).find(x => x && !done(x.key)), list = all.filter(x => x !== up);
+    const upHtml = up ? `<div class="up"><a class="up-c" href="${HOME}${up.g}.html" data-more="${up.g}" data-up="1"><span class="up-a" style="background:${ART[up.g][1]}"><img src="${ART[up.g][0]}" alt="" width="58" height="58" loading="lazy"></span><span><b>${up.name}</b><small>${LINE[up.g]}</small></span></a><a class="up-go" href="${HOME}${up.g}.html" data-more="${up.g}" data-up="1">${L('Play', 'Jugar', 'Jogar')} ${up.name} ▶</a></div><div class="up-more">${L('More from Horacio', 'Más de Horacio', 'Mais do Horacio')}</div>` : '';
+    if (up) track('upnext_shown', { from: here, to: up.g });
+    el.innerHTML = `<h3>${up ? L('Up next', 'Lo siguiente', 'A seguir') : L('Next', 'Lo siguiente', 'A seguir')}</h3>${upHtml}<div class="ml">${list.map(x => {
       const d = done(x.key);
       return `<a class="r ${x.g}${d ? ' d' : ''}" href="${HOME}${x.g}.html" data-more="${x.g}" aria-label="${x.name}${d ? ': ' + L('played today', 'jugado hoy', 'jogado hoje') : ''}"><span class="i" aria-hidden="true">${x.icon}</span><b class="n">${x.name}</b><em aria-hidden="true">${d ? '✓' : '▶'}</em></a>`
     }).join('')}</div>`;
-    el.addEventListener('click', e => { const a = e.target.closest('a[data-more]'); if (a) track('more_games_click', { from: here, to: a.dataset.more }) });
+    el.addEventListener('click', e => { const a = e.target.closest('a[data-more]'); if (a) track('more_games_click', { from: here, to: a.dataset.more, up: !!a.dataset.up }) });
     // the Archive row (endarch.js) goes first in the list
     const box = el.closest('#s-end,#panel,section') || document, arch = box.querySelector('.uc-arch');
     if (arch) el.querySelector('.ml').prepend(arch);
