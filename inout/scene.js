@@ -42,7 +42,7 @@
 
   // ── geometry helpers ──
   const lantern = s => ({ x: DX + s * 25, y: GY - 40 });
-  const neonY = () => GY - 74;
+  const neonY = () => GY - (NL ? tall ? 87 : 76 : 74);
 
   function build() {
     const N = W * H; unit = new Float32Array(N).fill(-1); mat = new Uint8Array(N); nx = new Float32Array(N); ny = new Float32Array(N); emi = new Float32Array(N); er = new Float32Array(N); eg = new Float32Array(N); eb = new Float32Array(N);
@@ -62,7 +62,7 @@
       put(x, y, s > .78 ? 'brick2' : 'brick', tx, ly === 3 ? -.55 : tyy, hsh(s * 31.7)) }
     // a drainpipe and, on tall screens, an upper window with warm curtains
     { const px = tall ? DX + 62 : DX + 70; for (let y = Math.max(0, roofY + 3); y < GY; y++) { put(px, y, 'pipe', -.6, 0); put(px + 1, y, 'pipe', 0, 0); put(px + 2, y, 'pipe', .6, 0); if ((GY - y) % 23 === 0) for (let k = -1; k < 4; k++) put(px + k, y, 'iron', 0, -.5) } }
-    const windows = tall ? [[DX - 30, GY - 140], [DX + 14, GY - 140]] : [[DX - 92, GY - 104], [DX + 48, GY - 104]];
+    const windows = tall ? [[DX - 30, GY - 140], [DX + 14, GY - 140]] : NL ? [[DX - 92, GY - 104]] : [[DX - 92, GY - 104], [DX + 48, GY - 104]];   // new look: the sign needs that bit of wall
     for (const [wx, wy] of windows) { if (wy < roofY + 6) continue;
       for (let y = wy - 2; y < wy + 26; y++) for (let x = wx - 2; x < wx + 18; x++) put(x, y, 'stone', 0, y === wy - 2 ? -.6 : 0);
       for (let y = wy; y < wy + 24; y++) for (let x = wx; x < wx + 16; x++) { const cur = (x - wx < 4 || x - wx > 11) ? 1 : 0, bar = x === wx + 8 || y === wy + 12;
@@ -87,7 +87,7 @@
         if (edge) put(x, y, 'iron', (x - L.x) / 5, y < L.y - 4 ? -.6 : 0) }
       for (let x = L.x - 2; x <= L.x + 2; x++) put(x, L.y - 9, 'iron', 0, -.8); put(L.x, L.y - 10, 'brass', 0, -.8) }
     // the neon sign's backing plate
-    { const y0 = neonY() - 9, x0 = DX - 39; for (let y = y0; y < y0 + 17; y++) for (let x = x0; x < x0 + 78; x++) put(x, y, 'plate', 0, y === y0 ? -.7 : 0);
+    if (!NL) { const y0 = neonY() - 9, x0 = DX - 39; for (let y = y0; y < y0 + 17; y++) for (let x = x0; x < x0 + 78; x++) put(x, y, 'plate', 0, y === y0 ? -.7 : 0);
       for (const k of [10, 67]) for (let y = y0 - 6; y < y0; y++) put(x0 + k, y, 'iron', 0, 0) }
     // pavement in perspective: rows taller toward the viewer, wet flagstones; the kerb; the road
     const kerb = GY + Math.min(46, Math.round((H - GY) * .7));
@@ -112,7 +112,7 @@
     const out = [{ x: 0, y: -400, z: 300, I: .3, fam: 'cool', r: 1e9, dir: true },             // moonlight from the upper left
       { ...lantern(-1), z: 9, I: 1.35 * fl(1), fam: 'warm', r: 46 }, { ...lantern(1), z: 9, I: 1.35 * fl(2), fam: 'warm', r: 46 }];
     if (NL) out.push({ x: DX + 46, y: GY - 40, z: 26, I: 1.75, fam: 'warm', r: 52 });   // new look: a lamp over Horacio, so the dark jacket reads against the wall
-    if (neonOn > .05) out.push({ x: DX, y: neonY(), z: 7, I: .7 * neonOn, fam: 'red', r: 34 });
+    if (NL) out.push({ x: DX, y: neonY() + 15, z: 9, I: 1.05, fam: 'warm', r: 46 }); else if (neonOn > .05) out.push({ x: DX, y: neonY(), z: 7, I: .7 * neonOn, fam: 'red', r: 34 });
     if (doorOpen > .02) out.push({ x: DX, y: GY - 16, z: 2, I: 2.6 * doorOpen, fam: 'warm', r: 70, door: true });
     if (car) out.push({ x: car.x, y: GY - 6, z: 70, I: 1.6 * car.a, fam: 'cool', r: 160 });
     return out }
@@ -248,6 +248,7 @@
     for (const m of motes) { const a = Math.min(1, m.t / 300, (m.life - m.t) / 400) * doorOpen; if (a > .2) px(d, Math.round(m.x), Math.round(m.y), [255, 214, 150], a * .8) }
     for (const s of splash) { if (s.ring) { const rr = 1 + s.t / 70; for (let k = 0; k < 12; k++) { const an = k / 12 * Math.PI * 2; px(d, Math.round(s.x + Math.cos(an) * rr * 2), Math.round(s.y + Math.sin(an) * rr * .6), [120, 132, 168], .5 * (1 - s.t / 520)) } continue } const c = [150, 160, 190]; px(d, s.x - 1, s.y, c, .7); px(d, s.x + 1, s.y, c, .7); if (s.t < 80) px(d, s.x, s.y - 1, c, .7) }
     for (const m of moths) { const Lp = lantern(m.s), x = Math.round(Lp.x + Math.cos(m.a) * m.r), y = Math.round(Lp.y + Math.sin(m.a * 1.3) * m.r * .6); px(d, x, y, [235, 220, 190], 1) }
+    if (NL) sign(d, t);   // again, so no rain runs over the letters
     // a faint bloom round the strongest emitters: ordered-dither rings, not a smooth glow
     g.putImageData(img, 0, 0) }
 
@@ -260,7 +261,19 @@
   function bloom(d, cx, cy, r, c, a) { for (let y = cy - r; y <= cy + r; y++) for (let x = cx - r; x <= cx + r; x++) { const q = Math.hypot(x - cx, (y - cy) * 1.1) / r; if (q > 1 || q < .35) continue; if (BAY[(y & 3) * 4 + (x & 3)] > (1 - q) * a * 2.4) continue; px(d, x, y, c, .35) } }
   // the neon: "IN OR OUT" in 3×5 tube letters on the plate; a letter stutters now and then
   const FONT = { I: '111010010010111', N: '10011101101110011001', O: '111101101101111', R: '110101110101101', U: '101101101101111', T: '111010010010010', ' ': '000000000000000' };
-  function neon(d, lum, t) { const s = 'IN OR OUT', y0 = neonY() - 5; let x = DX - 35;
+  // new look: a proper lit sign. Solid two-pixel letters on a dark board in a brass frame with bulbs; IN green, OUT red. Nothing flickers over the words
+  const BIG = { I: ['111', '010', '010', '010', '010', '010', '111'], N: ['10001', '11001', '11101', '10111', '10011', '10001', '10001'], O: ['01110', '11011', '10001', '10001', '10001', '11011', '01110'], R: ['11110', '10011', '10011', '11110', '11100', '10110', '10011'], U: ['10001', '10001', '10001', '10001', '10001', '11011', '01110'], T: ['11111', '00100', '00100', '00100', '00100', '00100', '00100'] };
+  const WORDS = [['IN', [118, 236, 150], [36, 128, 78]], ['OR', [253, 243, 220], [150, 132, 100]], ['OUT', [255, 128, 108], [160, 38, 44]]];
+  function sign(d, t) { const cy = neonY(), hw = 54, hh = 13, box = (x0, y0, x1, y1, c) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) px(d, x, y, c, 1) };
+    for (const k of [-34, 34]) box(DX + k, cy - hh - 6, DX + k + 1, cy - hh, [16, 18, 30]);
+    box(DX - hw - 1, cy - hh - 1, DX + hw + 1, cy + hh + 2, [10, 14, 24]); box(DX - hw, cy - hh, DX + hw, cy + hh, [201, 143, 30]); box(DX - hw, cy - hh, DX + hw, cy - hh, [255, 228, 138]);
+    box(DX - hw + 3, cy - hh + 3, DX + hw - 3, cy + hh - 3, [10, 14, 24]); box(DX - hw + 4, cy - hh + 4, DX + hw - 4, cy + hh - 4, [22, 28, 48]);
+    // bulbs in the frame: every other one lit, changing over slowly
+    const ph = Math.floor(t / 900) % 2, bulb = (x, y, k) => { const on = (k + ph) % 2; px(d, x, y, on ? [255, 251, 230] : [138, 90, 30], 1); px(d, x + 1, y, on ? [255, 228, 138] : [120, 76, 26], 1) };
+    let k = 0; for (let x = DX - hw + 3; x <= DX + hw - 4; x += 6, k++) { bulb(x, cy - hh + 1, k); bulb(x, cy + hh - 1, k + 1) }
+    let w = 0; for (const [s] of WORDS) for (const c of s) w += BIG[c][0].length * 2 + 2; w += 2 * 6 - 2; let x = DX - Math.floor(w / 2) + 1;
+    for (const [s, hi, lo] of WORDS) { for (const c of s) { const b = BIG[c]; for (const pass of [1, 0]) b.forEach((r, j) => { for (let i = 0; i < r.length; i++) if (r[i] === '1') { const X = x + i * 2, Y = cy - 7 + j * 2; box(X + pass, Y + pass, X + 1 + pass, Y + 1 + pass, pass ? lo : hi); if (!pass && EM && Y >= 0) EM[Y * W + X] = 1 } }); x += b[0].length * 2 + 2 } x += 6 } }
+  function neon(d, lum, t) { if (NL) return sign(d, t); const s = 'IN OR OUT', y0 = neonY() - 5; let x = DX - 35;
     for (let k = 0; k < s.length; k++) { const b = FONT[s[k]]; if (s[k] === ' ') { x += 4; continue } const dead = k === 7 && hsh(Math.floor(t / 240)) > .975, on = neonOn * (dead ? .2 : 1);
       const cw = b.length / 5; for (let i = 0; i < b.length; i++) if (b[i] === '1') { const xx = x + (i % cw) * 2, yy = y0 + ((i / cw) | 0) * 2;
         const hot = on > .5, c = hot ? [1, .3, .32] : [.22, .05, .07], core = hot ? [1, .78, .72] : c;

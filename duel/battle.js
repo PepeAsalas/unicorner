@@ -77,7 +77,7 @@ function arena(t,label){if(window.UCArena&&UCArena(g,t,label,W,H,px))return;g.fi
  const top=336,hw=W*1.05;let y=top;for(let i=0;i<18;i++){const h=8+i*5.2,t0=(y-top)/(H-top),t1=(y+h-top)/(H-top),w0=hw+(W*1.6-hw)*t0,w1=hw+(W*1.6-hw)*t1;
   g.fillStyle=i%2?'#2f8a8a':'#349595';g.beginPath();g.moveTo(W/2-w0/2,y);g.lineTo(W/2+w0/2,y);g.lineTo(W/2+w1/2,y+h);g.lineTo(W/2-w1/2,y+h);g.fill();y+=h}
  g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=3;g.beginPath();g.moveTo(0,top+2);g.lineTo(W,top+2);g.stroke();g.beginPath();g.moveTo(W/2,top);g.lineTo(W/2,H);g.stroke();g.beginPath();g.ellipse(W/2,top+150,150,48,0,0,Math.PI*2);g.stroke()}
-function hpBar(x,y,w,hp,shown,name,right){g.fillStyle='#06041a';g.fillRect(x-4,y-4,w+8,72);g.fillStyle='#1a1240';g.fillRect(x,y,w,64);
+function hpBar(x,y,w,hp,shown,name,right){g.fillStyle='#06041a';g.fillRect(x-4,y-4,w+8,72);g.fillStyle=document.documentElement.classList.contains('nlg')?'#121927':'#1a1240';g.fillRect(x,y,w,64);
  px(name,right?x+w-12:x+12,y+30,name.length>9?20:name.length>6?24:30,'#f3ead2',{align:right?'right':'left',out:false});px(Math.round(shown)+' HP',right?x+12:x+w-12,y+30,24,'#ffd23f',{align:right?'left':'right',out:false,font:'mono'});
  g.fillStyle='#06041a';g.fillRect(x+10,y+40,w-20,16);const f=hp/300,col=f>.5?'#39d353':f>.2?'#ffb000':'#ff4d4d';
  const bx=right?x+w-12:x+12,dir=right?-1:1;g.fillStyle='#ffffff';g.fillRect(right?bx-(w-24)*cl(shown/300):bx,y+42,(w-24)*cl(shown/300),12);g.fillStyle=col;g.fillRect(right?bx-(w-24)*cl(hp/300):bx,y+42,(w-24)*cl(hp/300),12)}
@@ -161,10 +161,11 @@ function frame(now){if(!cv.isConnected)return;let r=paused?pausedAt:(now-t0)/100
  // move names
  if(inR&&lt>A0-.15&&lt<A0+.5&&!blk)for(const k of[0,1]){const m=k?op:yo;if(!m[1])continue;px(ATK[(k?P2:P1).atk].name.toUpperCase()+'!',pos[k][0],515,26,'#ffffff')}
  if(KO&&inR&&ri===N-1&&lt>HIT-.5&&lt<HIT+.4){g.fillStyle='rgba(255,255,255,.08)';g.fillRect(0,0,W,H)}
- if(t>=INTRO&&ri<N){const s=eob(seg(lt,0,.3));g.save();g.translate(W/2,600);g.scale(s,s);g.fillStyle='#06041a';g.fillRect(-250,-62,500,128);g.fillStyle='#2a1f78';g.fillRect(-244,-56,488,116);g.strokeStyle='#f3ead2';g.lineWidth=4;g.strokeRect(-238,-50,476,104);g.restore();
+ if(t>=INTRO&&ri<N&&document.documentElement.classList.contains('nlg'))boards(lt,q,yo,op);
+ else if(t>=INTRO&&ri<N){const s=eob(seg(lt,0,.3));g.save();g.translate(W/2,600);g.scale(s,s);g.fillStyle='#06041a';g.fillRect(-250,-62,500,128);g.fillStyle='#2a1f78';g.fillRect(-244,-56,488,116);g.strokeStyle='#f3ead2';g.lineWidth=4;g.strokeRect(-238,-50,476,104);g.restore();
   if(s>.6){let z=32,L=wrap(q,440,z);if(L.length>2){z=26;L=wrap(q,450,z)}L.forEach((l,i)=>px(l,W/2,612-(L.length-1)*z/2+i*z,z,'#ffffff'))}
   const left=Math.max(0,Math.ceil(15*(1-seg(lt,0,REV))));g.fillStyle='#06041a';g.fillRect(W/2-34,522,68,34);g.fillStyle=left<=5?'#ff4d4d':'#ffd23f';g.fillRect(W/2-30,526,60,26);px(String(left),W/2,548,30,'#06041a',{out:false});
-  for(const k of[0,1]){const a=k?op:yo,x=k?W-138:138,y=706;if(lt<.6)continue;const rev=lt>REV,none=a[0]==='NO ANSWER',landed=lt>=LAND[k]||(none&&rev);   // no answer: nothing to spin, it lands at onceg.fillStyle='#06041a';g.fillRect(x-124,y-30,248,72);g.fillStyle='#120c38';g.fillRect(x-118,y-24,236,60);
+  for(const k of[0,1]){const a=k?op:yo,x=k?W-138:138,y=706;if(lt<.6)continue;const rev=lt>REV,none=a[0]==='NO ANSWER',landed=lt>=LAND[k]||(none&&rev);/* no answer: nothing to spin, it lands at once */g.fillStyle='#06041a';g.fillRect(x-124,y-30,248,72);g.fillStyle='#120c38';g.fillRect(x-118,y-24,236,60);
    g.strokeStyle=landed?(a[1]?TC[a[1]]:'#ff4d4d'):'#7a62d8';g.lineWidth=4;g.strokeRect(x-116,y-22,232,56);
    if(!rev){px('LOCKED IN',x,y+16,28,'#7a62d8',{out:false});continue}
    px(a[0],x,y+12,a[0].length>18?18:a[0].length>13?24:30,'#ffffff');
@@ -179,6 +180,20 @@ function frame(now){if(!cv.isConnected)return;let r=paused?pausedAt:(now-t0)/100
    if(s>.5){const a0=HP[N][0],b0=HP[N][1];px((O.next||'NO KO YET').toUpperCase(),W/2,625,66,'#06041a',{out:false});px(Math.round(a0)+' – '+Math.round(b0)+' HP',W/2,668,26,'#06041a',{out:false,font:'mono'})}}}
  introFX(t);
  requestAnimationFrame(TICK)}
+// the new look: the question and both answers on solid boards, dark on cream (or cream on navy in dark mode). The text is sized to the board, never past it
+function fit(txt,w,h,max,min){for(let z=max;;z-=2){const L=wrap(txt,w,z);if(z<=min||(L.length*z*.98<=h&&L.every(l=>g.measureText(l).width<=w)))return{z,L}}}
+function boards(lt,q,yo,op){const dk=document.documentElement.classList.contains('nl-night'),C=dk?{b:'#121927',l:'#3a4a5e',k:'#0a0e18',t:'#fdf3dc',s:'#b9c4cf',n:'#1b2536'}:{b:'#fdf3dc',l:'#e2cf9f',k:'#1d1a2b',t:'#1d1a2b',s:'#5b5068',n:'#ecdbab'};
+ const board=(x,y,w,h,edge)=>{g.fillStyle='rgba(10,14,24,.45)';g.fillRect(x,y+h,w,6);g.fillStyle=C.k;g.fillRect(x,y,w,h);g.fillStyle=edge||C.l;g.fillRect(x+4,y+4,w-8,h-8);g.fillStyle=C.b;g.fillRect(x+(edge?9:7),y+(edge?9:7),w-(edge?18:14),h-(edge?18:14))};
+ const s=eob(seg(lt,0,.3));g.save();g.translate(W/2,596);g.scale(s,s);board(-258,-70,516,136);g.restore();
+ if(s>.6){const f=fit(q,476,104,38,20),lh=f.z*.98;f.L.forEach((l,i)=>px(l,W/2,602-(f.L.length*lh)/2+lh*(i+.74),f.z,C.t,{out:false}))}
+ const left=Math.max(0,Math.ceil(15*(1-seg(lt,0,REV))));g.fillStyle=C.k;g.fillRect(W/2-36,508,72,38);g.fillStyle=left<=5?'#c23a34':'#f7c545';g.fillRect(W/2-32,512,64,30);px(String(left),W/2,536,32,left<=5?'#ffffff':'#1d1a2b',{out:false});
+ if(lt<.6)return;
+ for(const k of[0,1]){const a=k?op:yo,x=k?W-138:138,y=680,rev=lt>REV,none=a[0]==='NO ANSWER',landed=lt>=LAND[k]||(none&&rev),tier=a[1],col=landed?(tier?TC[tier]:'#d9523d'):null;board(x-126,y,252,84,col);
+  if(!rev){px('LOCKED IN',x,y+52,32,C.s,{out:false});continue}
+  const n=fit(a[0],224,34,34,18);px(n.L.length>1?a[0].slice(0,24):a[0],x,y+36+(n.z<26?-2:0),n.L.length>1?18:n.z,C.t,{out:false});
+  const spin=TIERS[Math.floor(lt*14+k*2)%5],lab=landed?(tier?tier+' '+a[2]:none?'0 PTS':'VAR: NO GOAL'):spin+' '+TPTS[spin],c=col||TC[spin],pop=landed&&!none?eob(seg(lt,LAND[k],LAND[k]+.25)):1;
+  g.save();g.translate(x,y+61);g.scale(pop,pop);g.font='24px "Jersey 10",monospace';const w=Math.max(80,g.measureText(lab).width+22);g.fillStyle=C.k;g.fillRect(-w/2-3,-15,w+6,30);g.fillStyle=c;g.fillRect(-w/2,-12,w,24);px(lab,0,8,24,tier||!landed?'#1d1a2b':'#ffffff',{out:false});g.restore();
+  if(landed&&tier==='SCREAMER'&&lt<LAND[k]+1.4)for(let i=0;i<22;i++){const e=((lt-LAND[k])*.9+rnd(i))%1;sq(g,x+(rnd(i+3)-.5)*240,650+e*120,6,i%2?'#ffd23f':'#fff3a0')}}}
 // a screamer hit: quick gold flash, a shockwave ring round whoever took it, the screen jolts
 function crit(lt,inR,blk,yo,op,pos){if(!inR||blk||lt<HIT||lt>HIT+.9)return;const a=lt-HIT;
  for(const k of[0,1]){if((k?yo:op)[1]!=='SCREAMER')continue;const [x,y]=pos[k];

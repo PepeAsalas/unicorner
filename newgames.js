@@ -30,11 +30,15 @@ if(page==='duel'){const night=()=>D.body.classList.contains('night'),split=(g,W,
   g.fillStyle='#0a0e18';g.fillRect(147,96,246,78);g.fillStyle='#121927';g.fillRect(153,102,234,66);g.fillStyle='#3a4a5e';g.fillRect(153,102,234,3);g.fillRect(153,165,234,3);px(label,W/2,label.length>9?148:152,label.length>9?36:46,'#f7c545',{out:false});
   // camera flashes in the crowd
   for(let i=0;i<4;i++){const n=Math.floor(t*3+i*1.7),x=((n*97+i*53)%180)*3,y=200+((n*41+i*29)%26)*3;g.fillStyle='#dcf3ff';g.fillRect(x,y,3,9);g.fillRect(x-3,y+3,9,3)}return true}}
+// ── light and dark: the same choice as the home page (uc-theme). Duels has its own button for it already
+const mode=()=>{if(page==='duel')return;const x=D.querySelector('#exit,#x-out,#home2');if(!x)return;const b=D.createElement('button');b.type='button';b.id='ng-mode';b.className=(x.className.replace('x-out','').trim()||'xo')+' ng-mode';
+ const set=()=>{const n=H.classList.contains('nl-night');b.innerHTML=`<svg viewBox="0 0 13 13" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="${n?'M5 4h3v1h1v3h-1v1h-3v-1h-1v-3h1zM6 0h1v2h-1zM6 11h1v2h-1zM0 6h2v1h-2zM11 6h2v1h-2zM2 2h1v1h-1zM10 2h1v1h-1zM2 10h1v1h-1zM10 10h1v1h-1z':'M5 1h3v1h-1v1h-1v4h1v1h4v-1h1v2h-1v1h-1v1h-1v1h-4v-1h-2v-1h-1v-2h-1v-4h1v-2h1v-1h2z'}"/></svg>`;b.title=n?L('Light mode','Modo claro','Modo claro'):L('Dark mode','Modo oscuro','Modo escuro');b.setAttribute('aria-label',b.title)};
+ b.onclick=()=>{const n=H.classList.toggle('nl-night');try{localStorage.setItem('uc-theme',n?'dark':'light')}catch{}set()};set();x.before(b)};
 // ── the same pictures as the home page on the "what next" cards
 const SCN={rosco:'rosco',millon:'money',stablehand:'cards',inout:'door'},seen=new WeakSet(),half=Math.round(1.5*(devicePixelRatio||1))/(devicePixelRatio||1);
 const pic=(e,id,big)=>{const p=D.createElement('span');p.className='ng-pic'+(big?' big':'');p.setAttribute('aria-hidden','true');e.prepend(p);let w=0;const go=()=>{if(!p.clientWidth||p.clientWidth===w)return;w=p.clientWidth;const h=p.clientHeight,r=devicePixelRatio||1,px=h<176?Math.max(1,Math.round(Math.max(h/62,Math.min(h/50,w/54))*r)/r):[3,2,half].find(q=>h/q>=78&&w/q>=80)||1;into(p,px,(g,W,HH)=>HH<70?A.mini(g,W,HH,SCN[id]):SC[SCN[id]](g,W,HH))};new ResizeObserver(go).observe(p);ready.then(()=>{w=0;go()})};
 const kit=()=>{try{const k=localStorage.getItem('uc-kit')||'';return typeof KITS!=='undefined'?KITS.find(x=>x.id===k):null}catch{return null}};
 const dress=()=>{D.querySelectorAll('.uc-more .up-c,.uc-more a.r').forEach(e=>{if(seen.has(e)||!SCN[e.dataset.more])return;seen.add(e);pic(e,e.dataset.more,e.classList.contains('up-c'))})};
 let q=0;const later=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;dress()})};
-const go=()=>{dress();new MutationObserver(later).observe(D.body,{childList:true,subtree:true})};D.body?go():addEventListener('DOMContentLoaded',go);
+const go=()=>{mode();dress();new MutationObserver(later).observe(D.body,{childList:true,subtree:true})};D.body?go():addEventListener('DOMContentLoaded',go);
 })();

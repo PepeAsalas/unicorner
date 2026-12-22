@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><script>/* the new look, only for people who switched it on (index.html: "Try the new look") */
-try{var ucq=(location.search.match(/[?&]look=(new|old)/)||[])[1];if(ucq)localStorage.setItem('uc-look',ucq);if((ucq||localStorage.getItem('uc-look'))==='new'){document.documentElement.classList.add('nlg');document.write('<script src="/newart.js?v=3" defer><\/script><script src="/newgames.js?v=3" defer><\/script>')}}catch(e){}</script><style id="uc-zoom">html{zoom:.9}</style><script src="/ios-app.js" defer></script><script src="/landing.js" defer></script><link rel="preload" href="/fonts/jersey10.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
+try{var ucq=(location.search.match(/[?&]look=(new|old)/)||[])[1];if(ucq)localStorage.setItem('uc-look',ucq);if((ucq||localStorage.getItem('uc-look'))==='new'){document.documentElement.classList.add('nlg');if(localStorage.getItem('uc-theme')==='dark')document.documentElement.classList.add('nl-night');document.write('<script src="/newart.js?v=4" defer><\/script><script src="/newgames.js?v=4" defer><\/script>')}}catch(e){}</script><style id="uc-zoom">html{zoom:.9}</style><script src="/ios-app.js" defer></script><script src="/landing.js" defer></script><link rel="preload" href="/fonts/jersey10.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PPT4FJC4"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -403,7 +403,7 @@ html[lang=es] .sp-en,html:not([lang=es]) .sp-es{display:none}
 <link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#1d1a2b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Unicorner"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="apple-touch-icon" href="/favicon-180.png">
 <style>/* "X CHALLENGED YOU" on the cream card: no dark shadow smearing dark text */
 #j-title,#g-title{text-shadow:none!important;-webkit-text-stroke:0!important;color:#1d1a2b;font-size:clamp(28px,8vw,36px);line-height:1.05;letter-spacing:.03em;overflow-wrap:anywhere}</style>
-<script>if(document.documentElement.classList.contains('nlg'))document.write('<link rel="stylesheet" href="/newgames.css?v=3">')</script></head><body><div class="sp" id="sp" aria-hidden="true"><div class="sp-s"></div><div class="sp-t">UNICORNER</div><div class="sp-run"><div class="sp-bar"><div class="sp-fill"><i class="sp-u"></i></div></div></div><div class="sp-m"><span class="sp-en">Warming up on the touchline…</span><span class="sp-es">Calentando en la banda…</span></div></div>
+<script>if(document.documentElement.classList.contains('nlg'))document.write('<link rel="stylesheet" href="/newgames.css?v=4">')</script></head><body><div class="sp" id="sp" aria-hidden="true"><div class="sp-s"></div><div class="sp-t">UNICORNER</div><div class="sp-run"><div class="sp-bar"><div class="sp-fill"><i class="sp-u"></i></div></div></div><div class="sp-m"><span class="sp-en">Warming up on the touchline…</span><span class="sp-es">Calentando en la banda…</span></div></div>
 <script>
 // loading screen: always shown, lifts once the page and its fonts are ready (at least ~1s so it never just flickers), then the landing intro plays
 window.ucSplash=new Promise(res=>{const t0=performance.now(),sp=document.getElementById('sp');let gone=false;
@@ -564,7 +564,7 @@ window.ucSplash=new Promise(res=>{const t0=performance.now(),sp=document.getElem
 <dialog id="dlg-intro" class="intro" aria-labelledby="in-t"><div class="in-h"><span id="in-t">⚔️ HOW DUELS WORK</span><button type="button" class="in-skip" id="in-skip">SKIP ×</button></div>
  <div class="in-b"><div class="in-card" id="in-card"></div><div class="in-nav"><span class="in-dots" id="in-dots" role="img"></span><button type="button" id="in-next">NEXT ▶</button></div></div></dialog>
 <script src="duel/sprites.js"></script>
-<script src="duel/battle.js"></script>
+<script src="duel/battle.js?v=4"></script>
 <script>
 const SB_URL="https://yujhjepukzdahsppntua.supabase.co",SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl1amhqZXB1a3pkYWhzcHBudHVhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk2NDMzNDcsImV4cCI6MjEwNTIxOTM0N30.YIOdtL7tJnNLPFPy19QuXe6w3Dcnz6Xedw0tFGdV_CE";
 const $=id=>document.getElementById(id);let SECS=15,PER=5,DMG='full'; // per-duel rules (duel_rules); old duels and a missing RPC fall back to 5 a round, 15 seconds, full damage
@@ -848,9 +848,9 @@ async function lbFriends(){const box=$('lb-friends');let h=null;try{h=await rpc(
 const lbSheet=on=>{$('lb-mates').classList.toggle('open',on);$('lb-scrim').hidden=!on};
 $('lb-scrim').onclick=()=>lbSheet(false);$('lb-close').onclick=()=>lbSheet(false);
 // dark mode: follow the device unless the player picked one (remembered)
-function prMode(){let pick=null;try{pick=localStorage.getItem('uc-duel-theme')}catch{}const night=pick?pick==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
- document.body.classList.toggle('night',night);$('pr-mode').innerHTML='<svg viewBox="0 0 13 13" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="'+(night?'M5 4h3v1h1v3h-1v1h-3v-1h-1v-3h1zM6 0h1v2h-1zM6 11h1v2h-1zM0 6h2v1h-2zM11 6h2v1h-2zM2 2h1v1h-1zM10 2h1v1h-1zM2 10h1v1h-1zM10 10h1v1h-1z':'M5 1h3v1h-1v1h-1v4h1v1h4v-1h1v2h-1v1h-1v1h-1v1h-4v-1h-2v-1h-1v-2h-1v-4h1v-2h1v-1h2z')+'"/></svg>';$('pr-mode').setAttribute('aria-label',night?'Switch to light mode':'Switch to dark mode')}
-$('pr-mode').onclick=()=>{const night=!document.body.classList.contains('night');try{localStorage.setItem('uc-duel-theme',night?'dark':'light')}catch{}prMode()};
+function prMode(){const NG=document.documentElement.classList.contains('nlg');/* the new look has one light/dark choice for the whole site */let pick=null;try{pick=NG?localStorage.getItem('uc-theme')||'light':localStorage.getItem('uc-duel-theme')}catch{}const night=pick?pick==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+ document.body.classList.toggle('night',night);if(NG)document.documentElement.classList.toggle('nl-night',night);$('pr-mode').innerHTML='<svg viewBox="0 0 13 13" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="'+(night?'M5 4h3v1h1v3h-1v1h-3v-1h-1v-3h1zM6 0h1v2h-1zM6 11h1v2h-1zM0 6h2v1h-2zM11 6h2v1h-2zM2 2h1v1h-1zM10 2h1v1h-1zM2 10h1v1h-1zM10 10h1v1h-1z':'M5 1h3v1h-1v1h-1v4h1v1h4v-1h1v2h-1v1h-1v1h-1v1h-4v-1h-2v-1h-1v-2h-1v-4h1v-2h1v-1h2z')+'"/></svg>';$('pr-mode').setAttribute('aria-label',night?'Switch to light mode':'Switch to dark mode')}
+$('pr-mode').onclick=()=>{const night=!document.body.classList.contains('night');try{localStorage.setItem(document.documentElement.classList.contains('nlg')?'uc-theme':'uc-duel-theme',night?'dark':'light')}catch{}prMode()};
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',prMode);prMode();
 // phones: one section at a time
 for(const t of document.querySelectorAll('#pr-tabs button'))t.onclick=()=>{for(const o of document.querySelectorAll('#pr-tabs button'))o.classList.toggle('on',o===t);document.querySelector('#s-inbox').dataset.tab=t.dataset.t};

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es"><head><script>/* the new look, only for people who switched it on (index.html: "Try the new look") */
-try{var ucq=(location.search.match(/[?&]look=(new|old)/)||[])[1];if(ucq)localStorage.setItem('uc-look',ucq);if((ucq||localStorage.getItem('uc-look'))==='new'){document.documentElement.classList.add('nlg');document.write('<script src="/newart.js?v=3" defer><\/script><script src="/newgames.js?v=3" defer><\/script>')}}catch(e){}</script><style id="uc-zoom">html{zoom:.9}</style><script src="/ios-app.js" defer></script><script src="/landing.js" defer></script>
+try{var ucq=(location.search.match(/[?&]look=(new|old)/)||[])[1];if(ucq)localStorage.setItem('uc-look',ucq);if((ucq||localStorage.getItem('uc-look'))==='new'){document.documentElement.classList.add('nlg');if(localStorage.getItem('uc-theme')==='dark')document.documentElement.classList.add('nl-night');document.write('<script src="/newart.js?v=4" defer><\/script><script src="/newgames.js?v=4" defer><\/script>')}}catch(e){}</script><style id="uc-zoom">html{zoom:.9}</style><script src="/ios-app.js" defer></script><script src="/landing.js" defer></script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PPT4FJC4"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -233,7 +233,7 @@ body.e2-on::after{content:'';position:fixed;inset:0;z-index:5;background:rgba(11
 .ttl{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 </style>
 
-<script>if(document.documentElement.classList.contains('nlg'))document.write('<link rel="stylesheet" href="/newgames.css?v=3">')</script><header class="hdr"><div class="wrap"><a class="logo" id="home" href="/">UNICORNER</a><span class="sp"></span><details class="g-fold" id="gfold">
+<script>if(document.documentElement.classList.contains('nlg'))document.write('<link rel="stylesheet" href="/newgames.css?v=4">')</script><header class="hdr"><div class="wrap"><a class="logo" id="home" href="/">UNICORNER</a><span class="sp"></span><details class="g-fold" id="gfold">
 <summary data-es="Cómo se juega, consejos y preguntas" data-pt="Como jogar, dicas e perguntas">Cómo se juega, consejos y preguntas</summary>
 <div class="g-body">
 <h2 data-es="Cómo jugar a Dentro o Fuera" data-pt="Como jogar o Dentro ou Fora">Cómo jugar a Dentro o Fuera</h2>
@@ -265,7 +265,7 @@ body.e2-on::after{content:'';position:fixed;inset:0;z-index:5;background:rgba(11
 <div id="dbtns" hidden><button class="o" id="d-out" type="button"></button><button class="i" id="d-in" type="button"></button></div>
 <div id="dlist" hidden></div>
 <div id="panel">
-  <div class="ttl"><div><h1 id="h1">In <em>or</em> Out</h1><p id="sub"></p></div><button class="hbtn" type="button"></button></div>
+  <div class="ttl"><div><h1 id="h1"><span class="t-in">In</span> <em>or</em> <span class="t-out">Out</span></h1><p id="sub"></p></div><button class="hbtn" type="button"></button></div>
   <p class="note" id="load" style="padding:10px 0"></p>
   <div id="game" hidden style="display:flex;flex-direction:column;gap:10px;min-height:0;flex:1">
     <div id="chal0"></div>
@@ -287,7 +287,7 @@ body.e2-on::after{content:'';position:fixed;inset:0;z-index:5;background:rgba(11
 <div id="result"></div>
 <div class="bk" id="bk" hidden role="dialog" aria-modal="true"><div class="bk-book"><div class="bk-top"><span id="bk-t">HOW TO PLAY</span><span id="bk-n"></span><button type="button" class="bk-x" id="bk-x" aria-label="Close">✕</button></div><div class="bk-page" id="bk-page"></div><div class="bk-nav"><button type="button" class="btn quiet" id="bk-prev">Back</button><span class="bk-dots" id="bk-dots"></span><button type="button" class="btn go" id="bk-next">Next</button></div></div></div>
 <div class="toast" id="toast" role="status" hidden></div>
-<script src="/challenge.js"></script><script src="/inout/rules.js"></script><script src="/inout/scene.js"></script>
+<script src="/challenge.js"></script><script src="/inout/rules.js"></script><script src="/inout/scene.js?v=4"></script>
 <script>
 document.body.dataset.chatTop='9%';   // chat.js: on phones the CHAT tab sits up in the street, clear of the game
 const LANG=location.pathname.startsWith('/es/')?'es':location.pathname.startsWith('/pt/')?'pt':'en',ES=LANG==='es',PT=LANG==='pt';
@@ -308,7 +308,7 @@ let toastT;function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;c
 
 // text
 document.title=L('In or Out – Daily Football Rule Game | Unicorner','Dentro o Fuera – El juego diario de la regla secreta | Unicorner','Dentro ou Fora – O jogo diário da regra secreta | Unicorner');
-$('h1').innerHTML=L('In <em>or</em> Out','Dentro <em>o</em> Fuera','Dentro <em>ou</em> Fora');
+$('h1').innerHTML=L(['In','or','Out'],['Dentro','o','Fuera'],['Dentro','ou','Fora']).map((w,i)=>i===1?`<em>${w}</em>`:`<span class="${i?'t-out':'t-in'}">${w}</span>`).join(' ');
 $('sub').textContent=L('Horacio has a secret rule. Name players to crack it.','Horacio tiene una regla secreta. Nombra jugadores para descubrirla.','O Horacio tem uma regra secreta. Cite jogadores para descobrir.');
 $('load').textContent=L("Loading today's rule…",'Cargando la regla de hoy…','Carregando a regra de hoje…');
 $('q').placeholder=L('Name a player…','Nombra un jugador…','Cite um jogador…');$('go').textContent=L('Try','Probar','Testar');
@@ -376,7 +376,7 @@ let busy=false,tag=null;
 // Horacio stands by the left post; his bubble above him; the name card above the guest at the rope
 function placeHost(){const hp=UCDoor.hostPos(),h=$('hor');h.style.height=hp.h+'px';h.style.left=(hp.x-hp.h/2)+'px';h.style.top=(hp.y-hp.h)+'px';
   const Z=parseFloat(getComputedStyle(document.documentElement).zoom)||1,VW=innerWidth/Z,VH=innerHeight/Z;   // the page is zoomed to 90%: work in its own px
-  const b=$('say'),bw=b.offsetWidth;b.classList.toggle('r',hp.side>0);b.style.left=Math.max(8,Math.min(VW-bw-8,hp.side>0?hp.x+hp.h*.3-bw:hp.x-hp.h*.35))+'px';b.style.top=Math.max(54,hp.y-hp.h-b.offsetHeight-10)+'px';
+  const b=$('say');b.style.left='0px';/* measure it at the edge, or it gets squeezed by where it stood before */const bw=b.offsetWidth;b.classList.toggle('r',hp.side>0);b.style.left=Math.max(8,Math.min(VW-bw-8,hp.side>0?hp.x+hp.h*.3-bw:hp.x-hp.h*.35))+'px';b.style.top=Math.max(54,hp.y-hp.h-b.offsetHeight-10)+'px';
   if(innerHeight>innerWidth){const lo=UCDoor.layout();$('panel').style.top=Math.round(Math.min(lo.GY+lo.S*30,VH-330))+'px'}}   // small phones: the game keeps 330px, the pavement gives way
 H=(pose,t)=>{const i=$('hor');i.src='/inout/host/'+pose+'.webp';i.classList.remove('pop');void i.offsetWidth;i.classList.add('pop');$('say').textContent=t;requestAnimationFrame(placeHost)};
 (function follow(){const p=window.UCDoor&&UCDoor.guestPos();if(tag&&p){tag.style.left=p.x+'px';tag.style.top=p.y+'px';tag.style.opacity=p.alpha}requestAnimationFrame(follow)})();

@@ -278,7 +278,7 @@ const DRESS=[
  ['.nx5-r',e=>{const id=(e.dataset.track||'').replace('_end5',''),p=pic();if(!SCN[id])return;e.prepend(p);art(p,pxG2,game(id))}],
  ['.upn',e=>{const p=pic();e.querySelector('.upn-card').prepend(p);art(p,pxG2,game(e.dataset.g))}],
  ['.modes .m-duel .m-pic',e=>art(e,pxB,(g,W,H)=>{const me=mine()?.id;SC.duel(g,W,H,[me&&me!=='classic'?mySkin():sk('stripes'),sk(me==='zebra'?'ocean':'zebra')])})],
- ['.modes .m-inf .m-pic',e=>art(e,()=>3,(g,W,H)=>UCArt.miniArch(g,W,H,mySkin()))],
+ ['.modes .m-inf .m-pic',e=>{const big=()=>e.clientHeight>=120&&e.clientWidth>=240;/* the big card gets the whole storeroom, a small one only boxes */art(e,x=>big()?pxB(x):3,(g,W,H)=>big()?SC.arch(g,W,H,mySkin()):UCArt.miniArch(g,W,H,mySkin()))}],
  ['.inf-hub',e=>{const p=pic('w');e.prepend(p);art(p,pxB,(g,W,H)=>SC.arch(g,W,H,mySkin()));const d=e.querySelector('.ih-daily'),q=pic();if(d){d.prepend(q);art(q,2,(g,W,H)=>SC.full(g,W,H,mySkin(),6,true))}}],
  ['.ih-arch',e=>{const id=Object.keys(SCN).find(k=>e.classList.contains('ih-'+k)),p=pic();e.prepend(p);art(p,pxG2,game(id))}],
  ['.inf-nudge',e=>{const p=pic('n');e.querySelector('.inf-in').prepend(p);art(p,()=>half,(g,W,H)=>UCArt.miniArch(g,W,H,mySkin()))}],
@@ -288,9 +288,13 @@ let dq=0;const later=()=>{if(!dq&&active)dq=requestAnimationFrame(()=>{dq=0;dres
 // behind the Archive's pages: the storeroom itself
 let RM=null;function room(){const on=active&&mode==='off'&&!!D.querySelector('#screen :is(.inf-hub,.inf-wall,.inf-intro,.inf-load,.inf-break)');if(on&&!RM){RM=D.createElement('div');RM.id='nl-room';RM.setAttribute('aria-hidden','true');B.prepend(RM);art(RM,e=>e.clientWidth<700?2:3,(g,W,H)=>SC.arch(g,W,H,mySkin(),{cx:-60,page:1}))}if(RM)RM.hidden=!on}
 // taking the old scene's place, and giving it back
-const swapIn=()=>{if(!active)return;H.classList.add('nlx');later();if(window.UCScene!==SCENE){OLD=window.UCScene;OLD?.show?.(false);window.UCScene=SCENE}};
-window.UCLook={advent,home,ask,done,vote,cab,picker,on(){active=true;swapIn()},off(){active=false;H.classList.remove('nlx');if(RM)RM.hidden=true;clearTimeout(off);close();if(OLD)window.UCScene=OLD},get active(){return active}};
-{const css=D.createElement('link');css.rel='stylesheet';css.href='/newlook.css?v=3';css.onload=()=>{if(mode==='home')fit()};D.head.append(css)}
+// light and dark: one choice (uc-theme), kept on this device and shared with the game pages
+const SUN='M5 4h3v1h1v3h-1v1h-3v-1h-1v-3h1zM6 0h1v2h-1zM6 11h1v2h-1zM0 6h2v1h-2zM11 6h2v1h-2zM2 2h1v1h-1zM10 2h1v1h-1zM2 10h1v1h-1zM10 10h1v1h-1z',MOON='M5 1h3v1h-1v1h-1v4h1v1h4v-1h1v2h-1v1h-1v1h-1v1h-4v-1h-2v-1h-1v-2h-1v-4h1v-2h1v-1h2z';
+const theme=()=>{const n=get('uc-theme')==='dark';H.classList.toggle('nl-night',active&&n);let b=D.getElementById('nl-mode');if(!b){const at=D.getElementById('langToggle');if(!at)return;b=D.createElement('button');b.type='button';b.id='nl-mode';b.className='sound-toggle nl-mode';at.before(b);b.onclick=()=>{const v=get('uc-theme')==='dark'?'light':'dark';put('uc-theme',v);track('theme',{to:v});theme()}}
+ b.innerHTML=`<svg viewBox="0 0 13 13" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="${n?SUN:MOON}"/></svg>`;b.title=n?L('Light mode','Modo claro','Modo claro'):L('Dark mode','Modo oscuro','Modo escuro');b.setAttribute('aria-label',b.title)};
+const swapIn=()=>{if(!active)return;H.classList.add('nlx');theme();later();if(window.UCScene!==SCENE){OLD=window.UCScene;OLD?.show?.(false);window.UCScene=SCENE}};
+window.UCLook={advent,home,ask,done,vote,cab,picker,on(){active=true;swapIn()},off(){active=false;H.classList.remove('nlx','nl-night');if(RM)RM.hidden=true;clearTimeout(off);close();if(OLD)window.UCScene=OLD},get active(){return active}};
+{const css=D.createElement('link');css.rel='stylesheet';css.href='/newlook.css?v=4';css.onload=()=>{if(mode==='home')fit()};D.head.append(css)}
 Play.wear=()=>Rig.wear(mySkin());
 new MutationObserver(later).observe(B,{childList:true,subtree:true});ready.then(()=>D.querySelectorAll('.nl-pic').forEach(paint));
 // under the first screen the page carries on as the same mown grass, darker
