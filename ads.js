@@ -19,7 +19,7 @@
     'end-stablehand': '6905206036', 'end-inout': '4695818978', side: '4279042696', 'content-mid': '3382737302', 'content-end': '8912422272',
     'duel-list': '8072791353', 'duel-wait': '6034977492', 'duel-replay': '3036087093',
     // new places (Dec 2026): until their own unit exists they use the unit after the colon in ALT
-    'd5-results-control': '', 'd5-results-early': '', 'd5-results-desktop': '', 'rail-home': '', 'rail-ends': '', 'rail-articles': '' };
+    'd5-results-control': '5762750416', 'd5-results-early': '7831198919', 'd5-results-desktop': '9510423735', 'rail-home': '3571701343', 'rail-ends': '1296891796', 'rail-articles': '8632456338' };
   const ALT = { 'd5-results-control': 'd5-results', 'd5-results-early': 'd5-results', 'd5-results-desktop': 'd5-results', 'rail-home': 'side', 'rail-ends': 'side', 'rail-articles': 'side' };
   const slot = k => SLOTS[k] || SLOTS[ALT[k]] || '6459386468';
   const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v) } catch { return null } };

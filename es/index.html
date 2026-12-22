@@ -5471,7 +5471,7 @@ const ADS_ON=!!(window.UCAds&&UCAds.on);
    if(matchMedia('(min-width:1100px)').matches){put(A.querySelector('.rsA-m')||A.querySelector('.rsA-d'),'append','d5-results-desktop','d5-results-desktop','ad-res','rect');
     const rs=A.closest('.result-screen');if(rs&&!rs.dataset.rail){rs.dataset.rail=1;UCAds.rail({col:rs,from:A,skip:70,max:160,slot:S('rail-ends'),spot:'rail-d5'})}}
    else{const g=UCAds.d5Group(),up=A.querySelector('.upn');if(g==='B'&&up)put(up,'before','d5-results-early','d5-results-early','ad-res');
-    else put(up||A.querySelector('.result-share-row'),'after',g?'d5-results-control':'d5-results','d5-results-control','ad-res')}
+    else put(up||A.querySelector('.result-share-row'),'after',g||UCAds.phone?'d5-results-control':'d5-results','d5-results-control','ad-res')}
    return}
   put(md,'after','home','home','ad-home');put($1('.rsA .result-share-row'),'after','d5-results','d5-results','ad-res');
   // the bottom-of-the-landing box only on bigger screens: on phones almost nobody scrolls that far (2.6% seen, 21 Dec)
