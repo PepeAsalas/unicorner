@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf8><style>@font-face{font-family:'Jersey 10';src:url(/fonts/jersey10.woff2)}body{margin:0;background:#000}canvas{width:1080px;height:1920px;image-rendering:pixelated}</style>
+<script src=/newart.js></script><script src=/duel/sprites.js></script><script type=module>
+const v=new URLSearchParams(location.search).get('v'),X=await import('./px.js');await X.ready();document.body.append(X.cv);const m=await import('./scenes/'+v.split('-')[0]+'.js'),S=await m.default(v.split('-')[1]);
+window.__dur=S.dur;window.__seek=t=>{X.g.globalAlpha=1;S.frame(t)};
+// raw art pixels, so nothing is resampled on the way to the film
+window.__raw=t=>{__seek(t);const d=X.g.getImageData(0,0,X.W,X.H).data;let s='';for(let i=0;i<d.length;i+=32768)s+=String.fromCharCode.apply(null,d.subarray(i,i+32768));return btoa(s)};S.frame(0);window.__ok=1;
+</script>
