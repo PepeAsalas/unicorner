@@ -5468,7 +5468,7 @@ const ADS_ON=!!(window.UCAds&&UCAds.on);
   const lw=$1('.landing-wrap:not([data-pre])'),md=$1('.modes:not(.res-modes)'),big=matchMedia('(min-width:761px)').matches;
   if(nl){
    if(big)put(md,'after','home','home','ad-home','strip');else put($1('.landing-wrap .lx-today'),'after','home','home','ad-home');
-   if(lw&&md&&$1('#nl-home')&&!lw.dataset.rail){lw.dataset.rail=1;UCAds.rail({col:lw,keep:()=>B.classList.contains('nl-short')||innerWidth<1440?null:$1('#nl-home'),along:$1('.topbar'),to:md,shift:190,slot:S('rail-home'),spot:'rail-home'})}
+   if(lw&&md&&$1('#nl-home')&&!lw.dataset.rail){lw.dataset.rail=1;UCAds.rail({col:lw,keep:()=>B.classList.contains('nl-short')||innerWidth<1440?null:$1('#nl-home'),along:$1('.topbar'),shift:190,slot:S('rail-home'),spot:'rail-home'})}
    const A=$1('.rsA');if(!A||!A.querySelector('.nl-ft'))return;   // the results card is in place
    if(matchMedia('(min-width:1100px)').matches){put(A.querySelector('.rsA-m')||A.querySelector('.rsA-d'),'append','d5-results-desktop','d5-results-desktop','ad-res','rect');
     const rs=A.closest('.result-screen');if(rs&&!rs.dataset.rail){rs.dataset.rail=1;UCAds.rail({col:rs,from:A,skip:70,max:160,slot:S('rail-ends'),spot:'rail-d5'})}}
