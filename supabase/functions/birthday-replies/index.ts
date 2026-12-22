@@ -1,6 +1,7 @@
 // @ts-nocheck (plain JS helpers inside)
 // Birthday + score bot. Score: on the "Name a…" question videos (bot/reel-answers.json) a comment naming a listed player gets
-// its tier and points; nothing else. Birthday: replies to Instagram comments that give a birthday ("15 September", "15/09", "15 de septiembre"…)
+// its tier and points; nothing else. Games: on videos with a "game" entry (find the square, the secret rule, true or false…) an
+// answer is told right or wrong. Birthday: replies to Instagram comments that give a birthday ("15 September", "15/09", "15 de septiembre"…)
 // with famous footballers born that day. Runs every 10 minutes (supabase/birthday_bot.sql schedules it).
 //
 // Only looks at posts from the last 30 days whose caption contains IG_KEYWORD (default "birthday"), replies once per
@@ -217,6 +218,79 @@ function scoreReply(comment, answers, seed, known, lang = "en") {
 }
 // SCORE_END
 
+// ── the game bot: videos that ask for something other than a list of names (a square, a rule, true or false…) ──
+// bot/reel-answers.json gives those an entry with "game" (written in video/experiments/posts.json). gameReply returns the
+// reply, or null when the comment isn't clearly an answer: chat, jokes and questions are always left to the owner.
+// GAME_START
+const pickLine = (list, seed) => list[[...seed].reduce((a, ch) => a + ch.charCodeAt(0), 0) % list.length];
+const fill = (line, v) => line.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? "");
+const GAME_LINES = {
+  en: {
+    sqRight: ["{x} is right 👀 Eyes like a VAR room.", "Spot on, {x} ✅ How long did it take?", "{x}. Correct ✅ Now send it to someone slower."],
+    sqWrong: ["Not {x} 👀 Look again.", "{x}? Nope, that one's innocent.", "It isn't {x}. Keep looking 👀"],
+    sqClose: ["Not {x}, but you're very close 👀", "{x} is right next door. Look again 👀"],
+    sqMany: ["One of those is right 😏 Pick one!"], sqNone: ["None of those, sorry 👀 Look again."],
+    right: ["{x}! That's the one ✅ Ball knowledge.", "Correct, {x} ✅ No googling, right?", "{x} it is ✅ Respect."],
+    wrong: ["Not {x} 👀 Have another go.", "Good shout, but it isn't {x}.", "{x}? Afraid not. Try again 👀"],
+    exact: ["{list} = €{n}. Not a cent wasted 👏", "{list} = €{n} exactly. Give this one a coaching badge."],
+    under: ["{list} = €{n}. You've still got €{d} left for the bus 🚌", "{list} = €{n}, with €{d} to spare. Maths checks out ✅"],
+    over: ["{list} = €{n}. That's €{d} over budget 🚨 Someone's walking home.", "{list} = €{n}. €{d} too much 🚨 The owners said no."],
+    team: ["{list}: {n}/100. Verdict: {v}"], verdicts: ["treble winners 🏆", "top four 👏", "mid-table", "relegated 😬", "sacked by Monday 💀"],
+  },
+  es: {
+    right: ["¡{x}! Correcto ✅ Sabes de fútbol.", "¡Eso es, {x}! ✅ Sin Google, ¿no?", "{x}, exacto ✅ Respeto."],
+    wrong: ["{x} no es 👀 Prueba otra vez.", "Buena idea, pero no es {x}.", "¿{x}? No. Otra oportunidad 👀"],
+  },
+};
+// the names in the comment that belong to one of the groups ([name, aliases, value]): whole words only, no guessing at typos
+// (except the scorer's own one-letter tolerance, which namedPlayers applies)
+const namesIn = (comment, list, known) => namedPlayers(comment, list.map(([n, al, v]) => [n, al || [], v ?? 0]), known);
+// the €100 shop and the pause video have a short fixed line-up, so its names count wherever they stand ("Messi Kane Totti")
+function onCard(comment, items) {
+  let c = words(comment).replace(/ cristiano( ronaldo)? | cr7 /g, " "); const out = [];
+  const keys = items.flatMap(([n, al, v]) => [n, ...al].map((k) => [words(k), n, v])).sort((a, b) => b[0].length - a[0].length);
+  for (const [k, n, v] of keys) { const at = c.indexOf(k); if (at < 0) continue; if (!out.some((o) => o[0] === n)) out.push([n, v, at]); c = c.split(k).join(" " + "_".repeat(k.length - 2) + " ") }
+  return out.sort((x, y) => x[2] - y[2]);
+}
+function gameReply(comment, g, seed, known, lang = "en") {
+  const L = GAME_LINES[lang] || GAME_LINES.en, c = words(comment), say = (k, v = {}) => fill(pickLine(L[k], seed), v);
+  // set answers first: [[words that must all be there, separated by |], reply]
+  for (const [need, reply] of g.first || []) if (need.every((re) => new RegExp(re).test(c))) return Array.isArray(reply) ? pickLine(reply, seed) : reply;
+  if (g.game === "square") {
+    const flat = comment.toLowerCase(), found = new Set();
+    // "B4", "b-4", "4B"; with a space ("b 4") only when that's the whole comment, so "a 5 minute job" is not a square
+    for (const m of flat.matchAll(/(?<![\p{L}\d])([a-z])[-.:]?(\d{1,2})(?![\p{L}\d])/gu)) found.add(m[1].toUpperCase() + +m[2]);
+    for (const m of flat.matchAll(/(?<![\p{L}\d])(\d{1,2})[-.:]?([a-z])(?![\p{L}\d])/gu)) found.add(m[2].toUpperCase() + +m[1]);
+    const only = flat.trim().match(/^([a-z])\s+(\d{1,2})[\s!?.]*$/); if (only) found.add(only[1].toUpperCase() + +only[2]);
+    const on = [...found].filter((q) => q.charCodeAt(0) - 65 < g.cols && +q.slice(1) >= 1 && +q.slice(1) <= g.rows);
+    if (!on.length) return null;
+    if (on.length > 1) return say(on.includes(g.answer) ? "sqMany" : "sqNone");
+    const x = on[0]; if (x === g.answer) return say("sqRight", { x });
+    const near = Math.max(Math.abs(x.charCodeAt(0) - g.answer.charCodeAt(0)), Math.abs(+x.slice(1) - +g.answer.slice(1))) === 1;
+    return say(near ? "sqClose" : "sqWrong", { x });
+  }
+  if (g.game === "name") {   // one right answer; only the wrong guesses we listed are called wrong, anyone else is left alone
+    const hit = namesIn(comment, [...g.right.map((r) => [r[0], r[1], 1]), ...(g.wrong || []).map((r) => [r[0], r[1], 0])], known);
+    if (!hit.length) return null;
+    const ok = hit.find((h) => h[1] === 1);
+    // "Iniesta or Henry?" is a question back, not an answer
+    if (ok && hit.length > 1) return null;
+    return ok ? say("right", { x: ok[0] }) : say("wrong", { x: hit[0][0] });
+  }
+  if (g.game === "budget") {
+    const hit = onCard(comment, g.items); if (hit.length !== 3) return null;
+    const n = hit.reduce((a, h) => a + h[1], 0), v = { list: hit.map((h) => h[0]).join(" + "), n, d: Math.abs(g.budget - n) };
+    return say(n > g.budget ? "over" : n === g.budget ? "exact" : "under", v);
+  }
+  if (g.game === "team") {
+    const hit = onCard(comment, g.items); if (hit.length !== 3) return null;
+    const n = Math.round(hit.reduce((a, h) => a + h[1], 0) / 3), i = n >= 94 ? 0 : n >= 90 ? 1 : n >= 65 ? 2 : n >= 38 ? 3 : 4;
+    return say("team", { list: hit.map((h) => h[0]).join(" + "), n, v: L.verdicts[i] });
+  }
+  return null;   // "words": everything it answers is in "first"
+}
+// GAME_END
+
 // ── Instagram ──
 async function ig(path: string, token: string, init?: RequestInit) {
   const sep = path.includes("?") ? "&" : "?";
@@ -251,7 +325,7 @@ Deno.serve(async (req: Request) => {
     // {"check":true}: only test that Instagram answers (no comments read, nothing posted)
     if (body && body.check) { const out: any = {}; for (const a of accs) { useAccount(a); try { out[a.name] = (await ig(`/${ME}?fields=username`, await token())).username } catch (e) { out[a.name] = String((e as Error).message || e) } } return Response.json({ ok: true, accounts: out }) }
     const birthdays: Record<string, [string, number, boolean][]> = await (await fetch("https://unicornergame.lol/bot/birthdays.json")).json();
-    const reels: Record<string, { answers: [string, string[], number][]; lang?: string }> = await (await fetch("https://unicornergame.lol/bot/reel-answers.json")).json().catch(() => ({}));
+    const reels: Record<string, { answers: [string, string[], number][]; lang?: string; game?: any }> = await (await fetch("https://unicornergame.lol/bot/reel-answers.json")).json().catch(() => ({}));
     // a post is a question video when its caption's first line matches one (letters and digits only, so emoji and spacing don't matter)
     const capKey = (x: string) => norm((x || "").split("\n")[0] || "").replace(/[^a-z0-9]+/g, "");
     const byKey: Record<string, any> = {}; for (const k in reels) byKey[capKey(k)] = reels[k];
@@ -357,8 +431,9 @@ async function runAccount(body: any, birthdays: any, quizOf: (p: any) => any, KN
           if (!claimed) continue;
           const quiz = quizOf(post);
           let text: string | null = null;
-          if (quiz) text = scoreReply(c.text || "", quiz.answers, c.id, KNOWN, quiz.lang || "en");
-          else {
+          if (quiz && quiz.game) text = gameReply(c.text || "", quiz.game, c.id, KNOWN, quiz.lang || "en");
+          if (quiz && !text && quiz.answers?.length) text = scoreReply(c.text || "", quiz.answers, c.id, KNOWN, quiz.lang || "en");
+          if (!quiz) {
             const dt = readDate(c.text || "");
             const key = dt ? `${String(dt[0]).padStart(2, "0")}-${String(dt[1]).padStart(2, "0")}` : null;
             text = dt && key ? reply(dt[0], dt[1], dt[2], birthdays[key] || [], c.id, c.text || "") : null;
