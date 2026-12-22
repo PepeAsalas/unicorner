@@ -235,7 +235,7 @@ body.playing #screen .card.rv .mute{padding-left:0!important;padding-right:0!imp
  .climb.flat.pop .nb.cur{animation:climbpop .6s cubic-bezier(.34,1.56,.64,1)}
 }
 </style>
-<script>/* the new look's files start loading at once: the loading curtain waits for them */try{if((new URLSearchParams(location.search).get('look')||localStorage.getItem('uc-look'))==='new')[['newart.js?v=4','script'],['newlook.js?v=4','script'],['newlook.css?v=6','style']].forEach(function(x){var l=document.createElement('link');l.rel='preload';l.as=x[1];l.href='/'+x[0];document.head.appendChild(l)})}catch(e){}</script><link rel="preload" href="/fonts/jersey10.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* the new look's files start loading at once: the loading curtain waits for them */try{if((new URLSearchParams(location.search).get('look')||localStorage.getItem('uc-look'))==='new')[['newart.js?v=4','script'],['newlook.js?v=4','script'],['newlook.css?v=7','style']].forEach(function(x){var l=document.createElement('link');l.rel='preload';l.as=x[1];l.href='/'+x[0];document.head.appendChild(l)})}catch(e){}</script><link rel="preload" href="/fonts/jersey10.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
 <style>:root{--bg:#0f3d2a;--bg2:#12472f;--ink:#f3f7f1;--mute:#a9c5b4;--line:rgba(255,255,255,.18);--chalk:#ffffff;--gold:#f2c230;--bad:#ff8a7a;--panel:rgba(0,0,0,.22)}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#1a5a3d;--bg2:#1e6444}}
 :root[data-theme="light"]{--bg:#1a5a3d;--bg2:#1e6444}
@@ -2293,6 +2293,8 @@ html.cqxm #cq .cq-x{display:block!important;position:absolute;right:22px;bottom:
 html.cqw,html.cqw body{background:#f6eed8!important}html.cqw.cqn,html.cqw.cqn body{background:#1a2338!important}
 /* cqc: the curtain is closed. Dialogs live above everything, so they wait for it too, and leave with it */
 html.cqt dialog,html.cqt dialog::backdrop{transition:opacity .24s ease!important}html.cqc dialog,html.cqc dialog::backdrop{opacity:0!important}
+/* small words over the grass stay readable, hints inside the answer boxes too, and nothing is cut off */
+.lx-h small{background:#12241ab8;color:#fbf6e8;padding:2px 6px;opacity:1}.sq-txt small{white-space:normal!important}input::placeholder,textarea::placeholder{color:color-mix(in srgb,currentColor 72%,transparent);opacity:1}
 </style>
 <script>/* before anything is drawn: which curtain it is, how far its run had come, and its size. All of it hangs on <html>, so the very first picture is right */
 (()=>{const D=document,H=D.documentElement,A={began:Date.now(),carried:false};window.ucCq=A;

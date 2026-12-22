@@ -177,8 +177,8 @@ main{position:relative;z-index:1}
    cream page, a red title band, ink borders. The question screen and the battle keep the dark arena. */
 html:has(body.paper),body.paper{background:#efe3c1}
 
-body.paper main>header h1{color:var(--ink);text-shadow:3px 3px 0 #f2c230}
-body.paper main>header .how-link{color:#5b5070}
+body.paper main>header h1{color:var(--gold);text-shadow:3px 3px 0 #1d1a2b}
+body.paper main>header .how-link{color:#fbf6e8;text-shadow:0 2px 0 #1d1a2b;background:#1d1a2bb3;margin-top:4px}
 body.paper .card{--pp:#fbf6e6;background:var(--pp);background-image:radial-gradient(rgba(6,4,26,.07) 1px,transparent 1.5px);background-size:10px 10px;color:var(--ink);box-shadow:none;border:4px solid var(--ink);box-shadow:8px 8px 0 rgba(6,4,26,.35);padding:0 18px 20px;overflow:hidden}
 body.paper .card>h2:first-child{position:relative;margin:0 -18px 10px;padding:14px 18px 12px;background:#d7262e;color:#fff;font-size:34px;border-bottom:4px solid var(--ink);text-shadow:3px 3px 0 var(--ink)}
 body.paper .card>h2:first-child::after{content:'';position:absolute;left:0;right:0;bottom:-10px;height:6px;background:repeating-linear-gradient(90deg,var(--ink) 0 12px,#f2c230 12px 24px)}
@@ -201,7 +201,7 @@ body.paper .side{top:120px}
 .sp-row.me{background:#f2c230}
 /* night edition, same switch as My duels */
 html:has(body.paper.night),body.paper.night{background:#1d1a2b}
-body.paper.night main>header h1{color:#f3ead2}
+
 body.paper.night .card{--pp:#1d1a2b;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.5px);color:#f3ead2;border-color:#f3ead2;box-shadow:8px 8px 0 #000}
 body.paper.night .card p,body.paper.night .card label,body.paper.night .rl-lbl{color:#e9dfc2}body.paper.night .card p b{color:#f3ead2}
 body.paper.night .card button.ghost,body.paper.night .seg button{background:#1d4486;color:#f3ead2}body.paper.night .seg button.on{background:#f2c230;color:var(--ink)}
@@ -331,7 +331,7 @@ body.lobby-on main>header .how-link{color:#fbf6e8!important;text-shadow:0 2px 0 
 #s-home .lb-card{padding-bottom:20px}#s-home .card>h2.nv{background:#1d4486}
 #s-home .lb-two button{margin:0;font-size:21px;padding:11px 6px 9px}
 .lb-signq{display:flex;flex-direction:column;align-items:center;gap:6px;font:400 34px/1 var(--disp);padding:16px 14px 13px;background:#c8473b;color:#fff;text-decoration:none;text-shadow:2px 2px 0 var(--ink);box-shadow:0 0 0 3px var(--ink),0 6px 0 3px var(--ink)}
-.lb-signq small{font:17px/1 var(--mono);color:#ffe3e0;text-shadow:none}.lb-signq:active{transform:translateY(3px)}
+.lb-signq small{font:17px/1 var(--mono);color:#fff;text-shadow:none}.lb-signq:active{transform:translateY(3px)}
 @media (min-width:900px){#s-home #h-mate{display:none}#s-home .lb-two{grid-template-columns:1fr}#s-home .lb-vs .lb-uni{width:150px}.lb-signq{font-size:42px}}
 #s-inbox.lobby .pr-re{background:var(--pc)}#s-inbox.lobby #pr-div-r{display:none}.lb-chip{white-space:nowrap}@media (max-width:420px){.lb-chip{font-size:13px}.lb-elo{font-size:40px}}
 #s-inbox.lobby{background:none;border:0;box-shadow:none;color:var(--ink);font-family:var(--ui)}
@@ -342,7 +342,7 @@ body.lobby-on main>header .how-link{color:#fbf6e8!important;text-shadow:0 2px 0 
 #s-inbox.lobby .pr-band{position:relative;padding:13px 18px 11px;border-bottom:4px solid var(--ink);margin-bottom:10px}
 #s-inbox.lobby .pr-band::after{content:'';position:absolute;left:0;right:0;bottom:-10px;height:6px;background:repeating-linear-gradient(90deg,var(--ink) 0 12px,#f2c230 12px 24px)}
 #s-inbox.lobby .pr-band b{font:400 32px/.9 var(--disp);letter-spacing:1px;text-shadow:3px 3px 0 var(--ink)}
-#s-inbox.lobby .pr-band span{background:none;font:17px/1 var(--mono);color:#ffe3e0;padding:0}
+#s-inbox.lobby .pr-band span{background:none;font:17px/1 var(--mono);color:#fff;padding:0}
 #s-inbox.lobby .pr-pg[style*="1d4486"] .pr-band span{color:#e9dfc2}
 #s-inbox.lobby .pr-in{padding:12px 18px 18px}
 .lb-vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;text-align:center;margin:2px 0 12px}
@@ -351,7 +351,7 @@ body.lobby-on main>header .how-link{color:#fbf6e8!important;text-shadow:0 2px 0 
 .lb-uni{display:block;margin:0 auto;width:min(118px,30vw);aspect-ratio:6/5;background:center/contain no-repeat;image-rendering:pixelated}
 .lb-myst{filter:brightness(0) opacity(.35);transform:scaleX(-1)}
 #s-inbox.lobby button.lb-qm{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;font-size:34px;padding:16px 14px 13px;color:#fff;text-shadow:2px 2px 0 var(--ink)}
-.lb-qm small{font:17px/1 var(--mono);color:#ffe3e0;text-shadow:none;letter-spacing:0}
+.lb-qm small{font:17px/1 var(--mono);color:#fff;text-shadow:none;letter-spacing:0}
 .lb-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
 #s-inbox.lobby .lb-two button{margin:0;font-size:21px;padding:11px 6px 9px}
 .lb-btn{display:flex;align-items:center;justify-content:center;font:400 20px/1 var(--disp);padding:11px 6px 9px;background:var(--pc);color:var(--ink);text-decoration:none;box-shadow:0 0 0 3px var(--ink),0 5px 0 3px var(--ink)}
@@ -388,8 +388,18 @@ body.lobby-on main>header .how-link{color:#fbf6e8!important;text-shadow:0 2px 0 
 </style>
 <link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#1d1a2b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Unicorner"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="apple-touch-icon" href="/favicon-180.png">
 <style>/* "X CHALLENGED YOU" on the cream card: no dark shadow smearing dark text */
-#j-title,#g-title{text-shadow:none!important;-webkit-text-stroke:0!important;color:#1d1a2b;font-size:clamp(28px,8vw,36px);line-height:1.05;letter-spacing:.03em;overflow-wrap:anywhere}</style>
-<script>if(document.documentElement.classList.contains('nlg'))document.write('<link rel="stylesheet" href="/newgames.css?v=6">')</script><!--curtain--><style>/* the loading curtain (scripts/curtain, put in every page by scripts/build_curtain.py): one screen that closes on the page you leave and
+#j-title,#g-title{text-shadow:none!important;-webkit-text-stroke:0!important;color:#1d1a2b;font-size:clamp(28px,8vw,36px);line-height:1.05;letter-spacing:.03em;overflow-wrap:anywhere}
+/* dark mode: the same words in cream (the name of who challenged you was dark on dark) */
+body.paper.night :is(#j-title,#g-title){color:#f3ead2}body.paper.night .pl small{color:#e9dfc2}
+html body :is(input,textarea)::placeholder{color:color-mix(in srgb,currentColor 72%,transparent);opacity:1}.pr-pod em{white-space:normal!important;overflow-wrap:anywhere;line-height:1.05}
+.find-or{opacity:1!important}
+/* the two unicorns: same height, facing each other, clear of the edge */
+.vs{align-items:flex-start}.vs>.pl{flex:1 1 0;overflow-wrap:anywhere;text-align:center;line-height:1.05}.vs>b{margin-top:26px;line-height:1}#s-join .vs{padding-top:12px}@media (max-width:480px){#s-join .vs{gap:2px;margin:0 -8px}#s-join .pl{font-size:19px!important}}#j-me{transform:scaleX(-1)}
+.lb-vs{align-items:center;padding:14px 10px 10px}.lb-vs b{margin-bottom:12px}
+html.nl-night .lb-myst,body.night .prog:not(.lobby) .lb-myst{filter:brightness(0) invert(.75) opacity(.6)}
+/* side boards in dark mode */
+body.paper.night .sp-panel .sp-lbl{color:#e9dfc2!important}body.paper.night .sp-panel .sp-wdl b[style*="1f9a3a"]{color:#7dd8a8!important}body.paper.night .sp-panel .sp-wdl b[style*="d12a2a"]{color:#ffab9c!important}html body .side .sp-last.sp-last.sp-last i{color:#fff!important}html body .side .sp-last.sp-last.sp-last i.d.d{color:#1d1a2b!important}</style>
+<script>if(document.documentElement.classList.contains('nlg'))document.write('<link rel="stylesheet" href="/newgames.css?v=7">')</script><!--curtain--><style>/* the loading curtain (scripts/curtain, put in every page by scripts/build_curtain.py): one screen that closes on the page you leave and
    opens on the next one. Only opacity and transform move, so it stays smooth while the page behind it is busy. */
 @font-face{font-family:CqLogo;src:url(data:font/woff2;base64,d09GMgABAAAAAALwAA4AAAAABpwAAAKcAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbIBwqBmAAXBEICoMAgjoBNgIkAxwLEgAEIAWEPAcgG08FEdWbByh+JtjGyh6McJI34HB0ips28Z85Hvjf33/7nHffx/NASEyTwDtSoxKVxJuHHUBIf3W1URMCoP8BOOVuuVmZhv6Ieif3HdNwT6hYNZ1NYXypwlSJcUjJHXXp1TYZ+S5xEZ4iLBGKouMQpioGxWAMFqEwt0YKrlBIMTviGkP2kD7v3kBACRAFQb0goKCn3sKkKTMXapDAf4CAgsGGipS1yuYV27bqyp4HSRwQzsqTO52bhg2DlfBhVFivJgb8z+OP9NJEi5I1/46RbAw7ESAujV/oKyIih45yAjpKTENFg6jORJNNN8d8i/4DOmZ/+f9zzzx23123C64QdI+rggZQQyN24CggAYQmx0uFrqWkY6lUSWqrigpKoZAvhrKiQigoxKLikrJSXvqKiH5SWJUQx6KGHM4qi4nJdFUxZ4D8kxSpYzxbFwpWSYamgbgTO5qzLE13punSQnck0sg9mUuXRmavv7zOQr6lOX3J+kY0M/mdY74lcsTrsJ2mrpk0Rlzai+lZS+X0lUKyBrMdO1o4t8rZy+C1rJy+GggIJuwd23nLquO/NlTzu6B5es9faLuxtMf/yb9jyc1kDepEEPh4/GakJtLq1GVdXMohltFCvAbtgIAGC+WTQbRrsFZOSBpxlxIK2rsbiireh3LGaQol+odCKG9hGBmq0zccukzFuHDZRBnaP83TDImmaDp5YjmOe0CCpCi2D7gqtVDEoTx31mMGtCNMhth2niynOWZ9IIVQy12YuBjGEUxP9IlYFGexNWK8xe7R/xJVucdpX/lUlRRFnZ4v59VUy8lE3IyszYiU39zuHBoyTSSIib8KEbK8QSl+eDidbMTaohmtFLDe9BdZhLUMm8SJFqs8xOz/pySg6bjKtQoAAAA=) format('woff2');font-display:block}
 @font-face{font-family:CqText;src:url(data:font/woff2;base64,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) format('woff2');font-display:block}
@@ -616,7 +626,7 @@ Promise.all([dom,MODE==='call'?word:0]).then(()=>{fit();return cap(D.fonts&&D.fo
 <dialog id="dlg-intro" class="intro" aria-labelledby="in-t"><div class="in-h"><span id="in-t">⚔️ HOW DUELS WORK</span><button type="button" class="in-skip" id="in-skip">SKIP ×</button></div>
  <div class="in-b"><div class="in-card" id="in-card"></div><div class="in-nav"><span class="in-dots" id="in-dots" role="img"></span><button type="button" id="in-next">NEXT ▶</button></div></div></dialog>
 <script src="duel/sprites.js"></script>
-<script src="duel/battle.js?v=4"></script>
+<script src="duel/battle.js?v=5"></script>
 <script>
 const SB_URL="https://yujhjepukzdahsppntua.supabase.co",SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl1amhqZXB1a3pkYWhzcHBudHVhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk2NDMzNDcsImV4cCI6MjEwNTIxOTM0N30.YIOdtL7tJnNLPFPy19QuXe6w3Dcnz6Xedw0tFGdV_CE";
 const $=id=>document.getElementById(id);let SECS=15,PER=5,DMG='full'; // per-duel rules (duel_rules); old duels and a missing RPC fall back to 5 a round, 15 seconds, full damage
@@ -819,7 +829,7 @@ async function sides(){if(!matchMedia('(min-width:1200px)').matches)return;
   const mi=z.mine;if(mi){const T=[900,1000,1100,1200,1400],N=['Non-League','Championship','Premier League','Champions League',"Ballon d'Or"],nx=T.findIndex(t=>mi.r<t);
    L+=`<div class="sp-panel dark" style="--bc:#1d7a45"><span class="sp-band">Your rating</span>${mi.g<5?`<div class="sp-big"><b>${esc(duelTier(mi.r,mi.g))}</b></div><span style="font-size:15px;color:#e9dfc2">Play ${5-mi.g} more rated duel${5-mi.g===1?'':'s'} to get your league</span>`:`<div class="sp-big"><b>${esc(duelTier(mi.r,mi.g))}</b><strong>${mi.r}</strong></div>${nx>=0?`<span style="font-size:15px;color:#e9dfc2">${T[nx]-mi.r} to ${N[nx]}</span>`:''}`}</div>`}}
  let R='';if(rec&&rec.w+rec.d+rec.l>0){const last=((ib&&ib.items)||[]).filter(x=>x.state==='won'||x.state==='lost'||x.state==='draw').slice(0,5);
-  R+=`<div class="sp-panel" style="--bc:#1d7a45"><span class="sp-band">Your record</span><div class="sp-wdl"><div><b style="color:#1f9a3a">${rec.w}</b><span class="sp-lbl">WON</span></div><div><b>${rec.d}</b><span class="sp-lbl">DRAW</span></div><div><b style="color:#d12a2a">${rec.l}</b><span class="sp-lbl">LOST</span></div></div>${last.length?`<span class="sp-lbl">LAST RESULTS</span><div class="sp-last">${last.map(x=>`<i title="${esc(x.opp)}" style="background:${x.state==='won'?'#2f9a62':x.state==='lost'?'#c8473b':'#e9dfc2'}">${x.state==='won'?'W':x.state==='lost'?'L':'D'}</i>`).join('')}</div>`:''}</div>`}
+  R+=`<div class="sp-panel" style="--bc:#1d7a45"><span class="sp-band">Your record</span><div class="sp-wdl"><div><b style="color:#1f9a3a">${rec.w}</b><span class="sp-lbl">WON</span></div><div><b>${rec.d}</b><span class="sp-lbl">DRAW</span></div><div><b style="color:#d12a2a">${rec.l}</b><span class="sp-lbl">LOST</span></div></div>${last.length?`<span class="sp-lbl">LAST RESULTS</span><div class="sp-last">${last.map(x=>`<i title="${esc(x.opp)}" class="${x.state==='draw'?'d':''}" style="background:${x.state==='won'?'#1f7a4a':x.state==='lost'?'#b8392e':'#e9dfc2'}">${x.state==='won'?'W':x.state==='lost'?'L':'D'}</i>`).join('')}</div>`:''}</div>`}
  R+=`<div class="sp-panel" style="--bc:#d7262e"><span class="sp-band">How duels work</span><span style="font-size:16px;line-height:1.35">${PER===15?'All 15 questions at once':PER+' questions a round'}, ${SECS} s each · rarer answer = bigger hit · 300 HP, first to 0 loses · 24 h per turn</span><button type="button" class="sp-link" id="sp-how">READ THE BOOKLET ▸</button></div>`;
  if(L){$('side-l').innerHTML=L;$('side-l').hidden=false}$('side-r').innerHTML=R;$('side-r').hidden=false;$('sp-how').onclick=()=>openIntro('side')}
 async function season(){let z;try{z=await rpc('duel_season',{})}catch{return}if(!z||!z.season)return;const[y,m]=z.season.split('-'),MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -872,7 +882,7 @@ function ibDraw(){const all=IBR.items,act=all.filter(x=>!done(x)),arc=all.filter
   const rd=x.played?(x.played>=15?'Extra time':`${x.played} of 15 played`):'Round 1',sub=x.state==='challenge'?'Challenged you':qw?'Looking for a rival near your rating':x.state==='sent'?'Waiting for them to join':x.fresh?'Watch to find out':tl?(x.state==='your_turn'?'⏰ '+tl+' left':tl+' left for them'):rd;
   const live=x.state==='your_turn'||x.state==='their_turn',rm=x.state==='challenge'?'':`<button class="pr-rm" data-rm="${x.code}" data-st="${x.state}">${live?'Give up':'Remove'}</button>`;
   const go=x.state==='challenge'?`<button class="ghost" data-no="${x.code}">Decline</button><button data-go="${x.code}">Accept</button>`:x.state==='your_turn'&&!x.fresh?`<button data-go="${x.code}">Play ${x.played>=15?'extra time':'your round'} ▶</button>`:x.fresh?`<button data-go="${x.code}">Watch ▶</button>`:`<button class="ghost" data-go="${x.code}">View</button>`;
-  return`<div class="pr-card${urgent||(x.state==='your_turn'&&!x.fresh)?' hot':''}">${uni(kitFor(x.opp),true)}<div class="pr-who"><span class="pr-pill" style="--sc:${pc}">${pl}</span><b>${qw?'vs ???':'vs '+esc(x.opp)}</b><small>${sub}${rm?' · ':''}</small>${rm}</div><div class="pr-go">${go}</div></div>`};
+  return`<div class="pr-card${urgent||(x.state==='your_turn'&&!x.fresh)?' hot':''}">${uni(kitFor(x.opp),true)}<div class="pr-who"><span class="pr-pill" style="--sc:${pc}">${pl}</span><b>${qw?'vs ???':'vs '+esc(x.opp||'your mate')}</b><small>${sub}${rm?' · ':''}</small>${rm}</div><div class="pr-go">${go}</div></div>`};
  $('ib-list').innerHTML=act.length?(need.length?'<div class="pr-lbl">Needs you</div>'+need.map(card).join(''):'')+(rest.length?'<div class="pr-lbl">Waiting &amp; finished</div>'+rest.map(card).join(''):'')
   :'<div class="pr-lbl">Needs you</div><p class="pr-note">Nothing right now. Challenge a mate, or tap a player on the Unicorner leaderboard.</p>';
  $('pr-results').innerHTML=arc.length?arc.slice(0,12).map((x,ri)=>{const w=x.state==='won',l=x.state==='lost',d=x.state==='draw',how=x.how==='timeout'?' · out of time':x.gave_up?(x.gave_up==='you'?' · you gave up':' · they gave up'):'';

@@ -92,7 +92,7 @@ function fw(x,y,a,c){if(a<0||a>1)return;for(let i=0;i<18;i++){const an=i/18*Math
 function resultCard(a){const k=eob(seg(a,0,.35));if(k<=0)return;g.globalAlpha=.55*seg(a,0,.3);g.fillStyle='#06041a';g.fillRect(0,0,W,H);g.globalAlpha=1;
  const a0=HP[N][0],b0=HP[N][1],res=a0===b0?'DRAW':a0>b0?'WIN':'LOSS',me=P1.name==='YOU';
  g.save();g.translate(W/2,430);g.scale(k,k);g.fillStyle='#06041a';g.fillRect(-224,-300,448,600);const gr=g.createLinearGradient(0,-292,0,292);gr.addColorStop(0,PAPER[0]);gr.addColorStop(1,PAPER[1]);g.fillStyle=gr;g.fillRect(-216,-292,432,584);
- const win=res==='LOSS'?P2:P1;g.drawImage(sp(res==='DRAW'?'happy':'wow',Math.floor(a*4)%2,win.kit),-90,-280-Math.abs(Math.sin(a*6))*12,180,150);g.restore();if(k<.6)return;
+ const win=res==='LOSS'?P2:P1;g.drawImage(sp(res==='DRAW'?'happy':'wow',Math.floor(a*4)%2,win.kit),-90,-264-Math.abs(Math.sin(a*6))*10,180,150);g.restore();if(k<.6)return;
  const st=seg(a,.4,.65),sc=st<1?3-2*st:1;if(st>0){const col=res==='WIN'?'#1f9a3a':res==='LOSS'?'#d12a2a':'#2f6bff',txt=me?res:(res==='DRAW'?'DRAW':win.name.toUpperCase().slice(0,10)+' WINS');
   g.save();g.translate(W/2,385);g.rotate(-.12);g.scale(sc,sc);g.globalAlpha=Math.min(1,st*2);g.strokeStyle=col;g.lineWidth=8;g.font='80px "Jersey 10",monospace';const w=Math.max(220,g.measureText(txt).width+60);g.strokeRect(-w/2,-52,w,92);px(txt,0,26,txt.length>6?60:84,col,{out:false});g.restore()}
  px((a0<=0||b0<=0?'KO · ':'ON POINTS · ')+Math.round(a0)+' – '+Math.round(b0)+' HP',W/2,468,26,'#06041a',{out:false,font:'mono'});
