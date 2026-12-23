@@ -278,7 +278,7 @@ function front(){const[c,g]=mk(W*2+500,H);
  const K='#141722';if(!small){tree(g,-6,H*.62,34,.62,7,K,5);tree(g,-8,H*.4,26,1.15,6,K,19);for(let y=0;y<H;y++)R(g,0,y,3+Math.sin(y*.07)*2+hsh(y,72)*2,1,K)}
  else{tree(g,-5,H*.5,17,.75,5,K,5)}
  return c}
-const BL=[];function resize(w,h,sm){W=w;H=h;small=sm;foot=H-(sm?56:44);top=foot-(sm?44:36);hz=foot-108;L={spans:[],smoke2:[],bulbs:[],rail:[]};
+const BL=[];function resize(w,h,sm,low=44){W=w;H=h;small=sm;foot=H-(sm?56:low);top=foot-(sm?44:36);hz=foot-108;L={spans:[],smoke2:[],bulbs:[],rail:[]};
  for(const k in V0)delete V0[k];for(const k in T0)delete T0[k];road=[{s:0,x:0}];L.cl=clouds();L.far=far();L.town=town();L.trees=trees();L.front=front();view(0);tile(0);BL.length=0;const n=sm?26:70;for(let i=0;i<n;i++)BL.push([hsh(i,80)*1.6,hsh(i,81),hsh(i,82)])}
 const flag=(g,x,y,a,b,T,m)=>{for(let i=0;i<13;i++){const o=Math.round(Math.sin(T*.006-i*.55)*(i/7));if(m){R(g,x+i,y+o,1,3,a);R(g,x+i,y+3+o,1,3,m);R(g,x+i,y+6+o,1,3,b)}else{R(g,x+i,y+o,1,4,a);R(g,x+i,y+4+o,1,4,b)}}};
 const smoke=(g,x,y,s,T,c)=>{for(let i=0;i<7;i++){const t=((T*.00016+i/7+s*.13)%1),r=1+t*3.4;const X=x+t*16+Math.sin(t*7+s)*2,Y=y-t*20;g.fillStyle=c;for(let j=-r;j<=r;j++)for(let k=-r;k<=r;k++)if(j*j+k*k<r*r&&(1-t)*.75>bay(X+k&3,Y+j&3))g.fillRect(X+k|0,Y+j|0,1,1)}};
@@ -535,6 +535,12 @@ function mini(g,W,H,id){const[p,c0,c1,ft,ox]=MINI[id],s=Math.max(0,W-62),cx=Math
  if(id==='money'){for(let i=0;i<3;i++){O(g,lx-13+(i&1),cy+14-i*6,26,5,'#5fbf77');R(g,lx-13+(i&1),cy+14-i*6,26,1,'#a0e09a');R(g,lx-3+(i&1),cy+14-i*6,6,5,'#fdf3dc')}tile(lx-13,cy-19,26,17,M.gold,'1M',2)}
  if(id==='cards'){O(g,lx-13,cy-17,18,27,'#234893');R(g,lx-11,cy-15,14,23,'#4f97dd');O(g,lx-6,cy-12,19,28,'#fbf3df');R(g,lx+12,cy-12,1,28,'#d2bd9a');['.XX..XX.','XXXXXXXX','XXXXXXXX','XXXXXXXX','.XXXXXX.','..XXXX..','...XX...'].forEach((r,j)=>[...r].forEach((v,i)=>v==='X'&&R(g,lx-5+i*2,cy-4+j*2,2,2,'#c23a34')))}
  if(id==='door'){tile(lx-13,cy-17,27,16,M.green,'IN',2);tile(lx-13,cy+3,27,16,M.red,'OUT',2)}}
+/* the four games as icons, 18 dots square: one thing each, nothing behind it. For the row of games under the stadium */
+function icon(g,id){
+ if(id==='rosco'){O(g,2,2,14,14,M.green[3]);R(g,2,2,14,1,M.green[5]);R(g,2,14,14,2,M.green[2]);['..XX..','.XXXX.','XX..XX','XXXXXX','XX..XX','XX..XX','XX..XX'].forEach((r,j)=>[...r].forEach((v,i)=>v==='X'&&R(g,6+i,5+j,1,1,'#fffbe6')))}
+ if(id==='money'){for(const[x,y]of[[2,11],[3,7],[1,3]]){O(g,x,y,14,4,'#5fbf77');R(g,x,y,14,1,'#a0e09a');R(g,x,y+3,14,1,'#2f955c');R(g,x+5,y,4,4,'#fdf3dc');R(g,x+5,y+3,4,1,'#d2bd9a')}}
+ if(id==='cards'){O(g,2,2,9,12,'#2d5aa0');R(g,3,3,7,10,'#4f97dd');O(g,6,4,10,12,'#fbf3df');R(g,15,4,1,12,'#d2bd9a');['.X.X.','XXXXX','XXXXX','.XXX.','..X..'].forEach((r,j)=>[...r].forEach((v,i)=>v==='X'&&R(g,8+i,7+j,1,1,'#c23a34')))}
+ if(id==='door'){O(g,3,1,12,15,'#cfc6d6');R(g,5,3,8,13,'#1d1a2b');R(g,5,3,8,13,'#ffd98a');R(g,5,3,8,2,'#fff2b8');O(g,5,3,4,13,'#8a4b2a');R(g,5,3,1,13,'#b56a3c');R(g,7,9,1,2,'#f7c545');R(g,1,16,16,1,K)}}
 /* the Archive when small: a wall of numbered boxes, one open on the floor with old match days sticking out, and your unicorn */
 function miniArch(g,W,H,skin){const fl=H-7,wide=W>104;R(g,0,0,W,H,'#4a2f3c');const bw=25,rh=19,n=Math.ceil(W/bw)+1,x0=Math.round((W-n*bw)/2),col=[M.blue,M.red,M.green,M.gold];
  for(let r=0;r*rh<fl;r++){const y=fl-rh*(r+1);for(let i=0;i<n;i++){const x=x0+i*bw,m=col[(i+r*3)%4];R(g,x+2,y+2,bw-4,rh-5,m[2]);R(g,x+2,y+2,bw-4,3,m[3]);R(g,x+7,y+8,bw-14,5,'#e9dcb8')}R(g,0,y+rh-3,W,3,'#8a5a36');R(g,0,y+rh-1,W,1,'#5c3826')}
@@ -583,4 +589,4 @@ function drawer(g,W,H,on){const r=M.wood;R(g,0,0,W,H,K);for(let y=1;y<H-1;y++)fo
 /** draw f(g,W,H) into el at px screen pixels per art pixel; the middle stays in view. Returns what f returned */
 function into(el,px,f){let c=el.querySelector(':scope>canvas.uca');if(!c){c=document.createElement('canvas');c.className='uca';c.setAttribute('aria-hidden','true');el.prepend(c)}const w=el.clientWidth,h=el.clientHeight,W=Math.ceil(w/px/2)*2,H=Math.ceil(h/px);if(!W||!H)return null;if(c.width!==W||c.height!==H){c.width=W;c.height=H}else c.getContext('2d').clearRect(0,0,W,H);
  c.style.cssText=`position:absolute;top:0;left:${Math.round((w-W*px)/2)}px;width:${W*px}px;height:${H*px}px;max-width:none;image-rendering:pixelated`;const g=c.getContext('2d',{willReadFrequently:true});g.imageSmoothingEnabled=false;return{r:f(g,W,H),W,H,c}}
-return{Rig,mkGround,ground,Troph,SC,mini,miniArch,ROOM,shelf,unicornOn,framed,pictureOn,frame,cornice,drawer,JOY,skinOf,into,ready,R,bay,hs,glow,cone,field,lit,M,note,him,uni}})();
+return{Rig,mkGround,ground,Troph,SC,mini,icon,miniArch,ROOM,shelf,unicornOn,framed,pictureOn,frame,cornice,drawer,JOY,skinOf,into,ready,R,bay,hs,glow,cone,field,lit,M,note,him,uni}})();

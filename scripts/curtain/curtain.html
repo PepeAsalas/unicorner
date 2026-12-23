@@ -34,7 +34,7 @@ try{const t=+sessionStorage.getItem('uc-cq')||0;sessionStorage.removeItem('uc-cq
 A.clock=()=>H.style.setProperty('--cqd',(A.began-Date.now())+'ms');
 // pages have different zooms: the curtain takes them all back to 1, so it is the same size on both sides
 A.fit=()=>H.style.setProperty('--cqz',1/(parseFloat(getComputedStyle(H).zoom)||1));
-A.dress=()=>{let n=false,u='';try{n=localStorage.getItem('uc-look')==='new'&&localStorage.getItem('uc-theme')==='dark';u=localStorage.getItem('uc-cq-u')||''}catch{}
+A.dress=()=>{let n=false,u='';try{n=localStorage.getItem('uc-look')!=='old'&&localStorage.getItem('uc-theme')==='dark';u=localStorage.getItem('uc-cq-u')||''}catch{}
  H.classList.toggle('cqn',n);if(/^data:image\/png;base64,[\w+/=]+$/.test(u))H.style.setProperty('--cqu',`url(${u})`)};
 /*XMAS*/try{const d=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Amsterdam',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());H.classList.toggle('cqxm',d>='2026-11-24'&&d<='2026-12-25')}catch{}/*/XMAS*/
 H.classList.add('cqw','cqc');A.clock();A.fit();A.dress();

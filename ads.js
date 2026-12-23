@@ -133,7 +133,7 @@ html.uc-anchored .bar{bottom:var(--uc-anchor)!important}html.uc-anchored .ucc-ta
   }
 
   /* Test (from 4 January 2027): on phones in the new look, does the results ad earn more right after the challenge and share
-     buttons (B) than after "Up next" (A, the default)? Half and half, chosen once at the first finished Daily 5 and kept in
+     result (B, after "Up next") than under it (A, the default)? Half and half, chosen once at the first finished Daily 5 and kept in
      this browser. It only runs when both spots have their own ad unit, so AdSense can tell their earnings apart. */
   function d5Group() {
     if (!ON || MEMBER || !PHONE || !NEW() || TODAY < '2027-01-04' || !SLOTS['d5-results-control'] || !SLOTS['d5-results-early']) return null;

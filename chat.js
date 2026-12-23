@@ -83,7 +83,7 @@ const CSS=`
 .ucc-as{margin:0;padding:8px 12px 0;font-size:17px;color:#6b6480}.ucc-as b{color:#1d1a2b}
 .ucc-cn{all:unset;cursor:pointer;color:#1d1a2b;text-decoration:underline;font:inherit}.ucc-cn:focus-visible{outline:2px solid #4fd7ff}
 .ucc-toast{position:absolute;left:12px;right:12px;bottom:80px;background:#1d1a2b;color:#fbf6e8;padding:8px 10px;font-size:18px;text-align:center}
-@media (max-width:700px){.ucc{width:100vw;border-left:0}.ucc-tab{top:auto;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:none;writing-mode:horizontal-tb;padding:10px 12px 8px;border-right:0;font-size:20px}}
+@media (max-width:700px){.ucc{width:100vw;border-left:0}.ucc-tab{top:auto;bottom:calc(var(--ucc-b,84px) + env(safe-area-inset-bottom,0px));transform:none;writing-mode:horizontal-tb;padding:10px 12px 8px;border-right:0;font-size:20px}}
 @media (prefers-reduced-motion:reduce){.ucc{transition:none}}
 .ucc.kb .ucc-rules,.ucc.kb .ucc-h small{display:none}.ucc.kb .ucc-h{padding-top:8px;padding-bottom:8px}
 .ucc.nt{background:#121927;color:#fdf3dc;border-color:#0a0e18}.ucc.nt .ucc-h{background:#0a0e18}.ucc.nt .ucc-rules{background:#1b2536;color:#b9c4cf;border-color:#0a0e18}.ucc.nt :is(.ucc-empty,.ucc-t,.ucc-more,.ucc-info,.ucc-as){color:#b9c4cf}.ucc.nt :is(.ucc-n,.ucc-info a,.ucc-as b,.ucc-cn){color:#fdf3dc}

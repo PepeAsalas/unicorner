@@ -157,7 +157,7 @@ function wear(){const k=mine();kit=k?k.id:0;Rig.wear(skinOf(k))}
 // height all the time: only a new width, or a much taller screen, draws it again
 function size(){mount();const w=innerWidth,h=Math.max(520,innerHeight);box.style.zoom=1/zoomOf();if(w===sW&&(h===sH||(TOUCH&&h<sH+140)))return fit();sW=w;sH=h;const sm=w<700;px=sm?2:Math.max(2,Math.round(Math.min(w/480,h/230)));
  const W=Math.ceil(w/px),H=Math.ceil(h/px);box.style.height=h+'px';cv.width=W*2;cv.height=H*2;cv.style.width=W*px+'px';cv.style.height=H*px+'px';g.imageSmoothingEnabled=false;
- const again=cb;cb=null;Ground.resize(W,H,sm);Play.reset(Ground.stage(pts));Play.pts=pts;if(again)again();B.classList.toggle('nl-short',!sm&&h<600);fit()}
+ const again=cb;cb=null;Ground.resize(W,H,sm,Math.max(44,Math.ceil(128/px)));/* feet clear of the row of games */Play.reset(Ground.stage(pts));Play.pts=pts;if(again)again();B.classList.toggle('nl-short',!sm&&h<600);fit()}
 // the first screen of the landing is exactly the stage; everything else starts below it
 function fit(){const n=D.getElementById('nl-home'),z=zoomOf();if(box)box.style.zoom=1/z;if(!n)return;const t=n.getBoundingClientRect().top+scrollY,q=t+'|'+sH+'|'+z;if(q===ft&&n.style.minHeight)return;ft=q;n.style.minHeight=Math.max(0,(sH-t)/z)+'px';D.documentElement.style.setProperty('--nl-h',sH/z+'px')}
 let rest=0;
@@ -176,13 +176,31 @@ function home(){if(!active)return;const lw=D.querySelector('.landing-wrap:not([d
  const played=getPlayed(),n=D.createElement('div');n.id='nl-home';hero.before(n);for(let e=hero;e&&!e.classList.contains('lx-h');){const x=e.nextElementSibling;n.append(e);e=x}n.append(tk);
  const day=new Date(amsterdamDay()+'T12:00:00Z').toLocaleDateString(LOC,{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}).replace(/[,.]/g,''),m=tk.querySelector('.tk-meta span');
  if(m)m.innerHTML=`<b>${m.textContent}</b> ${day}`;else tk.querySelector('.tk-body').insertAdjacentHTML('afterbegin',`<div class="tk-meta"><span><b>${L('Daily 5','Las 5 del día','Diário 5')}</b> ${day}</span></div>`);
- n.insertAdjacentHTML('beforeend',`<div class="nl-foot"><button type="button" data-look="old">${L('Back to the old look','Volver al diseño de antes','Voltar ao visual antigo')}</button><button type="button" data-more>${L('More games','Más juegos','Mais jogos')} ▾</button></div>`);
- n.querySelector('[data-more]').onclick=()=>n.nextElementSibling?.scrollIntoView({behavior:REDUCED?'auto':'smooth'});
+ tiles(n);if(!lw.querySelector('.nl-back'))lw.insertAdjacentHTML('beforeend',`<p class="nlk-line nl-back"><button type="button" data-look="old">${L('Back to the old look','Volver al diseño de antes','Voltar ao visual antigo')}</button></p>`);
  advent();pts=Math.max(0,Math.min(500,played?.score||0));open('home');stand(pts);fit();requestAnimationFrame(fit);D.fonts?.ready.then(fit)}
 
-// ── a question: the day, your level, and the five questions as a row of lamps on top of the card ──
+// the other games, in sight from the first screen: one quiet strip on the grass, an icon and a name each (what you do in it, on a big screen)
+function tiles(n){const d=amsterdamDay(),pre=PT?'/pt/':ES?'/es/':'/',e=D.createElement('nav');e.className='nl-tiles';e.setAttribute('aria-label',L('More games','Más juegos','Mais jogos'));
+ e.innerHTML=HG_GAMES.filter(x=>!x.from||d>=x.from).map(x=>{let st=null;try{st=INF_ARCH[x.id]&&INF_ARCH[x.id].st(d)}catch{}const ok=!!(st&&st.done);return`<a href="${pre}${x.page}" data-track="${x.id}_tile" data-g="${x.id}"${ok?' class="d"':''}><i aria-hidden="true"></i><span><b>${x.name()}${ok?' <em>✓</em>':''}</b><small>${x.sub()}</small></span></a>`}).join('');
+ n.append(e);const F={rosco:'rosco',millon:'money',stablehand:'cards',inout:'door'};e.querySelectorAll('a').forEach(a=>art(a.firstChild,x=>x.clientWidth/18,g=>UCArt.icon(g,F[a.dataset.g])))}
+
+/* the score so far as one bar to 500: every answer is a block in its own colour, the notches are the eight grounds.
+   Right after an answer the new block pours in, with the number counting along */
+const FROM=Ground.FROM,parts=()=>results.map(r=>r&&r.pts||0);
+function bar(ps,grow){const e=D.createElement('div'),tot=ps.reduce((a,b)=>a+b,0),last=grow?ps[ps.length-1]:0,old=tot-last;e.className='nl-sc';e.setAttribute('aria-hidden','true');
+ e.innerHTML=`<div class="nl-sc-n"><span><b>${old}</b> / 500</span><em>${esc(level(Ground.stage(old)))}</em></div><div class="nl-sc-t">${ps.map((p,i)=>p?`<i class="${grow&&i===ps.length-1?'new':''}" style="width:${p/5}%;background:${C[p]}"></i>`:'').join('')}${FROM.slice(1,-1).map(v=>`<u style="left:${v/5}%"></u>`).join('')}</div>`;
+ if(!last)return e;const nw=e.querySelector('.new'),n=e.querySelector('b'),lv=e.querySelector('em'),end=()=>{nw.style.width=last/5+'%';n.textContent=tot;lv.textContent=level(Ground.stage(tot))};if(REDUCED){end();return e}
+ nw.style.width='0';const ms=420+last*7,t0=performance.now()+160;let at=Ground.stage(old),tick=0;
+ const step=t=>{if(!e.isConnected&&t>t0+200)return;const k=Math.max(0,Math.min(1,(t-t0)/ms)),q=1-(1-k)**2.2,v=old+Math.round(last*q);nw.style.width=(v-old)/5+'%';n.textContent=v;
+  if(k>0&&k<1&&t-tick>62){tick=t;try{if(soundOn())sfxTone(420+v*1.5,.045,{type:'square',vol:.05})}catch{}}
+  const s=Ground.stage(v);if(s>at){at=s;lv.textContent=level(s);lv.classList.remove('up');void lv.offsetWidth;lv.classList.add('up')}
+  if(k<1)requestAnimationFrame(step);else{end();nw.classList.add('set')}};requestAnimationFrame(step);return e}
+
+// ── a question: the day, your level, and the score so far on top of the card ──
 function ask(){if(mode!=='play')return;const c=D.querySelector('#screen .card');if(!c)return;cb=null;card=null;
- c.insertAdjacentHTML('afterbegin',`<div class="nl-top"><span><b>${INF?L('Archive','Archivo','Arquivo'):L('Daily 5','Las 5 del día','Diário 5')}</b> ${qi?esc(level(Ground.stage(score)))+' · '+score+' pts':L('Question 1 of 5','Pregunta 1 de 5','Pergunta 1 de 5')}</span></div><ol class="nl-marks" aria-hidden="true">${Q.map((q,i)=>`<li class="${i===qi?'now':results[i]?(results[i].pts?'ok':'no'):''}" style="--c:${C[results[i]?.pts]||'#fff'}">${KIND(q.answer_type)}</li>`).join('')}</ol>`);
+ c.insertAdjacentHTML('afterbegin',`<div class="nl-top"><span><b>${INF?L('Archive','Archivo','Arquivo'):L('Daily 5','Las 5 del día','Diário 5')}</b> ${L(`Question ${qi+1} of 5`,`Pregunta ${qi+1} de 5`,`Pergunta ${qi+1} de 5`)}</span></div>`);
+ c.querySelector('.nl-top').after(bar(parts().slice(0,qi)));
+ const tm=c.querySelector('#tm');if(tm){const w=D.createElement('div');w.className='nl-time';tm.before(w);w.append(tm);w.insertAdjacentHTML('beforeend','<b id="nl-sec" aria-hidden="true">30</b>')}
  if(qi>0){Play.onward();if(REDUCED)Play.finish()}}
 
 // ── the wait: the card is only a strip with five lamps until the ball is in the net ──
@@ -192,7 +210,7 @@ const strike=i=>{const l=card?.querySelector('.nl-lad ol');if(!l)return;l.classL
 Play.on.strike=strike;
 Play.on.goal=t=>{if(t===4){try{playSfx(100)}catch{}try{navigator.vibrate&&navigator.vibrate([30,40,30,40,60])}catch{}}const f=cb;if(sW<700&&!REDUCED)setTimeout(()=>{if(cb===f)land()},650);else land()};   // on a phone the new ground is seen for a moment before the result covers part of it
 Play.on.done=()=>land();
-function land(){const f=cb;if(!f)return;cb=null;const t=Play.tier;strike(t);if(card){card.classList.add('nl-res');card.style.setProperty('--c',C[Play.PTS[t]]||'#e58a7a');const to=Ground.stage(pts);if(to>upFrom)card.querySelector('.pts')?.insertAdjacentHTML('afterend',`<p class="nl-up">${L('Up to','Subes a','Subiu para')} <b>${esc(level(to))}</b></p>`)}f()}
+function land(){const f=cb;if(!f)return;cb=null;const t=Play.tier;strike(t);if(card){card.classList.add('nl-res');card.style.setProperty('--c',C[Play.PTS[t]]||'#e58a7a');const to=Ground.stage(pts),pe=card.querySelector('.pts');if(results[qi]?.pts)pe?.after(bar(parts().slice(0,qi+1),1));if(to>upFrom)(card.querySelector('.nl-sc')||pe)?.insertAdjacentHTML('afterend',`<p class="nl-up">${L('Up to','Subes a','Subiu para')} <b>${esc(level(to))}</b></p>`)}f()}
 function answer(p,done){open('play');asked0=performance.now();cb=done||(()=>{});card=D.querySelector('#screen .card.rv');const r=results[qi],t=p?Play.PTS.indexOf(p):-1;upFrom=Ground.stage(pts);
  card?.insertAdjacentHTML('afterbegin',`<div class="nl-lad"><p>${qt(r.q,'prompt')}</p><b>${r.ans?esc(an(r.ans)):L('No answer','Sin respuesta','Sem resposta')}</b><ol>${Play.TIER.map((n,i)=>`<li class="${i?'':'maybe'}" style="--c:${C[Play.PTS[i]]}">${tl(n)}</li>`).join('')}</ol><small class="nl-skip">${matchMedia('(pointer:coarse)').matches?L('Tap to skip','Toca para saltar','Toque para pular'):L('Click to skip','Haz clic para saltar','Clique para pular')}</small></div>`);
  Play.pts=pts;pts=Math.min(500,pts+(p||0));if(t<0)try{playSfx('miss')}catch{}Play.answer(t);if(REDUCED)Play.finish()}
@@ -205,17 +223,8 @@ const SCENE={nl:1,
  show(v){if(v)open('play');else if(mode!=='off'){clearTimeout(off);off=setTimeout(close,H.classList.contains('cqc')?0:260)}},   // going back to the landing: the stage stays while the cards change
  place(p){if(!Play.busy)stand(p)},answer,skip(){Play.finish()},get busy(){return!!cb||Play.busy},get at(){return pts}};
 
-// ── after a game: which look do you want to keep? Asked once; put off at most twice ──
-const voted=()=>get('uc-look-vote');
-function done(restored){if(!active)return;card5();dress();if(restored||INF||voted()||+(get('uc-look-asked')||0)>=3)return;let n=0;const go=()=>{if(!B.classList.contains('results-view')||n++>40)return;if(D.querySelector('dialog[open],.kp,.kitpack,.ag-card'))return void setTimeout(go,1500);vote()};setTimeout(go,REDUCED?1200:5200)}
-function vote(){put('uc-look-asked',+(get('uc-look-asked')||0)+1);const d=D.createElement('dialog'),lg=PT?'pt':ES?'es':'en',pic=(k,n)=>`<button type="button" class="nl-pick" data-k="${k}"><picture><source media="(max-width:700px)" srcset="/look/${k}-${lg}-p.webp"><img src="/look/${k}-${lg}-w.webp" alt=""></picture><b>${n}</b></button>`;
- d.id='dlg-look';d.className='nl-vote';d.setAttribute('aria-labelledby','nl-vh');
- d.innerHTML=`<button type="button" class="nl-x" aria-label="${L('Close','Cerrar','Fechar')}">×</button><h2 id="nl-vh">${L('Which look do you prefer?','¿Qué diseño prefieres?','Qual visual você prefere?')}</h2><p>${L('Pick one and that’s the one you’ll play with.','Elige uno y será el que tengas para jugar.','Escolha um e é com ele que você vai jogar.')}</p><div class="nl-two">${pic('old',L('Old look','Diseño de antes','Visual antigo'))}${pic('new',L('New look','Diseño nuevo','Visual novo'))}</div>`;
- B.append(d);d.showModal();track('look_ask',{score});d.addEventListener('close',()=>d.remove());d.querySelector('.nl-x').onclick=()=>d.close();
- d.querySelectorAll('.nl-pick').forEach(b=>b.onclick=()=>{const k=b.dataset.k;put('uc-look-vote',k);track('look_vote',{choice:k,score,screen:innerWidth<700?'phone':'wide'});put('uc-look',k);if(k==='old')active=false;
-  d.classList.add('said');d.querySelector('h2').textContent=k==='new'?L('New look it is!','¡Pues el nuevo!','Então é o novo!'):L('Old look it is!','¡Pues el de antes!','Então é o antigo!');d.querySelector('p').textContent=k==='new'?L('Thanks for voting. Is there anything you would change?','Gracias por votar. ¿Cambiarías algo?','Valeu pelo voto. Você mudaria alguma coisa?'):L('Thanks for voting. You’ll have it back on the home page. What didn’t you like?','Gracias por votar. Lo tendrás de vuelta en la página de inicio. ¿Qué no te gustó?','Valeu pelo voto. Ele volta na página inicial. Do que você não gostou?');
-  b.classList.add('on');const f=D.createElement('form');f.innerHTML=`<textarea maxlength="400" rows="3" aria-label="${L('Your comment','Tu comentario','Seu comentário')}" placeholder="${L('Optional','Opcional','Opcional')}"></textarea><div class="nl-send"><button type="submit">${L('Send','Enviar','Enviar')}</button><button type="button" class="no">${L('No thanks','No, gracias','Não, valeu')}</button></div>`;d.querySelector('.nl-two').after(f);
-  f.querySelector('.no').onclick=()=>d.close();f.onsubmit=e=>{e.preventDefault();const t=f.querySelector('textarea').value.trim();if(t){track('look_feedback',{choice:k,text:t.slice(0,400)});try{showToast(L('Sent, thank you!','¡Enviado, gracias!','Enviado, valeu!'))}catch{}}d.close()}})}
+// ── after a game ──
+function done(){if(!active)return;card5();dress()}
 
 // ── the rest of the page: every card, board and shelf gets its own drawing, in the page's own boxes (same links, same data) ──
 const H=D.documentElement,{SC,Troph,into,ready}=UCArt,kitBy=id=>typeof KITS!=='undefined'?KITS.find(k=>k.id===id):null,sk=id=>skinOf(kitBy(id)),mySkin=()=>skinOf(mine()),SCN={rosco:'rosco',millon:'money',stablehand:'cards',inout:'door'};
@@ -279,11 +288,14 @@ function pictures(c,o){let sel=o.bgs().find(b=>b.on)?.id||'d-pitch';const im=b=>
     curve. The site's own score, level, chart and buttons are moved into it, not copied */
 function card5(){const A=D.querySelector('.rsA'),me=A?.querySelector('.rsA-me'),dist=A?.querySelector('#dist');if(!me||A.querySelector('.nl-ft')||INF)return;
  const F=D.createElement('section');F.className='nl-ft';F.innerHTML=`<div class="nl-fp"></div><ol class="nl-five">${results.map((r,i)=>r?`<li style="--c:${C[r.pts]||'#e58a7a'}"><button type="button" data-i="${i}"><i>${r.pts?'+'+r.pts:'0'}</i><b>${r.ans?esc(an(r.ans)):L('No answer','Sin respuesta','Sem resposta')}</b><span>${r.pts?tl(tierName(r.pts)):L('Miss','Fallo','Errou')}</span><small data-cr="${i}"></small></button></li>`:'').join('')}</ol>`;
+ {const pt=me.querySelector('.pts');if(pt)pt.textContent=pt.textContent.replace(/^[^:]*:\s*/,'')}   // just the level: the unicorn needs the room
  me.before(F);F.querySelector('.nl-fp').append(me);if(dist)F.append(dist);
  const lv=Ground.stage(score);art(F.querySelector('.nl-fp'),pxB,(g,W,H)=>SC.full(g,W,H,mySkin(),lv,score>=300));
  F.querySelector('.nl-five').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=A.querySelector('.rsA-tabs [data-t=ans]');if(t&&!t.classList.contains('on'))t.click();const d=A.querySelector(`details[data-ri="${b.dataset.i}"]`);if(d){if(!d.classList.contains('ab-on'))d.querySelector('summary').click();d.scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'center'})}};
- // phones: challenge and share sit right under your result, then the next game (and the ad after it, index.html)
- const me2=A.querySelector('.rsA-l'),up0=me2?.querySelector('.upn');if(up0&&matchMedia('(max-width:1099px)').matches)for(const e of A.querySelectorAll('.rsA-d>.chal-box,.rsA-d>.result-share-row'))up0.before(e);
+ // challenge and share sit right under your result; on a phone the next game follows, small, and the five answers after it
+ const ac=D.createElement('div'),ch=A.querySelector('.chal-box'),sr=A.querySelector('.result-share-row'),up0=A.querySelector('.rsA-l>.upn');ac.className='nl-acts';F.querySelector('.nl-fp').after(ac);if(ch){ac.append(ch);const t=ch.querySelector('.chal-go span');if(t)t.textContent=L('Challenge a friend','Reta a un amigo','Desafie um amigo')}
+ if(sr){ac.append(sr);const sh=sr.querySelector('#share-result');if(sh)sh.hidden=true}
+ if(up0&&matchMedia('(max-width:1099px)').matches){ac.after(up0);up0.classList.add('nl-mini');const g=HG_GAMES.find(x=>x.id===up0.dataset.g),q=k=>up0.querySelector(k);if(g){q('small').textContent=g.sub();q('.upn-t').prepend(q('.upn-eye'));q('.upn-eye').textContent=L('Up next','Lo siguiente','A seguir');q('.upn-go').textContent=L('Play','Jugar','Jogar')}}
  // the next game goes above the small ones
  const up=A.querySelector('.upn'),nx=A.querySelector('.nx5');if(up&&nx&&up.parentNode===nx.parentNode&&matchMedia('(min-width:900px)').matches)nx.before(up)}
 // anything new on the page is dressed as it appears
@@ -309,8 +321,8 @@ const theme=()=>{const n=get('uc-theme')==='dark';H.classList.toggle('nl-night',
  b.innerHTML=`<svg viewBox="0 0 13 13" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="${n?SUN:MOON}"/></svg>`;b.title=n?L('Light mode','Modo claro','Modo claro'):L('Dark mode','Modo oscuro','Modo escuro');b.setAttribute('aria-label',b.title)};
 const swapIn=()=>{if(!active)return;H.classList.add('nlx');theme();later();if(window.UCScene!==SCENE){OLD=window.UCScene;OLD?.show?.(false);window.UCScene=SCENE}};
 let drawnOk;const drawn=new Promise(r=>drawnOk=r);   // the stadium is up: the loading curtain may open
-window.UCLook={drawn,advent,home,ask,done,vote,cab,picker,on(){active=true;swapIn()},off(){active=false;H.classList.remove('nlx','nl-night');if(RM)RM.hidden=true;clearTimeout(off);close();if(OLD)window.UCScene=OLD},get active(){return active}};
-{const css=D.createElement('link');css.rel='stylesheet';css.href='/newlook.css?v=7';const styled=new Promise(r=>{css.onload=css.onerror=r});Promise.all([styled,new Promise(r=>D.readyState==='loading'?addEventListener('DOMContentLoaded',r):r())]).then(()=>setTimeout(()=>{if(mode==='home')size();requestAnimationFrame(()=>requestAnimationFrame(drawnOk))}));D.head.append(css)}
+window.UCLook={drawn,advent,home,ask,done,cab,picker,on(){active=true;swapIn()},off(){active=false;H.classList.remove('nlx','nl-night');if(RM)RM.hidden=true;clearTimeout(off);close();if(OLD)window.UCScene=OLD},get active(){return active}};
+{const css=D.createElement('link');css.rel='stylesheet';css.href='/newlook.css?v=8';const styled=new Promise(r=>{css.onload=css.onerror=r});Promise.all([styled,new Promise(r=>D.readyState==='loading'?addEventListener('DOMContentLoaded',r):r())]).then(()=>setTimeout(()=>{if(mode==='home')size();requestAnimationFrame(()=>requestAnimationFrame(drawnOk))}));D.head.append(css)}
 Play.wear=()=>Rig.wear(mySkin());
 new MutationObserver(later).observe(B,{childList:true,subtree:true});ready.then(()=>D.querySelectorAll('.nl-pic').forEach(paint));
 // under the first screen the page carries on as the same mown grass, darker

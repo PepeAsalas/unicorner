@@ -235,7 +235,7 @@ body.playing #screen .card.rv .mute{padding-left:0!important;padding-right:0!imp
  .climb.flat.pop .nb.cur{animation:climbpop .6s cubic-bezier(.34,1.56,.64,1)}
 }
 </style>
-<script>/* the new look's files start loading at once: the loading curtain waits for them */try{if((new URLSearchParams(location.search).get('look')||localStorage.getItem('uc-look'))==='new')[['newart.js?v=4','script'],['newlook.js?v=4','script'],['newlook.css?v=7','style']].forEach(function(x){var l=document.createElement('link');l.rel='preload';l.as=x[1];l.href='/'+x[0];document.head.appendChild(l)})}catch(e){}</script><link rel="preload" href="/fonts/jersey10.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* the new look's files start loading at once: the loading curtain waits for them */try{if((new URLSearchParams(location.search).get('look')||localStorage.getItem('uc-look'))!=='old')[['newart.js?v=5','script'],['newlook.js?v=5','script'],['newlook.css?v=8','style']].forEach(function(x){var l=document.createElement('link');l.rel='preload';l.as=x[1];l.href='/'+x[0];document.head.appendChild(l)})}catch(e){}</script><link rel="preload" href="/fonts/jersey10.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
 <style>:root{--bg:#0f3d2a;--bg2:#12472f;--ink:#f3f7f1;--mute:#a9c5b4;--line:rgba(255,255,255,.18);--chalk:#ffffff;--gold:#f2c230;--bad:#ff8a7a;--panel:rgba(0,0,0,.22)}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#1a5a3d;--bg2:#1e6444}}
 :root[data-theme="light"]{--bg:#1a5a3d;--bg2:#1e6444}
@@ -2293,8 +2293,6 @@ html.cqxm #cq .cq-x{display:block!important;position:absolute;right:22px;bottom:
 html.cqw,html.cqw body{background:#f6eed8!important}html.cqw.cqn,html.cqw.cqn body{background:#1a2338!important}
 /* cqc: the curtain is closed. Dialogs live above everything, so they wait for it too, and leave with it */
 html.cqt dialog,html.cqt dialog::backdrop{transition:opacity .24s ease!important}html.cqc dialog,html.cqc dialog::backdrop{opacity:0!important}
-/* small words over the grass stay readable, hints inside the answer boxes too, and nothing is cut off */
-.lx-h small{background:#12241ab8;color:#fbf6e8;padding:2px 6px;opacity:1}.sq-txt small{white-space:normal!important}input::placeholder,textarea::placeholder{color:color-mix(in srgb,currentColor 72%,transparent);opacity:1}
 </style>
 <script>/* before anything is drawn: which curtain it is, how far its run had come, and its size. All of it hangs on <html>, so the very first picture is right */
 (()=>{const D=document,H=D.documentElement,A={began:Date.now(),carried:false};window.ucCq=A;
@@ -2302,7 +2300,7 @@ try{const t=+sessionStorage.getItem('uc-cq')||0;sessionStorage.removeItem('uc-cq
 A.clock=()=>H.style.setProperty('--cqd',(A.began-Date.now())+'ms');
 // pages have different zooms: the curtain takes them all back to 1, so it is the same size on both sides
 A.fit=()=>H.style.setProperty('--cqz',1/(parseFloat(getComputedStyle(H).zoom)||1));
-A.dress=()=>{let n=false,u='';try{n=localStorage.getItem('uc-look')==='new'&&localStorage.getItem('uc-theme')==='dark';u=localStorage.getItem('uc-cq-u')||''}catch{}
+A.dress=()=>{let n=false,u='';try{n=localStorage.getItem('uc-look')!=='old'&&localStorage.getItem('uc-theme')==='dark';u=localStorage.getItem('uc-cq-u')||''}catch{}
  H.classList.toggle('cqn',n);if(/^data:image\/png;base64,[\w+/=]+$/.test(u))H.style.setProperty('--cqu',`url(${u})`)};
 /*XMAS*/try{const d=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Amsterdam',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());H.classList.toggle('cqxm',d>='2026-11-24'&&d<='2026-12-25')}catch{}/*/XMAS*/
 H.classList.add('cqw','cqc');A.clock();A.fit();A.dress();
@@ -3130,9 +3128,9 @@ async function infEndless(){INF.endless=true;let qs=[];try{qs=await infPool()}ca
 // Horacio's Games: a grid of tiles (2 per row), from the In or Out launch. Add a game here; NEW shows for 14 days after `from`.
 const GRID_FROM='2026-12-21';
 const HG_GAMES=[
- {id:'rosco',page:'rosco.html',art:'/rosco/host/think.png',bg:'#1d4486',name:()=>'Rosco',sub:()=>`${L('No.','n.º',"Nº")} ${Math.max(1,Math.round((Date.parse(amsterdamDay())-Date.parse('2026-10-30'))/864e5)+1)} · ${L('24 letters','24 letras',"24 letras")}`},
- {id:'millon',page:'millon.html',art:'/rosco/host/happy-talk.png',bg:'#c8473b',name:()=>L('Millions','Millones',"Milhões"),sub:()=>L('Start with 1,000,000','Con 1.000.000 €',"Comece com 1.000.000")},
- {id:'stablehand',page:'stablehand.html',art:'/blackjack/art/horacio-deal-thumb.png',bg:'#2f9a62',name:()=>L('Stable Hand','Mano de Cuadra',"Stable Hand"),sub:()=>L('Football blackjack','Blackjack',"Vinte-e-um do futebol")},
+ {id:'rosco',page:'rosco.html',art:'/rosco/host/think.png',bg:'#1d4486',name:()=>'Rosco',sub:()=>L('A clue for each letter','Una pista por cada letra',"Uma pista por letra")},
+ {id:'millon',page:'millon.html',art:'/rosco/host/happy-talk.png',bg:'#c8473b',name:()=>L('Millions','Millones',"Milhões"),sub:()=>L('Bet on the right answer','Apuesta a la respuesta correcta',"Aposte na resposta certa")},
+ {id:'stablehand',page:'stablehand.html',art:'/blackjack/art/horacio-deal-thumb.png',bg:'#2f9a62',name:()=>L('Stable Hand','Mano de Cuadra',"Stable Hand"),sub:()=>L('Hit the target, don’t go over','Llega al objetivo sin pasarte',"Chegue ao alvo sem estourar")},
  {id:'inout',page:'inout.html',art:'/inout/host/welcome.webp',bg:'#6b2a7a',from:'2026-12-21',name:()=>L('In or Out','Dentro o Fuera',"Dentro ou Fora"),sub:()=>L('Crack the secret rule','Descubre la regla secreta',"Descubra a regra secreta")},
 ];
 function gamesGrid(){const d=amsterdamDay(),pre=PT?'/pt/':ES?'/es/':'/',add=(x,n)=>{const t=new Date(x+'T12:00:00Z');t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)};
@@ -3236,15 +3234,13 @@ function infWall(again){window.UCScene&&UCScene.show(false);document.body.classL
   const nf=document.getElementById('ip-notify');if(nf)nf.onsubmit=e=>{e.preventDefault();const v=nf.querySelector('input').value.trim();if(!v)return;window.ucJoinWaitlist?.(v,'infinity_wall','Hit the Archive wall after the free taster');try{localStorage.setItem('uc-inf-notified',v)}catch{}track('infinity_notify',{from:'wall'});nf.closest('.ip-wait').innerHTML=`<p class="ip-ok">✓ ${L("You're on the list! We'll email you the moment the Archive opens.",'¡Estás en la lista! Te avisaremos en cuanto abra el Archivo.',"Você está na lista! Vamos te mandar um email assim que o Arquivo abrir.")}</p>`};
   document.getElementById('inf-home').onclick=()=>{track('home_click',{from:'infinity'});start()};
 })}
-// ---- the Daily 5's new look (newlook.js): off by default, offered on the landing; ?look=new and ?look=old also switch it
+// ---- the new look (newlook.js): the default since 23 Dec 2026. Only people who chose the old one (uc-look = old) keep it; ?look=new and ?look=old also switch it
 try{const l=new URLSearchParams(location.search).get('look');if(l==='new'||l==='old')localStorage.setItem('uc-look',l)}catch{}
-const newLook=()=>{try{return localStorage.getItem('uc-look')==='new'}catch{return false}};
-const loadLook=async()=>{if(window.UCLook)return;for(const f of window.UCArt?['newlook']:['newart','newlook'])await new Promise((ok,no)=>{const s=document.createElement('script');s.src='/'+f+'.js?v=4';s.onload=ok;s.onerror=no;document.head.append(s)})}; // the drawings first, then the page
-// once you have voted, or said not now, a small line stays there instead: the way back to the new look never goes away
-function lookOffer(){try{if(newLook())return'';if(localStorage.getItem('uc-look-vote')||Date.now()<+(localStorage.getItem('uc-look-later')||0))return`<p class="nlk-line"><button type="button" data-look="new">${L('Switch to the new look','Cambiar al diseño nuevo',"Mudar para o visual novo")}</button></p>`}catch{return''}
- return`<section class="nlk" aria-label="${L('New look','Diseño nuevo',"Visual novo")}"><img src="/look/offer.webp" alt="" width="176" height="96"><p><b>${L('Try the new look','Prueba el diseño nuevo',"Teste o visual novo")}</b><span>${L('A stadium that grows with your score. Tell us what you think.','Un estadio que crece con tus puntos. Dinos qué te parece.',"Um estádio que cresce com seus pontos. Diga o que achou.")}</span></p><button type="button" class="nlk-go" data-look="new">${L('Try it','Probar',"Testar")}</button><button type="button" class="nlk-x" data-look="later" aria-label="${L('Not now','Ahora no',"Agora não")}">×</button></section>`}
+const newLook=()=>{try{return localStorage.getItem('uc-look')!=='old'}catch{return false}};
+const loadLook=async()=>{if(window.UCLook)return;for(const f of window.UCArt?['newlook']:['newart','newlook'])await new Promise((ok,no)=>{const s=document.createElement('script');s.src='/'+f+'.js?v=5';s.onload=ok;s.onerror=no;document.head.append(s)})}; // the drawings first, then the page
+// on the old look, one line leads back to the new one
+function lookOffer(){return newLook()?'':`<p class="nlk-line"><button type="button" data-look="new">${L('Switch to the new look','Cambiar al diseño nuevo',"Mudar para o visual novo")}</button></p>`}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-look]');if(!b)return;const v=b.dataset.look;
- if(v==='later'){try{localStorage.setItem('uc-look-later',Date.now()+3*864e5)}catch{}track('look_later',{});{const k=b.closest('.nlk');if(k)k.outerHTML=lookOffer()}return}
  try{localStorage.setItem('uc-look',v)}catch{}track(v==='new'?'look_try':'look_back',{});window.scrollTo(0,0);
  if(v==='new'){b.disabled=true;try{await loadLook()}catch{try{localStorage.setItem('uc-look','old')}catch{}b.disabled=false;showToast(L('That didn’t load. Please try again.','No se ha cargado. Prueba otra vez.',"Não carregou. Tente de novo."));return}UCLook.on()}else window.UCLook?.off();start()});
 if(newLook())ucCurtain.hold(loadLook().then(()=>UCLook.drawn).catch(()=>{}));   // the curtain waits for the stadium
@@ -3264,7 +3260,7 @@ function ask(slide){calmDown();document.body.classList.remove('results-view');do
  let panicN=0;const panic=el=>{const n=Math.ceil(el/1000);if(n===panicN)return;panicN=n;const card=bar.closest('.card');if(!card)return;
   if(!card.classList.contains('panic')){card.classList.add('panic');card.insertAdjacentHTML('beforeend','<div class="panic-n" id="panic-n" aria-hidden="true"></div>');document.body.classList.add('panic-on')}
   const c=document.getElementById('panic-n');c.textContent=n;c.classList.remove('beat');void c.offsetWidth;c.classList.add('beat');playSfx('beat')};
- const tick=()=>{if(done)return;const el=left-(performance.now()-t0);bar.style.width=`${Math.max(0,el/(TIME*1000))*100}%`;document.getElementById('tm').classList.toggle('low',el<6000);if(el>0&&el<5000)panic(el);if(el<=0){timeUp();finish(null,'timeout')}else timer=requestAnimationFrame(tick)};tick();
+ const tick=()=>{if(done)return;const el=left-(performance.now()-t0);bar.style.width=`${Math.max(0,el/(TIME*1000))*100}%`;document.getElementById('tm').classList.toggle('low',el<6000);{const n=document.getElementById('nl-sec'),v=Math.max(0,Math.ceil(el/1000));if(n&&n.textContent!=v)n.textContent=v}if(el>0&&el<5000)panic(el);if(el<=0){timeUp();finish(null,'timeout')}else timer=requestAnimationFrame(tick)};tick();
  function finish(ans,outcome){if(done)return false;done=true;cancelAnimationFrame(timer);calmDown();const form=document.getElementById('f'),skip=document.getElementById('skip');if(form)form.querySelectorAll('input,button').forEach(el=>el.disabled=true);if(skip)skip.disabled=true;track('question_result',{question_id:q.id||slug(q.prompt),prompt:q.prompt,position:qi+1,outcome,elapsed_ms:elapsed(),answer:ans?ans.name:null,points:ans?ans.pts:0,tier:ans?tierName(ans.pts):null,set_id:dailySetId()});reveal(ans);return true}
  document.getElementById('skip').onclick=()=>finish(null,'skip');
  document.getElementById('f').onsubmit=e=>{e.preventDefault();if(done)return;const typed=inp.value,r=match(typed,q.answers,q.answer_type),x=norm(typed);
@@ -3722,7 +3718,9 @@ async function renderDist(mine){const el=document.getElementById('dist');if(!el)
  const NB=20,bin=v=>Math.max(0,Math.min(NB-1,Math.floor(v/MAX*NB))),cnt=Array(NB).fill(0);for(const v of scores)cnt[bin(v)]++;
  const mx=Math.max(...cnt),me=bin(mine),you=L('YOU','TÚ','VOCÊ');
  const bars=cnt.map((c,i)=>`<span class="dh-col${i===me?' me':''}">${i===me?`<em style="animation-delay:${(i*35+520)}ms">${you}</em>`:''}<i style="height:${c?Math.max(5,c/mx*100):2}%;animation-delay:${i*35}ms"></i></span>`).join('');
- el.innerHTML=`<div class="dist-head"><div><div class="dist-pct">${n>1?L(`Better than <b id="pctn">0</b>% of players`,`Mejor que el <b id="pctn">0</b>% de los jugadores`,`Melhor que <b id="pctn">0</b>% dos jogadores`):L('You\'re the first to finish today','Eres el primero en terminar hoy',"Você é o primeiro a terminar hoje")}</div><div class="mute">${n} ${PT?(n===1?'jogador':'jogadores')+' hoje · média':ES?(n===1?'jugador':'jugadores')+' hoy · media':(n===1?'player':'players')+' today · average'} ${Math.round(mean)}</div></div></div>
+ // a low score gets a kind line instead of a hard number: your best answer and the day's average
+ const soft=n>1&&pct<35,best=soft?results.filter(r=>r&&r.ans&&r.pts).sort((a,b)=>b.pts-a.pts)[0]:null;
+ el.innerHTML=`<div class="dist-head"><div><div class="dist-pct">${soft?L('Tough one today','Hoy estaba difícil',"Hoje estava difícil"):n>1?L(`Better than <b id="pctn">0</b>% of players`,`Mejor que el <b id="pctn">0</b>% de los jugadores`,`Melhor que <b id="pctn">0</b>% dos jogadores`):L('You\'re the first to finish today','Eres el primero en terminar hoy',"Você é o primeiro a terminar hoje")}</div>${best?`<div class="mute dist-soft">${L('Best answer','Tu mejor respuesta',"Sua melhor resposta")}: <b>${esc(an(best.ans))} +${best.pts}</b></div>`:''}<div class="mute">${n} ${PT?(n===1?'jogador':'jogadores')+' hoje · média':ES?(n===1?'jugador':'jugadores')+' hoy · media':(n===1?'player':'players')+' today · average'} ${Math.round(mean)}</div></div></div>
  <div class="dist-hist" role="img" aria-label="Score distribution of today's players">${bars}</div>
  <div class="dist-axis"><span>0</span><span>${MAX/2}</span><span>${MAX}</span></div>`;
  const pn=document.getElementById('pctn');if(pn)countUp(pn,pct,1400);if(n>1&&pct>85)showMotm()}
@@ -5006,7 +5004,7 @@ function kitCelebrate(){const fresh=kitsNow().filter(id=>!kitDone.includes(id));
  kitSave(fresh);
  // best first, at most three packs in a row
  const q=fresh.map(id=>KITS.find(k=>k.id===id)).sort((a,b)=>(KLV[b.id]??0)-(KLV[a.id]??0)||KITS.indexOf(b)-KITS.indexOf(a)).slice(0,3);
- setTimeout(()=>kitPack(q),1600)}
+ setTimeout(()=>kitPack(q),document.body.classList.contains('results-view')?5200:1600)}   // on the results your score has the stage first
 // results: celebrate a new unlock and switch to it straight away
 function celebrate(){const rs=document.querySelector('.result-screen');if(!rs||rs.dataset.stDone)return;rs.dataset.stDone='1';kitCelebrate();
  return; // stadiums are retired for now: no unlock toasts
@@ -5487,8 +5485,8 @@ html body .landing-wrap .lp-title .lp-kick{display:block!important;font:400 22px
 </style>
 <script>
 // AdSense: hand-placed units only (Auto ads off). Never for Archive members, never while playing (ads.js).
-// New look: phones get one box after the four games and one on the Daily 5 results; big screens get one low banner before the
-// league, one rectangle in the results' right column and one side ad, on the landing from the first screen. Old look: as before, but one side ad instead of a pair.
+// New look: phones get one box after the four games and one under the Daily 5 result; big screens get one low banner before the
+// league, one wide low banner between the results and the answers and one side ad, on the landing from the first screen. Old look: as before, but one side ad instead of a pair.
 const ADS_ON=!!(window.UCAds&&UCAds.on);
 (()=>{if(!ADS_ON)return;const S=k=>UCAds.slot(k),$1=q=>document.querySelector(q);
  const put=(at,how,k,spot,id,kind)=>{if(!at||document.getElementById(id))return;const w=document.createElement('div');w.className='ad-box'+(kind?' ad-'+kind:'');w.id=id;w.dataset.spot=spot;
@@ -5502,10 +5500,10 @@ const ADS_ON=!!(window.UCAds&&UCAds.on);
    if(big)put(md,'after','home','home','ad-home','strip');else put($1('.landing-wrap .lx-today'),'after','home','home','ad-home');
    if(lw&&md&&$1('#nl-home')&&!lw.dataset.rail){lw.dataset.rail=1;UCAds.rail({col:lw,keep:()=>B.classList.contains('nl-short')?null:$1('#nl-home'),along:$1('.topbar'),max:()=>innerWidth<1340&&!B.classList.contains('nl-short')?160:300,shift:190,slot:S('rail-home'),spot:'rail-home'})}
    const A=$1('.rsA');if(!A||!A.querySelector('.nl-ft'))return;   // the results card is in place
-   if(matchMedia('(min-width:1100px)').matches){put(A.querySelector('.rsA-m')||A.querySelector('.rsA-d'),'append','d5-results-desktop','d5-results-desktop','ad-res','rect');
+   if(matchMedia('(min-width:1100px)').matches){put(A.querySelector('.rsA-r'),'before','d5-results-desktop','d5-results-desktop','ad-res','strip');
     const rs=A.closest('.result-screen');if(rs&&!rs.dataset.rail){rs.dataset.rail=1;UCAds.rail({col:rs,from:A,skip:70,max:160,slot:S('rail-ends'),spot:'rail-d5'})}}
-   else{const g=UCAds.d5Group(),up=A.querySelector('.upn');if(g==='B'&&up)put(up,'before','d5-results-early','d5-results-early','ad-res');
-    else put(up||A.querySelector('.result-share-row'),'after',g||UCAds.phone?'d5-results-control':'d5-results','d5-results-control','ad-res')}
+   else{const g=UCAds.d5Group(),up=A.querySelector('.upn');if(g==='B'&&up)put(up,'after','d5-results-early','d5-results-early','ad-res');
+    else put(A.querySelector('.nl-ft'),'after',g||UCAds.phone?'d5-results-control':'d5-results','d5-results-control','ad-res')}
    return}
   put(md,'after','home','home','ad-home');put($1('.rsA .result-share-row'),'after','d5-results','d5-results','ad-res');
   // the bottom-of-the-landing box only on bigger screens: on phones almost nobody scrolls that far (2.6% seen, 21 Dec)
