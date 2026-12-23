@@ -25,7 +25,7 @@ CLUB_NAMES = {  # Wikidata label -> the name people use
     'Real Madrid Club de Fútbol': 'Real Madrid', 'FC Barcelona': 'Barcelona', 'Manchester United F.C.': 'Manchester United', 'Manchester City F.C.': 'Manchester City',
     'Chelsea F.C.': 'Chelsea', 'Arsenal F.C.': 'Arsenal', 'Liverpool F.C.': 'Liverpool', 'Tottenham Hotspur F.C.': 'Tottenham', 'Inter Milan': 'Inter',
     'FC Internazionale Milano': 'Inter', 'AC Milan': 'Milan', 'Juventus FC': 'Juventus', 'FC Bayern Munich': 'Bayern Munich', 'Paris Saint-Germain FC': 'PSG',
-    'Atlético Madrid': 'Atlético Madrid', 'Club Atlético de Madrid': 'Atlético Madrid', 'AS Roma': 'Roma', 'SS Lazio': 'Lazio', 'SSC Napoli': 'Napoli',
+    'Atlético Madrid': 'Atlético Madrid', 'Club Atlético de Madrid': 'Atlético Madrid', 'AS Roma': 'Roma', 'A.S. Roma': 'Roma', 'SS Lazio': 'Lazio', 'SSC Napoli': 'Napoli',
     'ACF Fiorentina': 'Fiorentina', 'AFC Ajax': 'Ajax', 'Borussia Dortmund': 'Borussia Dortmund', 'Olympique de Marseille': 'Marseille', 'Olympique Lyonnais': 'Lyon',
     'AS Monaco FC': 'Monaco', 'Sevilla FC': 'Sevilla', 'Valencia CF': 'Valencia', 'Everton F.C.': 'Everton', 'West Ham United F.C.': 'West Ham',
     'Aston Villa F.C.': 'Aston Villa', 'Newcastle United F.C.': 'Newcastle', 'Leicester City F.C.': 'Leicester', 'Bayer 04 Leverkusen': 'Bayer Leverkusen',
@@ -55,6 +55,38 @@ NATION_FIX = {'United Kingdom': None, 'Kingdom of the Netherlands': 'Netherlands
 CLUB_FIX = {
     'Kaká': [['São Paulo', 'Brazil', 2001, 2003], ['Milan', 'Italy', 2003, 2009], ['Real Madrid', 'Spain', 2009, 2013], ['Milan', 'Italy', 2013, 2014],
              ['São Paulo', 'Brazil', 2014, 2014], ['Orlando City', 'United States', 2014, 2017]],   # Wikidata said Flamengo and Inter
+    'Noussair Mazraoui': [['Ajax', 'Netherlands', 2017, 2022], ['Bayern Munich', 'Germany', 2022, 2024], ['Manchester United', 'England', 2024, None]],
+}
+# never played a first-team game there (youth, B team, or signed and lent out): (name, club)
+NEVER_PLAYED = {
+    ('Aleix Vidal', 'Real Madrid'),
+    ('Daniel González Güiza', 'Barcelona'),
+    ('Davide Astori', 'Milan'),
+    ('Diogo Jota', 'Atlético Madrid'),
+    ('Filipe Luís', 'Ajax'),
+    ('Francesco Toldo', 'Milan'),
+    ('Giorgio Chiellini', 'Roma'),
+    ('Kieran Trippier', 'Manchester City'),
+    ('Kō Itakura', 'Manchester City'),
+    ('Louis van Gaal', 'Ajax'),
+    ('Manu Trigueros', 'Barcelona'),
+    ('Marco Materazzi', 'Lazio'),
+    ('Mario Pašalić', 'Chelsea'),
+    ('Martín Demichelis', 'Atlético Madrid'),
+    ('Massimo Ambrosini', 'Roma'),
+    ('Mikel Arteta', 'Barcelona'),
+    ('Pierre-Emerick Aubameyang', 'Milan'),
+    ('Robert Green', 'Chelsea'),
+    ('Romário', 'Ajax'),
+    ('Simone Pepe', 'Roma'),
+    ('Takefusa Kubo', 'Real Madrid'),
+    ('Takuma Asano', 'Arsenal'),
+    ('Thomas Hitzlsperger', 'Bayern Munich'),
+    ('Thorgan Hazard', 'Chelsea'),
+    ('Théo Hernandez', 'Atlético Madrid'),
+    ('Yassine Bounou', 'Atlético Madrid'),
+    ('Yossi Benayoun', 'Ajax'),
+    ('Álvaro Negredo', 'Real Madrid'),
 }
 
 
@@ -99,7 +131,7 @@ def main():
             if not c['name'] or NOT_SENIOR.search(c['name']) or re.match(r'^Q\d+$', c['name']):
                 continue
             nm = club_name(c['name'])
-            league = c['country'] or ''
+            league = c['country'] or ('Italy' if nm == 'Roma' else '')
             if league == 'Monaco':
                 league = 'France'   # Monaco play in the French league
             if league == 'United Kingdom':
@@ -107,7 +139,7 @@ def main():
             for a, b in c['spells']:
                 clubs.append([nm, league, int(a) if a and a.isdigit() else None, int(b) if b and b.isdigit() else None])
         clubs.sort(key=lambda c: c[2] or 9999)
-        clubs = CLUB_FIX.get(p['name'], clubs)
+        clubs = [c for c in CLUB_FIX.get(p['name'], clubs) if (p['name'], c[0]) not in NEVER_PLAYED]
         if not clubs or not nation or not pos:
             skipped.append(p['name'])
             continue
