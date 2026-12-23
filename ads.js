@@ -51,6 +51,7 @@ html.uc-railed,html.uc-railed body{overflow-x:clip}
 .ad-hold.ad-hold{height:auto!important;min-height:290px;padding:6px!important;border:3px solid #1d1a2b!important;margin-top:14px!important;margin-bottom:6px!important;overflow:hidden!important}
 .uc-ad:not(:has(ins[data-ad-status=filled])){height:0;padding:0;margin:0;border:0;box-shadow:none;overflow:hidden}   /* nothing until Google fills it (no empty frames with an ad blocker) */
 body.playing .uc-ad{display:none!important}
+html .uc-ad:not(.ad-hold):not(:has(ins[data-ad-status=filled])){border:0!important;padding:0!important;margin:0!important;box-shadow:none!important}   /* the new look frames ad boxes with !important: no thin empty strip when there is no ad */
 .uc-ad.ad-wait,.ad-box.ad-wait{height:1px!important}
 html.uc-anchored .bar{bottom:var(--uc-anchor)!important}html.uc-anchored .ucc-tab{bottom:calc(84px + var(--uc-anchor) + env(safe-area-inset-bottom,0px))!important}
 .uc-rw{box-sizing:border-box;max-width:100%;display:flex;gap:12px;align-items:center;text-align:left;background:#1d1a2b;color:#fbf6e8;border:3px solid #000;box-shadow:4px 4px 0 rgba(0,0,0,.4);padding:10px 12px;margin:10px 0;font:400 18px/1.2 VT323,monospace}
