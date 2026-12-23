@@ -109,7 +109,7 @@ html.uc-anchored .bar{bottom:var(--uc-anchor)!important}html.uc-anchored .ucc-ta
     const f = () => { const b = document.body.getBoundingClientRect().width || innerWidth, k = innerWidth / b; return Math.abs(k - 1) < .03 ? 1 : k };   // browsers that measure in zoomed px
     const place = () => {
       if (o.along && o.along._rail === tr) o.along.style.left = '';
-      if (!col.isConnected || !col.offsetWidth) return; const k = f(), W = document.body.getBoundingClientRect().width * k; col.style.left = ''; if (kept) kept.style.left = ''; const keep = kept = typeof o.keep === 'function' ? o.keep() : o.keep;
+      if (!col.isConnected || !col.offsetWidth) return; const k = f(), W = document.body.getBoundingClientRect().width * k; col.style.left = ''; if (kept) { kept.style.left = ''; kept.style.removeProperty('--rail') } const keep = kept = typeof o.keep === 'function' ? o.keep() : o.keep;
       const r = col.getBoundingClientRect(), R = r.right * k, fits = x => R + 32 + x + 18 + 56 - W;   // how many px are missing
       const max = Math.min(o.shift ?? 40, r.left * k - 16);
       if (!asked) w = (typeof o.max === 'function' ? o.max() : o.max) !== 160 && fits(300) <= max ? 300 : fits(160) <= max ? 160 : 0;
@@ -117,7 +117,7 @@ html.uc-anchored .bar{bottom:var(--uc-anchor)!important}html.uc-anchored .ucc-ta
       if (!w || miss > max) { tr.style.display = 'none'; return }
       if (getComputedStyle(col).position === 'static') col.style.position = 'relative';
       // the column only makes room once there is an ad to show; without one everything stays centred
-      const z = parseFloat(getComputedStyle(HT).zoom) || 1, full = !!(el && el.querySelector('ins[data-ad-status=filled]')); if (miss && full) { col.style.left = -miss / z + 'px'; if (keep) { keep.style.position = 'relative'; keep.style.left = miss / z + 'px' } else if (o.along) { o.along._rail = tr; o.along.style.position = 'relative'; o.along.style.left = -miss / z + 'px' } }
+      const z = parseFloat(getComputedStyle(HT).zoom) || 1, full = !!(el && el.querySelector('ins[data-ad-status=filled]')); if (miss && full) { col.style.left = -miss / z + 'px'; if (keep) { keep.style.position = 'relative'; keep.style.left = miss / z + 'px'; keep.style.setProperty('--rail', miss / z + 'px') } else if (o.along) { o.along._rail = tr; o.along.style.position = 'relative'; o.along.style.left = -miss / z + 'px' } }
       const top = o.from ? Math.max(0, (o.from.getBoundingClientRect().top - r.top) * k + (o.skip || 0)) : 0, end = o.to ? (o.to.getBoundingClientRect().bottom - r.top) * k : r.height * k;
       tr.style.cssText = `${miss && !full ? `left:calc(100% + ${32 - miss}px);` : ''}width:${w + 18}px;top:${Math.round(top)}px;height:${Math.max(0, Math.round(end - top))}px`; if (end - top < 640) tr.style.display = 'none';
     };

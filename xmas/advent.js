@@ -519,8 +519,7 @@
   // ── mini game: catch the presents. 20 seconds; move the reindeer with your finger, mouse or arrow keys. ──
   function catchGame(b, n, mult, o, cfg = {}) {
     const best = flakes()[n];
-    b.innerHTML = `<h3>${T('Catch the presents', 'Atrapa los regalos', 'Pegue os presentes')}${mult > 1 ? ' ×2' : ''}</h3><p class="adv-note"><b>${mult > 1 ? T('Christmas Eve: double snowflakes, and it\'s faster. ', 'Nochebuena: copos dobles y más rápido. ', 'Véspera de Natal: flocos em dobro e mais rápido. ') : ''}${T('Every present adds time, coal takes 2 seconds away.', 'Cada regalo suma tiempo y el carbón quita 2 segundos.', 'Cada presente dá mais tempo, o carvão tira 2 segundos.')}</b></p>
-      <p class="adv-note">${T('Move the reindeer to catch the presents. Coal costs you 3, golden presents are worth 5. It gets faster! You start with 20 seconds.', 'Mueve al reno para atrapar los regalos. El carbón resta 3. ¡Cada vez más rápido! Empiezas con 20 segundos.', 'Mova a rena para pegar os presentes. Carvão tira 3. Fica cada vez mais rápido! Você começa com 20 segundos.')}${best != null ? ' ' + T(`Your best: ${best} ❄`, `Tu mejor: ${best} ❄`, `Seu melhor: ${best} ❄`) : ''}</p>
+    b.innerHTML = `<h3>${T('Catch the presents', 'Atrapa los regalos', 'Pegue os presentes')}${mult > 1 ? ' ×2' : ''}</h3><p class="adv-note"><b>${mult > 1 ? T('Double snowflakes today, and it\'s faster. ', 'Hoy, copos dobles y más rápido. ', 'Hoje, flocos em dobro e mais rápido. ') : ''}</b>${T('Move the reindeer to catch the presents: each one adds time, golden ones are worth 5. Coal costs you 3 presents and 2 seconds.', 'Mueve al reno y atrapa los regalos: cada uno suma tiempo y los dorados valen 5. El carbón quita 3 regalos y 2 segundos.', 'Mova a rena e pegue os presentes: cada um dá mais tempo e os dourados valem 5. O carvão tira 3 presentes e 2 segundos.')}${best != null ? ' ' + T(`Your best: ${best} ❄`, `Tu mejor: ${best} ❄`, `Seu melhor: ${best} ❄`) : ''}</p>
       <div class="cg"><div class="cg-hud"><span class="cg-s">0</span><span class="cg-t">20</span></div><i class="cg-r"></i>
         <button type="button" class="adv-btn cg-go">${T('Start', 'Empezar', 'Começar')}</button></div>
       ${bgNote(cfg, o)}<p class="adv-big" aria-live="polite"></p>${missedNote(o)}`;
@@ -535,7 +534,7 @@
     const W = () => box.clientWidth, H = () => box.clientHeight, DW = 58;
     const place = () => deer.style.transform = `translateX(${x * (W() - DW)}px)`;
     place();
-    const setX = cx => { const r = box.getBoundingClientRect(); x = Math.max(0, Math.min(1, (cx - r.left - DW / 2) / (r.width - DW))); place() };
+    const setX = cx => { const r = box.getBoundingClientRect(); const d = DW * r.width / W(); x = Math.max(0, Math.min(1, (cx - r.left - d / 2) / (r.width - d))); place() };
     box.addEventListener('pointermove', e => { if (running) setX(e.clientX) });
     box.addEventListener('pointerdown', e => { if (running) { setX(e.clientX); box.setPointerCapture?.(e.pointerId) } });
     const kd = e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { keys[e.key] = e.type === 'keydown'; e.preventDefault() } };
@@ -564,9 +563,9 @@
       }
       const dx = x * (W() - DW), floor = H() - 56;
       items = items.filter(it => {
-        it.y += it.v * dt; it.el.style.transform = `translate(${it.x}px,${it.y}px)`;
-        if (it.y > floor - 30 && it.y < floor + 10 && it.x + 30 > dx && it.x < dx + DW) {
-          const pts = it.coal ? -3 : it.gold ? 5 : 1; score += pts; bonus += it.coal ? -2 : it.gold ? 2 : .5; b.querySelector('.cg-s').textContent = score; pop(pts, it.x, floor - 40);
+        const y0 = it.y; it.y += it.v * dt; it.el.style.transform = `translate(${it.x}px,${it.y}px)`;
+        if (it.y > floor - 30 && y0 < floor + 10 && it.x + 30 > dx && it.x < dx + DW) {
+          const pts = it.coal ? -3 : it.gold ? 5 : 1; score = Math.max(0, score + pts); bonus += it.coal ? -2 : it.gold ? 2 : .5; b.querySelector('.cg-s').textContent = score; pop(pts, it.x, floor - 40);
           // the background is yours the moment you reach the target, even if you close the game before the time runs out
           { const won = bgCheck(cfg, o, score); if (won) { const m = b.querySelector('.adv-big'); if (m) m.textContent = won.trim(); b.querySelector('.adv-bgp')?.insertAdjacentHTML('afterend', bgNote(cfg, o)); b.querySelector('.adv-bgp')?.remove(); track('advent_bg_won', { n, id: cfg.bg.id }) } }
           deer.classList.remove('hit'); void deer.offsetWidth; deer.classList.add(it.coal ? 'hit' : 'hit');
@@ -667,8 +666,8 @@ dialog.adv-dlg{border:4px solid #000!important;border-radius:0!important;padding
 .cg-pop{position:absolute;width:44px;height:30px;background:center/contain no-repeat;pointer-events:none;z-index:5;animation:cgPop .65s cubic-bezier(.23,1,.32,1) forwards}
 .cg-pop.txt{font:400 28px/1 'Jersey 10',monospace;font-style:normal;color:#f2c230;text-shadow:2px 2px 0 #000;width:auto}
 @keyframes cgPop{from{opacity:1;transform:translateY(0) scale(.85)}to{opacity:0;transform:translateY(-44px) scale(1.1)}}
-#adv-dlg .cg-go{position:absolute;left:50%;top:50%;width:auto;padding:12px 28px;transform:translate(-50%,-50%);z-index:4}
-#adv-dlg .cg-go:active{transform:translate(-50%,-50%) scale(.97)}
+/* centred without a transform: a press or a hover style that sets one can't move it away from the finger */
+#adv-dlg .cg-go{position:absolute;left:0;right:0;top:0;bottom:0;margin:auto;width:max-content;height:max-content;padding:12px 28px;z-index:4}
 @media (prefers-reduced-motion:reduce){.adv-dlg[open],.adv-pop i,.yr div{animation:none}.pk-keep,.pk-ball{transition-duration:0s}}`;
   if (!document.getElementById('adv-css')) { const s = document.createElement('style'); s.id = 'adv-css'; s.textContent = css; document.head.appendChild(s) }
 

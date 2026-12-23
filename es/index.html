@@ -237,7 +237,7 @@ body.playing #screen .card.rv .mute{padding-left:0!important;padding-right:0!imp
  .climb.flat.pop .nb.cur{animation:climbpop .6s cubic-bezier(.34,1.56,.64,1)}
 }
 </style>
-<script>/* the new look's files start loading at once: the loading curtain waits for them */try{if((new URLSearchParams(location.search).get('look')||localStorage.getItem('uc-look'))!=='old')[['newart.js?v=5','script'],['newlook.js?v=5','script'],['newlook.css?v=8','style']].forEach(function(x){var l=document.createElement('link');l.rel='preload';l.as=x[1];l.href='/'+x[0];document.head.appendChild(l)})}catch(e){}</script><link rel="preload" href="/fonts/jersey10.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* the new look's files start loading at once: the loading curtain waits for them */try{if((new URLSearchParams(location.search).get('look')||localStorage.getItem('uc-look'))!=='old')[['newart.js?v=5','script'],['newlook.js?v=6','script'],['newlook.css?v=9','style']].forEach(function(x){var l=document.createElement('link');l.rel='preload';l.as=x[1];l.href='/'+x[0];document.head.appendChild(l)})}catch(e){}</script><link rel="preload" href="/fonts/jersey10.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
 <style>:root{--bg:#0f3d2a;--bg2:#12472f;--ink:#f3f7f1;--mute:#a9c5b4;--line:rgba(255,255,255,.18);--chalk:#ffffff;--gold:#f2c230;--bad:#ff8a7a;--panel:rgba(0,0,0,.22)}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#1a5a3d;--bg2:#1e6444}}
 :root[data-theme="light"]{--bg:#1a5a3d;--bg2:#1e6444}
@@ -3239,7 +3239,7 @@ function infWall(again){window.UCScene&&UCScene.show(false);document.body.classL
 // ---- the new look (newlook.js): the default since 23 Dec 2026. Only people who chose the old one (uc-look = old) keep it; ?look=new and ?look=old also switch it
 try{const l=new URLSearchParams(location.search).get('look');if(l==='new'||l==='old')localStorage.setItem('uc-look',l)}catch{}
 const newLook=()=>{try{return localStorage.getItem('uc-look')!=='old'}catch{return false}};
-const loadLook=async()=>{if(window.UCLook)return;for(const f of window.UCArt?['newlook']:['newart','newlook'])await new Promise((ok,no)=>{const s=document.createElement('script');s.src='/'+f+'.js?v=5';s.onload=ok;s.onerror=no;document.head.append(s)})}; // the drawings first, then the page
+const loadLook=async()=>{if(window.UCLook)return;for(const f of window.UCArt?['newlook']:['newart','newlook'])await new Promise((ok,no)=>{const s=document.createElement('script');s.src='/'+f+'.js?v='+(f==='newlook'?6:5);s.onload=ok;s.onerror=no;document.head.append(s)})}; // the drawings first, then the page
 // on the old look, one line leads back to the new one
 function lookOffer(){return newLook()?'':`<p class="nlk-line"><button type="button" data-look="new">${L('Switch to the new look','Cambiar al diseño nuevo',"Mudar para o visual novo")}</button></p>`}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-look]');if(!b)return;const v=b.dataset.look;
@@ -5810,6 +5810,8 @@ html.xm .hz3-side:before{content:"";position:absolute;left:50%;top:66px;width:52
   const F=Array.from({length:Math.round(Math.min(70,innerWidth/16))},()=>({x:Math.random()*W,y:Math.random()*H,s:[2,3,3,4][Math.random()*4|0],v:.25+Math.random()*.55,d:Math.random()*6.28}));
   let last=performance.now();const step=t=>{const dt=Math.min(50,t-last)/16.7;last=t;g.clearRect(0,0,W,H);g.fillStyle='rgba(255,255,255,.85)';
    for(const f of F){f.y+=f.v*dt;f.d+=.012*dt;f.x+=Math.sin(f.d)*.35*dt;if(f.y>H+4){f.y=-4;f.x=Math.random()*W}g.fillRect(Math.round(f.x),Math.round(f.y),f.s,f.s)}
+   // never over an advert
+   {const A=document.querySelectorAll('ins[data-ad-status=filled]');if(A.length){const k=W/(cv.getBoundingClientRect().width||W);for(const a of A){const r=a.getBoundingClientRect();if(r.width&&r.bottom>0&&r.top<innerHeight*2)g.clearRect(r.left*k,r.top*k,r.width*k,r.height*k)}}}
    raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
  snow(ls('uc-snow')!=='off');
  // soft Christmas music (an original 8-bit winter tune), off unless the player turns it on; it remembers, and starts on the next tap
@@ -5863,7 +5865,7 @@ html.xm .hz3-side:before{content:"";position:absolute;left:50%;top:66px;width:52
  put();santa();setInterval(()=>{put();santa()},700);
 })();
 </script>
-<script src="/xmas/advent.js" defer></script><script src="/lecture.js" defer></script><script>/* Spanish Instagram for Spanish players: links in the HTML (footer, guides) point at the main account */
+<script src="/xmas/advent.js?v=2" defer></script><script src="/lecture.js" defer></script><script>/* Spanish Instagram for Spanish players: links in the HTML (footer, guides) point at the main account */
 (()=>{if(typeof IG_URL==='undefined'||LANG!=='es')return;const M=/https?:\/\/(www\.)?instagram\.com\/unicornergame\.lol\/?/;const fix=a=>{if(M.test(a.href))a.href=IG_URL};
 document.querySelectorAll('a[href*="instagram.com/unicornergame.lol"]').forEach(fix);
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href*="instagram.com/unicornergame.lol"]');if(a)fix(a)},true)})();</script>

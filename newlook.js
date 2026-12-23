@@ -322,7 +322,7 @@ const theme=()=>{const n=get('uc-theme')==='dark';H.classList.toggle('nl-night',
 const swapIn=()=>{if(!active)return;H.classList.add('nlx');theme();later();if(window.UCScene!==SCENE){OLD=window.UCScene;OLD?.show?.(false);window.UCScene=SCENE}};
 let drawnOk;const drawn=new Promise(r=>drawnOk=r);   // the stadium is up: the loading curtain may open
 window.UCLook={drawn,advent,home,ask,done,cab,picker,on(){active=true;swapIn()},off(){active=false;H.classList.remove('nlx','nl-night');if(RM)RM.hidden=true;clearTimeout(off);close();if(OLD)window.UCScene=OLD},get active(){return active}};
-{const css=D.createElement('link');css.rel='stylesheet';css.href='/newlook.css?v=8';const styled=new Promise(r=>{css.onload=css.onerror=r});Promise.all([styled,new Promise(r=>D.readyState==='loading'?addEventListener('DOMContentLoaded',r):r())]).then(()=>setTimeout(()=>{if(mode==='home')size();requestAnimationFrame(()=>requestAnimationFrame(drawnOk))}));D.head.append(css)}
+{const css=D.createElement('link');css.rel='stylesheet';css.href='/newlook.css?v=9';const styled=new Promise(r=>{css.onload=css.onerror=r});Promise.all([styled,new Promise(r=>D.readyState==='loading'?addEventListener('DOMContentLoaded',r):r())]).then(()=>setTimeout(()=>{if(mode==='home')size();requestAnimationFrame(()=>requestAnimationFrame(drawnOk))}));D.head.append(css)}
 Play.wear=()=>Rig.wear(mySkin());
 new MutationObserver(later).observe(B,{childList:true,subtree:true});ready.then(()=>D.querySelectorAll('.nl-pic').forEach(paint));
 // under the first screen the page carries on as the same mown grass, darker
