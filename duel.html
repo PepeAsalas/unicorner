@@ -564,7 +564,6 @@ Promise.all([dom,MODE==='call'?word:0]).then(()=>{fit();return cap(D.fonts&&D.fo
       <div class="lb-set"><label class="ib-off"><input type="checkbox" id="ib-allow"> Let other players challenge me</label><div class="dpush" id="dpush2" hidden></div></div>
      </div>
     </div>
-    <div class="ad-box" hidden><span>Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9034426912596924" data-ad-slot="8072791353" data-ad-format="auto" data-full-width-responsive="false"></ins></div>
    </div>
   </div>
  </section>
@@ -673,8 +672,13 @@ const rpc=async(fn,args)=>{if(args&&isBot(args.p_code))return botRpc(fn,args);co
  let r=await go(ut);if(ut&&(r.status===401||r.status===403)){track('duel_token_retry',{fn,status:r.status});r=await go(null)}
  const t=await r.text();if(!r.ok){let m=t;try{m=JSON.parse(t).message||t}catch{}throw new Error(m||('HTTP '+r.status))}return t?JSON.parse(t):null};
 let curScr=null;const SCR_RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let adPushed=false;
-const show=(id,dir)=>{if(window.UCAds&&UCAds.on&&!adPushed){if(id==='s-inbox'){adPushed=true;const bx=document.querySelector('#s-inbox .ad-box');if(bx){bx.remove();setTimeout(()=>UCAds.box(document.getElementById('s-inbox'),UCAds.slot('duel-list'),'uc-ad-inbox',null,{spot:'duel-list'}),300)}}}if(window.UCAds&&UCAds.on&&id==='s-wait')setTimeout(()=>UCAds.box(document.getElementById('s-wait'),UCAds.slot('duel-wait'),'uc-ad-wait',null,{spot:'duel-wait'}),300);for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!==id;window.ucSplashLift&&ucSplashLift();document.body.classList.toggle('playing',id==='s-play');document.body.classList.toggle('in-battle',id==='s-battle');document.body.classList.toggle('paper',!['s-play','s-battle','s-inbox'].includes(id));scrollTo(0,0);
+
+// the ad of the lobby and of the waiting page. ads.js can arrive after the first screen is up (a returning player's lobby opens at once
+// from memory), so a screen that asked too early asks again when the page has finished loading
+const adFor=id=>{const k={'s-inbox':['duel-list','uc-ad-inbox'],'s-wait':['duel-wait','uc-ad-wait']}[id];if(!k)return;
+ if(!window.UCAds){if(document.readyState!=='complete')addEventListener('load',()=>{const e=$(id);if(e&&!e.hidden&&window.UCAds)adFor(id)},{once:true});return}
+ if(!UCAds.on)return;setTimeout(()=>UCAds.box($(id),UCAds.slot(k[0]),k[1],null,{spot:k[0]}),300)};
+const show=(id,dir)=>{adFor(id);for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!==id;window.ucSplashLift&&ucSplashLift();document.body.classList.toggle('playing',id==='s-play');document.body.classList.toggle('in-battle',id==='s-battle');document.body.classList.toggle('paper',!['s-play','s-battle','s-inbox'].includes(id));scrollTo(0,0);
  const el=document.getElementById(id);if(el&&curScr!==id&&el.animate){if(!dir)try{dir=sessionStorage.getItem('uc-duel-dir');sessionStorage.removeItem('uc-duel-dir')}catch{}
   el.animate(SCR_RM?[{opacity:0},{opacity:1}]:[{opacity:0,transform:`translateX(${dir==='back'?-24:24}px)`},{opacity:1,transform:'none'}],{duration:SCR_RM?160:240,easing:'cubic-bezier(.32,.72,0,1)'})}
  curScr=id};

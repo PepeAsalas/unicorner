@@ -83,7 +83,10 @@ html.uc-anchored .bar{bottom:var(--uc-anchor)!important}html.uc-anchored .ucc-ta
   function lazy(w, fill) {
     if (!('IntersectionObserver' in window)) return fill();
     w.classList.add('ad-wait');
-    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting && w.clientWidth)) { io.disconnect(); w.classList.remove('ad-wait'); fill() } }, { rootMargin: '0px 0px 100% 0px' });
+    // inside a panel that scrolls by itself (In or Out's result) the panel is the root, or the early start wouldn't work there
+    let root = w.parentElement; while (root && root !== document.body && !/auto|scroll/.test(getComputedStyle(root).overflowY)) root = root.parentElement; if (root === document.body) root = null;
+    // unz() right before measuring: the style sheet can change the page's zoom after the box was made, and it would ask for an ad that is too wide
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting && w.clientWidth)) { io.disconnect(); unz(); w.classList.remove('ad-wait'); fill() } }, { root, rootMargin: '0px 0px 100% 0px' });
     io.observe(w);
   }
 
