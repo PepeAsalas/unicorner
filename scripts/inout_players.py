@@ -51,6 +51,12 @@ POS = {'goalkeeper': 'G', 'defender': 'D', 'centre-back': 'D', 'full-back': 'D',
        'forward': 'F', 'winger': 'F', 'centre-forward': 'F', 'striker': 'F', 'second striker': 'F', 'inside forward': 'F', 'outside forward': 'F'}
 NATION_FIX = {'United Kingdom': None, 'Kingdom of the Netherlands': 'Netherlands', "People's Republic of China": 'China', 'United States': 'United States'}
 
+# Wikidata is sometimes plain wrong: these rows win over it. name -> [[club, league country, from, to], ...]
+CLUB_FIX = {
+    'Kaká': [['São Paulo', 'Brazil', 2001, 2003], ['Milan', 'Italy', 2003, 2009], ['Real Madrid', 'Spain', 2009, 2013], ['Milan', 'Italy', 2013, 2014],
+             ['São Paulo', 'Brazil', 2014, 2014], ['Orlando City', 'United States', 2014, 2017]],   # Wikidata said Flamengo and Inter
+}
+
 
 def club_name(raw):
     if raw in CLUB_NAMES:
@@ -101,6 +107,7 @@ def main():
             for a, b in c['spells']:
                 clubs.append([nm, league, int(a) if a and a.isdigit() else None, int(b) if b and b.isdigit() else None])
         clubs.sort(key=lambda c: c[2] or 9999)
+        clubs = CLUB_FIX.get(p['name'], clubs)
         if not clubs or not nation or not pos:
             skipped.append(p['name'])
             continue
