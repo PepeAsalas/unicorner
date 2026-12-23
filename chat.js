@@ -84,6 +84,7 @@ const CSS=`
 .ucc-cn{all:unset;cursor:pointer;color:#1d1a2b;text-decoration:underline;font:inherit}.ucc-cn:focus-visible{outline:2px solid #4fd7ff}
 .ucc-toast{position:absolute;left:12px;right:12px;bottom:80px;background:#1d1a2b;color:#fbf6e8;padding:8px 10px;font-size:18px;text-align:center}
 @media (max-width:700px){.ucc{width:100vw;border-left:0}.ucc-tab{top:auto;bottom:calc(var(--ucc-b,84px) + env(safe-area-inset-bottom,0px));transform:none;writing-mode:horizontal-tb;padding:10px 12px 8px;border-right:0;font-size:20px}}
+@media (max-width:700px){:host([data-top]) .ucc-tab{display:none}}
 @media (prefers-reduced-motion:reduce){.ucc{transition:none}}
 .ucc.kb .ucc-rules,.ucc.kb .ucc-h small{display:none}.ucc.kb .ucc-h{padding-top:8px;padding-bottom:8px}
 .ucc.nt{background:#121927;color:#fdf3dc;border-color:#0a0e18}.ucc.nt .ucc-h{background:#0a0e18}.ucc.nt .ucc-rules{background:#1b2536;color:#b9c4cf;border-color:#0a0e18}.ucc.nt :is(.ucc-empty,.ucc-t,.ucc-more,.ucc-info,.ucc-as){color:#b9c4cf}.ucc.nt :is(.ucc-n,.ucc-info a,.ucc-as b,.ucc-cn){color:#fdf3dc}
@@ -107,7 +108,7 @@ function compose(){const box=$('ucc-c');if(!box)return;const me=C.me;
   try{const m=await call('chat_send',{p_body:v});$('ucc-in').value='';if(m&&!C.rows.some(r=>r.id===m.id)){C.rows.push(m);C.last=Math.max(C.last,m.id);draw()}track('chat_send',{len:v.length})}
   catch(err){$('ucc-err').textContent=err.message;$('ucc-err').hidden=false}finally{$('ucc-send').disabled=false;$('ucc-in').focus()}}}
 let toastT;function toast(t){const p=$('ucc');if(!p)return;let e=p.querySelector('.ucc-toast');if(!e){e=document.createElement('div');e.className='ucc-toast';e.setAttribute('role','status');p.appendChild(e)}e.textContent=t;clearTimeout(toastT);toastT=setTimeout(()=>e.remove(),2400)}
-function badge(){const t=$('ucc-tab');if(!t)return;let i=t.querySelector('i');const n=C.isOpen?0:C.unread;if(!n){i?.remove();return}if(!i){i=document.createElement('i');t.appendChild(i)}i.textContent=n>9?'9+':n}
+function badge(){const t=$('ucc-tab');if(!t)return;let i=t.querySelector('i');const n=C.isOpen?0:C.unread;if(TOP){TOP.lastElementChild.hidden=!n;TOP.lastElementChild.textContent=n>9?'9+':n;TOP.setAttribute('aria-label',L('Chat','Chat','Chat')+(n?` (${n})`:''))}if(!n){i?.remove();return}if(!i){i=document.createElement('i');t.appendChild(i)}i.textContent=n>9?'9+':n}
 async function load(){C.who=signedKey();try{const j=await call('chat_recent',{});C.rows=j?.rows||[];C.me=j?.me||null;C.last=C.rows.reduce((a,m)=>Math.max(a,m.id),0);C.loaded=true;
  C.unread=C.rows.filter(m=>m.id>C.seen&&!m.mine).length;draw();compose();badge()}catch{C.loaded=true;draw()}}
 async function poll(){if(C.busy||!C.loaded||document.hidden)return;C.busy=true;
@@ -122,6 +123,14 @@ function recheck(){const k=signedKey();if(k!==C.who){C.who=k;load()}}
 addEventListener('storage',e=>{if(e.key==='uc-player-session')recheck()});
 setInterval(()=>{if(!document.hidden)recheck()},4000);
 window.ucChatRefresh=()=>{C.who=null;recheck()};
+// phones: a floating tab covered scores and answers, so the chat is a button in the page's top bar (next to the light/dark button;
+// on Duels next to "How duels work"). A page without that bar keeps the tab, and so do big screens.
+let TOP=null;   // (its styles beat the page's own button styles, which use !important)
+function topBtn(){if(TOP&&TOP.isConnected)return;const at=document.getElementById('nl-mode')||document.getElementById('ng-mode'),how=document.getElementById('how-open'),x=at||how;if(!x||!x.offsetParent&&!x.getClientRects().length)return;
+ const b=document.createElement('button');b.type='button';b.id='ucc-top';b.className=x.className;b.title='Chat';b.innerHTML=(at?'<svg viewBox="0 0 11 10" width="22" height="20" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M1 0h9v1H1zM0 1h1v6H0zM10 1h1v6h-1zM1 7h2v1H1zM5 7h5v1H5zM2 8h1v2H2zM3 9h1v1H3zM4 8h1v1H4zM3 3h1v2H3zM5 3h1v2H5zM7 3h1v2H7z"/></svg>':'<span>Chat</span>')+'<i hidden></i>';
+ if(!document.getElementById('ucc-topcss')){const s=document.createElement('style');s.id='ucc-topcss';s.textContent=`#ucc-top{display:none!important}@media (max-width:700px){#ucc-top:not([hidden]){position:relative!important;overflow:visible!important}#ucc-top:not([hidden]):has(svg){display:grid!important;place-items:center;background-image:none!important;padding:0!important;color:#1d1a2b!important}#ucc-top:not([hidden]).sound-toggle{width:40px!important;min-width:40px!important;flex:none!important}#ucc-top:not([hidden]):has(span){display:inline-block!important;margin-left:8px}#ucc-top>i{position:absolute;right:-6px;top:-8px;z-index:3;font:400 14px/1 "Jersey 10",sans-serif;background:#c8473b;color:#fff;border:2px solid #1d1a2b;padding:1px 4px 0;letter-spacing:0;text-decoration:none}#ucc-top>i[hidden]{display:none}html.g-rosco .top-r:has(#ucc-top:not([hidden])) .tag{display:none}}`;document.head.appendChild(s)}
+ b.onclick=()=>setOpen(true,'top');at?at.before(b):how.after(b);TOP=b;document.getElementById('ucc-host').dataset.top='1';badge()}
+const back=()=>{const t=TOP&&TOP.offsetWidth?TOP:$('ucc-tab');t.focus()};
 function setOpen(on,how){if(on)recheck();C.isOpen=on;if(matchMedia('(max-width:700px)').matches)document.documentElement.style.overflow=on?'hidden':'';const p=$('ucc');p.dataset.open=on?'1':'0';p.inert=!on;ls('uc-chat-open',on?'1':null);$('ucc-tab').hidden=on;$('ucc-tab').setAttribute('aria-expanded',String(on));
  if(on){markSeen();draw();if(how)track('chat_open',{how})}badge()}
 function playerOpen(nick,kit){if(typeof window.ucPlayerCard==='function'){if(matchMedia('(max-width:700px)').matches)setOpen(false);window.ucPlayerCard(nick,kit);return}location.href=HOME+'squad.html#player='+encodeURIComponent(nick)}
@@ -134,8 +143,8 @@ function build(){const host=document.createElement('div');host.id='ucc-host';doc
   <p class="ucc-rules">${L("Say what you want. Anything nasty: tap ⋯ and report it. Three reports and it's gone.",'Di lo que quieras. Si algo es ofensivo: toca ⋯ y denúncialo. Con tres denuncias desaparece.',"Fale o que quiser. Algo ofensivo: toque em ⋯ e denuncie. Três denúncias e some.")}</p>
   <div class="ucc-list" id="ucc-list" aria-live="polite"></div><div id="ucc-c"></div>`;
  ROOT.append(tab,p);
- tab.onclick=()=>setOpen(true,'tab');$('ucc-r').onclick=async()=>{const b=$('ucc-r');if(b.classList.contains('spin'))return;b.classList.add('spin');const t0=Date.now();await load();markSeen();badge();setTimeout(()=>b.classList.remove('spin'),Math.max(0,600-(Date.now()-t0)));try{track('chat_refresh',{})}catch{}};$('ucc-x').onclick=()=>{setOpen(false);tab.focus()};
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&C.isOpen){setOpen(false);tab.focus()}});
+ tab.onclick=()=>setOpen(true,'tab');$('ucc-r').onclick=async()=>{const b=$('ucc-r');if(b.classList.contains('spin'))return;b.classList.add('spin');const t0=Date.now();await load();markSeen();badge();setTimeout(()=>b.classList.remove('spin'),Math.max(0,600-(Date.now()-t0)));try{track('chat_refresh',{})}catch{}};$('ucc-x').onclick=()=>{setOpen(false);back()};
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&C.isOpen){setOpen(false);back()}});
  ROOT.addEventListener('click',e=>{if(e.target.closest('[data-uc-signin]'))ls('uc-return',location.pathname+location.search);if(e.target.closest('[data-c=nick]'))window.ucChangeNick()});
  $('ucc-list').addEventListener('click',async e=>{const n=e.target.closest('.ucc-n');if(n){playerOpen(n.dataset.nick,n.dataset.kit);return}
   const b=e.target.closest('[data-c]');if(!b)return;const k=b.dataset.c,id=+b.dataset.id;
@@ -158,7 +167,7 @@ function build(){const host=document.createElement('div');host.id='ucc-host';doc
  window.ucChatOpen=()=>setOpen(true,'link');
  // out of the way during a round (Daily 5, Rosco, Millions, Duels, Stable Hand): the tab hides and an open chat closes, then it comes back
  const inRound=()=>document.body.classList.contains('playing')||!!document.querySelector('#s-play:not([hidden]),#panel #a,#panel #hit,.lb-mates.open');let wasRound=false;
- setInterval(()=>{const r=inRound();if(r===wasRound)return;wasRound=r;document.getElementById('ucc-host').style.display=r?'none':'';if(r&&C.isOpen)setOpen(false)},500);
+ setInterval(()=>{topBtn();const r=inRound();if(TOP)TOP.hidden=r;if(r===wasRound)return;wasRound=r;document.getElementById('ucc-host').style.display=r?'none':'';if(r&&C.isOpen)setOpen(false)},500);
  // wide screens remember an open chat between pages; phones always start closed
  if(ls('uc-chat-open')==='1'&&matchMedia('(min-width:1200px)').matches)setOpen(true);
 }

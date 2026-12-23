@@ -165,3 +165,61 @@ html.nlg .bk .bk-ladder div{font-size:17px;padding:6px 2px 4px}html.nlg .bk .bk-
 html.nlg.g-inout a[href$="#signin"]{color:var(--na)!important}
 .g-duel.nlg body.night .pr-card.pr-card .pr-uni{background-color:#4a658c!important}
 .g-duel.nlg body .lb-fr-row span b{color:var(--nc)!important}.g-duel.nlg body .lb-fr-row a{background:var(--ny)!important;color:#1d1a2b!important}
+/* ── phones, 23 Dec 2026: every game fits one screen while you play ── */
+@media (max-width:700px) and (orientation:portrait){
+/* Millions: clock, money, question, all the answers and the Lock button together; Horacio sits next to the money */
+html.g-millon.nlg main:has(#s-play:not([hidden])){padding:8px 14px 8px;gap:7px;min-height:0}
+html.g-millon.nlg main:has(#s-play:not([hidden])) :is(.host,.about,.help){display:none!important}
+.g-millon.nlg #s-play{gap:7px;min-height:calc(100dvh/.9 - 60px)}
+.g-millon.nlg #s-play:has(#lock:not([hidden])){max-height:760px}
+.g-millon.nlg #s-play .hud{gap:8px;padding:4px 12px 4px 5px;justify-content:flex-start}.g-millon.nlg #s-play .hud>span:last-child{margin-left:auto}
+.g-millon.nlg .hudf{display:block;flex:none;width:44px;height:44px;border:2px solid var(--nk);background:linear-gradient(#2d5aa0,#1d4486);overflow:hidden}.hudf img{display:block;width:100%;image-rendering:pixelated}
+.g-millon.nlg #q{padding:8px 12px 9px;font-size:24px!important;line-height:1.06!important}.g-millon.nlg #q>small:first-child{display:none}.g-millon.nlg #q .qn{font-size:16px;margin-top:4px;line-height:1.15}
+.g-millon.nlg #opts{flex:1 0 auto;grid-auto-rows:minmax(min-content,1fr);gap:6px}
+.g-millon.nlg #opts .opt{position:relative;padding:5px 10px 11px 6px;grid-template-columns:48px minmax(0,1fr) auto;gap:3px 8px;align-content:center}
+.g-millon.nlg #opts .door{zoom:.72}.g-millon.nlg #opts .t{font-size:21px;line-height:1}.g-millon.nlg #opts .amt{font-size:27px;line-height:.8}
+.g-millon.nlg #opts .m button{height:44px}.g-millon.nlg #opts .bar{position:absolute;left:0;right:0;bottom:0;height:5px;margin:0}
+.g-millon.nlg #lock,.g-millon.nlg #next{flex:none;margin:0;height:52px}.g-millon.nlg .lockn{margin:0;font-size:19px}
+/* the answer: no buttons to press any more, so the rows are lower and there is room for the explanation and what Horacio says */
+.g-millon.nlg #s-play:has(#lock[hidden]) #opts{flex:none}.g-millon.nlg #s-play:has(#lock[hidden]) .opt{padding-block:4px 9px;align-items:center}.g-millon.nlg #s-play:has(#lock[hidden]) .opt .m{display:none}
+.g-millon.nlg #s-play:has(#lock[hidden]) .sayp{display:block;margin:0;background:var(--nb);color:var(--nc);border:3px solid var(--nk);box-shadow:var(--bd);padding:6px 12px;font:400 19px/1.1 var(--v)}
+.g-millon.nlg #next{position:sticky;bottom:8px;z-index:4}
+/* Stable Hand: small empty places, one panel for the house and your hand */
+html.g-stablehand.nlg:has(#panel #a,#hand .card){--sh:1}
+html.g-stablehand.nlg:has(#panel #a,#hand .card) :is(#h1,#date){display:none}
+html.g-stablehand.nlg:has(#panel :is(#a,#hit,.need)) :is(.rules,.about){display:none}
+html.g-stablehand.nlg:has(#panel #a,#hand .card) .wrap>.house{grid-template-columns:58px 1fr;gap:8px;margin:7px 0 0;align-items:stretch}
+html.g-stablehand.nlg:has(#panel #a,#hand .card) .house :is(.hostw,img){width:58px;height:58px;margin:0}
+html.g-stablehand.nlg:has(#panel #a,#hand .card) .house .bub{min-height:58px;padding:5px 10px;margin:0;display:flex;align-items:center}
+html.g-stablehand.nlg:has(#panel #a,#hand .card) .house .bub b{display:none}html.g-stablehand.nlg:has(#panel #a,#hand .card) .house #say{font-size:18px;line-height:1.05}
+html.g-stablehand.nlg:has(#panel #a,#hand .card) .hrow{margin:7px 0 0;padding:6px 12px 5px;border-bottom:0;box-shadow:none;justify-content:flex-start}
+html.g-stablehand.nlg:has(#panel #a,#hand .card) .hrow .mini{margin-left:auto}html.g-stablehand.nlg:has(#panel #a,#hand .card) .hrow .mc{width:26px;height:30px;font-size:15px}
+html.g-stablehand.nlg:has(#panel #a,#hand .card) .meter{margin:0;padding:0 12px 7px;border-top:0;box-shadow:0 5px 0 #0a0e1880}
+html.g-stablehand.nlg:has(#panel #a,#hand .card) .mtop{height:38px}html.g-stablehand.nlg:has(#panel #a,#hand .card) .mtop b{font-size:42px}html.g-stablehand.nlg:has(#panel #a,#hand .card) .mtop em{font-size:28px}html.g-stablehand.nlg:has(#panel #a,#hand .card) .shoe{height:30px;width:auto}
+html.g-stablehand.nlg:has(#panel #a,#hand .card) .bar{height:18px;margin-top:2px}
+html.g-stablehand.nlg:has(#panel #a,#hand .card) .legend{gap:14px;margin-top:6px;font-size:17px;line-height:1;flex-wrap:nowrap}html.g-stablehand.nlg:has(#panel #a,#hand .card) .legend u{display:none}
+html.g-stablehand.nlg:has(#panel #a,#hand .card) .hand{flex-wrap:nowrap;gap:6px;min-height:0;margin:10px 0}
+html.g-stablehand.nlg:has(#panel #a,#hand .card) .hand .slot.slot{flex:1 1 38px;width:auto;max-width:62px;height:94px;font-size:22px;border-width:2px}
+html.g-stablehand.nlg:has(#panel #a,#hand .card) .wrap .hand .card.card{flex:1 1 0;min-width:0;width:auto;max-width:106px;height:94px}
+html.g-stablehand.nlg:has(#panel #a,#hand .card) .hand .card .tier{flex:none;font-size:14px;padding:3px 4px 1px;white-space:nowrap;overflow:hidden}html.g-stablehand.nlg:has(#panel #a,#hand .card) .hand .card .nm{font-size:14px;line-height:.95;padding:3px 4px;overflow:hidden}html.g-stablehand.nlg:has(#panel #a,#hand .card) .hand .card .pts{font-size:25px;line-height:.9;padding:0 5px 6px}
+html.g-stablehand.nlg:has(#panel #a):not(:has(#hand .card)) .hand .slot.slot{height:62px;max-width:none}
+html.g-stablehand.nlg #panel:has(#a,#hit){padding:10px 13px 12px}html.g-stablehand.nlg #panel:has(#a) .q{font-size:27px;margin:3px 0 4px}html.g-stablehand.nlg #panel:has(#a,#hit) .need{font-size:18px!important;line-height:1.08;margin:0 0 7px}
+/* Rosco: the wheel leaves room for the buttons on a short phone */
+.g-rosco.nlg #s-play .ring{width:clamp(236px,calc(100dvh/.9 - 384px),min(92vw,340px));margin-top:-24px}
+html.g-rosco.nlg main:has(#s-play:not([hidden])){gap:8px;padding-top:10px}.g-rosco.nlg #s-play{gap:8px!important}
+}
+html.g-stablehand.nlg .recap.miss>b{color:var(--ns)!important}
+@media (max-width:700px){
+html.g-rosco.nlg main:has(#s-play:not([hidden])) .about{display:none}
+.g-rosco.nlg #s-play .row{gap:8px}.g-rosco.nlg #s-play .row .hintb{flex:none;align-self:stretch;margin:0;padding:0 9px;font-size:18px;white-space:nowrap}.g-rosco.nlg #s-play .row .btn{padding-inline:4px;min-width:0}.g-rosco.nlg #var:empty{display:none}
+html.kbon.g-rosco.nlg :is(.top,#ring,#pzb,.face){display:none!important}
+html.kbon.g-rosco.nlg #kbs{display:flex;align-items:center;gap:8px}
+html.kbon.g-rosco.nlg .kbl{display:flex;gap:3px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;align-items:center}
+.kbl button{all:unset;box-sizing:border-box;flex:none;width:26px;height:32px;display:grid;place-items:center;font:400 19px/1 var(--j);background:#2f6cc0;border:2px solid #0a0e18;color:#fdf3dc;cursor:pointer}.kbl button.pass{background:#23456f}.kbl button.cur{width:40px;height:40px;font-size:29px;background:#f7c545;color:#1d1a2b}
+.kbs .tm{font:400 34px/1 var(--j);color:#fdf3dc;text-shadow:3px 3px 0 #0a0e18}.kbs .tm.low{color:#ff9d8c}
+.kbs .kbp{all:unset;box-sizing:border-box;flex:none;width:40px;height:40px;display:grid;place-items:center;border:3px solid #0a0e18;background:#ecdcae;color:#1d1a2b;font:400 19px/1 var(--j);cursor:pointer}
+html.kbon.g-rosco.nlg main:has(#s-play:not([hidden])){padding-top:7px}html.kbon.g-rosco.nlg #s-play{gap:6px!important}html.kbon.g-rosco.nlg #var{margin:0;font-size:18px;line-height:1.05}html.kbon.g-rosco.nlg .host{margin:0}html.kbon.g-rosco.nlg .inp{height:46px}html.kbon.g-rosco.nlg .clue small{margin-top:2px;font-size:16px!important;line-height:1.05!important}html.kbon.g-rosco.nlg #var{min-height:0}html.kbon.g-rosco.nlg .clue{padding:9px 12px}html.kbon.g-rosco.nlg #prompt{margin-block:5px 3px;font-size:25px;line-height:1.05}html.kbon.g-rosco.nlg #s-play .row .btn{height:46px}
+}
+@media (max-width:700px){.g-rosco.nlg #s-play .row .btn{flex:1 1 auto;font-size:clamp(17px,5.6vw,25px)}}
+@media (max-width:389px){.g-rosco.nlg #s-play .row .hintb{font-size:16px;padding:0 6px}}
+@media (max-width:345px){html.g-rosco.nlg .top .tag{display:none}}
