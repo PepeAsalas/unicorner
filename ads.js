@@ -177,7 +177,7 @@ html.uc-anchored .bar{bottom:var(--uc-anchor)!important}html.uc-anchored .ucc-ta
   const VIS = ls('uc-visitor') || 'anon', SAMPLE = [...VIS].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % 4 === 0;
   const wide = () => innerWidth < 700 ? 'phone' : innerWidth < 1100 ? 'tablet' : innerWidth < 1500 ? 'laptop' : 'wide';
   const post = (name, data) => { try { fetch(SB + '/rest/v1/events', { method: 'POST', keepalive: true, headers: { apikey: SBK, Authorization: 'Bearer ' + SBK, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-    body: JSON.stringify({ name, visitor: VIS, seconds: 0, game_day: TODAY, event_version: 2, data: { v: 3, language: LANG, page: location.pathname, width: wide(), look: NEW() ? 'new' : 'old', theme: HT.classList.contains('nl-night') ? 'dark' : 'light', group: ls('uc-ab-d5ad') || undefined, ...data } }) }).catch(() => {}) } catch {} };
+    body: JSON.stringify({ name, visitor: VIS, seconds: 0, game_day: TODAY, event_version: 2, data: { v: 4, language: LANG, page: location.pathname, width: wide(), look: NEW() ? 'new' : 'old', theme: HT.classList.contains('nl-night') ? 'dark' : 'light', group: ls('uc-ab-d5ad') || undefined, ...data } }) }).catch(() => {}) } catch {} };
   const send = (name, data) => { if (SAMPLE) post(name, data) };
   const BOX = '.uc-ad,.ad-box,.uc-rail';
   const spotOf = ins => { const c = ins.closest(BOX); return c ? (c.dataset.spot || c.id || [...c.classList].pop()) : 'other' };
@@ -186,15 +186,27 @@ html.uc-anchored .bar{bottom:var(--uc-anchor)!important}html.uc-anchored .ucc-ta
   const seenIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { const c = e.target;
     if (e.isIntersecting && e.intersectionRatio >= .5) { if (!HALF.has(c)) { HALF.add(c); begin(c) } } else { HALF.delete(c); clearTimeout(c._seenT) } }), { threshold: [0, .5] }) : null;
   document.addEventListener('visibilitychange', () => HALF.forEach(c => document.hidden ? clearTimeout(c._seenT) : begin(c)));
+  // Google's final answers are filled, unfilled and unfill-optimized; anything else ("loading") means it is still deciding.
+  // Each box reports once: its final answer, or after 20 seconds (or when the player leaves) 'loading' = Google was still busy,
+  // 'none' = no answer at all (an ad blocker), 'left' = gone within 6 seconds, too soon to tell.
+  const FINAL = st => /^(filled|unfill)/.test(st || ''), OPEN = new Set();
+  let BLOCKED = false; const adJs = document.querySelector('script[src*="adsbygoogle.js"]');   // an ad blocker: no empty places
+  if (adJs) adJs.addEventListener('error', () => { BLOCKED = true; document.querySelectorAll('.ad-hold').forEach(c => c.classList.remove('ad-hold')) });
   function watch(ins) {
-    if (ins._w) return; ins._w = 1; const c = ins.closest(BOX), spot = spotOf(ins), t0 = performance.now();
-    // a box that would push what is on screen keeps its place while Google decides (no jump); one further down stays folded until filled
-    const r = c && c.getBoundingClientRect(); if (c && r.top < innerHeight && !c.classList.contains('uc-rail')) c.classList.add('ad-hold');
-    const done = st => { if (ins._d) return; ins._d = 1; if (c) c.classList.remove('ad-hold'); const size = ins.offsetWidth ? ins.offsetWidth + 'x' + ins.offsetHeight : undefined; send('ad_slot', { spot, status: st, size, ms: Math.round(performance.now() - t0) }); if (st === 'filled' && c && seenIO) { c._spot = spot; c._size = size; SHOWN.add(c); near(); seenIO.observe(c) } };
-    if (ins.dataset.adStatus) return done(ins.dataset.adStatus);
-    new MutationObserver((m, o) => { if (ins.dataset.adStatus) { o.disconnect(); done(ins.dataset.adStatus) } }).observe(ins, { attributes: true, attributeFilter: ['data-ad-status'] });
-    setTimeout(() => done('none'), 6000);   // no answer at all: an ad blocker, or the script never loaded
+    if (ins._w) return; const c = ins.closest(BOX); if (!c) return;   // Google's own hidden helpers are not ad spots
+    ins._w = 1; const spot = spotOf(ins), t0 = performance.now(), now = () => ins.dataset.adStatus;
+    // every box keeps its place while Google decides, so a slow ad never pushes what you are reading or about to tap
+    if (!BLOCKED && !c.classList.contains('uc-rail')) c.classList.add('ad-hold');
+    const free = () => c.classList.remove('ad-hold'), size = () => ins.offsetWidth ? ins.offsetWidth + 'x' + ins.offsetHeight : undefined;
+    const report = st => { if (ins._d) return; ins._d = 1; OPEN.delete(gone); send('ad_slot', { spot, status: st, size: size(), ms: Math.round(performance.now() - t0) }) };
+    const gone = () => report(now() || (performance.now() - t0 < 6000 ? 'left' : 'none')); OPEN.add(gone);
+    const check = () => { const st = now(); if (!FINAL(st)) return false; mo.disconnect(); free(); const late = ins._d; report(st);
+      if (st === 'filled') { SHOWN.add(c); near(); if (seenIO && !late) { c._spot = spot; c._size = size(); seenIO.observe(c) } } return true };
+    const mo = new MutationObserver(check); mo.observe(ins, { attributes: true, attributeFilter: ['data-ad-status'] });
+    if (check()) return;
+    setTimeout(() => { if (!now()) free() }, 6000); setTimeout(free, 12000); setTimeout(gone, 20000);   // still loading: keep its place a little longer
   }
+  addEventListener('pagehide', () => [...OPEN].forEach(f => f()));
   // the chat button must never lie on an ad: it slides away while one passes behind it (chat.js reads the class)
   const SHOWN = new Set(); let nearQ = 0;
   const near = () => { if (nearQ) return; nearQ = requestAnimationFrame(() => { nearQ = 0; const ph = innerWidth <= 700, k = innerWidth / (document.body.getBoundingClientRect().width || innerWidth), q = Math.abs(k - 1) < .03 ? 1 : k;
