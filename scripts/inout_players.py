@@ -56,10 +56,16 @@ CLUB_FIX = {
     'Kaká': [['São Paulo', 'Brazil', 2001, 2003], ['Milan', 'Italy', 2003, 2009], ['Real Madrid', 'Spain', 2009, 2013], ['Milan', 'Italy', 2013, 2014],
              ['São Paulo', 'Brazil', 2014, 2014], ['Orlando City', 'United States', 2014, 2017]],   # Wikidata said Flamengo and Inter
     'Noussair Mazraoui': [['Ajax', 'Netherlands', 2017, 2022], ['Bayern Munich', 'Germany', 2022, 2024], ['Manchester United', 'England', 2024, None]],
+    'Kelechi Iheanacho': [['Manchester City', 'England', 2015, 2017], ['Leicester', 'England', 2017, 2024], ['Sevilla', 'Spain', 2024, 2025], ['Middlesbrough', 'England', 2025, 2025], ['Celtic', 'Scotland', 2025, None]],
+    'Bixente Lizarazu': [['Bordeaux', 'France', 1988, 1996], ['Athletic Club', 'Spain', 1996, 1997], ['Bayern Munich', 'Germany', 1997, 2004],
+                         ['Marseille', 'France', 2004, 2005], ['Bayern Munich', 'Germany', 2005, 2006]],
 }
 # never played a first-team game there (youth, B team, or signed and lent out): (name, club)
 NEVER_PLAYED = {
     ('Aleix Vidal', 'Real Madrid'),
+    ('Frank Rijkaard', 'Sporting CP'),
+    ('Kevin Großkreutz', 'Galatasaray'),
+    ('Sócrates', 'Torredonjimeno'),
     ('Daniel González Güiza', 'Barcelona'),
     ('Davide Astori', 'Milan'),
     ('Diogo Jota', 'Atlético Madrid'),

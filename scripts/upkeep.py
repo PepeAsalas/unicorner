@@ -56,6 +56,14 @@ def health():
             problems.append(f"Today's file daily/{t}.json does not have 5 questions with answers.")
     except Exception as e:
         problems.append(f"Today's file daily/{t}.json is missing or broken: {e}")
+    # the other daily games: today's and tomorrow's file must be there, on the live site too
+    for game, folder in [('Rosco', 'rosco'), ('Millions', 'millon'), ('In or Out', 'inout/days')]:
+        for d2 in (t, t + datetime.timedelta(days=1)):
+            try:
+                json.load(open(os.path.join(ROOT, folder, f'{d2}.json')))
+                json.loads(get(f'{SITE}/{folder}/{d2}.json')[1])
+            except Exception as e:
+                problems.append(f'{game}: {folder}/{d2}.json is missing or broken: {e}')
     for url, must in [(f'{SITE}/', 'Unicorner'), (f'{SITE}/es/', 'Unicorner'), (f'{SITE}/duel.html', 'Duel')]:
         try:
             status, body = get(url)
