@@ -410,7 +410,7 @@ const IN=[L("He's in. Come on through.",'Dentro. Pasa, pasa.','Dentro. Pode entr
 const OUT=[L('Not tonight, mate.','Hoy no, amigo.','Hoje não, parceiro.'),L('Not on my list.','No está en mi lista.','Não está na minha lista.'),L("Sorry, he's out.",'Lo siento, fuera.','Desculpa, está fora.'),L('Nope. Next!','No. ¡Siguiente!','Não. Próximo!')];
 function sug(){const k=norm($('q').value),box=$('sug');if(k.length<2){closeSug();return}
   const used=new Set([...D.free,...S.tried]),m=[];for(const p of P){if(used.has(p.n))continue;if(p.k.some(x=>x.startsWith(k)||x.includes(' '+k))){m.push(p);if(m.length>=6)break}}
-  if(!m.length){closeSug();return}sel=-1;box.innerHTML='';m.forEach(p=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','option');b.dataset.n=p.n;b.innerHTML='<span></span>';b.firstChild.textContent=p.n;b.onclick=()=>{$('q').value=p.n;tryName(p);$('q').focus()};box.appendChild(b)});box.hidden=false}
+  if(!m.length){closeSug();return}sel=-1;box.innerHTML='';m.forEach(p=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','option');b.dataset.n=p.n;b.innerHTML='<span></span>';b.firstChild.textContent=p.n;b.onclick=()=>{$('q').value=p.n;tryName(p);if(!busy)$('q').focus()};box.appendChild(b)});box.hidden=false}
 function closeSug(){$('sug').hidden=true;$('sug').innerHTML=''}
 $('q').addEventListener('input',sug);
 $('q').addEventListener('keydown',e=>{const bs=[...$('sug').querySelectorAll('button')];
@@ -464,10 +464,13 @@ H=(pose,t)=>{const i=$('hor');i.src='/inout/host/'+pose+'.webp';i.classList.remo
 function showTag(name,small,cls){if(!tag){tag=document.createElement('div');tag.className='ntag';document.body.appendChild(tag)}tag.className='ntag '+(cls||'');tag.innerHTML=small?`<small></small><span></span>`:'<span></span>';if(small)tag.firstChild.textContent=small;tag.lastChild.textContent=name;tag.style.opacity=1}
 function hideTag(){if(tag)tag.style.opacity=0}
 // trying a player: they walk up from the queue, Horacio decides, the door opens or they walk off into the rain
+// phones: the keyboard covers the page and pushes the door off the top, so it has to be gone before anyone walks up
+async function kbDown(){if(innerWidth>700)return;const v=window.visualViewport,up=()=>v&&v.scale<1.05&&v.height<innerHeight*.85;
+  for(let i=0;i<14&&up();i++)await wait(50);scrollTo(0,0);await wait(60);placeHost()}
 async function tryName(picked){if(S.done||busy)return;const v=$('q').value,p=picked||find(v);closeSug();if(!v.trim())return;
   if(!p){$('err').textContent=L("Horacio doesn't know that player. Pick one from the list.",'Horacio no conoce a ese jugador. Elige uno de la lista.','O Horacio não conhece esse jogador. Escolha um da lista.');return}
   if(onBoard().has(p.n)){$('err').textContent=L(`${p.n} is already up there.`,`${p.n} ya está arriba.`,`${p.n} já está lá em cima.`);return}
-  $('err').textContent='';S.tried.push(p.n);save();counts();$('chal0').hidden=true;$('q').value='';busy=true;$('q').disabled=true;
+  $('err').textContent='';S.tried.push(p.n);save();counts();$('chal0').hidden=true;$('q').value='';busy=true;$('q').blur();$('q').disabled=true;await kbDown();
   const ok=rule().test(p.r);showTag(p.n);H('check',L('Name?','¿Nombre?','Nome?'));
   await UCDoor.arrive(p.n,seedOf(p.n));
   H(ok?'welcome':'stop',`${p.n}? ${(ok?IN:OUT)[S.tried.length%4]}`);showTag(p.n,ok?L('IN','DENTRO','DENTRO'):L('OUT','FUERA','FORA'),ok?'in':'out');sfx(ok);
