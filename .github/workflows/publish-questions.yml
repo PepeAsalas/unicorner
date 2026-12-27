@@ -47,6 +47,11 @@ jobs:
             python3 scripts/check_duel_bank.py
             git add duel/bank.json && git commit --no-edit -m "Publish questions from $GITHUB_REF_NAME (kept main's corrections)"
           fi
+      - name: Give the coming Roscos every correction
+        # Rosco days are copies of the lists, made days ahead: a fixed answer has to reach them too (only ever adds)
+        run: |
+          python scripts/sync_rosco.py --fix
+          if ! git diff --quiet -- rosco; then git add rosco && git commit -m "Rosco: corrections from the other lists"; fi
       - name: Check every question
         run: |
           python scripts/check_daily.py

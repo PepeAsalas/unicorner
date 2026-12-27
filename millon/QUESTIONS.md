@@ -17,6 +17,16 @@ The player must WANT to split the money. A question where everyone knows the ans
   "Who scored more / Which came first?"; numbers and years with close options ("How many league titles…: 19 / 20 / 22").
 - No trick wording, no "all of the above", no fact that changes after the date in the question. Scope every question to a finished season.
 
+## Hard, never obscure (players asked for this)
+A question is hard because the options are close, not because nobody has heard of them. Every player who reads it must know the names.
+- Every name in the question and in the options must be one a regular fan knows: famous players, managers and clubs (fame 4-6 in our lists),
+  top-5 leagues, World Cup, Euros, Copa América, Champions League, big cups. No squad players, small clubs or minor trophies.
+- At least 6 of the 8 questions are about football since 1995. At most one question a day goes back before 1980, and only for a legend or a famous team.
+- At most one question a day about a secondary trophy (UEFA Cup, Cup Winners' Cup, Intercontinental Cup, league cups).
+- Make it hard with close numbers, close years, two similar careers, or a famous transfer people misremember. Do NOT make it easier to
+  compensate: the "Too easy" list below still applies in full.
+Test: a fan who doesn't know the answer should still think "I should know this", never "who are these people?".
+
 ## Too easy: never use these
 - The scorer of a famous final or famous goal (Götze 2014, Hurst 1966, Drogba 2012, Iniesta 2010, Zidane 2002…).
 - Ballon d'Or / Golden Ball / Golden Boot winners of the last 20 years, unless the option set is three near-equal contenders.
@@ -36,5 +46,5 @@ At least two number or year questions per day, and at least two "which of these 
 - daily/*.json: each question has a full answer list with fame 1-6 (6 = superstar, 1 = almost nobody knows) and "traps":
   famous WRONG answers with the reason why. A trap is a ready-made, verified wrong option.
 - duel/bank.json: 340+ more lists with answers and traps.
-Recipe: take a list, the right option is an answer (low fame = harder), the wrong options are its traps or
+Recipe: take a list, the right option is an answer people know but don't expect there (fame 4-6), the wrong options are its traps or
 famous players that are certainly not on that complete list. Re-check every option yourself; lists can miss people.
