@@ -10,9 +10,13 @@
 // Uses the same secrets as birthday-replies: IG_TOKEN (needs instagram_content_publish) and IG_USER_ID.
 // Each account is handled on its own, so trouble with one never holds up the other; a video Instagram refuses 4 times is given up.
 // {"status":true} posts nothing: it answers with what went out (links), what is stuck and what comes next.
+// {"stats":true,"key":"…"} posts nothing either: views, reach, likes, comments, saves and shares of each posted video of the last
+// "days" (14). The key is checked against public.feedback_keys (scripts/fetch_reels.py sends it), so the numbers stay private.
+// The numbers beyond likes and comments need instagram_manage_insights (EAA… tokens) or instagram_business_manage_insights.
 // DRY_RUN_REELS = "1" makes it only say what it would post.
 // Deploy with "Verify JWT" ON.
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
+import { createHash } from "node:crypto";
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 // each account: its token, and for Facebook-login (EAA…) tokens its Instagram user ID
@@ -58,7 +62,29 @@ Deno.serve(async (req: Request) => {
         recent.push(r);
       }
       for (const x of queue.filter((x) => x.date > day || (x.date === day && at(x) > hm)).sort(order).slice(0, 6)) next.push({ when: `${x.date} ${at(x)}`, account: acc(x), file: x.file });
-      return Response.json({ version: "two-accounts-1", now: `${day} ${hm}`, dry: DRY, recent, next });
+      return Response.json({ version: "stats-1", now: `${day} ${hm}`, dry: DRY, recent, next });
+    }
+
+    if (body?.stats) {
+      const hash = createHash("md5").update(String(body.key || "")).digest("hex");
+      const { data: ok } = await db.from("feedback_keys").select("hash").eq("hash", hash).maybeSingle();
+      if (!body.key || !ok) return Response.json({ error: "not allowed" }, { status: 403 });
+      const days = Math.min(60, Math.max(1, Number(body.days) || 14)), from = new Date(Date.now() - days * 864e5).toISOString().slice(0, 10), videos: Record<string, unknown>[] = [];
+      const numbers = async (m: string, metric: string) => Object.fromEntries(((await ig(`/${m}/insights`, "GET", { metric })).data || []).map((d: any) => [d.name, d.values?.[0]?.value ?? d.total_value?.value]));
+      for (const x of queue.filter((x) => x.type !== "story" && x.date >= from && (x.date < day || (x.date === day && at(x) <= hm))).sort(order)) {
+        const k = keyOf(x), m = (await getState(k)) === "posted" ? await getState(k + ":media") : "", v: Record<string, unknown> = { when: `${x.date} ${at(x)}`, account: acc(x), file: x.file };
+        videos.push(v);
+        if (!m) { v.error = "not posted"; continue }
+        useAccount(acc(x));
+        await Promise.all([
+          ig(`/${m}`, "GET", { fields: "permalink,like_count,comments_count" }).then((j) => { v.link = j.permalink; v.likes = j.like_count; v.comments = j.comments_count }).catch((e) => { v.error = say(e) }),
+          numbers(m, "views,reach,saved,shares").then((n) => Object.assign(v, n)).catch((e) => { v.insights_error = say(e) }),
+          numbers(m, "ig_reels_avg_watch_time").then((n) => Object.assign(v, n)).catch(() => {}),
+          numbers(m, "reels_skip_rate").then((n) => Object.assign(v, n)).catch(() => {}),
+          db.from("ig_replies").select("comment_id", { count: "exact", head: true }).eq("media_id", m).eq("dry", false).not("reply", "is", null).then(({ count }) => { v.bot_replies = count }),
+        ]);
+      }
+      return Response.json({ version: "stats-1", now: `${day} ${hm}`, videos });
     }
 
     const due = queue.filter((x) => x.date === day && at(x) <= hm).sort(order);
