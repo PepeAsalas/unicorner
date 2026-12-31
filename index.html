@@ -2189,6 +2189,20 @@ html body #screen .upn-go:active{transform:translateY(3px);box-shadow:0 1px 0 #0
 .nx5-go{background:#f2c230;color:#1d1a2b;border:3px solid #1d1a2b;box-shadow:0 4px 0 #1d1a2b;font:400 20px/1 "Jersey 10",monospace;padding:6px 12px;white-space:nowrap;transition:transform 120ms cubic-bezier(.23,1,.32,1)}
 html body #screen a.pv5{display:block;margin:14px 0;background:#fbf6e8;color:#1d1a2b;border:3px solid #1d1a2b;box-shadow:0 4px 0 #1d1a2b;text-align:left;text-decoration:none}.pv5-e{display:block;background:#1f6b45;color:#fbf6e8;border-bottom:3px solid #1d1a2b;font:400 17px/1 VT323,monospace;padding:5px 10px 4px}.pv5-r{display:grid;grid-template-columns:58px minmax(0,1fr) auto;align-items:center;gap:10px;padding:9px 10px}.pv5-r img{width:58px;height:58px;box-sizing:border-box;border:2px solid #1d1a2b;image-rendering:pixelated;display:block}.pv5-t b{display:block;font:400 28px/.9 "Jersey 10",monospace}.pv5-t small{display:block;margin-top:4px;font:400 17px/1.05 VT323,monospace;color:#5b5070}.pv5-go{background:#57c84d;color:#1d1a2b;border:3px solid #1d1a2b;box-shadow:0 4px 0 #1d1a2b;font:400 20px/1 "Jersey 10",monospace;padding:6px 12px}
 .pv5:active .pv5-go{transform:translateY(3px);box-shadow:0 1px 0 #1d1a2b}
+html body dialog.pvp{box-sizing:border-box;width:min(400px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 20px);margin:auto!important;padding:0!important;overflow:auto;background:#fbf6e8!important;color:#1d1a2b!important;border:3px solid #1d1a2b!important;border-radius:0!important;box-shadow:0 6px 0 #1d1a2b!important;text-align:left;font:400 18px/1.1 VT323,monospace}
+dialog.pvp:focus{outline:0}dialog.pvp::backdrop{background:rgba(20,16,32,.72)}@media (prefers-reduced-motion:no-preference){dialog.pvp{animation:pvpin .28s cubic-bezier(.23,1,.32,1)}@keyframes pvpin{from{transform:translateY(24px);opacity:0}}}
+.pvp-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;background:#1f6b45;color:#fbf6e8;border-bottom:3px solid #1d1a2b;padding-left:12px;font-size:18px}
+html body dialog.pvp button.pvp-x{all:unset;box-sizing:border-box;width:46px;height:44px;text-align:center;cursor:pointer;background:#fbf6e8!important;color:#1d1a2b!important;border:0!important;border-left:3px solid #1d1a2b!important;border-radius:0!important;box-shadow:none!important;transform:none!important;font:400 36px/40px "Jersey 10",monospace}html body dialog.pvp button.pvp-x:focus-visible{outline:3px solid #f2c230;outline-offset:-6px}
+.pvp-in{padding:12px 14px 12px}.pvp p,.pvp h2,.pvp ul,.pvp li{margin:0;padding:0;list-style:none}.pvp-q{font-size:19px;color:#5b5070}
+html body dialog.pvp h2{margin:4px 0 11px;font:400 31px/.92 "Jersey 10",monospace;letter-spacing:0;text-transform:none;color:#1d1a2b;text-wrap:balance}
+.pvp-g{display:grid;grid-template-columns:136px minmax(0,1fr);gap:13px;align-items:center}.pvp-g video{display:block;box-sizing:border-box;width:136px;height:auto;aspect-ratio:9/16;border:3px solid #1d1a2b;background:#84c3cb;object-fit:cover}
+.pvp-g li{font-size:19px;line-height:1.05}.pvp-g li+li{margin-top:12px}.pvp-g li b{display:block;font:400 24px/.95 "Jersey 10",monospace;color:#1f6b45;margin-bottom:3px}.pvp-g li i{font-style:normal;background:#8d8576;padding:0 5px;color:#1d1a2b}.pvp-g li i.v{background:#57c84d}
+.pvp-d{margin-top:12px;border:3px solid #1d1a2b;background:linear-gradient(#cfe6dc 0 calc(100% - 9px),#8a7f86 0)}.pvp-d>span{display:block;padding:4px 9px 0;font-size:17px}.pvp-r{overflow:hidden;height:52px}.pvp-r>div{display:flex;width:1026px;margin-left:-513px}
+.pvp-r i{flex:none;width:57px;height:49px;background:url(/bg/perro-verde-perros.png) 0 calc(var(--r)*-49px)/570px 441px;image-rendering:pixelated}
+@media (prefers-reduced-motion:no-preference){.pvp-r>div{animation:pvpr 15s linear infinite}.pvp-r i{animation:pvps .8s steps(10) infinite}@keyframes pvpr{to{transform:translateX(513px)}}@keyframes pvps{to{background-position-x:-570px}}}
+html body dialog.pvp a.pvp-go{display:block;position:sticky;bottom:10px;z-index:1;box-sizing:border-box;margin:12px 0 0;padding:10px 12px 12px;background:#57c84d;color:#1d1a2b;border:3px solid #1d1a2b;box-shadow:0 4px 0 #1d1a2b;font:400 30px/1 "Jersey 10",monospace;text-align:center;text-decoration:none}html body dialog.pvp a.pvp-go:active{transform:translateY(3px);box-shadow:0 1px 0 #1d1a2b}
+.pvp-in>small{display:block;margin-top:11px;text-align:center;font-size:15px;color:#5b5070}
+@media (max-width:365px),(max-height:610px){.pvp-g{grid-template-columns:104px minmax(0,1fr);gap:10px}.pvp-g video{width:104px}.pvp-g li{font-size:17px}.pvp-g li b{font-size:21px}.pvp-g li+li{margin-top:7px}html body dialog.pvp h2{font-size:27px;margin-bottom:8px}.pvp-d>span{display:none}}
 .nx5-r:active .nx5-go{transform:translateY(3px);box-shadow:0 1px 0 #1d1a2b}
 .nx5-ok{font:400 18px/1 "Jersey 10",monospace;color:#2f9a62;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.nx5-r,.nx5-go{transition:none}}
@@ -3193,8 +3207,30 @@ document.addEventListener('click',e=>{if(e.target.closest('.inf-nudge'))try{trac
 // Perro Verde, the owner's other game (general knowledge, made for Spain): only on the Spanish page and only for people in Spain.
 // Not inside the iPhone app (App Store review; outside links untested there). ?pv=1 on the Spanish page always shows it elsewhere.
 const PV_ON=true,PV_URL='https://perroverde.app/?utm_source=unicorner&utm_medium=juego&utm_campaign=final';
-function pvCard(){let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch{}
- if(INF||!ES||window.UC_IOS_APP||/UnicornerIOS/.test(navigator.userAgent)||!(new URLSearchParams(location.search).get('pv')==='1'||PV_ON&&/^(Europe\/Madrid|Atlantic\/Canary|Africa\/Ceuta)$/.test(tz)))return'';
+const pvForce=()=>new URLSearchParams(location.search).get('pv')==='1';
+function pvOk(){let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch{}
+ return!INF&&ES&&!window.UC_IOS_APP&&!/UnicornerIOS/.test(navigator.userAgent)&&(pvForce()||PV_ON&&/^(Europe\/Madrid|Atlantic\/Canary|Africa\/Ceuta)$/.test(tz))}
+// the same game as a pop-up, a few seconds after a finished Daily 5. At most 3 times per person, a week apart, and never again once they try it.
+// It waits for any other window or a field in use. ?pv=1 always opens it, also on an already played day.
+function pvPop(restored){const K='uc-pv-pop',WEEK=6048e5;let s={n:0,t:0};try{s={...s,...JSON.parse(localStorage.getItem(K)||'{}')}}catch{}
+ if(!pvOk()||!pvForce()&&(restored||s.go||s.n>=3||Date.now()-s.t<WEEK))return;
+ const save=x=>{try{localStorage.setItem(K,JSON.stringify(Object.assign(s,x)))}catch{}},still=matchMedia('(prefers-reduced-motion:reduce)').matches;let tries=0;
+ const open=()=>{if(!document.body.classList.contains('results-view')||!document.querySelector('#screen .result-screen')||document.querySelector('.pvp'))return;
+  if(document.hidden||document.querySelector('dialog[open],.kp-box')||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||'')){if(tries++<40)setTimeout(open,3000);return}
+  const d=document.createElement('dialog');d.className='pvp';d.setAttribute('aria-labelledby','pvp-h');
+  d.innerHTML=`<div class="pvp-top"><span>Del creador de Unicorner</span><button type="button" class="pvp-x" aria-label="Cerrar">×</button></div>
+  <div class="pvp-in"><p class="pvp-q">¿Te gusta Unicorner? ¿Y Krillion?</p><h2 id="pvp-h">Perro Verde es el Krillion hecho para españoles</h2>
+  <div class="pvp-g"><video src="/bg/perro-verde.mp4" poster="/bg/perro-verde-poster.png" width="360" height="640" muted loop playsinline ${still?'':'autoplay'} preload="${still?'none':'auto'}" aria-label="Una pregunta de Perro Verde: un queso. La respuesta es casu marzu y suma 100 kilómetros"></video>
+  <ul><li><b>Preguntas que aquí conocemos</b>Y no va de fútbol.</li><li><b>Gana lo más raro</b>Un supermercado: Mercadona suma <i>10</i>. Pryca, <i class="v">100</i>.</li><li><b>7 al día</b>Gratis y sin registro.</li></ul></div>
+  <div class="pvp-d"><span>Elige entre 9 perros</span><div class="pvp-r" aria-hidden="true"><div>${[...Array(18)].map((_,i)=>`<i style="--r:${i%9}"></i>`).join('')}</div></div></div>
+  <a class="pvp-go" href="${PV_URL.replace('campaign=final','campaign=popup')}" target="_blank" rel="noopener">Probar Perro Verde</a><small>Es un juego independiente, sin relación con Krillion.</small></div>`;
+  document.body.appendChild(d);let how='x';const v=d.querySelector('video');v.muted=true;
+  d.querySelector('.pvp-x').onclick=()=>d.close();d.onclick=e=>{if(e.target===d){how='out';d.close()}};
+  d.querySelector('.pvp-go').onclick=()=>{how='go';save({go:1});track('perroverde_pop',{step:'go'});setTimeout(()=>d.close(),60)};
+  d.addEventListener('close',()=>{if(how!=='go')track('perroverde_pop',{step:'close',how});d.remove()});
+  d.tabIndex=-1;d.showModal();d.focus();if(!still)v.play().catch(()=>{});save({n:s.n+1,t:Date.now()});track('perroverde_pop',{step:'show',n:s.n})};
+ setTimeout(open,restored?1200:4500)}
+function pvCard(){if(!pvOk())return'';
  return`<a class="pv5" href="${PV_URL}" target="_blank" rel="noopener" data-track="perroverde_end5"><span class="pv5-e">Del creador de Unicorner</span><span class="pv5-r"><img src="/bg/perro-verde-icon.png" alt="" width="52" height="52" loading="lazy"><span class="pv5-t"><b>Perro Verde</b><small>Mi otro juego, y no va de fútbol. ¿Lo pruebas un poco?</small></span><span class="pv5-go">Probar</span></span></a>`}
 function nextGames(){if(INF)return'';const d=amsterdamDay(),pre=PT?'/pt/':ES?'/es/':'/';
  const gs=HG_GAMES.filter(g=>!g.from||d>=g.from).map(g=>{let st=null;try{st=INF_ARCH[g.id]&&INF_ARCH[g.id].st(d)}catch{}return{g,st}}).sort((a,b)=>!!(a.st&&a.st.done)-!!(b.st&&b.st.done));
@@ -3490,7 +3526,7 @@ www.unicornergame.lol`};
   <div class="row result-home-row"><button class="ghost" id="home">${L('Back to home','Volver al inicio',"Voltar ao início")}</button></div>
   <div class="relay-rail" id="relay-rail"></div>
  </div></div>`,()=>{
-  rsLayoutA();
+  rsLayoutA();pvPop(restored);
   window.UCLook?.done(restored);
   relayRail(document.getElementById('relay-rail'));
   window.ucCrowdShare?.();
