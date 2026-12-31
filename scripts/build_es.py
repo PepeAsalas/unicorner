@@ -66,6 +66,10 @@ def build():
     s = s.replace('<a class="privacy-link lang-link" href="/es/" hreflang="es">Español</a>', '<a class="privacy-link lang-link" href="/" hreflang="en">English</a>', 1)
     s = s.replace('href="/answers/">Past answers</a>', 'href="/es/respuestas/">Past answers</a>', 1).replace('href="/football-trivia-questions/">Trivia questions</a>', 'href="/es/preguntas-futbol/">Preguntas de fútbol</a>', 1).replace('href="/how-to-play.html">How to play</a>', 'href="/es/como-jugar.html">Cómo se juega</a>', 1).replace('>📲 Get the app</a>', '>📲 Descarga la app</a>', 1).replace('href="/football-trivia-mistakes/">Football trivia mistakes</a>', 'href="/es/errores-futbol/">Errores de fútbol</a>', 1)
     s = s.replace('>Past answers</a>', '>Respuestas anteriores</a>', 1)
+    # the creator's other game, in the Spanish footer only
+    old = '<div><b>Unicorner</b><a class="privacy-link" href="/about.html">'
+    assert s.count(old) == 1, 'Perro Verde footer link: anchor not found'
+    s = s.replace(old, '<div><b>Unicorner</b><a class="privacy-link" href="https://perroverde.app/" target="_blank" rel="noopener">Perro Verde, mi otro juego</a><a class="privacy-link" href="/about.html">')
     s = s.replace('<a class="privacy-link" href="/football-quiz/">Football quiz</a><a class="privacy-link" href="/premier-league-quiz/">Premier League quiz</a><a class="privacy-link" href="/world-cup-quiz/">World Cup quiz</a>', '<a class="privacy-link" href="/es/quiz-de-futbol/">Quiz de fútbol</a><a class="privacy-link" href="/es/quiz-premier-league/">Quiz de la Premier</a><a class="privacy-link" href="/es/quiz-mundial/">Quiz del Mundial</a>', 1)
     s = re.sub(r'<a class="privacy-link ft-g" href="/([\w.]*)">', r'<a class="privacy-link ft-g" href="/es/\1">', s)  # footer game links
     # Instagram links (footer, awards box, follow banner) go to the Spanish account; the ld+json profile list keeps the main one
