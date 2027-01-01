@@ -124,7 +124,9 @@ function draw(m,T){const W=G.W;if(!wc||wc.width!==W||wc.height!==G.H){wc=documen
  m.setTransform(1,0,0,1,0,0);let g=w;const o={cam,goals,a:la,b:lb,f:lf,excite,dim:dim>.02?dim*.75:0};G.back(g,T,o);if(lane>9)G.posts(g,goals);
  // the dark of the wait lies over the ground, not over the unicorn: it stands in a pool of light
  if(o.dim){g.fillStyle='rgba(10,12,30,'+(o.dim*.72).toFixed(3)+')';g.fillRect(0,0,W,G.H);const X=x-cam,Y=feetY();for(let j=-9;j<=9;j++)for(let i=-46;i<=46;i++){const d=(i/46)**2+(j/9)**2;if(d<1&&(1-d)*o.dim*1.5>G.bay(X+i&3,Y+j&3))R(g,X+i,Y+j,1,1,'#ffeebc55')}for(let r=0;r<Y;r++){const hw=8+r*.26,a=.32*o.dim;for(let i=-hw;i<hw;i++)if(a>G.bay(X+i&3,r&3))R(g,X+i,r,1,1,'#ffeebc26')}}
- const X=Math.round(x-cam),Y=feetY(),up=Math.min(9,-y*.25);m.drawImage(wc,0,0,W*2,G.H*2);g=m;const big=()=>g.setTransform(2*K,0,0,2*K,2*X*(1-K),2*Y*(1-K)),one=()=>g.setTransform(2,0,0,2,0,0);big();R(g,X-13+up,Y-1,26-up*2,2,'#22362acc');R(g,X-22+up,Y,10,1,'#22362a88');
+ const X=Math.round(x-cam),Y=feetY(),up=Math.min(9,-y*.25);m.drawImage(wc,0,0,W*2,G.H*2);g=m;
+ if(!run&&document.body.classList.contains('results-view')){g.setTransform(2,0,0,2,0,0);if(lane<=9)G.posts(g,goals);G.front(g,T,{cam});return}   // behind the results the pitch is empty: the results card has the unicorn
+ const big=()=>g.setTransform(2*K,0,0,2*K,2*X*(1-K),2*Y*(1-K)),one=()=>g.setTransform(2,0,0,2,0,0);big();R(g,X-13+up,Y-1,26-up*2,2,'#22362acc');R(g,X-22+up,Y,10,1,'#22362a88');
  if(rays>0&&run&&run.hit&&run.ft<260){const k=1-run.ft/260;for(let i=0;i<26;i++){const a=i/26*Math.PI*2+.1,r0=20+G.hsh(i,90)*16+run.ft*.2;for(let r=r0;r<r0+46*k;r++)R(g,run.from.X-cam+Math.cos(a)*r,run.from.Y+Math.sin(a)*r*.8,1,1,'#fff6d2')}}
   Play.wear&&Play.wear();const p=Rig.draw(pose),ox=X-48,oy=Math.round(Y+y)-59;
  // the arc of a swinging hoof
