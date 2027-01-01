@@ -60,7 +60,7 @@ function draw(p,pal){const P=Object.assign({},REST,p),A=rad(P.rot),out=new Array
   const q=h||pl[c]||'#ff00ff',v=CP[q]||(CP[q]=hex(q)),i=(y*N+X)*4;D[i]=v[0];D[i+1]=v[1];D[i+2]=v[2];D[i+3]=255}
  cx.putImageData(img,0,0);const F={};for(const k in feet)F[k]=[(P.flip?N-1-feet[k][0]:feet[k][0])-C,feet[k][1]-C];
  const hd=at(28,8),[hx,hy]=(()=>{const n=at(...neck),q=rot(28-neck[0],7-neck[1],A+rad(P.neck));return[n[0]+q[0],n[1]+q[1]]})();
- return{cv,feet:F,head:[(P.flip?N-1-hx:hx)-C,hy-C],N,C}}
+ return{cv,img,feet:F,head:[(P.flip?N-1-hx:hx)-C,hy-C],N,C}}
 const mixv=(a,b,t)=>typeof a==='number'?a+(b-a)*t:Array.isArray(a)?a.map((v,i)=>v+((b[i]??v)-v)*t):t<.5?a:b;
 const blend=(a,b,t)=>{const o={};const A=Object.assign({},REST,a),B=Object.assign({},REST,b);for(const k in B)o[k]=mixv(A[k],B[k],t);o.face=t<.5?A.face:B.face;o.flip=t<.5?A.flip:B.flip;return o};
 // a gallop: each leg swings and folds on its own beat, the back rocks a little
