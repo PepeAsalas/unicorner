@@ -19,14 +19,21 @@ const kSantaHat=f=>{const r='#d62828',d='#a51d1d',w='#ffffff';return[[20,5,7,1,w
 const kAntler=f=>{const d='#a87a4a',b='#c99a5e',l='#e6c690',t='#fff0cc';return[[19,3,2,1,d],[18,2,1,1,d],[17,1,1,1,d],[16,0,1,1,d],[19,1,1,1,d],[19,0,1,1,d],[22,3,2,1,b],[21,2,2,1,b],[20,1,1,1,b],[18,0,2,1,l],[22,1,1,1,l],[22,0,1,1,t],[24,2,1,1,l],[25,1,1,1,t],[20,0,1,1,t]]};
 const kSnowman=f=>{const k='#1a1030',s='#c8473b';return[[21,2,5,3,k],[20,5,7,1,k],[21,4,5,1,s],[20,11,5,2,s],[18,12,3,4,s]]};
 const kXStar=f=>{const g='#fff27a';return[[33,0,1,3,g],[32,1,3,1,g],[31,5,1,1,'#ffffff'],[5,4,1,1,g],[4,5,3,1,g],[5,6,1,1,g]]};
+// The three frost kits must be told apart at phone size, even in grey: Ice cold = white shirt with frost and grass from the hem,
+// Frostbite = navy ice with big pale cracks, Frost = dark red shirt with snow on the back. Keep it that way.
+const kSet=s=>new Set(s.split(' '));
+const kIceTop=[17,16,18,17,15,17,18,16,17,18,16,15,17,18,17,16],kIceGrass=kSet('9,19 9,18 12,19 12,18 12,17 13,19 16,19 16,18 19,19 19,18 19,17 20,19');
+const kIcePat=(x,y,d)=>{if(y>=21)return !d&&y>=23?'#2f9a4e':'#ffffff';if(y<=12)return d?'#cfe3ee':'#ffffff';if(y===20)return x%4===1?'#2f9a4e':'#7cc4e8';if(kIceGrass.has(x+','+y))return'#2f9a4e';const t=kIceTop[Math.max(0,Math.min(15,x-7))];return y>t?'#8fd0ee':y===t?'#cdeefb':'#ffffff'};
+const kCrack=kSet('10,13 11,13 11,14 12,14 12,15 13,15 13,16 14,16 14,17 14,18 13,19 15,15 16,14 17,14 21,12 21,13 20,13 20,14 19,15 19,16 20,17 20,18 19,19 22,6 22,7 23,8'),kCrackEdge=kSet('10,14 11,15 12,16 13,17 13,18 15,16 16,15 17,15 20,12 19,14 18,15 18,16 19,17 21,14 21,17 19,18 23,7 22,8');
+const kDeepPat=(x,y,d)=>kCrack.has(x+','+y)?'#e8f8ff':kCrackEdge.has(x+','+y)?'#3f7fb8':d?'#0f2244':'#17305a';
 // Frost: the advent calendar's secret kit, 4 pieces (crown, scarf, jumper, boots). frostKit(n) is the kit with n pieces on.
-const kFrostCrown=[[19,4,7,1,'#7cc7f0'],[19,3,7,1,'#e8f8ff'],[19,1,1,2,'#bfe6ff'],[21,2,1,1,'#ffffff'],[22,0,1,3,'#bfe6ff'],[24,2,1,1,'#ffffff'],[25,1,1,2,'#bfe6ff']];
-const kFrostScarf=[[20,11,5,2,'#2f7fc4'],[18,12,3,4,'#2f7fc4'],[21,11,1,2,'#bfe6ff'],[19,14,1,1,'#bfe6ff']];
-const kFrostBoots=f=>{const R=[],fr=(typeof FRAMES!=='undefined'&&FRAMES[f])||[];fr.forEach((row,y)=>{if(y<20)return;[...row].forEach((c,x)=>{if(c==='g'||c==='L')R.push([x,y,1,1,c==='g'?'#0e2a4f':'#1d4f8a']);else if(c==='W'&&fr[y+1]&&fr[y+1][x]==='L'){R.push([x,y,1,1,'#ffffff']);if(fr[y-1]&&fr[y-1][x]==='W')R.push([x,y-1,1,1,'#1d4f8a'])}})});return R};
+const kFrostCrown=[[18,1,9,1,'#1a1030'],[19,0,1,1,'#1a1030'],[22,0,1,1,'#1a1030'],[25,0,1,1,'#1a1030'],[18,2,1,3,'#1a1030'],[26,2,1,1,'#1a1030'],[19,2,7,1,'#8fd6f7'],[19,3,7,1,'#4fa8d8'],[19,4,6,1,'#8fd6f7'],[19,1,1,1,'#dff4ff'],[22,1,1,1,'#dff4ff'],[25,1,1,1,'#dff4ff'],[22,3,1,1,'#ffffff']];
+const kFrostScarf=[[18,10,7,2,'#f6e7c4'],[18,12,6,1,'#d8bd86'],[20,10,1,3,'#2f7fc4'],[23,10,1,2,'#2f7fc4'],[17,13,4,5,'#f6e7c4'],[17,14,4,1,'#2f7fc4'],[17,16,4,1,'#2f7fc4'],[17,18,1,1,'#d8bd86'],[19,18,1,1,'#d8bd86'],[16,13,1,5,'#1a1030'],[21,13,1,5,'#1a1030']];
+const kFrostSnow=[[8,11,8,1,'#1a1030'],[10,10,5,1,'#1a1030'],[6,12,2,1,'#1a1030'],[16,11,1,1,'#1a1030'],[8,12,9,1,'#ffffff'],[10,11,5,1,'#ffffff'],[7,13,10,1,'#ffffff'],[8,14,2,1,'#ffffff'],[13,14,2,1,'#ffffff'],[7,13,1,1,'#c9dcec'],[10,13,3,1,'#c9dcec'],[15,13,2,1,'#c9dcec']];
 const frostKit=n=>({id:'xm-frost',en:'Frost',es:'Escarcha',pt:'Geada',req:['advp',4],until:XM_TO,
- pal:n>=4?{P:'#dff3ff',V:'#a9d8f5',B:'#ffffff',N:'#7cc7f0',W:'#e8f8ff',L:'#9fd6f5'}:n>=3?{P:'#dff3ff',V:'#a9d8f5',B:'#ffffff'}:{},
- pat:n>=3?kPat((x,y)=>(x*3+y*7)%11===0?'#ffffff':(x+y)%4===0?'#bfe6ff':'#8fd0f5'):undefined,
- addon:n>=1?(f=>[...kFrostCrown,...(n>=2?kFrostScarf:[]),...(n>=4?kFrostBoots(f):[])]):undefined});
+ pal:n>=3?{P:'#4a2a2a',V:'#6b3d38',B:'#3a2020',N:'#e8a08c'}:{},
+ pat:n>=3?(x,y,d)=>y>=21?(n>=4&&y>=23?(d?'#7d1a24':'#a3242f'):'#ffffff'):y<=11||(y===12&&x>=24)?(d?'#d9dbe6':'#ffffff'):y===20?'#ffffff':d?'#7d1a24':'#a3242f':undefined,
+ addon:n>=1?(()=>[...(n>=3?kFrostSnow:[]),...(n>=2?kFrostScarf:[]),...kFrostCrown]):undefined});
 const kTreeStar=f=>{const g='#ffd23f',w='#fff6c0';return[[30,0,1,1,w],[29,1,3,1,g],[30,2,1,1,g],[5,5,1,1,g],[4,6,3,1,g],[5,7,1,1,g]]};
 // advent calendar kits: the door 4 vote (Elf, Gingerbread, Grinch, Nutcracker) and the door 13 community goal.
 // 'advk' kits are won in the calendar and stay hidden until you have them.
@@ -59,7 +66,7 @@ const KITS=[
  {id:'hat3',en:'Hat-trick',es:'Hat-trick',pt:'Hat-trick',req:['scr1',3],pal:{W:'#5a2ea6',L:'#43207f',P:'#ffd23f',V:'#ffffff',B:'#ffd23f',w:'#5a2ea6',N:'#ffd23f'},pat:kPat((x,y)=>(x+y*2)%9<2?'#ffd23f':'#5a2ea6')},
  {id:'dots',en:'Polka dots',es:'Lunares',pt:'Bolinhas',req:['streak',12],pal:{P:'#ffffff',V:'#ff3b30',B:'#ffffff'},pat:kPat((x,y)=>(x%4===1&&y%4===1)||(x%4===3&&y%4===3)?'#ffffff':'#ff3b30')},
  {id:'toxic',en:'Toxic',es:'Tóxico',pt:'Tóxico',req:['scr',15],pal:{W:'#b6ff3b',L:'#86d41f',P:'#1a1030',V:'#3a2a5c',B:'#1a1030',w:'#b6ff3b',N:'#1a1030',G:'#1a1030',g:'#000000'}},
- {id:'ice',en:'Ice cold',es:'Hielo',pt:'Gelo',req:['games',20],pal:{W:'#dff6ff',L:'#a9dcf2',P:'#ffffff',V:'#4fd7ff',B:'#9fd8ff',G:'#9fd8ff',g:'#4fa8d8',N:'#4fd7ff'}},
+ {id:'ice',en:'Ice cold',es:'Hielo',pt:'Gelo',req:['games',20],pal:{P:'#1b86c9',V:'#4fc3ee',B:'#0f5f9c',G:'#9fdcf7',g:'#4fa8d8',N:'#4fc3ee'},pat:kIcePat},
  {id:'perfect',en:'Perfect day',es:'Día perfecto',pt:'Dia perfeito',req:['allfive',1],pal:{L:'#e6e9f5',P:'#39ff6a',V:'#ffd23f',B:'#39ff6a',N:'#39ff6a'},pat:kPat((x,y)=>x%6===2&&y%6===2?'#39ff6a':x%6===5&&y%6===5?'#ffd23f':'#ffffff')},
  {id:'leopard',en:'Leopard',es:'Leopardo',pt:'Leopardo',req:['scr',20],pal:{P:'#3b2414',V:'#8a5a2b',B:'#3b2414',N:'#3b2414'},pat:kPat((x,y)=>{const a=(x*3+y*5)%11,b=(x*7+y*3)%13;return a===0?'#3b2414':b===0||a===1?'#8a5a2b':'#f0c060'})},
  {id:'zebra',en:'Zebra',es:'Cebra',pt:'Zebra',req:['games',30],pal:{P:'#1a1030',V:'#ffffff',B:'#1a1030',N:'#1a1030',g:'#1a1030',G:'#ffd23f'},pat:kPat((x,y)=>{const w=Math.round(Math.sin(y*.55)*1.2);return(x+w)%4===0?'#1a1030':'#ffffff'})},
@@ -85,7 +92,7 @@ const KITS=[
  {id:'boardroom',en:'Boardroom',es:'Junta directiva',pt:'Diretoria',req:['crew',1],crew:true,pal:{P:'#c9ced8',V:'#9aa3b5',B:'#e6e9f0',N:'#9aa3b5',g:'#111111'},pat:kSuit({jacket:'#1b2a6b',shirt:'#ffffff',tie:'#ffd23f',pocket:'#ffd23f'}),addon:kShades},
  {id:'goat',en:'Cosmic GOAT',es:'GOAT cósmico',pt:'GOAT Cósmico',req:['win',1],myth:true,pal:{P:'#ffffff',V:'#ffd23f',B:'#ff7ac8',G:'#ffffff',g:'#ffd23f',E:'#4fd7ff',N:'#ff7ac8'},pat:kPat((x,y)=>['#ff7ac8','#ffb0e0','#ffd23f','#fff3a0','#7dff9a','#b0ffd0','#4fd7ff','#b0ecff','#b388ff','#e0d0ff'][(x+y*2)%10])},
  // Bring a mate (invite only): Frostbite for whoever invites a friend who plays, Inferno for the friend
- {id:'frost',en:'Frostbite',es:'Escarcha',pt:'Congelado',req:['ref',1],pal:{W:'#3c5a7a',L:'#2a4260',P:'#e8f6ff',V:'#9fd8ff',B:'#e8f6ff',G:'#ffffff',g:'#9fd8ff',E:'#e8f6ff',w:'#3c5a7a',N:'#9fd8ff'},pat:kPat((x,y)=>{const a=(x+y)%7===0&&y<21,b=(x-y+40)%9===0&&y<21;return a||b?'#e8f6ff':y>=21?'#2a4260':'#3c5a7a'})},
+ {id:'frost',en:'Frostbite',es:'Hielo negro',pt:'Congelado',req:['ref',1],pal:{P:'#dff4ff',V:'#8fcdf0',B:'#ffffff',G:'#ffffff',g:'#a9e0fa',E:'#e8f6ff',w:'#17305a',N:'#8fcdf0'},pat:kDeepPat},
  {id:'inferno',en:'Inferno',es:'Infierno',pt:'Inferno',req:['refd',1],pal:{W:'#1a0d0a',L:'#0d0605',P:'#ff4a1c',V:'#ffb000',B:'#ff4a1c',G:'#ffb000',g:'#ff4a1c',E:'#ffb000',w:'#1a0d0a',N:'#ff4a1c'},pat:kPat((x,y)=>{const f=y+Math.sin(x*1.3)*2.2;return f>22?'#ffd23f':f>19?'#ff8a1f':f>16.5?'#e5361c':'#1a0d0a'})},
  // Halloween week 2026 (27 Oct - 2 Nov): earned only that week, yours forever after
  {id:'hw-stripes',en:'Pumpkin stripes',es:'Rayas calabaza',pt:'Listras de abóbora',req:['hw',1],until:'2026-11-02',pal:{P:'#1a1030',V:'#ff7a1a',B:'#1a1030',N:'#2fbf71'},pat:kPat((x,y)=>x%4<2?'#ff7a1a':'#1a1030')},
