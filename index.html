@@ -287,6 +287,9 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--mute)}details.res{marg
 .flipout>*{transition:opacity .14s ease-in,transform .14s ease-in;opacity:0!important;transform:translateY(14px)}
 .flipin>*{animation:flip-in .28s cubic-bezier(.2,.8,.3,1) calc(var(--i,0)*45ms) both}
 @keyframes flip-in{from{opacity:0;transform:perspective(520px) rotateX(-85deg)}}
+/* behind the loading curtain nothing on the page moves about: the text below the game waits under the first screen, and the home page's
+   blocks only count once they have their final place (Google measures jumps nobody sees too) */
+html.cqc body:not(.playing):not(.results-view) #screen{min-height:130vh}html.cqc body:not(.nl-home) .landing-wrap:not([data-pre])>*{visibility:hidden}
 /* whole pages (the home page, the results) only fade in: turned like a small board, a block taller than the screen swings through the viewer's eye and covers everything */
 .flipin:is(.landing-wrap,.result-screen)>*{animation:page-in .2s ease-out both}@keyframes page-in{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){.flipin>*{animation:none}.flipout>*{transition:none}}
