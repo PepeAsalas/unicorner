@@ -30,3 +30,9 @@ Pushed 17:31:40 UTC, checked live on the site at 17:33:55 UTC.
 - /football-krillion/: FAQ shown on the page (matches its structured data).
 - landing.js on every page: one 'landing' event per visit from another site, only with consent where the consent message applies.
   Report: supabase/seo_landing.sql (data starts with this deploy).
+
+## 2027-01-02, just after midnight UTC: layout jumps on the home page (Core Web Vitals, no text changed)
+
+- Home page (/, /es/, /pt/) on a phone: layout shift measured in our own test went from 0.82 to 0.01 (it was 0.16 on 13 December; Google wants under 0.1).
+  The new look (live since 22-23 December) rebuilt the page behind the loading curtain; players didn't see it, but Google counts it.
+- For comparisons: Google's December 2026 core update ran until 18 December and a January 2027 one is announced.
