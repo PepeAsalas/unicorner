@@ -1,4 +1,4 @@
--- Último en pie / Rondo: live rooms for 3 to 8 players. NOT LIVE YET: no page on the site links to it.
+-- Último en pie / Rondo: live rooms for 3 to 8 players, by link with friends or in a quick game with anyone.
 -- Paste this whole file into Supabase -> SQL Editor -> New query -> Run. Safe to run more than once.
 -- It only adds its own three tables (rondo_*) and functions (rondo_*); nothing existing is touched.
 --
@@ -6,6 +6,8 @@
 -- Phones only draw what happened. There is no timer process: every phone in a room calls rondo_beat about once a
 -- second, and the first call after a deadline moves the game on. Changes are also broadcast (Supabase Realtime,
 -- topic "rondo:CODE"), so everyone sees them at once; without Realtime the calls alone keep the game going.
+-- Quick games (rondo_quick) are public rooms: they start by themselves after a short countdown, bots fill the empty
+-- places, and someone who comes later takes over a bot in a running game. Strangers only get the five reactions, no chat.
 -- No sign-in: each browser keeps a random token, only its hash is stored.
 
 create schema if not exists extensions;
@@ -44,6 +46,7 @@ create table if not exists public.rondo_rooms (
   rem  interval, low int not null default 0,
   opt  text[], ch int
 );
+alter table public.rondo_rooms add column if not exists pub boolean not null default false;   -- a quick game, open to anyone
 alter table public.rondo_q enable row level security;
 alter table public.rondo_a enable row level security;
 alter table public.rondo_rooms enable row level security;
@@ -173,7 +176,8 @@ begin
     r.due := greatest(r.due, t + case when r.low < 4 then 6000 - 1000 * r.low else greatest(1500, 3000 - 250 * (r.low - 3)) end * interval '1 ms');
   end if;
   r.bot_at := null;
-  if (r.ps->s::text->>'b')::boolean and random() > .1 + least(.2, cardinality(r.used) * .012) then
+  -- in a quick game a bot also steps in for someone whose phone has gone quiet
+  if ((r.ps->s::text->>'b')::boolean or (r.pub and not rondo_seen(r.ps->s::text, 12))) and random() > .1 + least(.2, cardinality(r.used) * .012) then
     r.bot_at := t + (2400 + random() * 4000) * interval '1 ms';
   end if;
 end $$;
@@ -217,13 +221,49 @@ begin
   end if;
 end $$;
 
+-- everybody gets full HP and the first question drops. Whoever left the page p_gone seconds ago waits for the next game
+create or replace function public.rondo_begin(inout r rondo_rooms, p_gone int, t timestamptz)
+language plpgsql set search_path = public as $$
+declare k text;
+begin
+  for k in select key from jsonb_each(r.ps) loop
+    r.ps := jsonb_set(r.ps, array[k], (r.ps->k) || jsonb_build_object('out', 0, 'best', null, 'hp', case when (r.ps->k->>'b')::boolean or rondo_seen(r.ps->k, p_gone) then 300 else 0 end));
+  end loop;
+  r.r := 0; r.first := (select a from unnest(rondo_alive(r.ps)) a order by random() limit 1);
+  r := rondo_ev(r, jsonb_build_object('t', 'start', 'ps', (rondo_pub(r, 0))->'ps'));
+  r := rondo_round(r, (rondo_newq(r, 1))[1], t);
+end $$;
+
+-- one more bot, with a name nobody in the room has
+create or replace function public.rondo_botin(inout r rondo_rooms)
+language plpgsql set search_path = public as $$
+declare x record;
+begin
+  select * into x from rondo_add(r, null, (select n from unnest(array['Luca','Sara','Nico','Mara','Tom','Eva','Leo','Iris','Hugo']) n
+    where not exists (select 1 from jsonb_each(r.ps) where value->>'n' = n) order by random() limit 1), '', true);
+  r := x.r;
+end $$;
+
 -- moves the game past every deadline that has gone by
 create or replace function public.rondo_step(inout r rondo_rooms)
 language plpgsql set search_path = public as $$
-declare now_ timestamptz := clock_timestamp(); t timestamptz; g int; v int; s text; al int[]; c int[];
+declare now_ timestamptz := clock_timestamp(); t timestamptz; g int; v int; s text; al int[]; c int[]; b text;
 begin
   for g in 1 .. 12 loop
-    exit when r.ph in ('lobby', 'end');
+    exit when r.ph = 'end' or (r.ph = 'lobby' and (not r.pub or r.due is null));
+    if r.ph = 'lobby' then
+      -- a quick game waits for people, lets bots in one by one and then starts
+      if r.due <= now_ then
+        for b in select key from jsonb_each(r.ps) where not (value->>'b')::boolean and not rondo_seen(value, 12) loop
+          r.ps := r.ps - b; r := rondo_ev(r, jsonb_build_object('t', 'leave', 's', b::int));
+        end loop;
+        while (select count(*) from jsonb_object_keys(r.ps)) < 5 loop r := rondo_botin(r); end loop;
+        r.bot_at := null; r := rondo_begin(r, 12, now_ + interval '300 ms');
+      elsif r.bot_at <= now_ then
+        if (select count(*) from jsonb_object_keys(r.ps)) < 5 then r := rondo_botin(r); r.bot_at := now_ + interval '1.6 s'; else r.bot_at := null; end if;
+      end if;
+      exit;
+    end if;
     if r.ph = 'play' and r.bot_at <= now_ and r.bot_at < r.due then
       -- a bot thinks of someone: mostly well-known names, now and then a rare one
       select i into v from rondo_a where q = r.q and i <> all(r.used)
@@ -268,7 +308,7 @@ end $$;
 -- what a phone may know about the room (no tokens, no answers, no burst time: only how hot the ball looks)
 create or replace function public.rondo_pub(r rondo_rooms, me int)
 returns jsonb language sql volatile set search_path = public as $$
-  select jsonb_build_object('code', r.code, 'seq', r.seq, 'me', me, 'ph', r.ph, 'r', r.r, 'host', rondo_hostseat(r.ps),
+  select jsonb_build_object('code', r.code, 'seq', r.seq, 'me', me, 'pub', r.pub, 'ph', r.ph, 'r', r.r, 'host', rondo_hostseat(r.ps),
     'hold', case when r.ph = 'fly' then r.tgt else r.hold end, 'chg', r.chg, 'ch', r.ch,
     'q', (select p from rondo_q where id = r.q),
     'opt', (select jsonb_agg((select p from rondo_q where id = o)) from unnest(r.opt) o),
@@ -300,7 +340,7 @@ create or replace function public.rondo_out(r rondo_rooms, me int, p_since int)
 returns jsonb language plpgsql volatile set search_path = public as $$
 declare o jsonb; n timestamptz := clock_timestamp();
 begin
-  o := jsonb_build_object('seq', r.seq, 'ph', r.ph, 'host', rondo_hostseat(r.ps), 'ms', case when r.ph in ('play', 'lobby', 'end') then null else round(extract(epoch from r.due - n) * 1000) end,
+  o := jsonb_build_object('seq', r.seq, 'ph', r.ph, 'host', rondo_hostseat(r.ps), 'ms', case when r.ph = 'play' or r.due is null then null else round(extract(epoch from r.due - n) * 1000) end,
     'd', case when r.ph = 'play' then round(greatest(0, least(1, 1 - extract(epoch from r.due - n) / 9))::numeric, 2) end);
   if p_since < 0 or p_since > r.seq or p_since < r.seq - jsonb_array_length(r.ev) then return o || jsonb_build_object('st', rondo_pub(r, me)); end if;
   if p_since < r.seq then o := o || jsonb_build_object('ev', (select jsonb_agg(x) from jsonb_array_elements(r.ev) x where (x->>'i')::int > p_since)); end if;
@@ -342,6 +382,75 @@ begin
   return rondo_out(r, x.seat, -1);
 end $$;
 
+-- names strangers will see: no insults (the obvious ones, in three languages)
+create or replace function public.rondo_rude(t text)
+returns boolean language sql immutable as $$
+  select x ~ '(mierda|maricon|cabron|hijoputa|hitler|nazi|nigg|negrata|fuck|cunt|bitch|faggot|porn|caralho|buceta|viado|foder)' or y ~ '\m(puta|puto|putas|polla|zorra|shit|penis|porra|sexo|sex|fag|kkk)\M' or x in ('puta', 'puto', 'polla', 'shit', 'penis', 'zorra')
+  from (select replace(z, ' ', '') x, z y from (select rondo_norm(translate(lower(t), '01!|34@5$', 'oiiieaass')) z) a) b
+$$;
+
+-- a quick game with anyone: the lobby that is filling up, else a bot's place in a running game, else a new lobby
+create or replace function public.rondo_quick(p_token text, p_name text, p_kit text)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare r rondo_rooms; v_seq int; v_me int; x record; b text; i int; v text; n timestamptz;
+begin
+  if length(coalesce(p_token, '')) < 16 then raise exception 'bad token'; end if;
+  if rondo_name(p_name) = '' then raise exception 'name'; end if;
+  if rondo_rude(p_name) then raise exception 'rude name'; end if;
+  if not exists (select 1 from rondo_q) then raise exception 'no questions'; end if;
+  perform pg_advisory_xact_lock(771001);   -- one at a time, so that two people who press together meet
+  n := clock_timestamp();
+  select * into r from rondo_rooms z where z.pub and z.ph = 'lobby' and z.due > n + interval '1 s'
+      and exists (select 1 from jsonb_each(z.ps) where not (value->>'b')::boolean and rondo_seen(value, 12))
+      and (select count(*) from jsonb_each(z.ps) where not (value->>'b')::boolean) < 8
+    order by z.due limit 1 for update skip locked;
+  if r.code is not null then
+    v_seq := r.seq; v_me := rondo_seat(r.ps, p_token);
+    if v_me is null then
+      if (select count(*) from jsonb_object_keys(r.ps)) > 7 then
+        select key into b from jsonb_each(r.ps) where (value->>'b')::boolean order by key desc limit 1;
+        r.ps := r.ps - b; r := rondo_ev(r, jsonb_build_object('t', 'leave', 's', b::int));
+      end if;
+      select * into x from rondo_add(r, md5(p_token), rondo_name(p_name), p_kit, false); r := x.r; v_me := x.seat;
+      r.due := greatest(r.due, n + interval '6 s');
+      perform rondo_save(r, v_seq);
+    end if;
+    return rondo_out(r, v_me, -1);
+  end if;
+
+  select * into r from rondo_rooms z where z.pub and z.ph not in ('lobby', 'end')
+      and exists (select 1 from jsonb_each(z.ps) where not (value->>'b')::boolean and rondo_seen(value, 6))
+      and exists (select 1 from jsonb_each(z.ps) where (value->>'b')::boolean and (value->>'hp')::int >= 150)
+      and cardinality(rondo_alive(z.ps)) > 2
+    order by z.r, z.at desc limit 1 for update skip locked;
+  if r.code is not null then
+    v_seq := r.seq; r := rondo_step(r); v_me := rondo_seat(r.ps, p_token);
+    if v_me is null and r.ph <> 'end' then
+      select key::int into v_me from jsonb_each(r.ps) where (value->>'b')::boolean and (value->>'hp')::int >= 150 and key::int <> r.hold and key::int is distinct from r.tgt
+        order by (value->>'hp')::int desc, random() limit 1;
+      if v_me is not null then
+        r.ps := jsonb_set(r.ps, array[v_me::text], (r.ps->v_me::text) || jsonb_build_object('n', rondo_name(p_name), 'kit', left(p_kit, 24), 'tk', md5(p_token), 'b', false, 'best', null,
+          'j', extract(epoch from n), 'on', extract(epoch from n)));
+        r := rondo_ev(r, jsonb_build_object('t', 'swap', 's', v_me, 'n', rondo_name(p_name), 'kit', left(p_kit, 24)));
+      end if;
+    end if;
+    perform rondo_save(r, v_seq);
+    if v_me is not null and r.ph <> 'end' then return rondo_out(r, v_me, -1); end if;
+  end if;
+
+  delete from rondo_rooms where at < now() - interval '3 hours';
+  if (select count(*) from rondo_rooms) > 2000 then raise exception 'busy'; end if;
+  r := null;
+  for i in 1 .. 8 loop
+    v := (select string_agg(substr('ABCDEFGHJKMNPQRSTUVWXYZ23456789', 1 + floor(random() * 31)::int, 1), '') from generate_series(1, 5));
+    insert into rondo_rooms (code, pub, due, bot_at) values (v, true, n + interval '15 s', n + interval '6 s') on conflict do nothing returning * into r;
+    exit when r.code is not null;
+  end loop;
+  select * into x from rondo_add(r, md5(p_token), rondo_name(p_name), p_kit, false); r := x.r;
+  perform rondo_save(r, r.seq);
+  return rondo_out(r, x.seat, -1);
+end $$;
+
 create or replace function public.rondo_join(p_code text, p_token text, p_name text, p_kit text)
 returns jsonb language plpgsql security definer set search_path = public as $$
 declare r rondo_rooms; v_seq int; v_me int; x record; b text;
@@ -372,7 +481,7 @@ begin
   v_me := rondo_seat(r.ps, p_token);
   if v_me is null then raise exception 'not in this room'; end if;
   -- only take the lock when there is something to write
-  if (r.ph not in ('lobby', 'end') and (r.due <= n or r.bot_at <= n)) or not rondo_seen(r.ps->v_me::text, 4) then
+  if (r.ph <> 'end' and (r.ph <> 'lobby' or r.pub) and (r.due <= n or r.bot_at <= n)) or not rondo_seen(r.ps->v_me::text, 4) then
     select * into r from rondo_rooms where code = p_code for update;
     v_seq := r.seq; v_me := rondo_seat(r.ps, p_token);
     if v_me is null then raise exception 'not in this room'; end if;
@@ -392,7 +501,7 @@ begin
   if r.code is null then raise exception 'no room'; end if;
   me := rondo_seat(r.ps, p_token);
   if me is null then raise exception 'not in this room'; end if;
-  v_seq := r.seq; r := rondo_step(r); h := me = rondo_hostseat(r.ps);
+  v_seq := r.seq; r := rondo_step(r); h := not r.pub and me = rondo_hostseat(r.ps);
   r.ps := jsonb_set(r.ps, array[me::text, 'on'], to_jsonb(extract(epoch from clock_timestamp())));
 
   if p_act = 'answer' then
@@ -404,7 +513,7 @@ begin
     end if;
   elsif p_act = 'say' then
     t := left(t, 40);
-    if t = '' then err := 'empty';
+    if t = '' or (r.pub and t !~ '^:[a-z]+:$') then err := 'empty';   -- no free text between strangers
     elsif coalesce((r.ps->me::text->>'say')::numeric, 0) > extract(epoch from clock_timestamp()) - .7 then err := 'fast';
     elsif t ~* '(https?:|www\.|@|\.(com|net|org|es|gg|io|lol)\M)' then err := 'link';
     elsif r.ph in ('drop', 'play', 'aim', 'fly') and t !~ '^:[a-z]+:$' and rondo_tip(r.q, t) then err := 'tip';
@@ -431,22 +540,20 @@ begin
     if not h or r.ph <> 'lobby' then err := 'late';
     elsif (select count(*) from jsonb_each(r.ps) where (value->>'b')::boolean or rondo_seen(value, 60)) < 3 then err := 'few';
     else
-      -- anyone who left the page over a minute ago waits for the next game
-      for k in select key from jsonb_each(r.ps) loop
-        r.ps := jsonb_set(r.ps, array[k], (r.ps->k) || jsonb_build_object('out', 0, 'best', null, 'hp', case when (r.ps->k->>'b')::boolean or rondo_seen(r.ps->k, 60) then 300 else 0 end));
-      end loop;
-      r.r := 0; r.first := (select a from unnest(rondo_alive(r.ps)) a order by random() limit 1);
-      r := rondo_ev(r, jsonb_build_object('t', 'start', 'ps', (rondo_pub(r, me))->'ps'));
-      r := rondo_round(r, (rondo_newq(r, 1))[1], clock_timestamp() + interval '300 ms');
+      r := rondo_begin(r, 60, clock_timestamp() + interval '300 ms');   -- gone for over a minute: waits for the next game
     end if;
   elsif p_act = 'again' then
     if r.ph = 'end' then
-      r.ph := 'lobby'; r.due := null; r.q := null; r.r := 0;
+      r.ph := 'lobby'; r.due := null; r.bot_at := null; r.q := null; r.r := 0;
       for k in select key from jsonb_each(r.ps) loop r.ps := jsonb_set(r.ps, array[k, 'hp'], '300'); end loop;
+      if r.pub then r.due := clock_timestamp() + interval '12 s'; r.bot_at := clock_timestamp() + interval '4 s'; end if;
       r := rondo_ev(r, jsonb_build_object('t', 'lobby'));
     end if;
   elsif p_act = 'leave' then
     if r.ph in ('lobby', 'end') or (r.ps->me::text->>'hp')::int = 0 then r.ps := r.ps - me::text; r := rondo_ev(r, jsonb_build_object('t', 'leave', 's', me));
+    elsif r.pub then   -- a bot plays on for them
+      r.ps := jsonb_set(r.ps, array[me::text], (r.ps->me::text) || '{"tk": "", "b": true}');
+      if r.ph = 'play' and r.hold = me then r.bot_at := clock_timestamp() + interval '1.5 s'; end if;
     else r.ps := jsonb_set(jsonb_set(r.ps, array[me::text, 'tk'], '""'), array[me::text, 'on'], '0'); end if;   -- mid-game the ball still finds them
     if not exists (select 1 from jsonb_each(r.ps) where not (value->>'b')::boolean and coalesce(value->>'tk', '') <> '') then
       delete from rondo_rooms where code = r.code; return '{"left":true}'; end if;
@@ -482,10 +589,10 @@ begin
   return n || ' questions, ' || (select count(*) from rondo_a) || ' answers';
 end $$;
 
--- nobody outside can call the referee's own functions; the page gets four
+-- nobody outside can call the referee's own functions; the page gets five
 do $$ declare f record; begin
   for f in select p.oid::regprocedure s, p.proname n from pg_proc p join pg_namespace m on m.oid = p.pronamespace where m.nspname = 'public' and p.proname like 'rondo\_%' loop
     execute format('revoke all on function %s from public, anon, authenticated', f.s);
-    if f.n in ('rondo_new', 'rondo_join', 'rondo_beat', 'rondo_do') then execute format('grant execute on function %s to anon, authenticated', f.s); end if;
+    if f.n in ('rondo_new', 'rondo_quick', 'rondo_join', 'rondo_beat', 'rondo_do') then execute format('grant execute on function %s to anon, authenticated', f.s); end if;
   end loop;
 end $$;
