@@ -48,7 +48,7 @@ def zoom():
     n = 0
     for path in glob.glob(os.path.join(ROOT, '**', '*.html'), recursive=True):
         rel = os.path.relpath(path, ROOT)
-        if rel.startswith(SKIP) or os.path.basename(path).startswith('google'):
+        if rel.startswith(SKIP) or os.path.basename(path).startswith('google') or rel == 'rondo.html':   # Rondo fills the screen itself: zoomed out it leaves an empty strip at the bottom
             continue
         s = open(path, encoding='utf-8').read()
         if '<head' not in s:

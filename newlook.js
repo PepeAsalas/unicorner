@@ -304,7 +304,7 @@ const DRESS=[
  ['.hgl-r',e=>{const id=Object.keys(SCN).find(k=>e.classList.contains(k)),p=pic();e.prepend(p);e.insertAdjacentHTML('beforeend',`<span class="nl-go">${e.classList.contains('d')?'✓':L('Play','Jugar','Jogar')}</span>`);art(p,pxG2,game(id))}],
  ['.nx5-r',e=>{const id=(e.dataset.track||'').replace('_end5',''),p=pic();if(!SCN[id])return;e.prepend(p);art(p,pxG2,game(id))}],
  ['.upn',e=>{const p=pic();e.querySelector('.upn-card').prepend(p);art(p,pxG2,game(e.dataset.g))}],
- ['.modes .m-duel .m-pic',e=>art(e,pxB,(g,W,H)=>{const me=mine()?.id;SC.duel(g,W,H,[me&&me!=='classic'?mySkin():sk('stripes'),sk(me==='zebra'?'ocean':'zebra')])})],
+ ['.modes .m-duel:not(.m-ron) .m-pic',e=>art(e,pxB,(g,W,H)=>{const me=mine()?.id;SC.duel(g,W,H,[me&&me!=='classic'?mySkin():sk('stripes'),sk(me==='zebra'?'ocean':'zebra')])})],
  ['.modes .m-inf .m-pic',e=>{const big=()=>e.clientHeight>=120&&e.clientWidth>=240;/* the big card gets the whole storeroom, a small one only boxes */art(e,x=>big()?pxB(x):3,(g,W,H)=>big()?SC.arch(g,W,H,mySkin()):UCArt.miniArch(g,W,H,mySkin()))}],
  ['.inf-hub',e=>{const p=pic('w');e.prepend(p);art(p,pxB,(g,W,H)=>SC.arch(g,W,H,mySkin()));const d=e.querySelector('.ih-daily'),q=pic();if(d){d.prepend(q);art(q,2,(g,W,H)=>SC.full(g,W,H,mySkin(),6,true))}}],
  ['.ih-arch',e=>{const id=Object.keys(SCN).find(k=>e.classList.contains('ih-'+k)),p=pic();e.prepend(p);art(p,pxG2,game(id))}],

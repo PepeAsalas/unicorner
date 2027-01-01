@@ -1,4 +1,11 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><title>Unicorner · Último en pie</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0f0828"><link rel="icon" href="/favicon-32.png"><link rel="stylesheet" href="/fonts/fonts.css">
+<!doctype html><html lang="en"><head><script src="/ios-app.js" defer></script><script src="/landing.js" defer></script><link rel="preload" href="/fonts/jersey10.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PPT4FJC4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><title>Rondo: football quiz party game with friends | Unicorner</title><meta name="description" content="Name a player and pass the ball before it blows. A free online football quiz for 3 to 8 friends: open a room, send the link and be the last one standing."><link rel="canonical" href="https://unicornergame.lol/rondo.html"><meta property="og:type" content="website"><meta property="og:url" content="https://unicornergame.lol/rondo.html"><meta property="og:title" content="Rondo · Último en pie"><meta property="og:description" content="Name a player and pass the ball before it blows · Di un jugador y pasa el balón antes de que explote"><meta property="og:image" content="https://unicornergame.lol/rondo/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0f0828"><link rel="icon" href="/favicon-32.png"><link rel="stylesheet" href="/fonts/fonts.css">
 <style>
 :root{--ink:#1a1030;--cr:#fff6e0;--sand:#f0e2c0;--gold:#f7c645;--gd:#c98f1a;--red:#c8473b;--blue:#1d4486;--mut:#6b5d4a;--d:'Jersey 10',monospace;--v:'VT323',monospace;--ease:cubic-bezier(.23,1,.32,1)}
 *{box-sizing:border-box;margin:0}html{background:#2f9a62;-webkit-text-size-adjust:100%}
@@ -6,7 +13,7 @@ body{min-height:100vh;min-height:100dvh;color:var(--ink);font:400 21px/1.2 var(-
 #app{max-width:430px;margin:0 auto;min-height:100vh;min-height:100dvh;padding:max(12px,env(safe-area-inset-top)) 14px max(16px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
 button,input{font:inherit;color:inherit;border-radius:0}button{cursor:pointer;touch-action:manipulation}
 canvas{image-rendering:pixelated;display:block}
-.top{display:flex;justify-content:space-between;align-items:center}.logo{font:400 24px/1 var(--d);background:var(--cr);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:5px 9px 3px}.tag{font:400 20px/1 var(--d);color:var(--cr);background:var(--ink);padding:6px 9px 4px}
+.top{display:flex;justify-content:space-between;align-items:center}.logo{font:400 24px/1 var(--d);background:var(--cr);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:5px 9px 3px;color:var(--ink);text-decoration:none}.tag{font:400 20px/1 var(--d);color:var(--cr);background:var(--ink);padding:6px 9px 4px}
 .box{background:var(--cr);border:3px solid var(--ink);box-shadow:4px 4px 0 rgba(26,16,48,.45);padding:12px}
 h1{font:400 76px/.9 var(--d);color:var(--cr);text-align:center;text-shadow:4px 4px 0 var(--ink);letter-spacing:1px}h2{font:400 34px/1 var(--d)}
 .btn{display:block;width:100%;min-height:54px;font:400 28px/1 var(--d);background:var(--gold);border:3px solid var(--ink);box-shadow:inset 0 -5px 0 var(--gd);padding:8px 12px 11px;transition:transform 120ms var(--ease)}.btn:active{transform:scale(.97)}.btn.alt{background:var(--cr);box-shadow:inset 0 -5px 0 #d8c79c}.btn:disabled{opacity:.5}
@@ -33,5 +40,5 @@ html,body{height:100%;overflow:hidden;background:#0f0828}body{min-height:0}
 .tap{position:absolute;z-index:4;width:84px;height:104px;margin:-88px 0 0 -42px;background:none;border:0;left:0;top:0}
 .name{width:100%;height:56px;font-size:26px;background:#fff;border:3px solid var(--ink);padding:0 12px}.cd{text-transform:uppercase;letter-spacing:2px}.cd::placeholder{text-transform:none;letter-spacing:0}.wait{font:400 26px/1.1 var(--d);padding:8px 0}[hidden]{display:none!important}.row .btn{font-size:25px;padding-inline:6px}
 #net{position:absolute;left:0;right:0;bottom:0;z-index:6;background:#a32c20;color:#fff6e0;text-align:center;padding:6px;font:400 22px/1 var(--v)}
-</style></head><body><main id="app"><div id="st"><canvas id="cv"></canvas><div class="hud"><span class="logo">UNICORNER</span><button class="snd" id="snd" type="button"></button></div><div id="log" aria-live="polite"></div><b id="chg"></b><div id="net" role="status" hidden></div></div><section id="sh"></section></main>
-<script src="/duel/sprites.js"></script><script src="/newart.js?v=5"></script><script src="/rondo/rondo.js?v=1"></script></body></html>
+</style></head><body><main id="app"><div id="st"><canvas id="cv"></canvas><div class="hud"><a class="logo" id="home" href="/">UNICORNER</a><button class="snd" id="snd" type="button"></button></div><div id="log" aria-live="polite"></div><b id="chg"></b><div id="net" role="status" hidden></div></div><section id="sh"></section></main>
+<script src="/duel/sprites.js"></script><script src="/newart.js?v=5"></script><script src="/rondo/rondo.js?v=2"></script></body></html>

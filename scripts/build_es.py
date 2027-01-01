@@ -76,7 +76,7 @@ def build():
     s = s.replace('<a href="https://www.instagram.com/unicornergame.lol/"', '<a href="https://www.instagram.com/unicorner_es/"')
     s = s.replace('<a class="aw-ig" href="https://www.instagram.com/unicornergame.lol/"', '<a class="aw-ig" href="https://www.instagram.com/unicorner_es/"')
     s = s.replace("'https://www.instagram.com/unicornergame.lol/',L('Follow on Instagram'", "'https://www.instagram.com/unicorner_es/',L('Follow on Instagram'").replace("\"Seguir no Instagram\"),'@unicornergame.lol']", "\"Seguir no Instagram\"),'@unicorner_es']")
-    s = s.replace('href="/questions/">Question archive</a>', 'href="/es/preguntas/">Archivo de preguntas</a>', 1).replace('href="/duel.html">Duels</a>', 'href="/duel.html">Duelos</a>', 1)
+    s = s.replace('href="/questions/">Question archive</a>', 'href="/es/preguntas/">Archivo de preguntas</a>', 1).replace('href="/duel.html">Duels</a>', 'href="/duel.html">Duelos</a>', 1).replace('href="/rondo.html">Rondo</a>', 'href="/rondo.html?lang=es">Último en pie</a>', 1)
 
     def sub(old, new, count=1):
         nonlocal s

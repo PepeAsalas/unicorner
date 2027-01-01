@@ -88,19 +88,22 @@ GAMES = {  # the games on the hub: (path, name, line)
            ('millon.html', 'Millions', 'Bet a million on football questions and try to keep it.'),
            ('stablehand.html', 'Stable Hand', 'Football blackjack: build a hand of answers without going bust.'),
            ('inout.html', 'In or Out', 'Guess the secret rule on the door from who gets in.'),
-           ('duel.html', 'Duels', 'Head-to-head football quiz against a friend or a stranger.')],
+           ('duel.html', 'Duels', 'Head-to-head football quiz against a friend or a stranger.'),
+           ('rondo.html', 'Rondo', 'Name a player and pass the ball before it blows. 3 to 8 friends.')],
     'es': [('', 'Las 5 del día', 'Cinco preguntas de fútbol al día. Cuanto más rara tu respuesta correcta, más puntúa.'),
            ('rosco.html', 'Rosco', 'Una pista de fútbol por cada letra del abecedario, contra el reloj.'),
            ('millon.html', 'Millones', 'Apuesta un millón en preguntas de fútbol e intenta no perderlo.'),
            ('stablehand.html', 'Mano de Cuadra', 'Blackjack de fútbol: reúne respuestas sin pasarte.'),
            ('inout.html', 'Dentro o Fuera', 'Adivina la regla secreta de la puerta viendo quién entra.'),
-           ('duel.html', 'Duelos', 'Quiz de fútbol cara a cara contra un amigo o un desconocido.')],
+           ('duel.html', 'Duelos', 'Quiz de fútbol cara a cara contra un amigo o un desconocido.'),
+           ('rondo.html', 'Último en pie', 'Di un jugador y pasa el balón antes de que explote. De 3 a 8 amigos.')],
     'pt': [('', 'Diário 5', 'Cinco perguntas de futebol por dia. Quanto mais rara a resposta certa, mais pontos.'),
            ('rosco.html', 'Rosco', 'Uma dica de futebol para cada letra do alfabeto, contra o relógio.'),
            ('millon.html', 'Milhões', 'Aposte um milhão em perguntas de futebol e tente não perder.'),
            ('stablehand.html', 'Stable Hand', 'Blackjack de futebol: junte respostas sem estourar.'),
            ('inout.html', 'Dentro ou Fora', 'Descubra a regra secreta da porta vendo quem entra.'),
-           ('duel.html', 'Duelos', 'Quiz de futebol cara a cara contra um amigo ou um desconhecido.')],
+           ('duel.html', 'Duelos', 'Quiz de futebol cara a cara contra um amigo ou um desconhecido.'),
+           ('rondo.html', 'Rondo', 'Diga um jogador e passe a bola antes que ela exploda. De 3 a 8 amigos.')],
 }
 FAQ = {
     'en': [('Is the football quiz free?', 'Yes. Unicorner is free to play every day in your browser, with no sign-up and no app needed.'),
@@ -186,7 +189,7 @@ def page(lang, slug, title, desc, h1, lead, body, alts, faq=None):
 
 def GAMES_HTML(lang):
     # Duels has one page for every language (it reads the language itself): no /es/ or /pt/ copy exists
-    return ''.join(f'<a class="g" href="{"" if p == "duel.html" else PRE[lang]}/{p}"><b>{e(nm)}</b><span>{e(line)}</span></a>' for p, nm, line in GAMES[lang])
+    return ''.join(f'<a class="g" href="{"" if p in ("duel.html", "rondo.html") else PRE[lang]}/{p}"><b>{e(nm)}</b><span>{e(line)}</span></a>' for p, nm, line in GAMES[lang])
 
 
 def topic_links(lang, skip=None):
